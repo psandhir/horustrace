@@ -139,18 +139,17 @@ def _runtime_evidence(python_paths: list[Path]) -> _RuntimeEvidence:
                     ):
                         if name not in agent_names:
                             agent_names.append(name)
-            elif node.name == "initialize_tool_registry":
-                if {
-                    "ToolRegistry",
-                    "load_tool_definitions",
-                    "instantiate_tools",
-                } <= calls:
-                    for name in _config_names_from_node(
-                        node,
-                        prefix="tool_definitions",
-                    ):
-                        if name not in tool_names:
-                            tool_names.append(name)
+            elif node.name == "initialize_tool_registry" and {
+                "ToolRegistry",
+                "load_tool_definitions",
+                "instantiate_tools",
+            } <= calls:
+                for name in _config_names_from_node(
+                    node,
+                    prefix="tool_definitions",
+                ):
+                    if name not in tool_names:
+                        tool_names.append(name)
 
         # A call site in a module that does not itself define the initializer
         # proves the loader is wired into application code. This avoids treating

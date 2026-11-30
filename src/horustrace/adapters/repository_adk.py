@@ -650,12 +650,11 @@ def _has_google_adk_evidence(info: ModuleInfo) -> bool:
             module = node.module or ""
             if module == "google.adk" or module.startswith("google.adk."):
                 return True
-        elif isinstance(node, ast.Import):
-            if any(
-                alias.name == "google.adk" or alias.name.startswith("google.adk.")
-                for alias in node.names
-            ):
-                return True
+        elif isinstance(node, ast.Import) and any(
+            alias.name == "google.adk" or alias.name.startswith("google.adk.")
+            for alias in node.names
+        ):
+            return True
     return False
 
 
