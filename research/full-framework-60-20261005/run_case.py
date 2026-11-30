@@ -40,13 +40,22 @@ def clone_case(root: Path, case: dict) -> Path:
     target = root / "target"
     run(["git", "init", "-q", str(target)])
     run(["git", "-C", str(target), "remote", "add", "origin", f"https://github.com/{case['repo']}.git"])
-    run(
-        [
-            "git", "-C", str(target), "fetch", "--quiet", "--depth=1",
-            "--filter=blob:none", "origin", case["sha"],
-        ],
-        timeout=1800,
-    )
+    fetch = [
+        "git", "-C", str(target), "fetch", "--quiet", "--depth=1",
+        "--filter=blob:none", "origin", case["sha"],
+    ]
+    try:
+        run(fetch, timeout=1800)
+    except RuntimeError:
+        recovery = case.get("recovery_repo")
+        if not recovery:
+            raise
+        # The cohort identity and requested commit never change. Only the
+        # explicitly reviewed transport location changes after a failed fetch.
+        print(f"Original source unavailable: {case['repo']}; trying {recovery}")
+        run(["git", "-C", str(target), "remote", "set-url", "origin",
+             f"https://github.com/{recovery}.git"])
+        run(fetch, timeout=1800)
     run(["git", "-C", str(target), "checkout", "--quiet", "--detach", "FETCH_HEAD"])
     got = run(["git", "-C", str(target), "rev-parse", "HEAD"]).stdout.strip()
     if got != case["sha"]:
@@ -260,6 +269,9 @@ def main() -> int:
                 "framework": case["framework"],
                 "repo": case["repo"],
                 "sha": case["sha"],
+                "source_fetch_url": run(
+                    ["git", "-C", str(target), "remote", "get-url", "origin"]
+                ).stdout.strip(),
                 "application_path": case.get("application_path"),
                 "evidence_path": case.get("evidence_path"),
                 "surface": case.get("surface"),

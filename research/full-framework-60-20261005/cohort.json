@@ -642,6 +642,7 @@
       "framework": "microsoft",
       "repo": "microsoft/agent-framework",
       "sha": "e9857bd75a21843803431a2e7dfa41ee9b017ac7",
+      "recovery_repo": "stephentoub/agent-framework",
       "application_path": "python/samples/02-agents/providers/github_copilot",
       "evidence_path": "github_copilot_with_mcp.py",
       "surface": "maf-copilot-hybrid",

@@ -76,3 +76,7 @@ LLM Skill semantic analysis is separately evaluated where Skills are present. Se
 ## Reporting
 
 Results are reported both per framework and across the full 60-repository cohort. Raw finding counts are not accuracy metrics. Final conclusions are based on source-grounded adjudication and explicitly distinguish known regression sentinels from stronger generalisation evidence.
+
+## Source availability recovery (2026-11-30)
+
+The frozen `ff60-microsoft-06` upstream returned HTTP 404 and Git fetch failed on two attempts. The reviewed recovery repository `stephentoub/agent-framework` exposes the exact original commit `e9857bd75a21843803431a2e7dfa41ee9b017ac7` (tree `9f311075ff866470f1c530e0306f0576ed559ed9`). The evidence file blob is `10096ea02d2f4272daba5f3f818a067140849e33`. The runner tries the original first, then only the explicitly configured recovery repository on fetch failure, and still requires an exact checkout SHA. Results retain the original cohort repository identity and record the actual source fetch URL. No case or accuracy threshold is removed. A recovery failure remains a failed study case.
