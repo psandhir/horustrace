@@ -3436,6 +3436,51 @@ def scan_python_file(path: Path) -> Graph:
                 factory_return_toolsets[factory_name]
             )
 
+    # Inventory collision recovery is intentionally separate from authority
+    # resolution. Bare-name registries cannot safely bind these constructors.
+    # Keep each lexical definition and fail closed on ambiguous ownership.
+    ambiguous_aliases: set[str] = set()
+    for alias, phases in constructor_phases.items():
+        if len({phase.scope for phase in phases}) <= 1:
+            continue
+        ambiguous_aliases.add(alias)
+        agent_calls.pop(alias, None)
+        _diagnostic(
+            graph, path, phases[0].call,
+            "Pydantic Agent alias is reused in different lexical scopes; "
+            "source agent ownership is unresolved.",
+        )
+        by_scope = {}
+        for phase in phases:
+            by_scope.setdefault(phase.scope, []).append(phase)
+        for scope, scoped_phases in by_scope.items():
+            first = scoped_phases[0]
+            # A qualified display label prevents legacy bare-name consumers
+            # from attributing relationships to an arbitrary collision member.
+            qualified = f"{scope}::{alias}"
+            graph.agents.append(
+                Agent(
+                    name=qualified,
+                    location=_location(path, first.call),
+                    metadata={
+                        "framework": "pydantic-ai",
+                        "agent_type": "Agent",
+                        "source_alias": alias,
+                        "source_binding_scope": scope,
+                        "instance_key": (
+                            f"{path.resolve()}:{first.line}:{qualified}"
+                        ),
+                        "source_ownership_unresolved": True,
+                        "constructor_phases": [
+                            phase.as_source_witness(initial=index == 0)
+                            for index, phase in enumerate(scoped_phases)
+                        ],
+                        "lifecycle_reconstruction_source_only": True,
+                        "lifecycle_effective_tool_authority": "unresolved",
+                    },
+                )
+            )
+
     decorated_toolsets: dict[str, list[Tool]] = {}
     added_toolsets: dict[str, list[Tool]] = {}
     decorated_agents: dict[str, list[Tool]] = {}
@@ -3445,6 +3490,8 @@ def scan_python_file(path: Path) -> Graph:
         for decorator in node.decorator_list:
             owner, kind, call = _decorator_target(decorator)
             if kind not in {"tool", "tool_plain", "toolset"} or not owner:
+                continue
+            if owner in ambiguous_aliases:
                 continue
             if kind == "toolset":
                 if owner in agent_calls:
@@ -3473,6 +3520,8 @@ def scan_python_file(path: Path) -> Graph:
             continue
         owner = _dotted(call.func.value) or _call_name(call.func.value)
         if not owner or call.func.attr not in {"add_function", "add_tool"}:
+            continue
+        if owner in ambiguous_aliases:
             continue
         target = call.args[0] if call.args else _kw(call, "function")
         if target is None:
