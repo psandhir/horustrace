@@ -13,6 +13,7 @@ from horustrace.scanner import scan
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "cohort.json").read_text(encoding="utf-8"))
+SOURCE_RECOVERY = json.loads((ROOT / "source-recovery.json").read_text(encoding="utf-8"))
 
 EXT = {
     ".py", ".ts", ".tsx", ".js", ".jsx", ".cs", ".json", ".yaml", ".yml",
@@ -47,14 +48,17 @@ def clone_case(root: Path, case: dict) -> Path:
     try:
         run(fetch, timeout=1800)
     except RuntimeError:
-        recovery = case.get("recovery_repo")
+        recovery = SOURCE_RECOVERY.get(case["case_id"])
         if not recovery:
             raise
+        if recovery["original_repo"] != case["repo"] or recovery["sha"] != case["sha"]:
+            raise RuntimeError("Source recovery does not match frozen case identity")
         # The cohort identity and requested commit never change. Only the
         # explicitly reviewed transport location changes after a failed fetch.
-        print(f"Original source unavailable: {case['repo']}; trying {recovery}")
+        recovery_repo = recovery["recovery_repo"]
+        print(f"Original source unavailable: {case['repo']}; trying {recovery_repo}")
         run(["git", "-C", str(target), "remote", "set-url", "origin",
-             f"https://github.com/{recovery}.git"])
+             f"https://github.com/{recovery_repo}.git"])
         run(fetch, timeout=1800)
     run(["git", "-C", str(target), "checkout", "--quiet", "--detach", "FETCH_HEAD"])
     got = run(["git", "-C", str(target), "rev-parse", "HEAD"]).stdout.strip()
