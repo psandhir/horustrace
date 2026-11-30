@@ -668,9 +668,11 @@ def _a2a_provider_tool(
                 auth_call = assignment_calls.get(value.id)
                 if auth_call and (_leaf(auth_call.func) or "").lower() == "sigv4httpxauth":
                     auth_scheme = "sigv4"
-            elif isinstance(value, ast.Call):
-                if (_leaf(value.func) or "").lower() == "sigv4httpxauth":
-                    auth_scheme = "sigv4"
+            elif (
+                isinstance(value, ast.Call)
+                and (_leaf(value.func) or "").lower() == "sigv4httpxauth"
+            ):
+                auth_scheme = "sigv4"
 
     return Tool(
         name=name,

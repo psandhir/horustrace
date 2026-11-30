@@ -227,13 +227,12 @@ def _uses_agent_framework(tree: ast.AST) -> bool:
             module = node.module or ""
             if module == _FRAMEWORK_PREFIX or module.startswith(_FRAMEWORK_PREFIX + "."):
                 return True
-        elif isinstance(node, ast.Import):
-            if any(
-                alias.name == _FRAMEWORK_PREFIX
-                or alias.name.startswith(_FRAMEWORK_PREFIX + ".")
-                for alias in node.names
-            ):
-                return True
+        elif isinstance(node, ast.Import) and any(
+            alias.name == _FRAMEWORK_PREFIX
+            or alias.name.startswith(_FRAMEWORK_PREFIX + ".")
+            for alias in node.names
+        ):
+            return True
     return False
 
 

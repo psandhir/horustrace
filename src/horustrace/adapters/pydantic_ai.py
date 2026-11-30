@@ -443,9 +443,10 @@ def _uses_pydantic_ai(tree: ast.AST) -> bool:
             module = node.module or ""
             if module.startswith(_PYDANTIC_PREFIXES):
                 return True
-        elif isinstance(node, ast.Import):
-            if any(alias.name.startswith(_PYDANTIC_PREFIXES) for alias in node.names):
-                return True
+        elif isinstance(node, ast.Import) and any(
+            alias.name.startswith(_PYDANTIC_PREFIXES) for alias in node.names
+        ):
+            return True
     return False
 
 

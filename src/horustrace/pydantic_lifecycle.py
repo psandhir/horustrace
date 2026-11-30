@@ -44,11 +44,13 @@ def _branch_always_exits(statements: list[ast.stmt]) -> bool:
     for statement in statements:
         if isinstance(statement, (ast.Return, ast.Raise)):
             return True
-        if isinstance(statement, ast.If) and statement.orelse:
-            if _branch_always_exits(statement.body) and _branch_always_exits(
-                statement.orelse
-            ):
-                return True
+        if (
+            isinstance(statement, ast.If)
+            and statement.orelse
+            and _branch_always_exits(statement.body)
+            and _branch_always_exits(statement.orelse)
+        ):
+            return True
     return False
 
 

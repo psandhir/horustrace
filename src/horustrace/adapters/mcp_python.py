@@ -81,9 +81,10 @@ def _uses_mcp(tree: ast.AST) -> bool:
             module = node.module or ""
             if module.startswith(_MCP_IMPORT_PREFIXES):
                 return True
-        elif isinstance(node, ast.Import):
-            if any(alias.name.startswith(_MCP_IMPORT_PREFIXES) for alias in node.names):
-                return True
+        elif isinstance(node, ast.Import) and any(
+            alias.name.startswith(_MCP_IMPORT_PREFIXES) for alias in node.names
+        ):
+            return True
     return False
 
 
