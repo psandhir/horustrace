@@ -62,6 +62,27 @@ jobs:
                   "scope": agent.metadata.get("source_binding_scope"),
                   "constructor_phases": phases,
               })
+          # Persist observations even if a later assertion fails.
+          Path("artifacts/source-lifecycle.json").write_text(
+              json.dumps({"logical_definitions": len(actual),
+                          "constructor_sites": sum(
+                              len(a["constructor_phases"]) or 1 for a in actual
+                          ), "agents": actual}, indent=2)
+          )
+          expected = {
+              "improved_agent.py": (43,),
+              "naive_agent.py": (33,),
+              "mcp_agent_multi_transport.py": (63, 250),
+              "mcp_agent_sse.py": (51, 209),
+              "mcp_agent_streamable.py": (51, 209),
+              "mcp_agent_with_custom_client.py": (44, 178),
+              "mcp_agent_with_standard_client.py": (50, 211),
+          }
+          observed = {
+              a["path"]: tuple(p["line"] for p in a["constructor_phases"])
+              or (a["initial_line"],) for a in actual
+          }
+          assert observed == expected, observed
           assert sum(len(a["constructor_phases"]) for a in actual) == 10, actual
           assert sum(not a["constructor_phases"] for a in actual) == 2, actual
           assert all(
@@ -71,16 +92,14 @@ jobs:
           assert all(
               len(a["constructor_phases"]) == 2
               and a["constructor_phases"][1]["conditional"]
+              and "else of (not self.available_tools)" in
+                  a["constructor_phases"][1]["conditions"]
               for a in actual if a["constructor_phases"]
-          )
+          ), actual
           # Source-only: the five conditional reconstructions remain unverified.
           assert all(
               agent.metadata.get("lifecycle_effective_tool_authority") == "unresolved"
               for agent in agents if agent.metadata.get("constructor_phases")
-          )
-          Path("artifacts/source-lifecycle.json").write_text(
-              json.dumps({"logical_definitions": len(actual),
-                          "constructor_sites": 12, "agents": actual}, indent=2)
           )
           PY
       - uses: actions/upload-artifact@v4

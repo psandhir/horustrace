@@ -142,3 +142,94 @@ bad = Agent()
 good = PydanticAgent("openai:valid")
 """
     ).keys() == {"good"}
+
+
+def test_early_return_guard_controls_reconstruction() -> None:
+    source = """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self):
+        self.agent = Agent("openai:initial")
+
+    def refresh(self):
+        if not self.available_tools:
+            return
+        prompt = self.build_prompt()
+        self.agent = Agent("openai:replacement", system_prompt=prompt)
+"""
+    phases = _phases(source)["self.agent"]
+    assert len(phases) == 2
+    assert phases[0].conditions == ()
+    assert phases[1].conditions == ("else of (not self.available_tools)",)
+    assert phases[1].as_source_witness(initial=False)["conditional"] is True
+    assert phases[1].as_source_witness(initial=False)["runtime_effectiveness"] == (
+        "not_verified"
+    )
+
+
+def test_nonterminating_branch_is_not_a_guard() -> None:
+    phases = _phases(
+        """from pydantic_ai import Agent
+def configure(enabled):
+    if enabled:
+        print("enabled")
+    agent = Agent("openai:unconditional")
+"""
+    )["agent"]
+    assert phases[0].conditions == ()
+
+
+def test_partial_nested_return_is_not_a_guard() -> None:
+    phases = _phases(
+        """from pydantic_ai import Agent
+def configure(enabled, stop):
+    if enabled:
+        if stop:
+            return
+    agent = Agent("openai:reachable_from_both_arms")
+"""
+    )["agent"]
+    assert phases[0].conditions == ()
+
+
+def test_terminating_else_branch_preserves_positive_guard() -> None:
+    phases = _phases(
+        """from pydantic_ai import Agent
+def configure(enabled):
+    if enabled:
+        print("enabled")
+    else:
+        raise ValueError("disabled")
+    agent = Agent("openai:guarded")
+"""
+    )["agent"]
+    assert phases[0].conditions == ("if (enabled)",)
+
+
+def test_nested_function_return_does_not_terminate_outer_branch() -> None:
+    phases = _phases(
+        """from pydantic_ai import Agent
+def configure(enabled):
+    if enabled:
+        def helper():
+            return
+    agent = Agent("openai:reachable")
+"""
+    )["agent"]
+    assert phases[0].conditions == ()
+
+
+def test_independent_methods_do_not_inherit_early_return_guards() -> None:
+    phases = _phases(
+        """from pydantic_ai import Agent
+class Wrapper:
+    def refresh(self):
+        if not self.ready:
+            return
+        self.agent = Agent("openai:refresh")
+
+    def reset(self):
+        self.agent = Agent("openai:reset")
+"""
+    )["self.agent"]
+    assert phases[0].conditions == ("else of (not self.ready)",)
+    assert phases[1].conditions == ()

@@ -35,6 +35,23 @@ class ConstructorPhase:
         }
 
 
+def _branch_always_exits(statements: list[ast.stmt]) -> bool:
+    """Prove a bounded return/raise on every path through a simple branch.
+
+    Do not infer termination from loops, try/finally, calls or nested function
+    bodies. A conditional exit alone is not proof of termination.
+    """
+    for statement in statements:
+        if isinstance(statement, (ast.Return, ast.Raise)):
+            return True
+        if isinstance(statement, ast.If) and statement.orelse:
+            if _branch_always_exits(statement.body) and _branch_always_exits(
+                statement.orelse
+            ):
+                return True
+    return False
+
+
 def collect_pydantic_constructor_phases(
     tree: ast.AST,
     *,
@@ -92,6 +109,17 @@ def collect_pydantic_constructor_phases(
                     statement.orelse, classes, functions,
                     (*conditions, f"else of ({expression})"),
                 )
+                # Statements after a terminating arm are reachable only
+                # through the surviving arm. Preserve that source witness,
+                # not a claim about concrete runtime values or connectivity.
+                body_exits = _branch_always_exits(statement.body)
+                else_exits = _branch_always_exits(statement.orelse)
+                if body_exits and not else_exits:
+                    conditions = (*conditions, f"else of ({expression})")
+                elif else_exits and not body_exits:
+                    conditions = (*conditions, f"if ({expression})")
+                # If both arms exit, this bounded inventory still records
+                # later syntax; no new feasible-path claim is made.
                 continue
             if isinstance(statement, (ast.For, ast.AsyncFor, ast.While)):
                 visit_block(
