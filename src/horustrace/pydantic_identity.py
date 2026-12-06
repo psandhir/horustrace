@@ -24,7 +24,6 @@ def _identity_source(agent: Agent, root: Path) -> dict[str, str | int] | None:
         or not isinstance(binding, str)
         or not binding
         or location.path.suffix != ".py"
-        or agent.metadata.get("factory_return")
         or not location.line
         or not location.column
     ):
@@ -33,7 +32,7 @@ def _identity_source(agent: Agent, root: Path) -> dict[str, str | int] | None:
         relative = location.path.resolve().relative_to(root).as_posix()
     except ValueError:
         return None
-    return {
+    source: dict[str, str | int] = {
         "framework": "pydantic-ai",
         "path": relative,
         "scope": scope,
@@ -41,6 +40,32 @@ def _identity_source(agent: Agent, root: Path) -> dict[str, str | int] | None:
         "line": location.line,
         "column": location.column,
     }
+    if agent.metadata.get("factory_return"):
+        witness = agent.metadata.get("factory_source_witness")
+        if (
+            not isinstance(witness, dict)
+            or witness.get("resolution") != "unique_module_direct_return"
+            or witness.get("scope") != scope
+            or witness.get("binding") != binding
+            or witness.get("constructor_line") != location.line
+            or witness.get("constructor_column") != location.column
+        ):
+            return None
+        line = witness.get("invocation_line")
+        column = witness.get("invocation_column")
+        if (
+            type(line) is not int or line <= 0
+            or type(column) is not int or column <= 0
+        ):
+            return None
+        # The invocation, not the shared return constructor, identifies this
+        # source binding. Keep direct-constructor v1 IDs unchanged.
+        source.update({
+            "binding_origin": "factory_assignment",
+            "line": line,
+            "column": column,
+        })
+    return source
 
 
 def annotate_pydantic_source_identities(graph: Graph, root: Path) -> None:

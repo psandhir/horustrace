@@ -3584,8 +3584,7 @@ def scan_python_file(path: Path) -> Graph:
             }
             if phases else {}
         )
-        # Record source scope even for single-constructor bindings. Factory
-        # scopes are intentionally left to a subsequent symbol-resolution pass.
+        # Record source scope even for single-constructor bindings.
         direct_phase = next(
             (phase for phase in constructor_phases.get(alias, []) if phase.call is call),
             None,
@@ -3593,6 +3592,16 @@ def scan_python_file(path: Path) -> Graph:
         if direct_phase is not None and alias not in factory_agent_aliases:
             lifecycle_metadata.setdefault("source_binding_scope", direct_phase.scope)
             lifecycle_metadata["source_alias"] = alias
+        if alias in factory_alias_locations:
+            invocation = assignments.get(alias)
+            if isinstance(invocation, ast.Call):
+                witness = scoped_symbols.factory_assignment(invocation, call, alias)
+                if witness is not None:
+                    lifecycle_metadata.update({
+                        "source_binding_scope": "<module>",
+                        "source_alias": alias,
+                        "factory_source_witness": witness,
+                    })
         model_node = _kw(call, "model")
         if model_node is None and call.args:
             model_node = call.args[0]

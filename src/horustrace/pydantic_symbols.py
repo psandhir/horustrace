@@ -169,3 +169,77 @@ class ScopedSymbolIndex:
                 if definition is not None:
                     record(definition, call, method, "explicit_registration")
         return witnesses
+
+
+    def factory_assignment(
+        self, invocation: ast.Call, constructor: ast.Call, binding: str,
+    ) -> dict[str, object] | None:
+        """Prove a simple module assignment invokes a unique direct-return factory."""
+        assignment = self.parents.get(invocation)
+        if isinstance(assignment, ast.Assign) and len(assignment.targets) == 1:
+            target = assignment.targets[0]
+        elif isinstance(assignment, ast.AnnAssign):
+            target = assignment.target
+        else:
+            return None
+        if (
+            assignment.value is not invocation
+            or not isinstance(target, ast.Name)
+            or target.id != binding
+            or not isinstance(invocation.func, ast.Name)
+        ):
+            return None
+        module = self.parents.get(assignment)
+        if not isinstance(module, ast.Module) or assignment not in module.body:
+            return None
+        returned = self.parents.get(constructor)
+        if not isinstance(returned, ast.Return) or returned.value is not constructor:
+            return None
+        factory = self.parents.get(returned)
+        if (
+            not isinstance(factory, ast.FunctionDef)
+            or factory.name != invocation.func.id
+            or factory.decorator_list
+            or self.parents.get(factory) is not module
+            or factory not in module.body
+            or module.body.index(factory) >= module.body.index(assignment)
+        ):
+            return None
+        body = factory.body
+        if ast.get_docstring(factory) is not None:
+            body = body[1:]
+        if len(body) != 1 or body[0] is not returned:
+            return None
+        if (
+            _other_binding(module.body, binding, target)
+            or _other_binding(module.body, factory.name, factory)
+        ):
+            return None
+        # Do not use an imported constructor alias shadowed by a parameter.
+        receiver = constructor.func
+        while isinstance(receiver, ast.Attribute):
+            receiver = receiver.value
+        parameters = [
+            *factory.args.posonlyargs, *factory.args.args, *factory.args.kwonlyargs,
+        ]
+        parameters.extend(
+            argument for argument in (factory.args.vararg, factory.args.kwarg)
+            if argument is not None
+        )
+        if not isinstance(receiver, ast.Name) or any(
+            argument.arg == receiver.id for argument in parameters
+        ):
+            return None
+        return {
+            "binding": binding,
+            "scope": "<module>",
+            "factory_function": factory.name,
+            "factory_definition_line": factory.lineno,
+            "factory_definition_column": factory.col_offset + 1,
+            "constructor_line": constructor.lineno,
+            "constructor_column": constructor.col_offset + 1,
+            "invocation_line": invocation.lineno,
+            "invocation_column": invocation.col_offset + 1,
+            "resolution": "unique_module_direct_return",
+            "runtime_effectiveness": "not_verified",
+        }
