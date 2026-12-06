@@ -538,12 +538,11 @@ def _enrich_web_ingress_inputs(
                     key = (module_leaf, alias.name)
                     if key in agents_by_factory:
                         imported_factories[alias.asname or alias.name] = key
-            elif isinstance(node, ast.Import):
-                if any(
-                    alias.name == "fastapi" or alias.name.startswith("fastapi.")
-                    for alias in node.names
-                ):
-                    web_module = True
+            elif isinstance(node, ast.Import) and any(
+                alias.name == "fastapi" or alias.name.startswith("fastapi.")
+                for alias in node.names
+            ):
+                web_module = True
 
         if not web_module or not imported_factories:
             continue

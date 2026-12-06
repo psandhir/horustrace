@@ -425,13 +425,12 @@ def _uses_claude_agent_sdk(tree: ast.AST) -> bool:
             module = node.module or ""
             if module == "claude_agent_sdk" or module.startswith("claude_agent_sdk."):
                 return True
-        elif isinstance(node, ast.Import):
-            if any(
-                alias.name == "claude_agent_sdk"
-                or alias.name.startswith("claude_agent_sdk.")
-                for alias in node.names
-            ):
-                return True
+        elif isinstance(node, ast.Import) and any(
+            alias.name == "claude_agent_sdk"
+            or alias.name.startswith("claude_agent_sdk.")
+            for alias in node.names
+        ):
+            return True
     return False
 
 
