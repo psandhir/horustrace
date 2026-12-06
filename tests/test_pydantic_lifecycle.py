@@ -109,12 +109,17 @@ class Second:
         "different lexical scopes" in diagnostic.message
         for diagnostic in graph.coverage.diagnostics
     )
-    # Do not manufacture a lifecycle joining the two unrelated classes.
-    assert all(
-        "constructor_phases" not in item.metadata
-        for item in graph.agents
+    agents = [
+        item for item in graph.agents
         if item.metadata.get("framework") == "pydantic-ai"
-    )
+    ]
+    assert len(agents) == 2
+    assert {item.name for item in agents} == {
+        "First::self.agent", "Second::self.agent"
+    }
+    assert len({item.metadata["instance_key"] for item in agents}) == 2
+    assert all(item.metadata["source_ownership_unresolved"] for item in agents)
+    assert all(len(item.metadata["constructor_phases"]) == 1 for item in agents)
 
 
 def test_conditional_else_branches_are_source_only() -> None:
@@ -233,3 +238,67 @@ class Wrapper:
     )["self.agent"]
     assert phases[0].conditions == ("else of (not self.ready)",)
     assert phases[1].conditions == ()
+
+
+def test_colliding_function_locals_do_not_share_authority(tmp_path: Path) -> None:
+    (tmp_path / "agents.py").write_text(
+        """from pydantic_ai import Agent
+
+def first():
+    agent = Agent("openai:first")
+    @agent.tool_plain
+    def read():
+        return "first"
+    return agent
+
+def second():
+    agent = Agent("openai:second")
+    @agent.tool_plain
+    def write():
+        return "second"
+    return agent
+""",
+        encoding="utf-8",
+    )
+    graph, _ = scan(tmp_path)
+    agents = [
+        item for item in graph.agents
+        if item.metadata.get("framework") == "pydantic-ai"
+    ]
+    assert {item.name for item in agents} == {"first::agent", "second::agent"}
+    assert len(agents) == 2
+    assert all(item.metadata["source_ownership_unresolved"] for item in agents)
+    assert all(not item.tools and not item.mcp_servers for item in agents)
+
+
+def test_colliding_classes_keep_separate_reconstruction_witnesses(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "agents.py").write_text(
+        """from pydantic_ai import Agent
+
+class First:
+    def __init__(self):
+        self.agent = Agent("openai:first")
+
+    def refresh(self, enabled):
+        if enabled:
+            self.agent = Agent("openai:replacement")
+
+class Second:
+    def __init__(self):
+        self.agent = Agent("openai:second")
+""",
+        encoding="utf-8",
+    )
+    graph, _ = scan(tmp_path)
+    agents = {
+        item.name: item for item in graph.agents
+        if item.metadata.get("framework") == "pydantic-ai"
+    }
+    assert set(agents) == {"First::self.agent", "Second::self.agent"}
+    first = agents["First::self.agent"].metadata["constructor_phases"]
+    second = agents["Second::self.agent"].metadata["constructor_phases"]
+    assert [phase["line"] for phase in first] == [5, 9]
+    assert [phase["line"] for phase in second] == [13]
+    assert first[1]["conditional"] is True
