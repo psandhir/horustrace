@@ -31,6 +31,7 @@ from horustrace.models import (
     Tool,
 )
 from horustrace.pydantic_lifecycle import collect_pydantic_constructor_phases
+from horustrace.pydantic_symbols import ScopedSymbolIndex
 from horustrace.semantic_contract import set_data_resource_provenance, set_model_provenance
 
 _PYDANTIC_PREFIXES = ("pydantic_ai", "pydantic_ai_harness")
@@ -3440,6 +3441,7 @@ def scan_python_file(path: Path) -> Graph:
     # resolution. Bare-name registries cannot safely bind these constructors.
     # Keep each lexical definition and fail closed on ambiguous ownership.
     ambiguous_aliases: set[str] = set()
+    scoped_symbols = ScopedSymbolIndex(tree)
     for alias, phases in constructor_phases.items():
         if len({phase.scope for phase in phases}) <= 1:
             continue
@@ -3458,6 +3460,11 @@ def scan_python_file(path: Path) -> Graph:
             # A qualified display label prevents legacy bare-name consumers
             # from attributing relationships to an arbitrary collision member.
             qualified = f"{scope}::{alias}"
+            registrations = (
+                scoped_symbols.registrations(first.call, alias)
+                if len(scoped_phases) == 1 and not first.conditions
+                else []
+            )
             graph.agents.append(
                 Agent(
                     name=qualified,
@@ -3471,6 +3478,7 @@ def scan_python_file(path: Path) -> Graph:
                             f"{path.resolve()}:{first.line}:{qualified}"
                         ),
                         "source_ownership_unresolved": True,
+                        "scoped_tool_registration_witnesses": registrations,
                         "constructor_phases": [
                             phase.as_source_witness(initial=index == 0)
                             for index, phase in enumerate(scoped_phases)

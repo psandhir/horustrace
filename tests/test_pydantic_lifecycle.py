@@ -269,6 +269,12 @@ def second():
     assert len(agents) == 2
     assert all(item.metadata["source_ownership_unresolved"] for item in agents)
     assert all(not item.tools and not item.mcp_servers for item in agents)
+    by_name = {item.name: item for item in agents}
+    for name, expected in (("first::agent", "read"), ("second::agent", "write")):
+        witnesses = by_name[name].metadata["scoped_tool_registration_witnesses"]
+        assert len(witnesses) == 1
+        assert witnesses[0]["tool_name"] == expected
+        assert witnesses[0]["runtime_effectiveness"] == "not_verified"
 
 
 def test_colliding_classes_keep_separate_reconstruction_witnesses(
