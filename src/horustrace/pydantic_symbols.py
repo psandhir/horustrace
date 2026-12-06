@@ -39,25 +39,24 @@ def _other_binding(
         for node in ast.walk(statement):
             if node is allowed:
                 continue
-            if isinstance(node, (ast.Name, ast.Attribute)):
-                if isinstance(node.ctx, (ast.Store, ast.Del)) and _binding(node) == name:
-                    return True
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                if node.name == name:
-                    return True
-            elif isinstance(node, ast.alias):
-                if (node.asname or node.name.split(".")[0]) == name:
-                    return True
-            elif isinstance(node, (ast.Global, ast.Nonlocal)):
-                if name.split(".")[0] in node.names:
-                    return True
-            elif isinstance(node, ast.ExceptHandler):
-                if node.name == name:
-                    return True
-            elif isinstance(node, (ast.MatchAs, ast.MatchStar)):
-                if node.name == name:
-                    return True
-            elif isinstance(node, ast.MatchMapping) and node.rest == name:
+            if (
+                isinstance(node, (ast.Name, ast.Attribute))
+                and isinstance(node.ctx, (ast.Store, ast.Del))
+                and _binding(node) == name
+            ):
+                return True
+            if (
+                isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                and node.name == name
+            ):
+                return True
+            if isinstance(node, ast.alias) and (node.asname or node.name.split(".")[0]) == name:
+                return True
+            if isinstance(node, (ast.Global, ast.Nonlocal)) and name.split(".")[0] in node.names:
+                return True
+            if isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)) and node.name == name:
+                return True
+            if isinstance(node, ast.MatchMapping) and node.rest == name:
                 return True
     return False
 
