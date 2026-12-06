@@ -6,7 +6,6 @@ from horustrace.models import Agent, Graph, SourceLocation
 from horustrace.pydantic_identity import annotate_pydantic_source_identities
 from horustrace.scanner import scan
 
-
 SOURCE = """from pydantic_ai import Agent
 class First:
     def __init__(self):
