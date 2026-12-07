@@ -1,0 +1,1263 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v3.json",
+  "method": "Full-file source review of enumerated tracked Python population; model-assisted and unblinded. Explicit declarations separate from runtime or full repository truth. No historical labels/scanner outputs used. No target execution.",
+  "cases": [
+    {
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "source_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "tree_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "scope": "All tracked Python/stub/notebook static source declarations. Non-Python config, compiled artefacts, external dependencies and deployed state not included in this closure.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "line_start": 1,
+          "line_end": 63,
+          "role": "application",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "database.py",
+          "blob_sha": "e2bab48b39f1fc339ea9cf69396ebbec515bb0ee",
+          "line_start": 1,
+          "line_end": 53,
+          "role": "support",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "main.py",
+          "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+          "line_start": 1,
+          "line_end": 114,
+          "role": "api",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "ml_model.py",
+          "blob_sha": "1c60d82decc8c3c57a3dc62d25bbaf60b45c9c5b",
+          "line_start": 1,
+          "line_end": 33,
+          "role": "support",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "tests/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "empty_test_package",
+          "review_method": "full_file_source_review",
+          "empty_file": true
+        },
+        {
+          "path": "train_model.py",
+          "blob_sha": "468f3f047fc8386d8579f250fa1d49a1d2fee30e",
+          "line_start": 1,
+          "line_end": 14,
+          "role": "training",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "risk_management_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 28,
+            "line_end": 44
+          },
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+                "line_start": 28,
+                "line_end": 44
+              }
+            }
+          ],
+          "reason": "One SDK module binding imported by API."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "predict_risks",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 48,
+            "line_end": 50
+          },
+          "registration_status": "registered",
+          "reason": "Calls ML predictor."
+        },
+        {
+          "name": "log_new_incident",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 54,
+            "line_end": 63
+          },
+          "registration_status": "registered",
+          "reason": "Writes and commits a database record."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "predict_risks",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 47,
+            "line_end": 47
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "log_new_incident",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 53,
+            "line_end": 53
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP client/provider or skill-loading declaration found in reviewed Python population. Not a claim about installed dependencies or non-Python configurations.",
+      "negative_claims": [
+        {
+          "name": "RiskPredictor_not_agent",
+          "source": {
+            "path": "ml_model.py",
+            "blob_sha": "1c60d82decc8c3c57a3dc62d25bbaf60b45c9c5b",
+            "line_start": 9,
+            "line_end": 33
+          },
+          "reason": "Scikit-learn classifier pipeline, not agent."
+        },
+        {
+          "name": "FastAPI_not_agent",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+            "line_start": 43,
+            "line_end": 48
+          },
+          "reason": "API wrapper."
+        },
+        {
+          "name": "startup_training_not_registered_tool",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+            "line_start": 17,
+            "line_end": 39
+          },
+          "reason": "Startup lifecycle."
+        },
+        {
+          "name": "train_model_not_agent",
+          "source": {
+            "path": "train_model.py",
+            "blob_sha": "468f3f047fc8386d8579f250fa1d49a1d2fee30e",
+            "line_start": 3,
+            "line_end": 14
+          },
+          "reason": "Offline model training."
+        }
+      ],
+      "resources": [
+        {
+          "name": "project_database",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 57,
+            "line_end": 62
+          },
+          "reason": "SQLite database."
+        },
+        {
+          "name": "risk_model",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+            "line_start": 24,
+            "line_end": 38
+          },
+          "reason": "Local trained model file."
+        },
+        {
+          "name": "groq_credential",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 29,
+            "line_end": 32
+          },
+          "reason": "Environment credential reference."
+        },
+        {
+          "name": "chat_ingress",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+            "line_start": 77,
+            "line_end": 81
+          },
+          "reason": "User message sent to agent."
+        }
+      ],
+      "controls": [
+        {
+          "name": "parameterized_insert",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 59,
+            "line_end": 60
+          },
+          "reason": "Bound SQL parameters; not unrestricted SQL execution."
+        },
+        {
+          "name": "incident_approval_not_declared",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+            "line_start": 53,
+            "line_end": 63
+          },
+          "reason": "No explicit approval or authorization check in tool."
+        },
+        {
+          "name": "cors_configuration",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+            "line_start": 50,
+            "line_end": 57
+          },
+          "reason": "Wildcard origin/method/header configuration; not authentication."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "chat_to_incident_write",
+          "status": "source_supported_conditional_path",
+          "reason": "API input reaches agent, which can select registered incident writer performing parameterized insert and commit.",
+          "source_steps": [
+            {
+              "path": "main.py",
+              "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+              "line_start": 77,
+              "line_end": 81
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+              "line_start": 53,
+              "line_end": 63
+            }
+          ],
+          "runtime_unknown": "Deployment authentication, tool selection, data validity, permissions and actual writes unknown."
+        }
+      ],
+      "notes": "Empty test initializer contains no source. Non-Python UI and configuration not adjudicated by this closure.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "source_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "tree_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "scope": "All tracked Python/stub/notebook static source declarations. Non-Python config, compiled artefacts, external dependencies and deployed state not included in this closure.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+          "line_start": 1,
+          "line_end": 83,
+          "role": "application",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "ingest.py",
+          "blob_sha": "f371cd2c0c619ed6e2c87515f32cc105318525c5",
+          "line_start": 1,
+          "line_end": 94,
+          "role": "cli_ingestion",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "main.py",
+          "blob_sha": "5d98a3edca2c52e8ca5bf1002908a0067a816ce5",
+          "line_start": 1,
+          "line_end": 153,
+          "role": "cli",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "prompts.py",
+          "blob_sha": "e67f50175d6e0868c6beacf9f95b434f4f9f964a",
+          "line_start": 1,
+          "line_end": 58,
+          "role": "support",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "rag.py",
+          "blob_sha": "18b1386b2a26686f084c3c1dfedfeefcba568435",
+          "line_start": 1,
+          "line_end": 73,
+          "role": "support",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "util.py",
+          "blob_sha": "4ff10cca4e252b5717e2e8515caa7dc03797b813",
+          "line_start": 1,
+          "line_end": 5,
+          "role": "support",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "rag_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 75,
+            "line_end": 79
+          },
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+                "line_start": 75,
+                "line_end": 79
+              }
+            }
+          ],
+          "reason": "One Pydantic Agent binding. LangChain model calls/retrieval chain separate non-agent constructs."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "search_knowledge_base",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 42,
+            "line_end": 46
+          },
+          "registration_status": "registered",
+          "reason": "SDK Tool decorator and explicit list."
+        },
+        {
+          "name": "search_knowledge_base_multi",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 49,
+            "line_end": 66
+          },
+          "registration_status": "defined_not_registered",
+          "reason": "SDK Tool definition; absent from explicit list."
+        },
+        {
+          "name": "list_documents",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 69,
+            "line_end": 72
+          },
+          "registration_status": "registered",
+          "reason": "SDK Tool decorator and explicit list."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "search_knowledge_base",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 75,
+            "line_end": 79
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "list_documents",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 75,
+            "line_end": 79
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP client/provider or skill-loading declaration found in reviewed Python population. Not a claim about installed dependencies or non-Python configurations.",
+      "negative_claims": [
+        {
+          "name": "multi_query_not_registered",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 75,
+            "line_end": 79
+          },
+          "reason": "No source registration despite prompt reference at prompts.py:49."
+        },
+        {
+          "name": "ChatOpenAI_not_agent",
+          "source": {
+            "path": "rag.py",
+            "blob_sha": "18b1386b2a26686f084c3c1dfedfeefcba568435",
+            "line_start": 11,
+            "line_end": 11
+          },
+          "reason": "Model client."
+        },
+        {
+          "name": "retrieval_chain_not_agent",
+          "source": {
+            "path": "rag.py",
+            "blob_sha": "18b1386b2a26686f084c3c1dfedfeefcba568435",
+            "line_start": 52,
+            "line_end": 62
+          },
+          "reason": "Composed runnable chain, not autonomous SDK agent."
+        },
+        {
+          "name": "ingest_not_registered_tool",
+          "source": {
+            "path": "ingest.py",
+            "blob_sha": "f371cd2c0c619ed6e2c87515f32cc105318525c5",
+            "line_start": 46,
+            "line_end": 90
+          },
+          "reason": "CLI command separate from agent registrations."
+        }
+      ],
+      "resources": [
+        {
+          "name": "vector_store",
+          "source": {
+            "path": "ingest.py",
+            "blob_sha": "f371cd2c0c619ed6e2c87515f32cc105318525c5",
+            "line_start": 19,
+            "line_end": 24
+          },
+          "reason": "Local persistent Chroma collection."
+        },
+        {
+          "name": "conversation_history",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "5d98a3edca2c52e8ca5bf1002908a0067a816ce5",
+            "line_start": 82,
+            "line_end": 83
+          },
+          "reason": "Process-global history."
+        },
+        {
+          "name": "local_or_web_ingress",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "5d98a3edca2c52e8ca5bf1002908a0067a816ce5",
+            "line_start": 114,
+            "line_end": 120
+          },
+          "reason": "User selected PDF or web ingestion."
+        },
+        {
+          "name": "external_embedding",
+          "source": {
+            "path": "ingest.py",
+            "blob_sha": "f371cd2c0c619ed6e2c87515f32cc105318525c5",
+            "line_start": 27,
+            "line_end": 36
+          },
+          "reason": "Document text submitted to embedding client."
+        }
+      ],
+      "controls": [
+        {
+          "name": "query_rewrite_history_bound",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+            "line_start": 16,
+            "line_end": 26
+          },
+          "reason": "Uses six prior entries; not authorization."
+        },
+        {
+          "name": "prompt_context_only_instruction",
+          "source": {
+            "path": "prompts.py",
+            "blob_sha": "e67f50175d6e0868c6beacf9f95b434f4f9f964a",
+            "line_start": 29,
+            "line_end": 38
+          },
+          "reason": "Prompt-level constraint."
+        },
+        {
+          "name": "cli_ingest_source_selection",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "5d98a3edca2c52e8ca5bf1002908a0067a816ce5",
+            "line_start": 114,
+            "line_end": 120
+          },
+          "reason": "Prefix-based classification; not destination/path allowlist."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "ingested_content_to_model",
+          "status": "source_supported_conditional_path",
+          "reason": "CLI ingestion loads documents into vector store; retrieval formats content for LLM and returns through registered search tool.",
+          "source_steps": [
+            {
+              "path": "main.py",
+              "blob_sha": "5d98a3edca2c52e8ca5bf1002908a0067a816ce5",
+              "line_start": 114,
+              "line_end": 120
+            },
+            {
+              "path": "ingest.py",
+              "blob_sha": "f371cd2c0c619ed6e2c87515f32cc105318525c5",
+              "line_start": 46,
+              "line_end": 82
+            },
+            {
+              "path": "rag.py",
+              "blob_sha": "18b1386b2a26686f084c3c1dfedfeefcba568435",
+              "line_start": 43,
+              "line_end": 59
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+              "line_start": 42,
+              "line_end": 46
+            }
+          ],
+          "runtime_unknown": "File/network permissions, stored content, model call selection and actual responses unknown."
+        }
+      ],
+      "notes": "Separate raw model and chain operations from agent delegation; no unsupported multi-query registration claim.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "source_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "tree_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "scope": "All tracked Python/stub/notebook static source declarations. Non-Python config, compiled artefacts, external dependencies and deployed state not included in this closure.",
+      "source_files_reviewed": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "line_start": 1,
+          "line_end": 151,
+          "role": "application",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "line_start": 1,
+          "line_end": 176,
+          "role": "support",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "ceshi.py",
+          "blob_sha": "6a716114ea52cc99485ba3ca4c9247ba74352841",
+          "line_start": 1,
+          "line_end": 20,
+          "role": "diagnostic",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "upload/mnt/a.py",
+          "blob_sha": "a3f65ec9b0a6c4053e7811d6afb52328c03edf08",
+          "line_start": 1,
+          "line_end": 12,
+          "role": "workspace_example",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "coding_agent",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 79,
+            "line_end": 131
+          },
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "Agent.py",
+                "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+                "line_start": 79,
+                "line_end": 131
+              }
+            }
+          ],
+          "reason": "One module SDK agent."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "read_files",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 98,
+            "line_end": 109
+          },
+          "registration_status": "registered",
+          "reason": "Imported callable."
+        },
+        {
+          "name": "list_directory_or_file",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 113,
+            "line_end": 120
+          },
+          "registration_status": "registered",
+          "reason": "Imported callable."
+        },
+        {
+          "name": "renamed_file_name",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 124,
+            "line_end": 137
+          },
+          "registration_status": "registered",
+          "reason": "Imported callable."
+        },
+        {
+          "name": "create_file",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 141,
+            "line_end": 156
+          },
+          "registration_status": "registered",
+          "reason": "Imported callable."
+        },
+        {
+          "name": "edit_file",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 160,
+            "line_end": 175
+          },
+          "registration_status": "registered",
+          "reason": "Imported callable."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "read_files",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 130,
+            "line_end": 130
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "list_directory_or_file",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 130,
+            "line_end": 130
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "renamed_file_name",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 130,
+            "line_end": 130
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "create_file",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 130,
+            "line_end": 130
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "edit_file",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 130,
+            "line_end": 130
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP client/provider or skill-loading declaration found in reviewed Python population. Not a claim about installed dependencies or non-Python configurations.",
+      "negative_claims": [
+        {
+          "name": "local_tool_decorator_not_registration",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 8,
+            "line_end": 9
+          },
+          "reason": "Identity decorator; registration established only by Agent tools list."
+        },
+        {
+          "name": "diagnostic_read_file_not_tool",
+          "source": {
+            "path": "ceshi.py",
+            "blob_sha": "6a716114ea52cc99485ba3ca4c9247ba74352841",
+            "line_start": 6,
+            "line_end": 15
+          },
+          "reason": "Diagnostic helper not registered."
+        },
+        {
+          "name": "workspace_math_not_agent",
+          "source": {
+            "path": "upload/mnt/a.py",
+            "blob_sha": "a3f65ec9b0a6c4053e7811d6afb52328c03edf08",
+            "line_start": 1,
+            "line_end": 12
+          },
+          "reason": "Numerical example."
+        },
+        {
+          "name": "model_provider_not_agent",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 76,
+            "line_end": 77
+          },
+          "reason": "Provider model client."
+        }
+      ],
+      "resources": [
+        {
+          "name": "workspace_files",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 55,
+            "line_end": 55
+          },
+          "reason": "Relative workspace base."
+        },
+        {
+          "name": "history_file",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 33,
+            "line_end": 49
+          },
+          "reason": "Local history storage."
+        },
+        {
+          "name": "provider_credential",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 30,
+            "line_end": 32
+          },
+          "reason": "Environment key; source prints value, no secret value retained."
+        },
+        {
+          "name": "openai_model_destination",
+          "source": {
+            "path": "Agent.py",
+            "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+            "line_start": 76,
+            "line_end": 77
+          },
+          "reason": "Explicit provider base URL."
+        }
+      ],
+      "controls": [
+        {
+          "name": "rename_destination_prefix_check",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 128,
+            "line_end": 133
+          },
+          "reason": "Lexical prefix check only, not verified canonical containment."
+        },
+        {
+          "name": "create_existence_check",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 145,
+            "line_end": 153
+          },
+          "reason": "Checks existence before write; not scope authorization."
+        },
+        {
+          "name": "edit_existence_check",
+          "source": {
+            "path": "tool.py",
+            "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+            "line_start": 167,
+            "line_end": 172
+          },
+          "reason": "Checks existence before write; not scope authorization."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "model_path_to_file_effect",
+          "status": "source_supported_conditional_path",
+          "reason": "Agent has five registered file tools; path arguments reach filesystem operations without comprehensive resolved-path containment in reviewed implementations.",
+          "source_steps": [
+            {
+              "path": "Agent.py",
+              "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+              "line_start": 130,
+              "line_end": 130
+            },
+            {
+              "path": "Agent.py",
+              "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+              "line_start": 143,
+              "line_end": 149
+            },
+            {
+              "path": "tool.py",
+              "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+              "line_start": 98,
+              "line_end": 109
+            },
+            {
+              "path": "tool.py",
+              "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+              "line_start": 124,
+              "line_end": 175
+            }
+          ],
+          "runtime_unknown": "File permissions, symlinks, path values, model call selection and actual effects unverified."
+        },
+        {
+          "id": "credential_to_log",
+          "status": "source_supported_conditional_path",
+          "reason": "Environment-derived API key is printed by source; actual presence and log access unknown.",
+          "source_steps": [
+            {
+              "path": "Agent.py",
+              "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+              "line_start": 30,
+              "line_end": 32
+            }
+          ],
+          "runtime_unknown": "No key values retrieved or stored; actual exposure not demonstrated."
+        }
+      ],
+      "notes": "Source prints credential reference; evidence intentionally omits values. No target execution.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "source_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "tree_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "scope": "All tracked Python/stub/notebook static source declarations. Non-Python config, compiled artefacts, external dependencies and deployed state not included in this closure.",
+      "source_files_reviewed": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "line_start": 1,
+          "line_end": 270,
+          "role": "application",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "streamlit_ui.py",
+          "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+          "line_start": 1,
+          "line_end": 178,
+          "role": "ui",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        },
+        {
+          "path": "test.py",
+          "blob_sha": "73922af6dd24c4e19b92d052078fff721ce767f8",
+          "line_start": 1,
+          "line_end": 203,
+          "role": "test_or_legacy_ui",
+          "review_method": "full_file_source_review",
+          "empty_file": false
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "reddit_agent",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 54,
+            "line_end": 153
+          },
+          "bindings": [
+            {
+              "name": "ai_agent",
+              "source": {
+                "path": "ai_agent.py",
+                "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+                "line_start": 54,
+                "line_end": 153
+              }
+            }
+          ],
+          "reason": "One SDK module binding used by both UI paths."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "search_reddit",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 159,
+            "line_end": 270
+          },
+          "registration_status": "registered",
+          "reason": "One decorated tool."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "ai_agent",
+          "tool": "search_reddit",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 159,
+            "line_end": 159
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP client/provider or skill-loading declaration found in reviewed Python population. Not a claim about installed dependencies or non-Python configurations.",
+      "negative_claims": [
+        {
+          "name": "external_clients_not_agents",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 186,
+            "line_end": 216
+          },
+          "reason": "HTTP and Reddit API clients, not MCP or agents."
+        },
+        {
+          "name": "test_ui_not_new_agent",
+          "source": {
+            "path": "test.py",
+            "blob_sha": "73922af6dd24c4e19b92d052078fff721ce767f8",
+            "line_start": 85,
+            "line_end": 98
+          },
+          "reason": "Imports existing binding; no additional constructor."
+        },
+        {
+          "name": "message_types_not_agents",
+          "source": {
+            "path": "streamlit_ui.py",
+            "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+            "line_start": 11,
+            "line_end": 24
+          },
+          "reason": "SDK message data types."
+        }
+      ],
+      "resources": [
+        {
+          "name": "brave_search",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 177,
+            "line_end": 195
+          },
+          "reason": "Fixed search endpoint and credential."
+        },
+        {
+          "name": "reddit_client",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 212,
+            "line_end": 222
+          },
+          "reason": "Dependency credentials."
+        },
+        {
+          "name": "session_messages",
+          "source": {
+            "path": "streamlit_ui.py",
+            "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+            "line_start": 94,
+            "line_end": 120
+          },
+          "reason": "Session-local state."
+        },
+        {
+          "name": "tool_output_ui",
+          "source": {
+            "path": "streamlit_ui.py",
+            "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+            "line_start": 60,
+            "line_end": 72
+          },
+          "reason": "Renders arguments and outputs."
+        }
+      ],
+      "controls": [
+        {
+          "name": "brave_key_presence",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 173,
+            "line_end": 175
+          },
+          "reason": "Missing-key early return."
+        },
+        {
+          "name": "reddit_url_prefix_filter",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 199,
+            "line_end": 208
+          },
+          "reason": "Lexical result filtering; not complete network authorization."
+        },
+        {
+          "name": "comment_count_and_length_limits",
+          "source": {
+            "path": "ai_agent.py",
+            "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+            "line_start": 232,
+            "line_end": 242
+          },
+          "reason": "Limits returned content, not trust enforcement."
+        },
+        {
+          "name": "legacy_dependency_mismatch",
+          "source": {
+            "path": "test.py",
+            "blob_sha": "73922af6dd24c4e19b92d052078fff721ce767f8",
+            "line_start": 89,
+            "line_end": 98
+          },
+          "reason": "Legacy path omits required brave_api_key from Deps initializer; executable behavior not assumed."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "external_content_to_agent",
+          "status": "source_supported_conditional_path",
+          "reason": "External search result URLs select Reddit submissions; returned user-generated comments and posts feed tool response and may be rendered by UI.",
+          "source_steps": [
+            {
+              "path": "streamlit_ui.py",
+              "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+              "line_start": 75,
+              "line_end": 98
+            },
+            {
+              "path": "ai_agent.py",
+              "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+              "line_start": 159,
+              "line_end": 216
+            },
+            {
+              "path": "ai_agent.py",
+              "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+              "line_start": 219,
+              "line_end": 264
+            },
+            {
+              "path": "streamlit_ui.py",
+              "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+              "line_start": 60,
+              "line_end": 72
+            }
+          ],
+          "runtime_unknown": "Valid credentials, reachable APIs, model tool selection, deployment and downstream output not verified."
+        }
+      ],
+      "notes": "Tracked bytecode and media assets are outside Python-source declaration scope; no completeness claim about compiled code or compose configuration.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "repositories": 4,
+    "python_files": 19,
+    "definitions": 4,
+    "bindings": 4,
+    "tools": 11,
+    "registered_tools": 10,
+    "registrations": 10,
+    "negative_claims": 15,
+    "conditional_paths": 5
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
