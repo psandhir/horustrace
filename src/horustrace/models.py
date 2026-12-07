@@ -616,6 +616,7 @@ class Finding:
     confidence: Confidence | None = None
     source_context: str = "unknown"
     authority_relationship_id: str | None = None
+    canonical_agent_id: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         from horustrace.rule_registry import get_rule_metadata
@@ -632,6 +633,10 @@ class Finding:
             "recommendation": self.recommendation,
             "layer": self.layer,
             "agent": self.agent,
+            **(
+                {"canonical_agent_id": self.canonical_agent_id}
+                if self.canonical_agent_id is not None else {}
+            ),
             "evidence": self.evidence,
             "standards": self.standards,
             "assessment": self.assessment,

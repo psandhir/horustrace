@@ -24,7 +24,6 @@ def _identity_source(agent: Agent, root: Path) -> dict[str, str | int] | None:
         or not isinstance(binding, str)
         or not binding
         or location.path.suffix != ".py"
-        or agent.metadata.get("factory_return")
         or not location.line
         or not location.column
     ):
@@ -33,7 +32,7 @@ def _identity_source(agent: Agent, root: Path) -> dict[str, str | int] | None:
         relative = location.path.resolve().relative_to(root).as_posix()
     except ValueError:
         return None
-    return {
+    source: dict[str, str | int] = {
         "framework": "pydantic-ai",
         "path": relative,
         "scope": scope,
@@ -41,6 +40,32 @@ def _identity_source(agent: Agent, root: Path) -> dict[str, str | int] | None:
         "line": location.line,
         "column": location.column,
     }
+    if agent.metadata.get("factory_return"):
+        site = agent.metadata.get("factory_source_site")
+        if not isinstance(site, dict):
+            return None
+        if site.get("kind") not in {"factory_assignment", "factory_definition"}:
+            return None
+        if not isinstance(site.get("factory"), str):
+            return None
+        for key in ("line", "column", "constructor_line", "constructor_column",
+                    "factory_definition_line"):
+            if type(site.get(key)) is not int or site[key] <= 0:
+                return None
+        if (site["constructor_line"], site["constructor_column"]) != (
+            location.line, location.column,
+        ):
+            return None
+        source.update({
+            "binding_kind": site["kind"],
+            "factory": site["factory"],
+            "factory_definition_line": site["factory_definition_line"],
+            "line": site["line"],
+            "column": site["column"],
+            "constructor_line": site["constructor_line"],
+            "constructor_column": site["constructor_column"],
+        })
+    return source
 
 
 def annotate_pydantic_source_identities(graph: Graph, root: Path) -> None:

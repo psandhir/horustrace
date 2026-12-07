@@ -5,6 +5,9 @@ on:
       - '.github/workflows/pydantic-agent-report-regression.yml'
       - 'src/horustrace/visual_report.py'
       - 'src/horustrace/effective_authority.py'
+      - 'src/horustrace/adapters/pydantic_ai.py'
+      - 'src/horustrace/pydantic_*.py'
+      - 'research/pydantic-sample-report-source-delta-v1.json'
       - 'tests/test_visual_report_agent_identity.py'
   workflow_dispatch:
 
@@ -22,13 +25,13 @@ jobs:
           - name: pydantic-deepagents
             repo: vstorm-co/pydantic-deepagents
             sha: 650b592b6accd7dc994226abbaa0cf717527e457
-            expected_agents: 18
+            expected_agents: 40
             expected_authority: 3
           - name: subagents-pydantic-ai
             repo: vstorm-co/subagents-pydantic-ai
             sha: 832178430f31e07fa8bc645ab4bc28b964f459cc
-            expected_agents: 4
-            expected_authority: 3
+            expected_agents: 13
+            expected_authority: 4
           - name: pydantic-ai-backend
             repo: vstorm-co/pydantic-ai-backend
             sha: de05c5f43a4bdcedcf3fd0349d44d0d5c5edbaa7
@@ -68,12 +71,47 @@ jobs:
           REPO_NAME: ${{ matrix.name }}
         run: |
           python - <<'PY'
-          import json, os, pathlib, re
+          import json, os, pathlib, re, subprocess
+          from collections import Counter
           html = pathlib.Path("artifacts/report.html").read_text()
           match = re.search(r'<script id="horus-data" type="application/json">(.*?)</script>', html, re.S)
           assert match is not None, "report JSON missing"
           payload = json.loads(match.group(1))
           agents = payload["agents"]
+          overlay = json.loads(pathlib.Path(
+              "scanner/research/pydantic-sample-report-source-delta-v1.json"
+          ).read_text())
+          case = overlay["cases"].get(os.environ["REPO_NAME"])
+          if case:
+              assert pathlib.Path("artifacts/target-sha.txt").read_text().strip() == case["source_sha"]
+              for path, blob in case["source_checked_changed_blobs"].items():
+                  actual = subprocess.check_output(
+                      ["git", "-C", "target", "hash-object", path], text=True
+                  ).strip()
+                  assert actual == blob, (path, actual, blob)
+              expected_sites = Counter(
+                  (path, line, column)
+                  for path, sites in case["sites"].items()
+                  for line, column in sites
+              )
+              actual_sites = Counter(
+                  (a["location"]["path"], a["location"]["line"], a["location"]["column"])
+                  for a in agents
+              )
+              expected_bindings = Counter(tuple(row) for row in case["authority"])
+              actual_bindings = Counter(
+                  (a["location"]["path"], a["location"]["line"],
+                   r["target"]["kind"], r["target"]["name"], r["location"]["line"])
+                  for a in agents for r in a["effective_authority"]
+              )
+              pathlib.Path("artifacts/source-delta.json").write_text(json.dumps({
+                  "missing_sites": list((expected_sites - actual_sites).elements()),
+                  "unexpected_sites": list((actual_sites - expected_sites).elements()),
+                  "missing_bindings": list((expected_bindings - actual_bindings).elements()),
+                  "unexpected_bindings": list((actual_bindings - expected_bindings).elements()),
+              }, indent=2))
+              assert actual_sites == expected_sites, (expected_sites - actual_sites, actual_sites - expected_sites)
+              assert actual_bindings == expected_bindings, (expected_bindings - actual_bindings, actual_bindings - expected_bindings)
           assert len(agents) == int(os.environ["EXPECTED_AGENTS"]), (
               os.environ["REPO_NAME"], len(agents)
           )

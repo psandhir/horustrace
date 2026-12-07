@@ -35,6 +35,7 @@ from horustrace.pydantic_scoped_binding import (
     adjacent_scoped_decorators,
     scoped_local_registrations,
 )
+from horustrace.pydantic_source_bindings import factory_source_witnesses, scoped_literal_mcp_calls
 from horustrace.semantic_contract import set_data_resource_provenance, set_model_provenance
 
 _PYDANTIC_PREFIXES = ("pydantic_ai", "pydantic_ai_harness")
@@ -3486,6 +3487,24 @@ def scan_python_file(path: Path) -> Graph:
             scoped_agents[(alias, scope)] = scoped_agent
             graph.agents.append(scoped_agent)
 
+    # Recover only uniquely imported inline literal MCP transport definitions.
+    for alias in ambiguous_aliases:
+        for phase, mcp_call, origin in scoped_literal_mcp_calls(
+            tree, constructor_phases[alias],
+        ):
+            agent = scoped_agents[(alias, phase.scope)]
+            server = _mcp_server_from_call(
+                path, mcp_call, f"mcp:{mcp_call.lineno}:{mcp_call.col_offset + 1}",
+            )
+            if server is not None:
+                server.metadata.update({
+                    "binding_origin": f"scoped_inline_{origin}",
+                    "source_binding_scope": phase.scope,
+                    "source_constructor_line": phase.line,
+                    "runtime_effectiveness": "not_verified",
+                })
+                agent.mcp_servers.append(server)
+
     # Recover only directly adjacent, single-constructor decorator bindings.
     # Do not use the file-wide function or assignment dictionaries here.
     for alias in ambiguous_aliases:
@@ -3611,6 +3630,7 @@ def scan_python_file(path: Path) -> Graph:
         agent_calls[alias] = phases[0].call
         lifecycle_witnesses[alias] = phases
 
+    factory_witnesses = factory_source_witnesses(tree)
     agents: dict[str, Agent] = {}
     for alias, call in agent_calls.items():
         phases = lifecycle_witnesses.get(alias, [])
@@ -3635,6 +3655,17 @@ def scan_python_file(path: Path) -> Graph:
         if direct_phase is not None and alias not in factory_agent_aliases:
             lifecycle_metadata.setdefault("source_binding_scope", direct_phase.scope)
             lifecycle_metadata["source_alias"] = alias
+        factory_witness = factory_witnesses.get(alias)
+        if (
+            alias in factory_agent_aliases
+            and factory_witness is not None
+            and factory_witness[0] is call
+        ):
+            lifecycle_metadata.update({
+                "source_binding_scope": "<module>",
+                "source_alias": alias,
+                "factory_source_site": factory_witness[1],
+            })
         model_node = _kw(call, "model")
         if model_node is None and call.args:
             model_node = call.args[0]

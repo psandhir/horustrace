@@ -12,6 +12,7 @@ from pathlib import Path
 
 from horustrace.heuristics import infer_capabilities
 from horustrace.models import Agent, Graph, NetworkDestination, SourceLocation, Tool
+from horustrace.pydantic_source_bindings import unique_module_reference
 from horustrace.semantic_contract import set_model_provenance
 
 _AGENT_RUN_METHODS = {
@@ -654,6 +655,8 @@ def _resolve_imported_delegation(
             if info is None or function is None:
                 continue
             targets: list[str] = []
+            exact_targets: set[str] = set()
+            exact_witnesses = 0
             for call in (node for node in ast.walk(function) if isinstance(node, ast.Call)):
                 if not isinstance(call.func, ast.Attribute):
                     continue
@@ -672,13 +675,42 @@ def _resolve_imported_delegation(
                     [],
                 )
                 if len(matches) == 1:
-                    targets.append(matches[0].name)
+                    child = matches[0]
+                    targets.append(child.name)
+                    key = child.metadata.get("instance_key")
+                    # Exact owner projection requires a module-visible import
+                    # and source-supported child binding, not just a name.
+                    if (
+                        isinstance(key, str)
+                        and child.metadata.get("source_binding_scope") == "<module>"
+                        and isinstance(info.tree, ast.Module)
+                        and function in info.tree.body
+                        and tool.location.line == function.lineno
+                        and unique_module_reference(info.tree, call.func.value.id)
+                        and unique_module_reference(child_module.tree, imported[1])
+                        and any(
+                            isinstance(statement, ast.ImportFrom)
+                            and any(
+                                (item.asname or item.name) == call.func.value.id
+                                for item in statement.names
+                            )
+                            for statement in info.tree.body
+                        )
+                    ):
+                        exact_targets.add(key)
+                        exact_witnesses += 1
             if not targets:
                 continue
             resolved = sorted(set(targets))
             tool.capabilities.add("agent.delegate")
             tool.metadata["delegate_target"] = resolved[0]
             tool.metadata["delegate_targets"] = resolved
+            if (
+                len(resolved) == 1
+                and len(exact_targets) == 1
+                and exact_witnesses == len(targets)
+            ):
+                tool.metadata["delegate_target_instance_key"] = next(iter(exact_targets))
             tool.metadata["delegation_basis"] = "repository_imported_pydantic_agent_run"
             tool.metadata["authority_binding_basis"] = (
                 "repository_imported_pydantic_agent_run"

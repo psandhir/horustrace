@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "scope": "pydantic_source_agent_inventory_only",
+  "review_status": "source_checked_not_independently_adjudicated",
+  "runtime_effectiveness": "not_verified",
+  "preserves_frozen_truth": true,
+  "cases": [
+    {
+      "case_id": "rw-163",
+      "repo": "rachedblili/MCP-Transition",
+      "sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "frozen_truth_blob": "52d6c27b807a2cb320d482c61d5a0e1c5f3a4950",
+      "reference_scope": "repository_agent_source_definitions_only",
+      "notes": [
+        "Local wrapper Agent() calls at improved_agent.py:140 and naive_agent.py:123 are not framework Agent constructors.",
+        "Five conditional reconstructions are source phases, not extra concurrently deployed agents."
+      ],
+      "agents": [
+        {
+          "path": "improved_agent.py",
+          "scope": "Agent",
+          "binding": "self.agent",
+          "line": 43,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            43
+          ],
+          "source_blob": "7bc3df1285add85a5a560a664a03cff64280f989"
+        },
+        {
+          "path": "naive_agent.py",
+          "scope": "Agent",
+          "binding": "self.agent",
+          "line": 33,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            33
+          ],
+          "source_blob": "2f1034811b393cf7e997fd917f11224043cc0bf9"
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "scope": "MultiTransportMCPAgent",
+          "binding": "self.agent",
+          "line": 63,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            63,
+            250
+          ],
+          "source_blob": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae"
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "scope": "SSEMCPAgent",
+          "binding": "self.agent",
+          "line": 51,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            51,
+            209
+          ],
+          "source_blob": "dfc5490b39230b8bf4bd548d432967c27e29f6fe"
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "scope": "StreamableHTTPMCPAgent",
+          "binding": "self.agent",
+          "line": 51,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            51,
+            209
+          ],
+          "source_blob": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb"
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "scope": "MCPEnabledAgent",
+          "binding": "self.agent",
+          "line": 44,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            44,
+            178
+          ],
+          "source_blob": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30"
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "scope": "MCPEnabledAgent",
+          "binding": "self.agent",
+          "line": 50,
+          "binding_kind": "direct",
+          "constructor_sites": [
+            50,
+            211
+          ],
+          "source_blob": "aff31b25aa63ef144531839eca97c298d495040c"
+        }
+      ]
+    },
+    {
+      "case_id": "rw-170",
+      "repo": "Croups/smart-web-scraper",
+      "sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "frozen_truth_blob": "f3951de5c3213302266f284eb922acae3740385d",
+      "reference_scope": "repository_agent_source_definitions_only",
+      "notes": [
+        "The factory return is at line 53; explicit instantiations at 61 and 62 are separate source bindings.",
+        "Tool binding is outside this inventory-only overlay."
+      ],
+      "agents": [
+        {
+          "path": "scraping_agent.py",
+          "scope": "<module>",
+          "binding": "_agent",
+          "line": 61,
+          "binding_kind": "factory_assignment",
+          "constructor_sites": [
+            53
+          ],
+          "source_blob": "5a69c655cbb9619c5ba7029acaae8fdea9294013"
+        },
+        {
+          "path": "scraping_agent.py",
+          "scope": "<module>",
+          "binding": "_agent_custom",
+          "line": 62,
+          "binding_kind": "factory_assignment",
+          "constructor_sites": [
+            53
+          ],
+          "source_blob": "5a69c655cbb9619c5ba7029acaae8fdea9294013"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "reference_basis": "archived pinned report baseline plus source-checked lexical constructor delta; not independently adjudicated",
+  "baseline_run": 41031425312,
+  "delta_run": 47781795100,
+  "cases": {
+    "pydantic-deepagents": {
+      "source_sha": "650b592b6accd7dc994226abbaa0cf717527e457",
+      "prior_records": 18,
+      "new_records": 22,
+      "added_test_records": 21,
+      "added_application_records": 1,
+      "sites": {
+        "pydantic_deep/agent.py": [
+          [
+            1514,
+            40
+          ]
+        ],
+        "pydantic_deep/features/forking/judge.py": [
+          [
+            295,
+            49
+          ]
+        ],
+        "pydantic_deep/features/improve/extractor.py": [
+          [
+            394,
+            17
+          ],
+          [
+            420,
+            17
+          ]
+        ],
+        "pydantic_deep/features/improve/synthesizer.py": [
+          [
+            88,
+            48
+          ]
+        ],
+        "pydantic_deep/features/periodic_reminder/capability.py": [
+          [
+            143,
+            31
+          ]
+        ],
+        "pydantic_deep/goal.py": [
+          [
+            344,
+            27
+          ]
+        ],
+        "tests/test_capabilities.py": [
+          [
+            49,
+            17
+          ],
+          [
+            104,
+            17
+          ]
+        ],
+        "tests/test_forking_budget.py": [
+          [
+            46,
+            12
+          ]
+        ],
+        "tests/test_forking_core.py": [
+          [
+            40,
+            12
+          ]
+        ],
+        "tests/test_forking_diff.py": [
+          [
+            755,
+            12
+          ]
+        ],
+        "tests/test_forking_judge.py": [
+          [
+            337,
+            13
+          ],
+          [
+            577,
+            13
+          ],
+          [
+            740,
+            13
+          ],
+          [
+            1086,
+            13
+          ],
+          [
+            1135,
+            13
+          ],
+          [
+            1344,
+            13
+          ],
+          [
+            1381,
+            13
+          ],
+          [
+            1518,
+            13
+          ],
+          [
+            1551,
+            13
+          ],
+          [
+            1703,
+            22
+          ],
+          [
+            1733,
+            22
+          ],
+          [
+            1805,
+            13
+          ]
+        ],
+        "tests/test_forking_materializer.py": [
+          [
+            42,
+            13
+          ],
+          [
+            116,
+            13
+          ]
+        ],
+        "tests/test_harness_memory.py": [
+          [
+            297,
+            21
+          ],
+          [
+            312,
+            20
+          ]
+        ],
+        "tests/test_message_queue.py": [
+          [
+            643,
+            17
+          ],
+          [
+            661,
+            17
+          ],
+          [
+            675,
+            17
+          ],
+          [
+            710,
+            17
+          ],
+          [
+            723,
+            17
+          ],
+          [
+            739,
+            17
+          ],
+          [
+            759,
+            17
+          ],
+          [
+            775,
+            17
+          ],
+          [
+            791,
+            17
+          ],
+          [
+            868,
+            17
+          ]
+        ],
+        "tests/test_stuck_loop.py": [
+          [
+            380,
+            17
+          ]
+        ],
+        "tests/test_teams.py": [
+          [
+            1159,
+            20
+          ]
+        ]
+      },
+      "authority": [
+        [
+          "pydantic_deep/agent.py",
+          1514,
+          "tool",
+          "dynamic-tools:agent",
+          1507
+        ],
+        [
+          "tests/test_harness_memory.py",
+          297,
+          "tool",
+          "dynamic-toolsets:agent",
+          297
+        ],
+        [
+          "tests/test_stuck_loop.py",
+          380,
+          "tool",
+          "attach_file",
+          369
+        ]
+      ],
+      "source_checked_changed_blobs": {
+        "pydantic_deep/features/improve/extractor.py": "26690cda59406563a15c8b608910c22dfb39940a",
+        "tests/test_capabilities.py": "cc5f2edbd99ae630663b785ee19afc0f3792e4bd",
+        "tests/test_message_queue.py": "e8a01db82d6500e6e85f448c16ea7349d6fac93b",
+        "tests/test_forking_judge.py": "9bef612563cce1c95745b5e2dc4de47d1d8f6d2a",
+        "tests/test_forking_materializer.py": "7a1a8e8df54a3d111144dc1250c82bc9a74bc5a1"
+      }
+    },
+    "subagents-pydantic-ai": {
+      "source_sha": "832178430f31e07fa8bc645ab4bc28b964f459cc",
+      "prior_records": 4,
+      "new_records": 9,
+      "added_test_records": 9,
+      "added_application_records": 0,
+      "sites": {
+        "src/subagents_pydantic_ai/dynamic_agent.py": [
+          [
+            141,
+            12
+          ]
+        ],
+        "src/subagents_pydantic_ai/toolset.py": [
+          [
+            275,
+            30
+          ]
+        ],
+        "tests/test_capability.py": [
+          [
+            212,
+            17
+          ],
+          [
+            227,
+            17
+          ]
+        ],
+        "tests/test_retry.py": [
+          [
+            747,
+            13
+          ],
+          [
+            773,
+            13
+          ],
+          [
+            797,
+            13
+          ],
+          [
+            814,
+            13
+          ],
+          [
+            848,
+            13
+          ],
+          [
+            895,
+            13
+          ],
+          [
+            944,
+            13
+          ],
+          [
+            1023,
+            13
+          ],
+          [
+            1041,
+            13
+          ]
+        ]
+      },
+      "authority": [
+        [
+          "src/subagents_pydantic_ai/dynamic_agent.py",
+          141,
+          "tool",
+          "dynamic-toolsets:agent",
+          144
+        ],
+        [
+          "tests/test_retry.py",
+          895,
+          "tool",
+          "dig",
+          898
+        ],
+        [
+          "tests/test_retry.py",
+          944,
+          "tool",
+          "hold",
+          947
+        ],
+        [
+          "tests/test_retry.py",
+          1023,
+          "tool",
+          "dig",
+          1026
+        ]
+      ],
+      "source_checked_changed_blobs": {
+        "tests/test_capability.py": "05c6a25941e9da483440ecd3d7b81da22966073d",
+        "tests/test_retry.py": "53860643c80fec3a79d3953339a880d7c1b41750"
+      }
+    }
+  }
+}

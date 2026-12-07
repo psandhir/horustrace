@@ -1722,6 +1722,7 @@ def evaluate(graph: Graph) -> list[Finding]:
                 recommendation="Break the attack path by reducing privilege/reachability, validating untrusted input, sandboxing execution, or enforcing approval at the privileged action boundary.",
                 location=path.location,
                 agent=path.agent,
+                canonical_agent_id=path.metadata.get("canonical_agent_id"),
                 evidence=[" -> ".join(path.nodes)] + (
                     [f"flow_id={path.metadata['flow_id']}"]
                     if path.metadata.get("flow_id") else []
@@ -1729,6 +1730,17 @@ def evaluate(graph: Graph) -> list[Finding]:
             )
         )
 
+    relationship_owners: dict[str, list[str | None]] = {}
+    for relationship in authority_relationships:
+        relationship_owners.setdefault(relationship.relationship_id, []).append(
+            relationship.canonical_agent_id
+        )
+    for finding in findings:
+        if finding.authority_relationship_id is None:
+            continue
+        owners = relationship_owners.get(finding.authority_relationship_id, [])
+        if len(owners) == 1 and owners[0] is not None:
+            finding.canonical_agent_id = owners[0]
     result = _dedupe(findings)
     _qualify_deferred_strands_findings(graph, result)
     return result
@@ -1779,7 +1791,7 @@ def _dedupe(findings: list[Finding]) -> list[Finding]:
         loc = finding.location
         key = (
             finding.rule_id,
-            finding.agent,
+            finding.canonical_agent_id or finding.agent,
             str(loc.path) if loc else None,
             loc.line if loc else None,
             tuple(finding.evidence),

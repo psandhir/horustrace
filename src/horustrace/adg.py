@@ -497,6 +497,10 @@ def build_adg(graph: Graph, root: Path) -> AgentDependencyGraph:
                 "workflow": agent.metadata.get("workflow"),
                 "discovery_basis": agent.metadata.get("discovery_basis"),
                 "semantic_entity_id": agent.metadata.get("semantic_entity_id"),
+                **(
+                    {"canonical_agent_id": agent.metadata["canonical_agent_id"]}
+                    if agent.metadata.get("canonical_agent_id") else {}
+                ),
                 "semantic_entity_kind": agent.metadata.get("semantic_entity_kind"),
                 "source_entity_classification": agent.metadata.get(
                     "source_entity_classification"
@@ -984,6 +988,31 @@ def build_adg(graph: Graph, root: Path) -> AgentDependencyGraph:
                 },
             )
             builder.edge("GUARDED_BY", agent_id, policy_id, location=agent.location)
+
+    # Explicit source-instance delegation outranks bare-name topology.
+    for agent in graph.agents:
+        if agent.metadata.get("framework") != "pydantic-ai":
+            continue
+        for tool in agent.tools:
+            key = tool.metadata.get("delegate_target_instance_key")
+            if not isinstance(key, str) or not key:
+                continue
+            targets = [
+                child for child in graph.agents
+                if child.name == tool.metadata.get("delegate_target")
+                and child.metadata.get("instance_key") == key
+            ]
+            if len(targets) != 1:
+                continue
+            builder.edge(
+                "DELEGATES_TO", agent_ids[id(agent)], agent_ids[id(targets[0])],
+                location=tool.location,
+                attributes={
+                    "basis": "source_instance",
+                    "via_tool": tool.name,
+                    "runtime_effectiveness": "not_verified",
+                },
+            )
 
     for agent in graph.agents:
         source_id = agent_ids.get(id(agent))

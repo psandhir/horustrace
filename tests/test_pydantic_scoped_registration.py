@@ -115,3 +115,30 @@ class Second:
         "First::self.agent": {"first_tool"},
         "Second::self.agent": {"second_tool"},
     }
+
+
+def test_keyword_registration_preserves_local_callable_and_approval(tmp_path: Path) -> None:
+    path = tmp_path / "agents.py"
+    path.write_text(
+        SOURCE.replace(
+            "tool_plain(local_tool, requires_approval=True)",
+            "tool_plain(func=local_tool, requires_approval=True)",
+        ).replace("tool_plain(lookup)", "tool_plain(func=lookup)"),
+        encoding="utf-8",
+    )
+    graph = scan_python_file(path)
+    agents = {a.name: a for a in graph.agents}
+    assert [t.name for t in agents["first::agent"].tools] == ["lookup"]
+    assert agents["first::agent"].tools[0].approval is True
+    assert [t.name for t in agents["second::agent"].tools] == ["lookup"]
+
+
+def test_duplicate_callable_argument_is_not_resolved(tmp_path: Path) -> None:
+    path = tmp_path / "agents.py"
+    path.write_text(
+        SOURCE.replace("tool_plain(lookup)", "tool_plain(lookup, func=lookup)"),
+        encoding="utf-8",
+    )
+    graph = scan_python_file(path)
+    agents = {a.name: a for a in graph.agents}
+    assert not agents["second::agent"].tools

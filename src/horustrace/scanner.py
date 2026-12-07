@@ -1947,6 +1947,12 @@ def _propagate_pydantic_delegation(graph: Graph) -> None:
                         for candidate in agents_by_name.get(raw_target, [])
                         if candidate is not parent
                     ]
+                    exact_key = tool.metadata.get("delegate_target_instance_key")
+                    if isinstance(exact_key, str) and exact_key:
+                        candidates = [
+                            candidate for candidate in candidates
+                            if _agent_instance_key(candidate) == exact_key
+                        ]
                     # A name-only Agent.run() reference cannot safely choose
                     # between multiple source-scoped instances. Preserve the
                     # delegation hint but do not manufacture effective authority
