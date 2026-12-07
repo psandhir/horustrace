@@ -1,0 +1,132 @@
+name: Pydantic P0 paired 34 source study
+
+on:
+  push:
+    branches: [research/pydantic-p0-paired-34-20261207]
+    paths:
+      - '.github/workflows/pydantic-p0-paired-34.yml'
+      - 'scripts/real_world_agent_security_execute.py'
+      - 'scripts/pydantic_p0_paired_compare.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pydantic-p0-paired-34-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    name: Pydantic 34 - ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: historical
+            sha: 418db4e29798a7d25df686dd7bccfd9fefa225bd
+          - label: pre-p0
+            sha: 67675546a0c0e45aba4a8e26af327f9d812de4aa
+          - label: post-p0
+            sha: 1733454c0e2f0696a9a9684f460cf1e4bb81d301
+    env:
+      SCANNER_SHA: ${{ matrix.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: harness
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ matrix.sha }}
+          path: scanner
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - name: Verify immutable cohort and scanner revision
+        working-directory: harness
+        run: |
+          set -euo pipefail
+          test "$(git hash-object research/real-world-agent-security-2026/cohort.json)" = "61f80a058722c811b6bb2f80a4fba8153cacbd16"
+          test "$(git -C ../scanner rev-parse HEAD)" = "$SCANNER_SHA"
+          python scripts/real_world_agent_security_study.py --validate-only
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          cohort = json.loads(Path("research/real-world-agent-security-2026/cohort.json").read_text())
+          selected = [c for c in cohort["cases"] if c["framework_stratum"] == "pydantic-ai"]
+          assert len(selected) == 34
+          assert {c["case_id"] for c in selected} == {f"rw-{i}" for i in range(147, 181)}
+          Path("../artifacts").mkdir(exist_ok=True)
+          Path("../artifacts/selection.json").write_text(json.dumps(selected, indent=2))
+          PY
+      - name: Install pinned scanner only
+        run: |
+          python -m venv "$RUNNER_TEMP/scanner-venv"
+          "$RUNNER_TEMP/scanner-venv/bin/pip" install --disable-pip-version-check ./scanner
+          "$RUNNER_TEMP/scanner-venv/bin/horustrace" --version
+      - name: Execute all 34 pinned source cases
+        working-directory: harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          for i in $(seq 147 180); do args+=(--case-id "rw-$i"); done
+          python scripts/real_world_agent_security_execute.py \
+            --mode postfix --scanner "$RUNNER_TEMP/scanner-venv/bin/horustrace" \
+            --scanner-sha "$SCANNER_SHA" --workers 6 "${args[@]}" \
+            --audit-agent-nodes --raw-output-dir ../artifacts/raw \
+            --output-json ../artifacts/result.json --output-markdown ../artifacts/result.md
+      - name: Verify complete execution and immutable reference
+        working-directory: harness
+        run: |
+          git diff --exit-code -- research/real-world-agent-security-2026/
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("../artifacts/result.json").read_text())
+          assert report["cohort_cases"] == 34
+          assert report["summary"]["failed_cases"] == 0, report["execution_failures"]
+          assert report["summary"]["successful_cases"] == 34
+          PY
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: pydantic-p0-${{ matrix.label }}
+          path: artifacts/
+          retention-days: 90
+          if-no-files-found: error
+  compare:
+    name: Paired source-cohort comparison
+    if: always()
+    needs: scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pydantic-p0-*
+          path: inputs
+      - name: Compare identical successful source cases
+        run: python scripts/pydantic_p0_paired_compare.py --input inputs --output comparison
+      - name: Publish diagnostic summary
+        if: always()
+        run: |
+          if test -f comparison/comparison.md; then
+            cat comparison/comparison.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: pydantic-p0-paired-comparison
+          path: comparison/
+          retention-days: 90
+          if-no-files-found: warn

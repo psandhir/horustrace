@@ -706,6 +706,7 @@ def scan_one(
     tier_c: bool,
     include_authority_semantics: bool = False,
     audit_agent_nodes: bool = False,
+    raw_output_dir: Path | None = None,
 ) -> dict[str, Any]:
     scope, authority_scope, fetch_error = fetch_case(
         workspace,
@@ -809,6 +810,31 @@ def scan_one(
                 or authority_scan_error
             ),
         }
+
+    if raw_output_dir is not None:
+        directory = raw_output_dir / case["case_id"]
+        directory.mkdir(parents=True, exist_ok=True)
+        for name, document in (
+            ("primary-scan", scan_doc),
+            ("primary-graph", graph_doc),
+            ("authority-scan", authority_scan_doc),
+            ("authority-graph", authority_graph_doc),
+        ):
+            (directory / f"{name}.json").write_text(
+                json.dumps(document, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+        (directory / "source.json").write_text(
+            json.dumps({
+                "case_id": case["case_id"],
+                "repo": case["repo"],
+                "sha": case["sha"],
+                "primary_scope": str(scope.relative_to(workspace / case["case_id"])),
+                "authority_scope": str(authority_scope.relative_to(workspace / case["case_id"])),
+                "checkout_root": str(workspace / case["case_id"]),
+            }, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
     topology = graph_doc.get("topology") if isinstance(graph_doc.get("topology"), dict) else {}
     nodes = topology.get("nodes") if isinstance(topology.get("nodes"), list) else []
@@ -1345,6 +1371,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--output-markdown", type=Path, required=True)
     p.add_argument("--case-id", action="append", default=[], help="Source-pinned case ID for targeted diagnostic scan")
     p.add_argument("--audit-agent-nodes", action="store_true", help="Retain the actual Graph agent/workflow_node source witnesses and matcher results")
+    p.add_argument("--raw-output-dir", type=Path, help="Retain primary and expanded source scan and graph documents for study adjudication")
     return p
 
 
@@ -1412,6 +1439,7 @@ def main() -> int:
                     case["case_id"] in tier_c_ids,
                     args.mode == "postfix",
                     args.audit_agent_nodes,
+                    args.raw_output_dir,
                 )
                 for case in cases
             ]
