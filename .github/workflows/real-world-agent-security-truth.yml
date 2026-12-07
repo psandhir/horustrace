@@ -12,11 +12,12 @@ on:
       - main
     paths:
       - "scripts/real_world_agent_security_truth.py"
+      - "scripts/real_world_agent_security_study.py"
       - ".github/workflows/real-world-agent-security-truth.yml"
       - "research/real-world-agent-security-2026/**"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: real-world-agent-security-truth-${{ github.ref }}
@@ -24,15 +25,116 @@ concurrency:
 
 jobs:
   truth:
+    if: github.event_name == 'pull_request'
     name: Source-only truth lock
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    steps:
+      - name: Check out exact PR source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Validate truth builder syntax
+        run: python -m py_compile scripts/real_world_agent_security_truth.py
+
+      - name: Verify immutable reference against exact PR base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git cat-file -e "$BASE_SHA^{commit}"
+          git diff --exit-code "$BASE_SHA" HEAD -- \
+            research/real-world-agent-security-2026/protocol.json \
+            research/real-world-agent-security-2026/candidates.json \
+            research/real-world-agent-security-2026/cohort.json \
+            research/real-world-agent-security-2026/ground-truth.schema.json \
+            research/real-world-agent-security-2026/ground-truth-summary.json \
+            research/real-world-agent-security-2026/ground-truth/
+          git diff --check "$BASE_SHA" HEAD
+
+      - name: Validate existing locked study state
+        run: |
+          python scripts/real_world_agent_security_study.py --validate-only
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("research/real-world-agent-security-2026")
+          cohort = json.loads((root / "cohort.json").read_text())
+          summary = json.loads((root / "ground-truth-summary.json").read_text())
+          assert cohort["ground_truth_locked"] is True
+          assert summary["summary"]["cases"] == len(cohort["cases"]) == 180
+          assert summary["summary"]["fetch_failures"] == 0
+          assert len(summary["cases"]) == 180
+          assert {c["case_id"] for c in summary["cases"]} == {
+              c["case_id"] for c in cohort["cases"]
+          }
+          assert all(not c["fetch_error"] for c in summary["cases"])
+          PY
+
+      - name: Detect truth generator changes
+        id: generator
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- scripts/real_world_agent_security_truth.py; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Reference builder unchanged; validating frozen truth without regeneration."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate changed generator in isolated candidate directory
+        if: steps.generator.outputs.changed == 'true'
+        run: |
+          mkdir -p artifacts/candidate-truth
+          cp -a research/real-world-agent-security-2026/. artifacts/candidate-truth/
+          python scripts/real_world_agent_security_truth.py --root artifacts/candidate-truth --workers 8
+          python scripts/real_world_agent_security_study.py --root artifacts/candidate-truth --validate-only
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("artifacts/candidate-truth/ground-truth-summary.json").read_text())
+          failed = [c for c in report["cases"] if c["fetch_error"]]
+          assert not failed and report["summary"]["fetch_failures"] == 0, failed
+          PY
+
+      - name: Preserve regenerated candidate for review
+        if: always() && steps.generator.outputs.changed == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: candidate-source-truth
+          path: |
+            artifacts/candidate-truth/cohort.json
+            artifacts/candidate-truth/ground-truth/
+            artifacts/candidate-truth/ground-truth-summary.json
+          retention-days: 90
+          if-no-files-found: warn
+
+      - name: Verify frozen reference was not modified during validation
+        if: always()
+        run: |
+          git diff --exit-code -- research/real-world-agent-security-2026/
+          git diff --cached --exit-code -- research/real-world-agent-security-2026/
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/research/real-world-study-ground-truth'
+    name: Publish source-only truth on research branch
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Check out study branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
@@ -43,9 +145,17 @@ jobs:
         run: python -m py_compile scripts/real_world_agent_security_truth.py
 
       - name: Build source-only reference truth
+        run: python scripts/real_world_agent_security_truth.py --workers 8
+
+      - name: Refuse publication if any source fetch failed
         run: |
-          python scripts/real_world_agent_security_truth.py --workers 8
-          cat research/real-world-agent-security-2026/ground-truth-summary.json | head -80
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("research/real-world-agent-security-2026/ground-truth-summary.json").read_text())
+          failed = [c for c in report["cases"] if c["fetch_error"]]
+          assert not failed and report["summary"]["fetch_failures"] == 0, failed
+          PY
 
       - name: Validate locked study state
         run: python scripts/real_world_agent_security_study.py --validate-only
