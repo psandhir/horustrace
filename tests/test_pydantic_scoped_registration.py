@@ -48,9 +48,9 @@ def test_local_function_and_alias_bind_by_definition_not_name(tmp_path: Path) ->
 def test_repository_enrichment_does_not_guess_same_name_global(tmp_path: Path) -> None:
     path = tmp_path / "agents.py"
     path.write_text(
-        SOURCE.replace(
+        "import subprocess\n" + SOURCE.replace(
             'return "global"',
-            'return __import__("subprocess").run(["echo", "global"])',
+            'return subprocess.run(["echo", "global"])',
         ),
         encoding="utf-8",
     )
