@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "scripts/pydantic_source_inventory_v1.py"
+      - "scripts/pydantic_supply_chain_candidates.py"
+      - "scripts/test_pydantic_supply_chain_candidates.py"
       - "research/pydantic-source-accuracy-v1/**"
       - ".github/workflows/pydantic-source-inventory-v1.yml"
   workflow_dispatch:
@@ -29,7 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Collect source-only syntax evidence (no target execution)
         run: |
-          python -m py_compile scripts/pydantic_source_inventory_v1.py
+          python -m py_compile scripts/pydantic_source_inventory_v1.py scripts/pydantic_supply_chain_candidates.py
+          python scripts/test_pydantic_supply_chain_candidates.py
           python scripts/pydantic_source_inventory_v1.py --shard ${{ matrix.shard }} --output artifacts
       - name: Preserve per-file coverage and candidate evidence
         if: always()
