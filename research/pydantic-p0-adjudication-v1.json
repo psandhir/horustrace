@@ -1,0 +1,830 @@
+{
+  "schema_version": 1,
+  "study": "pydantic-p0-paired-34",
+  "scanner_sha": "1733454c0e2f0696a9a9684f460cf1e4bb81d301",
+  "pre_p0_sha": "67675546a0c0e45aba4a8e26af327f9d812de4aa",
+  "study_run": 47824079499,
+  "artifact_ids": {
+    "post_p0": 16061053166,
+    "pre_p0": 16060533217,
+    "historical": 16060379184,
+    "comparison": 16060533266
+  },
+  "reference_cohort_blob": "61f80a058722c811b6bb2f80a4fba8153cacbd16",
+  "review_method": "LLM-assisted targeted pinned-source review, source blob and line witnesses plus raw graph evidence; not independently adjudicated; no target execution",
+  "scope": "all 34 artifact-level triage; detailed review of legacy FP/FN clusters in 9 cases, rw-151 model regression, rw-154 source blocker; not exhaustive per-case truth",
+  "source_tuple_schema": [
+    "repo_relative_path",
+    "git_blob_sha",
+    "start_line",
+    "end_line"
+  ],
+  "runtime_effectiveness": "not_verified",
+  "frozen_truth_modified": false,
+  "legacy_error_accounting": {
+    "agent_binding": {
+      "fp": 9,
+      "fn": 16
+    },
+    "tool_binding": {
+      "fp": 18,
+      "fn": 6
+    },
+    "mcp_server": {
+      "fp": 11,
+      "fn": 0
+    },
+    "authority_binding": {
+      "fp": 14,
+      "fn": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "rw-148",
+      "repo": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "claims": [
+        {
+          "dimension": "agent_binding",
+          "verdict": "confirmed_missing_source_binding",
+          "legacy_fn": 1,
+          "source": [
+            [
+              "api_debug.py",
+              "3191b76e89754f87042fa62c70f1f0c2140a139a",
+              84,
+              84
+            ]
+          ],
+          "observed": "Primary graph contains only pinescript_agent at agent.py:201.",
+          "expected": "One conditional binding with two alternative constructor expressions, debug context; not two deployed agents."
+        }
+      ]
+    },
+    {
+      "id": "rw-151",
+      "repo": "harshalmore31/phoenix-os",
+      "sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "claims": [
+        {
+          "dimension": "agent_binding",
+          "verdict": "confirmed_improvement",
+          "source": [
+            [
+              "phoenix/memory/session.py",
+              "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+              237,
+              245
+            ],
+            [
+              "phoenix/memory/session.py",
+              "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+              361,
+              371
+            ]
+          ],
+          "observed": "Two separate scoped agent nodes now present, previously one.",
+          "expected": "Retain distinct source identities."
+        },
+        {
+          "dimension": "model_binding",
+          "verdict": "confirmed_scanner_regression",
+          "source": [
+            [
+              "phoenix/memory/session.py",
+              "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+              195,
+              195
+            ],
+            [
+              "phoenix/memory/session.py",
+              "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+              237,
+              245
+            ],
+            [
+              "phoenix/memory/session.py",
+              "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+              361,
+              371
+            ]
+          ],
+          "observed": "Neither new scoped agent has USES_MODEL. Primary graph model edges 4 -> 3.",
+          "expected": "Two source model-binding edges to self._model; model value may remain unresolved. No arbitrary sibling alias lookup."
+        }
+      ]
+    },
+    {
+      "id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "claims": [
+        {
+          "dimension": "tool_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 10,
+          "source": [
+            [
+              "src/shotgun/agents/router/router.py",
+              "22d212c792ea019a47a62d035032ff3db0471d8f",
+              127,
+              154
+            ]
+          ],
+          "observed": "Ten tool nodes and ten tool authority edges.",
+          "expected": "Five Tool(delegate_to_*, prepare=prepare_delegation_tool) entries and five direct registrations under constructor at 135.",
+          "tools": [
+            "delegate_to_research",
+            "delegate_to_specification",
+            "delegate_to_plan",
+            "delegate_to_tasks",
+            "delegate_to_export",
+            "create_plan",
+            "mark_step_done",
+            "add_step",
+            "remove_step",
+            "read_file"
+          ]
+        },
+        {
+          "dimension": "authority_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 10,
+          "source": [
+            [
+              "src/shotgun/agents/router/router.py",
+              "22d212c792ea019a47a62d035032ff3db0471d8f",
+              127,
+              154
+            ]
+          ],
+          "observed": "Ten source-owned tool relationships.",
+          "expected": "Registration exists; full capability, resource and control authority not certified."
+        },
+        {
+          "dimension": "availability_and_delegation",
+          "verdict": "confirmed_missing_semantics",
+          "source": [
+            [
+              "src/shotgun/agents/router/router.py",
+              "22d212c792ea019a47a62d035032ff3db0471d8f",
+              127,
+              131
+            ],
+            [
+              "src/shotgun/agents/router/tools/delegation_tools.py",
+              "50f4ec103ebe45281506b07de633d8416ae69df7",
+              58,
+              92
+            ],
+            [
+              "src/shotgun/agents/router/tools/delegation_tools.py",
+              "50f4ec103ebe45281506b07de633d8416ae69df7",
+              354,
+              364
+            ]
+          ],
+          "observed": "Five delegation tool records have no availability predicate, delegation target or capability; primary graph has no DELEGATES_TO edges.",
+          "expected": "Conditional availability: drafting allowed; planning requires existing plan and no pending approval. Preserve delegation intent and lazy child resolution, not guessed child identities."
+        },
+        {
+          "dimension": "mcp_binding",
+          "verdict": "supported_dynamic_binding_not_concrete_server",
+          "legacy_fp": 1,
+          "source": [
+            [
+              "src/shotgun/agents/router/router.py",
+              "22d212c792ea019a47a62d035032ff3db0471d8f",
+              85,
+              92
+            ],
+            [
+              "src/shotgun/agents/router/router.py",
+              "22d212c792ea019a47a62d035032ff3db0471d8f",
+              135,
+              144
+            ],
+            [
+              "src/shotgun/agents/tools/mcp_servers.py",
+              "34f7feb8a837bfd058a8e6a71b1c2b0743acfc9b",
+              12,
+              60
+            ]
+          ],
+          "observed": "One configured-mcp placeholder treated as remote server.",
+          "expected": "Operator-configured collection, potentially zero or multiple entries; stdio OR HTTP; no concrete cardinality or endpoint inferred."
+        },
+        {
+          "dimension": "authority_binding",
+          "verdict": "partially_supported_overclassification",
+          "legacy_fp": 1,
+          "source": [
+            [
+              "src/shotgun/agents/tools/mcp_servers.py",
+              "34f7feb8a837bfd058a8e6a71b1c2b0743acfc9b",
+              12,
+              60
+            ]
+          ],
+          "observed": "Placeholder carries mcp.remote and network.external as resolved capabilities.",
+          "expected": "Conditional transport semantics, unresolved actual transport and tool catalogue; no unconditional network capability."
+        }
+      ]
+    },
+    {
+      "id": "rw-161",
+      "repo": "mars-mx/portfolio",
+      "sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "claims": [
+        {
+          "dimension": "tool_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 1,
+          "source": [
+            [
+              "backend/app/agent/assistant.py",
+              "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              56,
+              63
+            ]
+          ],
+          "observed": "WebSearch provider capability represented as tool.",
+          "expected": "Conditional provider-native WebSearch capability; classify separately from Python function tools."
+        },
+        {
+          "dimension": "authority_binding",
+          "verdict": "reference_omission_with_missing_condition",
+          "legacy_fp": 1,
+          "source": [
+            [
+              "backend/app/agent/assistant.py",
+              "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              56,
+              63
+            ]
+          ],
+          "observed": "Authority record exists; availability is null.",
+          "expected": "Preserve settings.web_search condition; provider execution and permissions not verified."
+        }
+      ]
+    },
+    {
+      "id": "rw-163",
+      "repo": "rachedblili/MCP-Transition",
+      "sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "claims": [
+        {
+          "dimension": "agent_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 7,
+          "source": [
+            [
+              "improved_agent.py",
+              "7bc3df1285add85a5a560a664a03cff64280f989",
+              43,
+              43
+            ],
+            [
+              "naive_agent.py",
+              "2f1034811b393cf7e997fd917f11224043cc0bf9",
+              33,
+              33
+            ],
+            [
+              "mcp_agent_multi_transport.py",
+              "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              63,
+              63
+            ],
+            [
+              "mcp_agent_sse.py",
+              "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              51,
+              51
+            ],
+            [
+              "mcp_agent_streamable.py",
+              "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              51,
+              51
+            ],
+            [
+              "mcp_agent_with_custom_client.py",
+              "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              44,
+              44
+            ],
+            [
+              "mcp_agent_with_standard_client.py",
+              "aff31b25aa63ef144531839eca97c298d495040c",
+              50,
+              50
+            ]
+          ],
+          "observed": "Seven logical definitions, 12 constructor phases, already verified by repository-scope oracle v2.",
+          "expected": "Seven source bindings; preserve five additional reconstruction phases without counting concurrently deployed instances."
+        },
+        {
+          "dimension": "agent_binding",
+          "verdict": "reference_wrong_entity_kind",
+          "legacy_fn": 2,
+          "source": [
+            [
+              "improved_agent.py",
+              "7bc3df1285add85a5a560a664a03cff64280f989",
+              32,
+              43
+            ],
+            [
+              "improved_agent.py",
+              "7bc3df1285add85a5a560a664a03cff64280f989",
+              140,
+              140
+            ],
+            [
+              "naive_agent.py",
+              "2f1034811b393cf7e997fd917f11224043cc0bf9",
+              23,
+              33
+            ],
+            [
+              "naive_agent.py",
+              "2f1034811b393cf7e997fd917f11224043cc0bf9",
+              123,
+              123
+            ]
+          ],
+          "observed": "Legacy truth counts local class Agent wrapper invocations.",
+          "expected": "Wrapper invocation witness linked to inner framework constructor, not separate agent root."
+        },
+        {
+          "dimension": "tool_binding",
+          "verdict": "dynamic_registration_family",
+          "legacy_fp": 5,
+          "source": [
+            [
+              "mcp_agent_multi_transport.py",
+              "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              154,
+              221
+            ],
+            [
+              "mcp_agent_sse.py",
+              "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              123,
+              187
+            ],
+            [
+              "mcp_agent_streamable.py",
+              "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              123,
+              187
+            ],
+            [
+              "mcp_agent_with_custom_client.py",
+              "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              111,
+              153
+            ],
+            [
+              "mcp_agent_with_standard_client.py",
+              "aff31b25aa63ef144531839eca97c298d495040c",
+              125,
+              189
+            ]
+          ],
+          "observed": "Five mcp_tool_wrapper tool nodes.",
+          "expected": "Five source-supported dynamic registration families; wrappers rename themselves to discovered tool names. Concrete runtime cardinality, per-tool effects, lifecycle availability and catalogue unresolved."
+        },
+        {
+          "dimension": "mcp_server",
+          "verdict": "reference_omission",
+          "legacy_fp": 3,
+          "source": [
+            [
+              "mcp_server_stdio.py",
+              "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+              33,
+              36
+            ],
+            [
+              "mcp_server_sse.py",
+              "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+              51,
+              51
+            ],
+            [
+              "mcp_server_streamable.py",
+              "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+              49,
+              49
+            ]
+          ],
+          "observed": "Three genuine mcp.server.Server declarations.",
+          "expected": "Three source server declarations, not necessarily three running services."
+        },
+        {
+          "dimension": "mcp_server",
+          "verdict": "wrong_entity_kind_client_configuration",
+          "legacy_fp": 5,
+          "source": [
+            [
+              "mcp_agent_multi_transport.py",
+              "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              116,
+              142
+            ],
+            [
+              "mcp_agent_sse.py",
+              "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              84,
+              90
+            ],
+            [
+              "mcp_agent_streamable.py",
+              "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              84,
+              90
+            ],
+            [
+              "mcp_agent_with_standard_client.py",
+              "aff31b25aa63ef144531839eca97c298d495040c",
+              79,
+              93
+            ]
+          ],
+          "observed": "Two StdioServerParameters and three client transport calls labelled mcp_server.",
+          "expected": "Client connection/configuration witnesses; link through owning class and session. Do not count them as server implementations."
+        },
+        {
+          "dimension": "mcp_server",
+          "verdict": "confirmed_scanner_false_positive",
+          "legacy_fp": 2,
+          "source": [
+            [
+              "mcp_server_sse.py",
+              "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+              398,
+              399
+            ],
+            [
+              "mcp_server_streamable.py",
+              "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+              386,
+              390
+            ]
+          ],
+          "observed": "Two server_instance nodes for uvicorn.Server.",
+          "expected": "HTTP hosting/bootstrap objects, not additional MCP server declarations."
+        },
+        {
+          "dimension": "mcp_ownership",
+          "verdict": "confirmed_missing_relationship_family",
+          "source": [
+            [
+              "mcp_agent_with_custom_client.py",
+              "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              111,
+              153
+            ],
+            [
+              "mcp_agent_multi_transport.py",
+              "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              116,
+              221
+            ]
+          ],
+          "observed": "No agent-to-MCP edges despite dynamic wrapper registration and session calls.",
+          "expected": "Model five client-owner groups, with six client-side connection families (multi-transport uses two); resolve concrete server endpoints only if source warrants it."
+        }
+      ]
+    },
+    {
+      "id": "rw-165",
+      "repo": "abuiles/ramon",
+      "sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "claims": [
+        {
+          "dimension": "tool_binding",
+          "verdict": "confirmed_scanner_false_negative",
+          "legacy_fn": 1,
+          "source": [
+            [
+              "ramon/agent.py",
+              "7622fbd0a2ea42594186b91daa6e4fe059ddfa4",
+              106,
+              115
+            ]
+          ],
+          "observed": "add_comment_to_jira_issue absent from both scan and graph JSON; eleven of twelve declared tools present.",
+          "expected": "One additional tool registration and ownership edge. External mutation via dependency call must be traced to the actual implementation; runtime permissions unknown. Adapter cause not yet proven."
+        }
+      ]
+    },
+    {
+      "id": "rw-169",
+      "repo": "badlydrawnrod/agent-c",
+      "sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "claims": [
+        {
+          "dimension": "factory_binding",
+          "verdict": "confirmed_missing_source_bindings",
+          "legacy_fn": 2,
+          "source": [
+            [
+              "src/agentc/core/backends/pydantic_ai/session_factory.py",
+              "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+              7,
+              7
+            ],
+            [
+              "src/agentc/core/backends/pydantic_ai/session_factory.py",
+              "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+              33,
+              36
+            ],
+            [
+              "src/agentc/entrypoints/run_console.py",
+              "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+              20,
+              20
+            ],
+            [
+              "src/agentc/entrypoints/run_console.py",
+              "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+              115,
+              116
+            ],
+            [
+              "src/agentc/core/backends/pydantic_ai/factory.py",
+              "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              55,
+              73
+            ]
+          ],
+          "observed": "Factory definition at factory.py:70 detected; two imported invocation sites missing as graph source bindings.",
+          "expected": "Retain factory definition and link two distinct invocation witnesses; no extra runtime instance count or duplication of the shared authority catalogue."
+        },
+        {
+          "dimension": "tool_binding_and_approval",
+          "verdict": "source_supported_existing_detection",
+          "source": [
+            [
+              "src/agentc/core/backends/pydantic_ai/factory.py",
+              "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              55,
+              73
+            ]
+          ],
+          "observed": "Nine Pydantic factory tools detected; create_file, edit_file, apply_hunks and run_command approval=True.",
+          "expected": "Nine tool registrations and four approval declarations; verify runtime enforcement separately. Separate Copilot backend bundle not adjudicated here."
+        }
+      ]
+    },
+    {
+      "id": "rw-170",
+      "repo": "Croups/smart-web-scraper",
+      "sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "claims": [
+        {
+          "dimension": "agent_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 2,
+          "source": [
+            [
+              "scraping_agent.py",
+              "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+              42,
+              62
+            ]
+          ],
+          "observed": "Two canonical factory binding records.",
+          "expected": "Two invocation bindings at 61 and 62; one shared constructor at 53."
+        },
+        {
+          "dimension": "tool_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 2,
+          "source": [
+            [
+              "scraping_agent.py",
+              "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+              67,
+              86
+            ]
+          ],
+          "observed": "Two per-agent _scrape_tool records.",
+          "expected": "One callable definition, two registrations at 85 and 86."
+        },
+        {
+          "dimension": "authority_binding",
+          "verdict": "reference_omission",
+          "legacy_fp": 2,
+          "source": [
+            [
+              "scraping_agent.py",
+              "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+              67,
+              86
+            ]
+          ],
+          "observed": "Two owner-qualified relationships.",
+          "expected": "Source-supported tool ownership and outbound HTTP endpoint; live credential scope, remote service behaviour and runtime data boundaries unresolved."
+        }
+      ]
+    },
+    {
+      "id": "rw-173",
+      "repo": "xxLizXxx/AI-AgentTools-1",
+      "sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "claims": [
+        {
+          "dimension": "tool_binding",
+          "verdict": "duplicate_reference_unit",
+          "legacy_fn": 5,
+          "source": [
+            [
+              "Agent.py",
+              "341f2ab7d647566240944130598ebd1551458e2d",
+              79,
+              130
+            ],
+            [
+              "tool.py",
+              "303b1f5b386c27a7a397359e1c326ec34a72c367",
+              7,
+              8
+            ],
+            [
+              "tool.py",
+              "303b1f5b386c27a7a397359e1c326ec34a72c367",
+              98,
+              177
+            ]
+          ],
+          "observed": "Five unique tool registrations detected; legacy reference counts five function definitions plus their five registrations as ten tools.",
+          "expected": "Five callable definitions linked to five registrations. Local @tool is identity decorator, not a second framework registration."
+        },
+        {
+          "dimension": "capability",
+          "verdict": "confirmed_scanner_false_negative",
+          "source": [
+            [
+              "tool.py",
+              "303b1f5b386c27a7a397359e1c326ec34a72c367",
+              124,
+              139
+            ]
+          ],
+          "observed": "renamed_file_name carries only data.read; source calls os.rename.",
+          "expected": "Filesystem mutation capability, with path scope and enforcement considered separately; do not certify containment from lexical prefix check."
+        }
+      ]
+    },
+    {
+      "id": "rw-174",
+      "repo": "Unfold-Security/pydantic-collab",
+      "sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "claims": [
+        {
+          "dimension": "agent_binding",
+          "verdict": "reference_wrong_entity_kind",
+          "legacy_fn": 11,
+          "source": [
+            [
+              "examples/01_simple_chain.py",
+              "1e751ac00707ee5bd18e81373e8c052f30e335f0",
+              26,
+              64
+            ],
+            [
+              "examples/02_bidirectional_chain.py",
+              "2fd00051686e9c39a90761b11112678a0e1cb4bc",
+              25,
+              59
+            ],
+            [
+              "examples/03_parallel_fanout.py",
+              "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+              26,
+              68
+            ],
+            [
+              "examples/04_mesh_network.py",
+              "17df8a45b7dae1e38c5ebfdbe397dca47d59874f",
+              26,
+              80
+            ],
+            [
+              "examples/05_hierarchical_escalation.py",
+              "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+              26,
+              94
+            ],
+            [
+              "examples/06_complex_pipeline.py",
+              "3dd1b41599d46fd0644f9c060d3b007a6f0e6baa",
+              25,
+              75
+            ],
+            [
+              "examples/07_handoff_options.py",
+              "04348d3a78bdc2e6be71c9f2c6927255a30b6fa0",
+              20,
+              48
+            ],
+            [
+              "examples/08_mesh_with_tools.py",
+              "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+              21,
+              52
+            ],
+            [
+              "examples/09_mixed_tools_handoff.py",
+              "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+              20,
+              48
+            ],
+            [
+              "examples/10_handoff_include_history.py",
+              "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+              21,
+              34
+            ],
+            [
+              "examples/11_handoff_exclude_history_tool_calls.py",
+              "25a6ebd85c273f060ecf466f20c0523113154999",
+              29,
+              52
+            ]
+          ],
+          "observed": "All eleven legacy roots are create_swarm calls returning Collab containers.",
+          "expected": "Eleven orchestration factory call witnesses; underlying agent roles separate."
+        },
+        {
+          "dimension": "wrapper_and_handoff",
+          "verdict": "source_intent_missing_runtime_unresolved",
+          "source": [
+            [
+              "pydantic_collab/_types.py",
+              "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+              248,
+              264
+            ],
+            [
+              "pydantic_collab/_types.py",
+              "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+              321,
+              328
+            ],
+            [
+              "pydantic_collab/_types.py",
+              "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+              426,
+              453
+            ],
+            [
+              "examples/12_data_analysis_pipeline.py",
+              "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+              75,
+              208
+            ],
+            [
+              "examples/12_data_analysis_pipeline.py",
+              "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+              242,
+              272
+            ]
+          ],
+          "observed": "Primary graph empty; expanded graph reports wrapper-internal dynamic tools, not the six named example roles.",
+          "expected": "Six declared wrapper roles, five intended handoffs and thirteen registration statements (one+three+three+three+three); trace wrapper constructor argument binding first. Implementation signature takes agent first, model second; example passes MODEL positionally, so successful construction of underlying Agents cannot be asserted. Detect wrapper declarations and diagnostic separately from verified agent instances."
+        }
+      ]
+    },
+    {
+      "id": "rw-154",
+      "repo": "aws-samples/sample-agentic-platform",
+      "sha": "3013ce28c58c3a6242a8fc8bcfc133a4e3f82e",
+      "claims": [
+        {
+          "dimension": "notebook_delegation_and_identity",
+          "verdict": "unresolved_source_retrieval",
+          "source": [],
+          "observed": "Study graph contains six agent nodes, two named delegation tools under supervisor_agent, no scored delegation; three Tier C identity misses. GitHub source retrieval returned 404 for pinned commit during this review.",
+          "expected": "Retrieve exact notebook source before adjudicating. Do not turn scan-derived claims into truth."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Scorer uses legacy mixed node units and completeness flags. No replacement precision or recall is claimed.",
+    "Registration and authority-target existence are not full effect, resource, identity, control or runtime verification.",
+    "All 34 artifacts triaged, only principal discrepancies reviewed directly against source; matches and unadjudicated records elsewhere require review.",
+    "No source retrieval for rw-154 notebook in this pass; source scope and notebook coordinates require reconciliation.",
+    "Findings and attack paths have not been fully adjudicated; no precision certification.",
+    "Original baseline scanner failed on rw-177; pre/post comparison includes all 34, historical comparison includes 33.",
+    "rw-174 role declarations must not be promoted to real agents without resolving constructor argument mismatch.",
+    "Source locators are pinned repo relative; study graph paths can be relative to primary application directory."
+  ]
+}
