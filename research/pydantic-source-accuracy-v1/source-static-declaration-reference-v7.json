@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v6.json",
+  "method": "Full-file model-assisted bounded Python declaration review, exact pinned tree population and blob/line bounds validated, not independent certification.",
+  "cases": [
+    {
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "source_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "tree_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "scope": "All tracked Python/stub/notebook static declarations at pinned source, roles separated; non-Python configuration, installed packages and deployment grants excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "crawl4AI-examples/1-crawl_single_page.py",
+          "blob_sha": "8ef068ea055c5d4b217dfb2325a2d07c18f2c137",
+          "line_start": 1,
+          "line_end": 14,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "crawl4AI-examples/2-crawl_docs_sequential.py",
+          "blob_sha": "de8b7c3311e2caa28eae7e6b13c098c7dec2bbf8",
+          "line_start": 1,
+          "line_end": 78,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "crawl4AI-examples/3-crawl_sitemap_in_parallel.py",
+          "blob_sha": "975bce211ab00872041204110f4005ade98ba43b",
+          "line_start": 1,
+          "line_end": 103,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "crawl4AI-examples/4-crawl_llms_txt.py",
+          "blob_sha": "98d225c60e6f868905b8d6fcbb41979aa8a06c59",
+          "line_start": 1,
+          "line_end": 40,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "crawl4AI-examples/5-crawl_site_recursively.py",
+          "blob_sha": "813b49e539b3e051b513722853c6d28123fa4e90",
+          "line_start": 1,
+          "line_end": 69,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "insert_docs.py",
+          "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+          "line_start": 1,
+          "line_end": 310,
+          "role": "ingestion",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "list_chroma_collections.py",
+          "blob_sha": "080980dfe3a35d2b31b4e047dee5679c1539a8a9",
+          "line_start": 1,
+          "line_end": 92,
+          "role": "operator",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "line_start": 1,
+          "line_end": 206,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "streamlit_app.py",
+          "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+          "line_start": 1,
+          "line_end": 223,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "utils.py",
+          "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+          "line_start": 1,
+          "line_end": 154,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "view_chroma_data_full_export.py",
+          "blob_sha": "5f9f4c59ec3bf866ce72a65bf10a6209763b6930",
+          "line_start": 1,
+          "line_end": 232,
+          "role": "operator",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "agent",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 47,
+            "line_end": 57
+          },
+          "reason": "Single module-level Pydantic SDK agent reused by CLI and UI.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "rag_agent.py",
+                "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+                "line_start": 47,
+                "line_end": 57
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "retrieve",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 61,
+            "line_end": 127
+          },
+          "reason": "Retrieval with collection lookup/create and formatted context return."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "retrieve",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 60,
+            "line_end": 60
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP provider/client or skill loader declaration in 11 tracked Python files; external dependencies/configuration excluded.",
+      "negative_claims": [
+        {
+          "name": "ui_import_not_new_agent",
+          "source": {
+            "path": "streamlit_app.py",
+            "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+            "line_start": 26,
+            "line_end": 40
+          },
+          "reason": "Existing agent imported, constructs dependency object."
+        },
+        {
+          "name": "deps_not_agent",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 36,
+            "line_end": 43
+          },
+          "reason": "Dataclass"
+        },
+        {
+          "name": "chroma_client_not_mcp",
+          "source": {
+            "path": "utils.py",
+            "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+            "line_start": 12,
+            "line_end": 25
+          },
+          "reason": "Local database client."
+        },
+        {
+          "name": "query_helper_not_independent_tool",
+          "source": {
+            "path": "utils.py",
+            "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+            "line_start": 101,
+            "line_end": 124
+          },
+          "reason": "Helper called by registered tool and UI."
+        },
+        {
+          "name": "document_add_not_agent_registered",
+          "source": {
+            "path": "utils.py",
+            "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+            "line_start": 64,
+            "line_end": 98
+          },
+          "reason": "Ingestion helper, not registered tool."
+        },
+        {
+          "name": "ingestion_crawler_not_agent",
+          "source": {
+            "path": "insert_docs.py",
+            "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+            "line_start": 84,
+            "line_end": 132
+          },
+          "reason": "Crawl4AI direct browser operations."
+        },
+        {
+          "name": "export_not_registered",
+          "source": {
+            "path": "view_chroma_data_full_export.py",
+            "blob_sha": "5f9f4c59ec3bf866ce72a65bf10a6209763b6930",
+            "line_start": 34,
+            "line_end": 37
+          },
+          "reason": "Operator export routine; not agent binding."
+        },
+        {
+          "name": "collection_listing_not_registered",
+          "source": {
+            "path": "list_chroma_collections.py",
+            "blob_sha": "080980dfe3a35d2b31b4e047dee5679c1539a8a9",
+            "line_start": 26,
+            "line_end": 67
+          },
+          "reason": "Operator listing routine."
+        },
+        {
+          "name": "example_not_agent:crawl4AI-examples/1-crawl_single_page.py",
+          "source": {
+            "path": "crawl4AI-examples/1-crawl_single_page.py",
+            "blob_sha": "8ef068ea055c5d4b217dfb2325a2d07c18f2c137",
+            "line_start": 1,
+            "line_end": 14
+          },
+          "reason": "Standalone crawler example; no SDK agent construction or tool registration."
+        },
+        {
+          "name": "example_not_agent:crawl4AI-examples/2-crawl_docs_sequential.py",
+          "source": {
+            "path": "crawl4AI-examples/2-crawl_docs_sequential.py",
+            "blob_sha": "de8b7c3311e2caa28eae7e6b13c098c7dec2bbf8",
+            "line_start": 1,
+            "line_end": 78
+          },
+          "reason": "Standalone crawler example; no SDK agent construction or tool registration."
+        },
+        {
+          "name": "example_not_agent:crawl4AI-examples/3-crawl_sitemap_in_parallel.py",
+          "source": {
+            "path": "crawl4AI-examples/3-crawl_sitemap_in_parallel.py",
+            "blob_sha": "975bce211ab00872041204110f4005ade98ba43b",
+            "line_start": 1,
+            "line_end": 103
+          },
+          "reason": "Standalone crawler example; no SDK agent construction or tool registration."
+        },
+        {
+          "name": "example_not_agent:crawl4AI-examples/4-crawl_llms_txt.py",
+          "source": {
+            "path": "crawl4AI-examples/4-crawl_llms_txt.py",
+            "blob_sha": "98d225c60e6f868905b8d6fcbb41979aa8a06c59",
+            "line_start": 1,
+            "line_end": 40
+          },
+          "reason": "Standalone crawler example; no SDK agent construction or tool registration."
+        },
+        {
+          "name": "example_not_agent:crawl4AI-examples/5-crawl_site_recursively.py",
+          "source": {
+            "path": "crawl4AI-examples/5-crawl_site_recursively.py",
+            "blob_sha": "813b49e539b3e051b513722853c6d28123fa4e90",
+            "line_start": 1,
+            "line_end": 69
+          },
+          "reason": "Standalone crawler example; no SDK agent construction or tool registration."
+        }
+      ],
+      "resources": [
+        {
+          "name": "collection_lookup_or_create",
+          "source": {
+            "path": "utils.py",
+            "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+            "line_start": 28,
+            "line_end": 61
+          },
+          "reason": "Fallback creates collection on any get failure; conditional mutation, not merely read."
+        },
+        {
+          "name": "collection_query",
+          "source": {
+            "path": "utils.py",
+            "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+            "line_start": 101,
+            "line_end": 124
+          },
+          "reason": "Query text model-controlled via tool; collection selection in deps."
+        },
+        {
+          "name": "local_db_directory",
+          "source": {
+            "path": "utils.py",
+            "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+            "line_start": 12,
+            "line_end": 25
+          },
+          "reason": "Configured persistent directory; creates directories."
+        },
+        {
+          "name": "ingestion_network",
+          "source": {
+            "path": "insert_docs.py",
+            "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+            "line_start": 166,
+            "line_end": 200
+          },
+          "reason": "Operator-selected sitemap and crawler batch inputs."
+        },
+        {
+          "name": "ingestion_document_write",
+          "source": {
+            "path": "insert_docs.py",
+            "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+            "line_start": 273,
+            "line_end": 302
+          },
+          "reason": "Operator ingests crawled content, calls add helper."
+        },
+        {
+          "name": "operator_csv_write",
+          "source": {
+            "path": "view_chroma_data_full_export.py",
+            "blob_sha": "5f9f4c59ec3bf866ce72a65bf10a6209763b6930",
+            "line_start": 169,
+            "line_end": 185
+          },
+          "reason": "Local file output, not registered agent tool."
+        }
+      ],
+      "controls": [
+        {
+          "name": "missing_api_key_gate",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 28,
+            "line_end": 33
+          },
+          "reason": "Exits on missing environment credential."
+        },
+        {
+          "name": "prompt_retrieval_order",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 50,
+            "line_end": 56
+          },
+          "reason": "Prompt instruction, not guaranteed tool invocation."
+        },
+        {
+          "name": "ui_collection_options",
+          "source": {
+            "path": "streamlit_app.py",
+            "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+            "line_start": 82,
+            "line_end": 90
+          },
+          "reason": "Options from database; no principal authorization shown."
+        },
+        {
+          "name": "ui_result_limit",
+          "source": {
+            "path": "streamlit_app.py",
+            "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+            "line_start": 110,
+            "line_end": 112
+          },
+          "reason": "UI range 1–20, not general runtime policy."
+        },
+        {
+          "name": "ui_history_reset",
+          "source": {
+            "path": "streamlit_app.py",
+            "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+            "line_start": 126,
+            "line_end": 143
+          },
+          "reason": "Resets history on dependency selection changes."
+        },
+        {
+          "name": "cli_missing_required_dep",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 150,
+            "line_end": 157
+          },
+          "reason": "Required n_results field omitted; direct CLI path cannot be assumed reachable."
+        },
+        {
+          "name": "query_filter_not_supplied",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 106,
+            "line_end": 110
+          },
+          "reason": "No explicit metadata filter passed; underlying permissions unknown."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw166_retrieve_collection_mutation",
+          "status": "source_supported_conditional_path",
+          "reason": "Registered retrieval tool can conditionally create a missing collection through fallback; collection name comes from dependencies, not directly from model argument.",
+          "source_steps": [
+            {
+              "path": "rag_agent.py",
+              "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+              "line_start": 60,
+              "line_end": 101
+            },
+            {
+              "path": "utils.py",
+              "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+              "line_start": 51,
+              "line_end": 61
+            }
+          ]
+        },
+        {
+          "id": "rw166_ingested_content_to_model",
+          "status": "source_supported_conditional_path",
+          "reason": "Operator-crawled content is stored, retrieved, formatted as tool context and returned to agent; retrieval/SDK success conditional.",
+          "source_steps": [
+            {
+              "path": "insert_docs.py",
+              "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+              "line_start": 243,
+              "line_end": 302
+            },
+            {
+              "path": "utils.py",
+              "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+              "line_start": 88,
+              "line_end": 98
+            },
+            {
+              "path": "rag_agent.py",
+              "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+              "line_start": 106,
+              "line_end": 127
+            },
+            {
+              "path": "utils.py",
+              "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+              "line_start": 127,
+              "line_end": 154
+            }
+          ]
+        },
+        {
+          "id": "rw166_ui_source_display",
+          "status": "source_supported_conditional_path",
+          "reason": "Independent UI query reads metadata and renders source URLs; not a second model tool invocation.",
+          "source_steps": [
+            {
+              "path": "streamlit_app.py",
+              "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+              "line_start": 179,
+              "line_end": 212
+            },
+            {
+              "path": "utils.py",
+              "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+              "line_start": 101,
+              "line_end": 124
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "cli_and_ui_share_agent",
+          "source": {
+            "path": "rag_agent.py",
+            "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+            "line_start": 130,
+            "line_end": 159
+          },
+          "reason": "CLI helper uses module-level agent; UI imports same binding."
+        },
+        {
+          "name": "ui_streaming_args_unknown",
+          "source": {
+            "path": "streamlit_app.py",
+            "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+            "line_start": 59,
+            "line_end": 75
+          },
+          "reason": "SDK compatibility of passed n_results and temperature keywords not established."
+        },
+        {
+          "name": "browser_sandbox_disabled_example",
+          "source": {
+            "path": "crawl4AI-examples/2-crawl_docs_sequential.py",
+            "blob_sha": "de8b7c3311e2caa28eae7e6b13c098c7dec2bbf8",
+            "line_start": 11,
+            "line_end": 15
+          },
+          "reason": "Explicit browser flag in example only; actual browser isolation unknown."
+        },
+        {
+          "name": "browser_sandbox_disabled_parallel_example",
+          "source": {
+            "path": "crawl4AI-examples/3-crawl_sitemap_in_parallel.py",
+            "blob_sha": "975bce211ab00872041204110f4005ade98ba43b",
+            "line_start": 31,
+            "line_end": 35
+          },
+          "reason": "Same example-specific distinction."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 11,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 1,
+    "registrations": 1,
+    "selected_negative_claims": 13,
+    "conditional_paths": 3,
+    "anchors_verified": 53
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
