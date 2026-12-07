@@ -159,21 +159,32 @@ def scoped_local_registrations(
                 not isinstance(call.func, ast.Attribute)
                 or ast.unparse(call.func.value) != phase.binding
                 or call.func.attr not in {"tool", "tool_plain"}
-                or len(call.args) != 1
-                or not isinstance(call.args[0], ast.Name)
-                or call.args[0].id not in symbols
-                or len(call.keywords) > 1
+                or len(call.args) > 1
             ):
                 break
-            if call.keywords:
-                keyword = call.keywords[0]
-                if (
+            references = list(call.args)
+            seen_keywords: set[str] = set()
+            valid = True
+            for keyword in call.keywords:
+                if keyword.arg is None or keyword.arg in seen_keywords:
+                    valid = False
+                    break
+                seen_keywords.add(keyword.arg)
+                if keyword.arg == "func":
+                    references.append(keyword.value)
+                elif (
                     keyword.arg != "requires_approval"
                     or not isinstance(keyword.value, ast.Constant)
                     or not isinstance(keyword.value.value, bool)
                 ):
+                    valid = False
                     break
-            definition = symbols[call.args[0].id]
+            if not valid or len(references) != 1:
+                break
+            reference = references[0]
+            if not isinstance(reference, ast.Name) or reference.id not in symbols:
+                break
+            definition = symbols[reference.id]
             if definition.name in registered:
                 break
             registered.add(definition.name)

@@ -77,6 +77,9 @@ def factory_source_witnesses(
             or not node.body
         ):
             continue
+        body = node.body[1:] if ast.get_docstring(node) is not None else node.body
+        if not body:
+            continue
         # Local literal/name/conditional expressions cannot execute arbitrary
         # helper calls or rebind imported framework names.
         if any(
@@ -87,10 +90,10 @@ def factory_source_witnesses(
                 isinstance(part, (ast.Name, ast.Constant, ast.IfExp, ast.Load))
                 for part in ast.walk(statement.value)
             )
-            for statement in node.body[:-1]
+            for statement in body[:-1]
         ):
             continue
-        statement = node.body[-1]
+        statement = body[-1]
         if (
             isinstance(statement, ast.Return)
             and isinstance(statement.value, ast.Call)
@@ -101,9 +104,14 @@ def factory_source_witnesses(
 
     witnesses: dict[str, tuple[ast.Call, dict[str, str | int]]] = {}
     for statement in tree.body:
-        if not isinstance(statement, ast.Assign) or len(statement.targets) != 1:
+        if isinstance(statement, ast.Assign) and len(statement.targets) == 1:
+            target = statement.targets[0]
+        elif isinstance(statement, ast.AnnAssign) and isinstance(
+            statement.annotation, (ast.Name, ast.Constant)
+        ):
+            target = statement.target
+        else:
             continue
-        target = statement.targets[0]
         value = statement.value
         if (
             not isinstance(target, ast.Name)

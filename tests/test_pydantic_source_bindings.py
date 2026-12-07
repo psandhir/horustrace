@@ -90,3 +90,41 @@ def test_shadowed_mcp_import_remains_unresolved(tmp_path: Path) -> None:
     graph = scan_python_file(path)
     assert len(graph.agents) == 2
     assert all(not a.mcp_servers for a in graph.agents)
+
+
+def test_annotated_factory_invocation_with_docstring(tmp_path: Path) -> None:
+    path = tmp_path / "agents.py"
+    path.write_text(
+        '''from pydantic_ai import Agent
+
+def create_agent():
+    """Return a fresh source agent."""
+    return Agent("openai:model")
+
+first: Agent = create_agent()
+second: Agent = create_agent()
+''',
+        encoding="utf-8",
+    )
+    graph, _ = scan(tmp_path)
+    agents = {a.name: a for a in graph.agents if a.metadata.get("framework") == "pydantic-ai"}
+    assert set(agents) == {"first", "second"}
+    assert len({a.metadata["canonical_agent_id"] for a in agents.values()}) == 2
+    assert {a.metadata["canonical_agent_identity"]["line"] for a in agents.values()} == {7, 8}
+    assert all(
+        a.metadata["canonical_agent_identity"]["constructor_line"] == 5
+        for a in agents.values()
+    )
+
+
+def test_factory_annotation_with_unknown_invocation_remains_unresolved(tmp_path: Path) -> None:
+    path = tmp_path / "agents.py"
+    path.write_text(
+        FACTORY_SOURCE.replace(
+            "research_agent = create_agent()", "research_agent: Agent = create_agent(unknown)"
+        ),
+        encoding="utf-8",
+    )
+    graph, _ = scan(tmp_path)
+    agent = next(a for a in graph.agents if a.name == "research_agent")
+    assert "canonical_agent_id" not in agent.metadata
