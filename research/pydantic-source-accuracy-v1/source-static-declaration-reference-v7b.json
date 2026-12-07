@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v7.json",
+  "method": "Full-file model-assisted bounded Python declaration review; exact pinned tree population and blob/line bounds verified, not independent certification.",
+  "cases": [
+    {
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "source_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "tree_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "scope": "All 11 tracked Python static declarations, including benchmark and UI roles; external dependencies, non-Python config and deployment/runtime excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "bench/__init__.py",
+          "blob_sha": "2d658df3e8df3c5db56c5dd6240a9243ede56278",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "benchmark",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "bench/__main__.py",
+          "blob_sha": "48852a2e879a21416b15372d86da9b4cc3595cbf",
+          "line_start": 1,
+          "line_end": 3,
+          "role": "benchmark",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "bench/cli.py",
+          "blob_sha": "a2ab8c766155d4a3466a218edbe36ce4f6743bac",
+          "line_start": 1,
+          "line_end": 278,
+          "role": "benchmark",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "bench/judge.py",
+          "blob_sha": "1d6a7a9248a9603fa61132c954e2cd1eab0b5870",
+          "line_start": 1,
+          "line_end": 122,
+          "role": "benchmark",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "bench/runner.py",
+          "blob_sha": "eaf8ef9232582b6cf7116e92dbcaa43552a882f7",
+          "line_start": 1,
+          "line_end": 156,
+          "role": "benchmark",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/__init__.py",
+          "blob_sha": "a7dab001d2137e00223bb78423c172495617b50a",
+          "line_start": 1,
+          "line_end": 14,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/agent.py",
+          "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+          "line_start": 1,
+          "line_end": 288,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/document_loader.py",
+          "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+          "line_start": 1,
+          "line_end": 189,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/models.py",
+          "blob_sha": "20a171ff3de0c52f1480f90232f878058b793747",
+          "line_start": 1,
+          "line_end": 87,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "interfaces/__init__.py",
+          "blob_sha": "a29b85d3c811a37ed11a8c5db0f04203aa4b20fc",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "interfaces/streamlit_app.py",
+          "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+          "line_start": 1,
+          "line_end": 228,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "ResearchAgent.self.agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 77,
+            "line_end": 100
+          },
+          "reason": "One SDK constructor template, initialized per wrapper instance; not one global runtime agent.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "core/agent.py",
+                "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+                "line_start": 77,
+                "line_end": 100
+              },
+              "lifecycle": "per_wrapper_instance"
+            }
+          ]
+        }
+      ],
+      "source_instantiation_contexts": [
+        {
+          "name": "factory_return",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 265,
+            "line_end": 288
+          },
+          "reason": "Wrapper factory returns ResearchAgent, invokes __post_init__.",
+          "status": "factory_template_not_additional_agent"
+        },
+        {
+          "name": "benchmark_model_context",
+          "source": {
+            "path": "bench/runner.py",
+            "blob_sha": "eaf8ef9232582b6cf7116e92dbcaa43552a882f7",
+            "line_start": 107,
+            "line_end": 115
+          },
+          "reason": "One wrapper per run_model invocation; caller iterates models.",
+          "caller": {
+            "path": "bench/cli.py",
+            "blob_sha": "a2ab8c766155d4a3466a218edbe36ce4f6743bac",
+            "line_start": 59,
+            "line_end": 69
+          },
+          "role": "benchmark",
+          "runtime_multiplicity": "parameterized"
+        },
+        {
+          "name": "ui_initialization_or_change",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 85,
+            "line_end": 123
+          },
+          "reason": "Session initialization or model/folder change reconstructs wrapper.",
+          "role": "application",
+          "runtime_multiplicity": "session_and_configuration_dependent"
+        },
+        {
+          "name": "ui_reindex_replacement",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 126,
+            "line_end": 142
+          },
+          "reason": "Explicit reindex replaces cached wrapper, not independent co-resident agent by default.",
+          "role": "application",
+          "runtime_multiplicity": "event_dependent"
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "ResearchAgent.search_documents",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 106,
+            "line_end": 139
+          },
+          "reason": "Closure registered to each wrapper's agent; captures embedding function."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "ResearchAgent.self.agent",
+          "tool": "ResearchAgent.search_documents",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 105,
+            "line_end": 105
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or skill loader declarations in reviewed Python; no claim for external dependencies or non-Python configuration.",
+      "negative_claims": [
+        {
+          "name": "wrapper_not_second_sdk_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 59,
+            "line_end": 77
+          },
+          "reason": "Wrapper contains underlying SDK agent, not independent second SDK constructor."
+        },
+        {
+          "name": "model_adapter_not_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 72,
+            "line_end": 75
+          },
+          "reason": "OpenAIChatModel with OllamaProvider."
+        },
+        {
+          "name": "dependency_object_not_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 21,
+            "line_end": 26
+          },
+          "reason": "Dataclass."
+        },
+        {
+          "name": "factory_not_separate_constructor",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 265,
+            "line_end": 288
+          },
+          "reason": "Invokes wrapper containing same SDK template."
+        },
+        {
+          "name": "benchmark_judge_not_sdk_agent",
+          "source": {
+            "path": "bench/judge.py",
+            "blob_sha": "1d6a7a9248a9603fa61132c954e2cd1eab0b5870",
+            "line_start": 94,
+            "line_end": 107
+          },
+          "reason": "Direct model call; retain separate evaluation model context."
+        },
+        {
+          "name": "judge_result_not_agent",
+          "source": {
+            "path": "bench/judge.py",
+            "blob_sha": "1d6a7a9248a9603fa61132c954e2cd1eab0b5870",
+            "line_start": 45,
+            "line_end": 53
+          },
+          "reason": "Result class."
+        },
+        {
+          "name": "model_pull_not_registered_tool",
+          "source": {
+            "path": "core/models.py",
+            "blob_sha": "20a171ff3de0c52f1480f90232f878058b793747",
+            "line_start": 9,
+            "line_end": 28
+          },
+          "reason": "Support helper."
+        },
+        {
+          "name": "document_ingestion_not_model_tool",
+          "source": {
+            "path": "core/document_loader.py",
+            "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+            "line_start": 142,
+            "line_end": 189
+          },
+          "reason": "Initialization/operator path, not decorated."
+        },
+        {
+          "name": "chat_handler_not_new_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 157,
+            "line_end": 170
+          },
+          "reason": "Closure runs existing agent."
+        },
+        {
+          "name": "stream_handler_not_new_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 196,
+            "line_end": 217
+          },
+          "reason": "Closure runs existing agent."
+        },
+        {
+          "name": "reexport_not_new_agent",
+          "source": {
+            "path": "core/__init__.py",
+            "blob_sha": "a7dab001d2137e00223bb78423c172495617b50a",
+            "line_start": 3,
+            "line_end": 14
+          },
+          "reason": "Imports and public exports only."
+        },
+        {
+          "name": "benchmark_report_not_registered_tool",
+          "source": {
+            "path": "bench/cli.py",
+            "blob_sha": "a2ab8c766155d4a3466a218edbe36ce4f6743bac",
+            "line_start": 119,
+            "line_end": 125
+          },
+          "reason": "Benchmark file output, no SDK registration."
+        }
+      ],
+      "resources": [
+        {
+          "name": "shared_storage_connection",
+          "source": {
+            "path": "core/document_loader.py",
+            "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+            "line_start": 36,
+            "line_end": 50
+          },
+          "reason": "Module singleton connection, fixed relative storage path."
+        },
+        {
+          "name": "fixed_document_table",
+          "source": {
+            "path": "core/document_loader.py",
+            "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+            "line_start": 156,
+            "line_end": 189
+          },
+          "reason": "Single named table; reload may drop/recreate and add documents."
+        },
+        {
+          "name": "user_folder_ingestion",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 75,
+            "line_end": 120
+          },
+          "reason": "UI folder selection feeds initialization; server filesystem permissions unknown."
+        },
+        {
+          "name": "document_conversion",
+          "source": {
+            "path": "core/document_loader.py",
+            "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+            "line_start": 90,
+            "line_end": 109
+          },
+          "reason": "MarkItDown conversion with plugins disabled."
+        },
+        {
+          "name": "local_model_provider",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 72,
+            "line_end": 75
+          },
+          "reason": "Local endpoint declaration; downstream Ollama model/provider behavior unknown."
+        },
+        {
+          "name": "embedding_and_document_read",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 121,
+            "line_end": 139
+          },
+          "reason": "Query embedding and vector search; text and path metadata returned."
+        },
+        {
+          "name": "model_download",
+          "source": {
+            "path": "core/models.py",
+            "blob_sha": "20a171ff3de0c52f1480f90232f878058b793747",
+            "line_start": 75,
+            "line_end": 87
+          },
+          "reason": "Availability check may pull model; not registered tool."
+        },
+        {
+          "name": "benchmark_judge_model",
+          "source": {
+            "path": "bench/judge.py",
+            "blob_sha": "1d6a7a9248a9603fa61132c954e2cd1eab0b5870",
+            "line_start": 94,
+            "line_end": 107
+          },
+          "reason": "Direct judge call with candidate and reference data; endpoint behavior unknown."
+        }
+      ],
+      "controls": [
+        {
+          "name": "ui_tool_call_limit",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 23,
+            "line_end": 27
+          },
+          "reason": "Four tool calls configured and passed at 184–188."
+        },
+        {
+          "name": "benchmark_tool_call_limit",
+          "source": {
+            "path": "bench/runner.py",
+            "blob_sha": "eaf8ef9232582b6cf7116e92dbcaa43552a882f7",
+            "line_start": 23,
+            "line_end": 31
+          },
+          "reason": "Four tool calls configured and passed at 51–55."
+        },
+        {
+          "name": "optional_handler_limits",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 141,
+            "line_end": 167
+          },
+          "reason": "Optional usage limits; do not generalize UI/benchmark limits to all calls."
+        },
+        {
+          "name": "document_result_limit",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 121,
+            "line_end": 139
+          },
+          "reason": "Ten results; not authorization."
+        },
+        {
+          "name": "plugins_disabled",
+          "source": {
+            "path": "core/document_loader.py",
+            "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+            "line_start": 90,
+            "line_end": 95
+          },
+          "reason": "Explicit converter plugin disable; not general sandboxing."
+        },
+        {
+          "name": "folder_validation",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 75,
+            "line_end": 82
+          },
+          "reason": "Directory existence check, not path authorization."
+        },
+        {
+          "name": "prompt_search_policy",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+            "line_start": 80,
+            "line_end": 99
+          },
+          "reason": "Prompt-based retrieval instructions; not enforced data access control."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw164_ui_folder_to_retrieved_context",
+          "status": "source_supported_conditional_path",
+          "reason": "Operator-selected folder can be parsed, stored and retrieved to model; conditional on file access, conversion and tool execution.",
+          "source_steps": [
+            {
+              "path": "interfaces/streamlit_app.py",
+              "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+              "line_start": 75,
+              "line_end": 120
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+              "line_start": 265,
+              "line_end": 288
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+              "line_start": 29,
+              "line_end": 56
+            },
+            {
+              "path": "core/document_loader.py",
+              "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+              "line_start": 112,
+              "line_end": 139
+            },
+            {
+              "path": "core/document_loader.py",
+              "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+              "line_start": 156,
+              "line_end": 181
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+              "line_start": 105,
+              "line_end": 139
+            }
+          ]
+        },
+        {
+          "id": "rw164_ui_reload_shared_store",
+          "status": "source_supported_conditional_path",
+          "reason": "UI reload can replace fixed document table; no tenant isolation established, concurrent impact depends on actual shared process/store and SDK.",
+          "source_steps": [
+            {
+              "path": "interfaces/streamlit_app.py",
+              "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+              "line_start": 126,
+              "line_end": 142
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+              "line_start": 265,
+              "line_end": 288
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+              "line_start": 29,
+              "line_end": 45
+            },
+            {
+              "path": "core/document_loader.py",
+              "blob_sha": "dfbdc99db6f15da74e68f109c0c9347051663486",
+              "line_start": 156,
+              "line_end": 181
+            }
+          ]
+        },
+        {
+          "id": "rw164_benchmark_judge_data_flow",
+          "status": "source_supported_conditional_path",
+          "reason": "Candidate output and benchmark reference data flow to direct judge model call; not agent delegation or confirmed external disclosure.",
+          "source_steps": [
+            {
+              "path": "bench/cli.py",
+              "blob_sha": "a2ab8c766155d4a3466a218edbe36ce4f6743bac",
+              "line_start": 83,
+              "line_end": 93
+            },
+            {
+              "path": "bench/judge.py",
+              "blob_sha": "1d6a7a9248a9603fa61132c954e2cd1eab0b5870",
+              "line_start": 94,
+              "line_end": 107
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "ui_limit_wiring",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 184,
+            "line_end": 188
+          },
+          "reason": "Usage limits explicitly forwarded."
+        },
+        {
+          "name": "benchmark_limit_wiring",
+          "source": {
+            "path": "bench/runner.py",
+            "blob_sha": "eaf8ef9232582b6cf7116e92dbcaa43552a882f7",
+            "line_start": 49,
+            "line_end": 55
+          },
+          "reason": "Usage limits explicitly forwarded."
+        },
+        {
+          "name": "model_loop",
+          "source": {
+            "path": "bench/cli.py",
+            "blob_sha": "a2ab8c766155d4a3466a218edbe36ce4f6743bac",
+            "line_start": 59,
+            "line_end": 69
+          },
+          "reason": "Parameterized per-model wrapper creation."
+        },
+        {
+          "name": "session_replacement",
+          "source": {
+            "path": "interfaces/streamlit_app.py",
+            "blob_sha": "801b951c6120ce9dcddab87afce3d5e3e8d07beb",
+            "line_start": 85,
+            "line_end": 101
+          },
+          "reason": "Deletes cached agent before reinitialization."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 11,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 1,
+    "registrations": 1,
+    "selected_negative_claims": 12,
+    "conditional_paths": 3,
+    "anchors_verified": 63
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
