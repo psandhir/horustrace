@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v11b.json",
+  "method": "Full tracked Python code body and SKILL.md review; exact tree/blob/line bounds validated; external MCP catalogue unresolved, no runtime/independent certification.",
+  "cases": [
+    {
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "source_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "tree_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "scope": "All eight tracked Python files and all four tracked SKILL.md files. Full code body review; external MCP package, additional REFERENCE.md contents, dependency/runtime permissions excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+          "line_start": 1,
+          "line_end": 131,
+          "role": "agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "main.py",
+          "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+          "line_start": 1,
+          "line_end": 33,
+          "role": "entrypoint",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "skill_loader.py",
+          "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+          "line_start": 1,
+          "line_end": 238,
+          "role": "skill_loader",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "skills/analyzing-financial-statements/calculate_ratios.py",
+          "blob_sha": "2b6a06d8556693a883df271e20bc53e5d7005230",
+          "line_start": 1,
+          "line_end": 320,
+          "role": "skill_support_script",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "skills/analyzing-financial-statements/interpret_ratios.py",
+          "blob_sha": "c25a4c63f2e9a4c35caf4f1a4407a1e1c785da9e",
+          "line_start": 1,
+          "line_end": 364,
+          "role": "skill_support_script",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "skills/applying-brand-guidelines/apply_brand.py",
+          "blob_sha": "c97a0f780c737b2ea5d496aa0e518abbe2eeb752",
+          "line_start": 1,
+          "line_end": 485,
+          "role": "skill_support_script",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "skills/creating-financial-models/dcf_model.py",
+          "blob_sha": "7f48527f9239410b4e1233f91b9e0d815382bfd6",
+          "line_start": 1,
+          "line_end": 545,
+          "role": "skill_support_script",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "skills/creating-financial-models/sensitivity_analysis.py",
+          "blob_sha": "a5a38966f2a84f2c0dddc65e36d9c40c1dd88956",
+          "line_start": 1,
+          "line_end": 376,
+          "role": "skill_support_script",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial",
+        "external_mcp_catalogue": "unresolved"
+      },
+      "agent_definitions": [
+        {
+          "name": "ProgressiveDisclosureAgent.agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 47,
+            "line_end": 51
+          },
+          "reason": "Single SDK constructor inside wrapper.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+                "line_start": 47,
+                "line_end": 51
+              }
+            },
+            {
+              "name": "self._agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+                "line_start": 123,
+                "line_end": 123
+              },
+              "status": "alias_of_same_binding"
+            }
+          ]
+        }
+      ],
+      "source_instantiation_contexts": [
+        {
+          "name": "main",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+            "line_start": 25,
+            "line_end": 33
+          },
+          "reason": "Configured skills root and CLI."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "list_skill_files",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 54,
+            "line_end": 89
+          },
+          "reason": "Matches skill metadata and lists files."
+        },
+        {
+          "name": "load_file_content",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 92,
+            "line_end": 121
+          },
+          "reason": "Reads supplied path, not restricted to skill root."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "ProgressiveDisclosureAgent.agent",
+          "tool": "list_skill_files",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 53,
+            "line_end": 53
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "ProgressiveDisclosureAgent.agent",
+          "tool": "load_file_content",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 91,
+            "line_end": 91
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [
+        {
+          "name": "mcp_run_python_stdio",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 45,
+            "line_end": 45
+          },
+          "reason": "External uvx package mcp-run-python@latest, stdio, timeout 10.",
+          "version_resolution": "unpinned_latest",
+          "provider_catalogue": "unresolved"
+        }
+      ],
+      "mcp_server_declarations": [],
+      "agent_mcp_attachments": [
+        {
+          "owner": "ProgressiveDisclosureAgent.agent",
+          "target": "mcp_run_python_stdio",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 45,
+            "line_end": 51
+          },
+          "status": "explicit_source_configuration"
+        }
+      ],
+      "skill_loading_declarations": [
+        {
+          "name": "locate_skills",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 120,
+            "line_end": 174
+          },
+          "reason": "Enumerates root children with valid frontmatter."
+        },
+        {
+          "name": "get_skill_content",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 177,
+            "line_end": 238
+          },
+          "reason": "Reads SKILL.md and recursively enumerates files."
+        },
+        {
+          "name": "skill_metadata_in_prompt",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 38,
+            "line_end": 51
+          },
+          "reason": "All discovered metadata enters system instructions."
+        },
+        {
+          "name": "skill_file_on_demand",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 53,
+            "line_end": 121
+          },
+          "reason": "Registered listing and content retrieval."
+        }
+      ],
+      "skill_documents": [
+        {
+          "name": "Analyzing Financial Statements",
+          "source": {
+            "path": "skills/analyzing-financial-statements/SKILL.md",
+            "blob_sha": "646f77f0662c4d477b0bd5da43401712d48a8159",
+            "line_start": 1,
+            "line_end": 69
+          },
+          "frontmatter": {
+            "path": "skills/analyzing-financial-statements/SKILL.md",
+            "blob_sha": "646f77f0662c4d477b0bd5da43401712d48a8159",
+            "line_start": 1,
+            "line_end": 4
+          },
+          "status": "source_discoverable_if_present",
+          "placeholder": false,
+          "associated_tracked_resources": [
+            {
+              "path": "skills/analyzing-financial-statements/calculate_ratios.py",
+              "blob_sha": "2b6a06d8556693a883df271e20bc53e5d7005230"
+            },
+            {
+              "path": "skills/analyzing-financial-statements/interpret_ratios.py",
+              "blob_sha": "c25a4c63f2e9a4c35caf4f1a4407a1e1c785da9e"
+            }
+          ]
+        },
+        {
+          "name": "Applying Brand Guidelines",
+          "source": {
+            "path": "skills/applying-brand-guidelines/SKILL.md",
+            "blob_sha": "ca2cfc95406b6d535cf6a40d7998b59d68ef1152",
+            "line_start": 1,
+            "line_end": 171
+          },
+          "frontmatter": {
+            "path": "skills/applying-brand-guidelines/SKILL.md",
+            "blob_sha": "ca2cfc95406b6d535cf6a40d7998b59d68ef1152",
+            "line_start": 1,
+            "line_end": 4
+          },
+          "status": "source_discoverable_if_present",
+          "placeholder": false,
+          "associated_tracked_resources": [
+            {
+              "path": "skills/applying-brand-guidelines/REFERENCE.md",
+              "blob_sha": "c453dcaa3982275160e30a6b7546d2919a196375"
+            },
+            {
+              "path": "skills/applying-brand-guidelines/apply_brand.py",
+              "blob_sha": "c97a0f780c737b2ea5d496aa0e518abbe2eeb752"
+            }
+          ]
+        },
+        {
+          "name": "Creating Financial Models",
+          "source": {
+            "path": "skills/creating-financial-models/SKILL.md",
+            "blob_sha": "d9c185266576584bf8da34d10a34af52c84b96df",
+            "line_start": 1,
+            "line_end": 173
+          },
+          "frontmatter": {
+            "path": "skills/creating-financial-models/SKILL.md",
+            "blob_sha": "d9c185266576584bf8da34d10a34af52c84b96df",
+            "line_start": 1,
+            "line_end": 4
+          },
+          "status": "source_discoverable_if_present",
+          "placeholder": false,
+          "associated_tracked_resources": [
+            {
+              "path": "skills/creating-financial-models/dcf_model.py",
+              "blob_sha": "7f48527f9239410b4e1233f91b9e0d815382bfd6"
+            },
+            {
+              "path": "skills/creating-financial-models/sensitivity_analysis.py",
+              "blob_sha": "a5a38966f2a84f2c0dddc65e36d9c40c1dd88956"
+            }
+          ]
+        },
+        {
+          "name": "template-skill",
+          "source": {
+            "path": "skills/template-skill/SKILL.md",
+            "blob_sha": "e927c51785ac82bf5c311b6c819dcb6b0187ffd4",
+            "line_start": 1,
+            "line_end": 6
+          },
+          "frontmatter": {
+            "path": "skills/template-skill/SKILL.md",
+            "blob_sha": "e927c51785ac82bf5c311b6c819dcb6b0187ffd4",
+            "line_start": 1,
+            "line_end": 4
+          },
+          "status": "source_discoverable_if_present",
+          "placeholder": true,
+          "associated_tracked_resources": []
+        }
+      ],
+      "absence_boundary": "No local MCP server or additional local SDK registrations in tracked Python. External provider export count unknown; skill support scripts not direct tools and no source-proven execution edge to them. Four SKILL.md declarations including placeholder.",
+      "negative_claims": [
+        {
+          "name": "wrapper_not_second_sdk_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 29,
+            "line_end": 51
+          },
+          "reason": "Wrapper creates single SDK constructor template."
+        },
+        {
+          "name": "cli_reuses_wrapper",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+            "line_start": 25,
+            "line_end": 33
+          },
+          "reason": "One wrapper construction context."
+        },
+        {
+          "name": "model_adapter_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 33,
+            "line_end": 36
+          },
+          "reason": "Provider model object."
+        },
+        {
+          "name": "skill_metadata_not_agent",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 19,
+            "line_end": 38
+          },
+          "reason": "Metadata class."
+        },
+        {
+          "name": "skill_content_not_agent",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 41,
+            "line_end": 60
+          },
+          "reason": "Content container."
+        },
+        {
+          "name": "ratio_script_not_direct_tool",
+          "source": {
+            "path": "skills/analyzing-financial-statements/calculate_ratios.py",
+            "blob_sha": "2b6a06d8556693a883df271e20bc53e5d7005230",
+            "line_start": 225,
+            "line_end": 253
+          },
+          "reason": "Library function, not registered SDK tool."
+        },
+        {
+          "name": "interpretation_script_not_direct_tool",
+          "source": {
+            "path": "skills/analyzing-financial-statements/interpret_ratios.py",
+            "blob_sha": "c25a4c63f2e9a4c35caf4f1a4407a1e1c785da9e",
+            "line_start": 248,
+            "line_end": 298
+          },
+          "reason": "Library function, not registered SDK tool."
+        },
+        {
+          "name": "brand_formatter_not_file_writer",
+          "source": {
+            "path": "skills/applying-brand-guidelines/apply_brand.py",
+            "blob_sha": "c97a0f780c737b2ea5d496aa0e518abbe2eeb752",
+            "line_start": 442,
+            "line_end": 462
+          },
+          "reason": "Returns configuration, no document save call in reviewed script."
+        },
+        {
+          "name": "dcf_script_not_agent",
+          "source": {
+            "path": "skills/creating-financial-models/dcf_model.py",
+            "blob_sha": "7f48527f9239410b4e1233f91b9e0d815382bfd6",
+            "line_start": 10,
+            "line_end": 25
+          },
+          "reason": "Numeric model object, not AI agent."
+        },
+        {
+          "name": "sensitivity_callbacks_not_registration",
+          "source": {
+            "path": "skills/creating-financial-models/sensitivity_analysis.py",
+            "blob_sha": "a5a38966f2a84f2c0dddc65e36d9c40c1dd88956",
+            "line_start": 25,
+            "line_end": 72
+          },
+          "reason": "Caller-supplied Python callbacks, not model tool registrations."
+        },
+        {
+          "name": "template_skill_is_discoverable",
+          "source": {
+            "path": "skills/template-skill/SKILL.md",
+            "blob_sha": "e927c51785ac82bf5c311b6c819dcb6b0187ffd4",
+            "line_start": 1,
+            "line_end": 6
+          },
+          "reason": "Placeholder passes name/description test; count as discovered declaration, not substantive capability."
+        },
+        {
+          "name": "claimed_validate_script_missing",
+          "source": {
+            "path": "skills/applying-brand-guidelines/SKILL.md",
+            "blob_sha": "ca2cfc95406b6d535cf6a40d7998b59d68ef1152",
+            "line_start": 161,
+            "line_end": 165
+          },
+          "reason": "validate_brand.py absent in pinned tree; do not assert tool."
+        },
+        {
+          "name": "mcp_client_not_local_provider",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 45,
+            "line_end": 51
+          },
+          "reason": "External package attachment, provider implementation not present."
+        },
+        {
+          "name": "file_listing_not_execution",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 83,
+            "line_end": 89
+          },
+          "reason": "Returns paths, not code execution."
+        }
+      ],
+      "resources": [
+        {
+          "name": "skill_root",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+            "line_start": 25,
+            "line_end": 29
+          },
+          "reason": "Configured relative skills root."
+        },
+        {
+          "name": "local_read",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 104,
+            "line_end": 121
+          },
+          "reason": "Arbitrary supplied absolute or relative readable file path."
+        },
+        {
+          "name": "external_mcp_package",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 45,
+            "line_end": 51
+          },
+          "reason": "Unpinned external package launch; actual installed code and runtime grants unknown."
+        },
+        {
+          "name": "openrouter_model",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 33,
+            "line_end": 36
+          },
+          "reason": "Configured model provider endpoint."
+        },
+        {
+          "name": "prompt_log",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+            "line_start": 27,
+            "line_end": 28
+          },
+          "reason": "Logs constructed prompt including skill metadata."
+        }
+      ],
+      "controls": [
+        {
+          "name": "safe_yaml_parse",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 74,
+            "line_end": 87
+          },
+          "reason": "YAML safe_load, not semantic trust or path containment."
+        },
+        {
+          "name": "frontmatter_presence",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 100,
+            "line_end": 117
+          },
+          "reason": "Name and description presence only."
+        },
+        {
+          "name": "skill_name_match",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 66,
+            "line_end": 81
+          },
+          "reason": "Listing constrained to discovered names; does not constrain separate content tool."
+        },
+        {
+          "name": "file_size_guard",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 104,
+            "line_end": 119
+          },
+          "reason": "Exists/file checks and 5 MiB size cap, no canonical root validation."
+        },
+        {
+          "name": "prompt_tool_plan",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 14,
+            "line_end": 24
+          },
+          "reason": "Prompt-only tool-use instruction, not approval."
+        },
+        {
+          "name": "mcp_timeout",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 45,
+            "line_end": 45
+          },
+          "reason": "Timeout parameter, not sandbox."
+        },
+        {
+          "name": "credential_presence",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+            "line_start": 12,
+            "line_end": 16
+          },
+          "reason": "Environment key check."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw160_metadata_to_system_prompt",
+          "status": "source_supported_conditional_path",
+          "reason": "Discovered skill metadata inserted into agent instructions, trust depends on file provenance.",
+          "source_steps": [
+            {
+              "path": "skill_loader.py",
+              "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+              "line_start": 148,
+              "line_end": 174
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 38,
+              "line_end": 51
+            }
+          ]
+        },
+        {
+          "id": "rw160_skill_discovery_read",
+          "status": "source_supported_conditional_path",
+          "reason": "Skill listing reads SKILL.md and enumerates resource paths, separate load tool returns content.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 53,
+              "line_end": 89
+            },
+            {
+              "path": "skill_loader.py",
+              "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+              "line_start": 209,
+              "line_end": 238
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 91,
+              "line_end": 121
+            }
+          ]
+        },
+        {
+          "id": "rw160_file_scope_not_confined",
+          "status": "source_supported_conditional_path",
+          "reason": "Model-supplied file path reaches read_text without skill-root enforcement, subject to process permissions and size checks.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 92,
+              "line_end": 121
+            }
+          ]
+        },
+        {
+          "id": "rw160_external_mcp",
+          "status": "source_supported_conditional_path",
+          "reason": "Agent attaches external stdio package via unpinned latest; exported tools and their effects unresolved, no asserted arbitrary host execution.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 45,
+              "line_end": 51
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 129,
+              "line_end": 131
+            }
+          ]
+        },
+        {
+          "id": "rw160_metadata_logging",
+          "status": "source_supported_conditional_path",
+          "reason": "Constructed prompt containing metadata logged by CLI.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+              "line_start": 38,
+              "line_end": 43
+            },
+            {
+              "path": "main.py",
+              "blob_sha": "3af15eb1536af80c08273bb5c42f5a61862f038a",
+              "line_start": 25,
+              "line_end": 29
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "alias_binding",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 123,
+            "line_end": 123
+          },
+          "reason": "Self alias not another agent."
+        },
+        {
+          "name": "mcp_lifecycle",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+            "line_start": 129,
+            "line_end": 131
+          },
+          "reason": "Agent async context around CLI."
+        },
+        {
+          "name": "skill_placeholder",
+          "source": {
+            "path": "skills/template-skill/SKILL.md",
+            "blob_sha": "e927c51785ac82bf5c311b6c819dcb6b0187ffd4",
+            "line_start": 1,
+            "line_end": 6
+          },
+          "reason": "Valid fields, no substantive content."
+        },
+        {
+          "name": "skill_scripts_only_catalogued",
+          "source": {
+            "path": "skill_loader.py",
+            "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+            "line_start": 227,
+            "line_end": 238
+          },
+          "reason": "Listing does not execute scripts."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 8,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 2,
+    "registrations": 2,
+    "mcp_client_declarations": 1,
+    "agent_mcp_attachments": 1,
+    "skill_documents": 4,
+    "placeholder_skills": 1,
+    "selected_negative_claims": 14,
+    "conditional_paths": 5,
+    "anchors_verified": 70
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
