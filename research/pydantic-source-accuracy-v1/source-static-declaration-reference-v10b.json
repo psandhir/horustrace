@@ -1,0 +1,995 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v10.json",
+  "method": "Full tracked Python declaration review, exact pinned tree and nonempty blob/line checks; empty entries verified by zero-byte tree and empty blob SHA. No runtime/independent certification.",
+  "cases": [
+    {
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "source_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "tree_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "scope": "All 22 tracked Python files including six empty initializers; declarations and selected transitive effects; SDK internals, deployment and actual grants excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "core/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "line_start": 1,
+          "line_end": 118,
+          "role": "application_agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/routing.py",
+          "blob_sha": "dd710095268bbf439d85b4046439bef7090f6886",
+          "line_start": 1,
+          "line_end": 40,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "core/runner.py",
+          "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+          "line_start": 1,
+          "line_end": 176,
+          "role": "runner",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/alpaca/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/alpaca/account.py",
+          "blob_sha": "48177c721baee393ff8f3c5e9ae093fb9b678fbf",
+          "line_start": 1,
+          "line_end": 22,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/alpaca/assets.py",
+          "blob_sha": "11e1496207e5951e7284093ffff40f7027e27e43",
+          "line_start": 1,
+          "line_end": 42,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/alpaca/config.py",
+          "blob_sha": "605172a890ef91cd40eb41eb6360b0ad74425df0",
+          "line_start": 1,
+          "line_end": 36,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/alpaca/orders.py",
+          "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+          "line_start": 1,
+          "line_end": 112,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/alpaca/positions.py",
+          "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+          "line_start": 1,
+          "line_end": 56,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/tavily/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "integrations/tavily/search.py",
+          "blob_sha": "f5afbf98b8463cc552eb38c6f0102c262bd3ddf1",
+          "line_start": 1,
+          "line_end": 41,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "main.py",
+          "blob_sha": "37aa37c50fba4344fd0a0504f0d4b1ceec5b9f26",
+          "line_start": 1,
+          "line_end": 56,
+          "role": "entrypoint",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "schemas/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "schemas/alpaca.py",
+          "blob_sha": "8e6eb5c803a69902daea9c5aa208cfb485e99522",
+          "line_start": 1,
+          "line_end": 80,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "schemas/deps.py",
+          "blob_sha": "d6f40d796865e998e7ee5dff5ada2e1e71f47e52",
+          "line_start": 1,
+          "line_end": 12,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "schemas/output.py",
+          "blob_sha": "cca02450ce3143b7f21ba574b9bf7bc9c767fbbf",
+          "line_start": 1,
+          "line_end": 25,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/test_agent.py",
+          "blob_sha": "0bb474a817cccdf4be23bc33f5c15a89b6878c71",
+          "line_start": 1,
+          "line_end": 212,
+          "role": "test",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "utils/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "utils/logging.py",
+          "blob_sha": "238c476015ddc61b79a5f700cb0c96da7903dbc6",
+          "line_start": 1,
+          "line_end": 21,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "utils/state.py",
+          "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+          "line_start": 1,
+          "line_end": 111,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 18,
+            "line_end": 33
+          },
+          "reason": "One module-level SDK agent, initial TestModel replaced by configured runtime model.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "core/agent.py",
+                "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+                "line_start": 18,
+                "line_end": 33
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "web_search",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 47,
+            "line_end": 60
+          },
+          "reason": "External search query and results",
+          "implementation_sources": [
+            {
+              "path": "integrations/tavily/search.py",
+              "blob_sha": "f5afbf98b8463cc552eb38c6f0102c262bd3ddf1",
+              "line_start": 11,
+              "line_end": 41
+            }
+          ],
+          "effect_condition": "no equivalent trade flag"
+        },
+        {
+          "name": "get_account",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 64,
+            "line_end": 66
+          },
+          "reason": "Authenticated account read",
+          "implementation_sources": [
+            {
+              "path": "integrations/alpaca/account.py",
+              "blob_sha": "48177c721baee393ff8f3c5e9ae093fb9b678fbf",
+              "line_start": 11,
+              "line_end": 22
+            }
+          ],
+          "effect_condition": "no equivalent trade flag"
+        },
+        {
+          "name": "get_crypto_assets",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 70,
+            "line_end": 71
+          },
+          "reason": "Authenticated assets read",
+          "implementation_sources": [
+            {
+              "path": "integrations/alpaca/assets.py",
+              "blob_sha": "11e1496207e5951e7284093ffff40f7027e27e43",
+              "line_start": 14,
+              "line_end": 42
+            }
+          ],
+          "effect_condition": "no equivalent trade flag"
+        },
+        {
+          "name": "get_positions",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 75,
+            "line_end": 77
+          },
+          "reason": "Authenticated positions read",
+          "implementation_sources": [
+            {
+              "path": "integrations/alpaca/positions.py",
+              "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+              "line_start": 13,
+              "line_end": 25
+            }
+          ],
+          "effect_condition": "no equivalent trade flag"
+        },
+        {
+          "name": "create_order",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 81,
+            "line_end": 99
+          },
+          "reason": "Conditional authenticated order creation",
+          "implementation_sources": [
+            {
+              "path": "integrations/alpaca/orders.py",
+              "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+              "line_start": 14,
+              "line_end": 75
+            }
+          ],
+          "effect_condition": "deps.allow_trading true"
+        },
+        {
+          "name": "close_position",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 103,
+            "line_end": 118
+          },
+          "reason": "Conditional authenticated position closure",
+          "implementation_sources": [
+            {
+              "path": "integrations/alpaca/positions.py",
+              "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+              "line_start": 28,
+              "line_end": 56
+            }
+          ],
+          "effect_condition": "deps.allow_trading true"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "web_search",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 46,
+            "line_end": 46
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "get_account",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 63,
+            "line_end": 63
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "get_crypto_assets",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 69,
+            "line_end": 69
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "get_positions",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 74,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "create_order",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 80,
+            "line_end": 80
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "close_position",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 102,
+            "line_end": 102
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or executable skill declaration in tracked Python. Tavily and Alpaca direct integrations.",
+      "negative_claims": [
+        {
+          "name": "testmodel_not_second_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 18,
+            "line_end": 33
+          },
+          "reason": "Model object, not agent."
+        },
+        {
+          "name": "model_rebinding_not_new_agent",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 36,
+            "line_end": 43
+          },
+          "reason": "Changes existing agent.model."
+        },
+        {
+          "name": "runner_reuse_not_new_agent",
+          "source": {
+            "path": "core/runner.py",
+            "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+            "line_start": 102,
+            "line_end": 105
+          },
+          "reason": "Runs existing agent."
+        },
+        {
+          "name": "followup_reuse_not_new_agent",
+          "source": {
+            "path": "core/runner.py",
+            "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+            "line_start": 164,
+            "line_end": 176
+          },
+          "reason": "Same binding."
+        },
+        {
+          "name": "runner_order_not_registered_tool",
+          "source": {
+            "path": "core/runner.py",
+            "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+            "line_start": 116,
+            "line_end": 141
+          },
+          "reason": "Post-run execution, not registered tool."
+        },
+        {
+          "name": "order_get_not_direct_registered_tool",
+          "source": {
+            "path": "integrations/alpaca/orders.py",
+            "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+            "line_start": 79,
+            "line_end": 90
+          },
+          "reason": "Reconciliation helper."
+        },
+        {
+          "name": "list_orders_not_registered",
+          "source": {
+            "path": "integrations/alpaca/orders.py",
+            "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+            "line_start": 94,
+            "line_end": 112
+          },
+          "reason": "Unattached integration helper."
+        },
+        {
+          "name": "state_helpers_not_registered",
+          "source": {
+            "path": "utils/state.py",
+            "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+            "line_start": 47,
+            "line_end": 111
+          },
+          "reason": "Runner persistence."
+        },
+        {
+          "name": "deps_not_agent",
+          "source": {
+            "path": "schemas/deps.py",
+            "blob_sha": "d6f40d796865e998e7ee5dff5ada2e1e71f47e52",
+            "line_start": 8,
+            "line_end": 12
+          },
+          "reason": "Dataclass."
+        },
+        {
+          "name": "output_model_not_agent",
+          "source": {
+            "path": "schemas/output.py",
+            "blob_sha": "cca02450ce3143b7f21ba574b9bf7bc9c767fbbf",
+            "line_start": 15,
+            "line_end": 25
+          },
+          "reason": "Schema; close_position output does not itself execute."
+        },
+        {
+          "name": "test_mock_not_production_agent",
+          "source": {
+            "path": "tests/test_agent.py",
+            "blob_sha": "0bb474a817cccdf4be23bc33f5c15a89b6878c71",
+            "line_start": 18,
+            "line_end": 60
+          },
+          "reason": "Mocked dependencies and imported binding."
+        },
+        {
+          "name": "test_enablement_not_main",
+          "source": {
+            "path": "tests/test_agent.py",
+            "blob_sha": "0bb474a817cccdf4be23bc33f5c15a89b6878c71",
+            "line_start": 74,
+            "line_end": 80
+          },
+          "reason": "Mock enables trading; main disables."
+        },
+        {
+          "name": "http_clients_not_mcp",
+          "source": {
+            "path": "integrations/alpaca/orders.py",
+            "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+            "line_start": 47,
+            "line_end": 56
+          },
+          "reason": "Direct HTTP."
+        },
+        {
+          "name": "model_inference_not_agent",
+          "source": {
+            "path": "core/routing.py",
+            "blob_sha": "dd710095268bbf439d85b4046439bef7090f6886",
+            "line_start": 25,
+            "line_end": 40
+          },
+          "reason": "Model factory."
+        }
+      ],
+      "resources": [
+        {
+          "name": "broker_config",
+          "source": {
+            "path": "integrations/alpaca/config.py",
+            "blob_sha": "605172a890ef91cd40eb41eb6360b0ad74425df0",
+            "line_start": 23,
+            "line_end": 36
+          },
+          "reason": "Environment-configured URL and credential headers; paper/live and grants unknown."
+        },
+        {
+          "name": "account_read",
+          "source": {
+            "path": "integrations/alpaca/account.py",
+            "blob_sha": "48177c721baee393ff8f3c5e9ae093fb9b678fbf",
+            "line_start": 11,
+            "line_end": 22
+          },
+          "reason": "Authenticated account data."
+        },
+        {
+          "name": "assets_read",
+          "source": {
+            "path": "integrations/alpaca/assets.py",
+            "blob_sha": "11e1496207e5951e7284093ffff40f7027e27e43",
+            "line_start": 14,
+            "line_end": 42
+          },
+          "reason": "Asset listing."
+        },
+        {
+          "name": "positions_read",
+          "source": {
+            "path": "integrations/alpaca/positions.py",
+            "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+            "line_start": 13,
+            "line_end": 25
+          },
+          "reason": "Position data."
+        },
+        {
+          "name": "order_create",
+          "source": {
+            "path": "integrations/alpaca/orders.py",
+            "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+            "line_start": 14,
+            "line_end": 75
+          },
+          "reason": "Authenticated POST."
+        },
+        {
+          "name": "position_close",
+          "source": {
+            "path": "integrations/alpaca/positions.py",
+            "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+            "line_start": 28,
+            "line_end": 56
+          },
+          "reason": "Financial close, not filesystem deletion."
+        },
+        {
+          "name": "search",
+          "source": {
+            "path": "integrations/tavily/search.py",
+            "blob_sha": "f5afbf98b8463cc552eb38c6f0102c262bd3ddf1",
+            "line_start": 11,
+            "line_end": 41
+          },
+          "reason": "External search."
+        },
+        {
+          "name": "state_db",
+          "source": {
+            "path": "utils/state.py",
+            "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+            "line_start": 12,
+            "line_end": 44
+          },
+          "reason": "SQLite schema initialization."
+        },
+        {
+          "name": "persisted_events",
+          "source": {
+            "path": "utils/state.py",
+            "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+            "line_start": 74,
+            "line_end": 111
+          },
+          "reason": "State/event writes."
+        },
+        {
+          "name": "account_schema_extra",
+          "source": {
+            "path": "schemas/alpaca.py",
+            "blob_sha": "8e6eb5c803a69902daea9c5aa208cfb485e99522",
+            "line_start": 42,
+            "line_end": 61
+          },
+          "reason": "Account fields and extras potentially included in return."
+        }
+      ],
+      "controls": [
+        {
+          "name": "main_trading_disabled",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "37aa37c50fba4344fd0a0504f0d4b1ceec5b9f26",
+            "line_start": 29,
+            "line_end": 33
+          },
+          "reason": "Shipped main false."
+        },
+        {
+          "name": "deps_default_disabled",
+          "source": {
+            "path": "schemas/deps.py",
+            "blob_sha": "d6f40d796865e998e7ee5dff5ada2e1e71f47e52",
+            "line_start": 8,
+            "line_end": 12
+          },
+          "reason": "Default false."
+        },
+        {
+          "name": "create_guard",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 88,
+            "line_end": 89
+          },
+          "reason": "Hard check."
+        },
+        {
+          "name": "close_guard",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 109,
+            "line_end": 110
+          },
+          "reason": "Hard check."
+        },
+        {
+          "name": "runner_post_run_guards",
+          "source": {
+            "path": "core/runner.py",
+            "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+            "line_start": 116,
+            "line_end": 132
+          },
+          "reason": "Trading, action, confidence and order/notional checks after initial run."
+        },
+        {
+          "name": "confidence_prompt_only_direct_tools",
+          "source": {
+            "path": "core/agent.py",
+            "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+            "line_start": 22,
+            "line_end": 30
+          },
+          "reason": "Prompt preference, not enforced by direct tools."
+        },
+        {
+          "name": "positive_notional",
+          "source": {
+            "path": "integrations/alpaca/orders.py",
+            "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+            "line_start": 25,
+            "line_end": 32
+          },
+          "reason": "Positive notional, no source max."
+        },
+        {
+          "name": "close_constraints",
+          "source": {
+            "path": "integrations/alpaca/positions.py",
+            "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+            "line_start": 35,
+            "line_end": 38
+          },
+          "reason": "Mutual exclusion and percentage range."
+        },
+        {
+          "name": "output_validation",
+          "source": {
+            "path": "schemas/output.py",
+            "blob_sha": "cca02450ce3143b7f21ba574b9bf7bc9c767fbbf",
+            "line_start": 8,
+            "line_end": 25
+          },
+          "reason": "Structured result, not direct call approval."
+        },
+        {
+          "name": "parameterized_sql",
+          "source": {
+            "path": "utils/state.py",
+            "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+            "line_start": 47,
+            "line_end": 54
+          },
+          "reason": "Bound state key."
+        },
+        {
+          "name": "log_level",
+          "source": {
+            "path": "utils/logging.py",
+            "blob_sha": "238c476015ddc61b79a5f700cb0c96da7903dbc6",
+            "line_start": 4,
+            "line_end": 9
+          },
+          "reason": "Default ERROR; INFO logs not assumed emitted."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw159_direct_order",
+          "status": "source_supported_conditional_path",
+          "reason": "Direct order tool requires allow_trading true; main sets false. Runner threshold does not gate this route.",
+          "source_steps": [
+            {
+              "path": "main.py",
+              "blob_sha": "37aa37c50fba4344fd0a0504f0d4b1ceec5b9f26",
+              "line_start": 29,
+              "line_end": 33
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+              "line_start": 80,
+              "line_end": 99
+            },
+            {
+              "path": "integrations/alpaca/orders.py",
+              "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+              "line_start": 25,
+              "line_end": 56
+            }
+          ]
+        },
+        {
+          "id": "rw159_direct_close",
+          "status": "source_supported_conditional_path",
+          "reason": "Same flag, no runner confidence guard on direct route.",
+          "source_steps": [
+            {
+              "path": "core/agent.py",
+              "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+              "line_start": 102,
+              "line_end": 118
+            },
+            {
+              "path": "integrations/alpaca/positions.py",
+              "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+              "line_start": 28,
+              "line_end": 56
+            }
+          ]
+        },
+        {
+          "id": "rw159_runner_order",
+          "status": "source_supported_conditional_path",
+          "reason": "Separate output-driven execution after model run has action/confidence/notional checks and trading flag.",
+          "source_steps": [
+            {
+              "path": "core/runner.py",
+              "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+              "line_start": 104,
+              "line_end": 141
+            },
+            {
+              "path": "integrations/alpaca/orders.py",
+              "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+              "line_start": 14,
+              "line_end": 56
+            }
+          ]
+        },
+        {
+          "id": "rw159_search_result_to_model",
+          "status": "source_supported_conditional_path",
+          "reason": "External search content returned via tool; no exploitation demonstrated.",
+          "source_steps": [
+            {
+              "path": "core/agent.py",
+              "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+              "line_start": 46,
+              "line_end": 60
+            },
+            {
+              "path": "integrations/tavily/search.py",
+              "blob_sha": "f5afbf98b8463cc552eb38c6f0102c262bd3ddf1",
+              "line_start": 27,
+              "line_end": 41
+            }
+          ]
+        },
+        {
+          "id": "rw159_account_position_read",
+          "status": "source_supported_conditional_path",
+          "reason": "Reads not blocked by trading flag, actual grants unknown.",
+          "source_steps": [
+            {
+              "path": "core/agent.py",
+              "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+              "line_start": 63,
+              "line_end": 77
+            },
+            {
+              "path": "integrations/alpaca/account.py",
+              "blob_sha": "48177c721baee393ff8f3c5e9ae093fb9b678fbf",
+              "line_start": 11,
+              "line_end": 22
+            },
+            {
+              "path": "integrations/alpaca/positions.py",
+              "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+              "line_start": 13,
+              "line_end": 25
+            }
+          ]
+        },
+        {
+          "id": "rw159_persisted_context",
+          "status": "source_supported_conditional_path",
+          "reason": "Runner persists portfolio and recent orders and feeds context into prompt.",
+          "source_steps": [
+            {
+              "path": "core/runner.py",
+              "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+              "line_start": 65,
+              "line_end": 114
+            },
+            {
+              "path": "utils/state.py",
+              "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+              "line_start": 74,
+              "line_end": 111
+            }
+          ]
+        },
+        {
+          "id": "rw159_followup_tool_context",
+          "status": "source_supported_conditional_path",
+          "reason": "Conditional follow-up receives order/position data and same dependency flag; same agent.",
+          "source_steps": [
+            {
+              "path": "core/runner.py",
+              "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+              "line_start": 134,
+              "line_end": 176
+            },
+            {
+              "path": "core/agent.py",
+              "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+              "line_start": 80,
+              "line_end": 118
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "mock_disabled_test",
+          "source": {
+            "path": "tests/test_agent.py",
+            "blob_sha": "0bb474a817cccdf4be23bc33f5c15a89b6878c71",
+            "line_start": 152,
+            "line_end": 179
+          },
+          "reason": "Test expectation, not run."
+        },
+        {
+          "name": "mock_enabled_test",
+          "source": {
+            "path": "tests/test_agent.py",
+            "blob_sha": "0bb474a817cccdf4be23bc33f5c15a89b6878c71",
+            "line_start": 126,
+            "line_end": 149
+          },
+          "reason": "Mocked test, not live."
+        },
+        {
+          "name": "main_model_configuration",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "37aa37c50fba4344fd0a0504f0d4b1ceec5b9f26",
+            "line_start": 24,
+            "line_end": 33
+          },
+          "reason": "Strict model setup."
+        },
+        {
+          "name": "state_key_not_agent_identity",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "37aa37c50fba4344fd0a0504f0d4b1ceec5b9f26",
+            "line_start": 14,
+            "line_end": 18
+          },
+          "reason": "Persistence key."
+        },
+        {
+          "name": "agent_runs_before_runner_threshold",
+          "source": {
+            "path": "core/runner.py",
+            "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+            "line_start": 102,
+            "line_end": 124
+          },
+          "reason": "Execution order critical."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 22,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 6,
+    "registrations": 6,
+    "selected_negative_claims": 14,
+    "conditional_paths": 7,
+    "anchors_verified": 92
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
