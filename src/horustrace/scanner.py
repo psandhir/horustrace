@@ -110,6 +110,7 @@ from horustrace.notebook_identity import remap_notebook_instance_metadata
 from horustrace.path_safety import canonical_root, is_within_root
 from horustrace.pipeline_contract import PipelineCheckpoints
 from horustrace.provenance import annotate, attach_findings, context
+from horustrace.pydantic_identity import annotate_pydantic_source_identities
 from horustrace.pydantic_repository import enrich_pydantic_repository_graph
 from horustrace.rag_semantics import enrich_streamlit_rag_directory_semantics
 from horustrace.realtime_session_semantics import enrich_public_realtime_mcp_authority
@@ -2917,6 +2918,7 @@ def _scan(
             llm_semantic_config,
         )
     diagnose_dynamic_constructs(graph)
+    annotate_pydantic_source_identities(graph, root if root.is_dir() else root.parent)
     pipeline.record("normalized", graph)
     if trace is not None:
         trace.capture("normalized", graph)
