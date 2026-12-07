@@ -31,7 +31,10 @@ from horustrace.models import (
     Tool,
 )
 from horustrace.pydantic_lifecycle import collect_pydantic_constructor_phases
-from horustrace.pydantic_scoped_binding import adjacent_scoped_decorators
+from horustrace.pydantic_scoped_binding import (
+    adjacent_scoped_decorators,
+    scoped_local_registrations,
+)
 from horustrace.semantic_contract import set_data_resource_provenance, set_model_provenance
 
 _PYDANTIC_PREFIXES = ("pydantic_ai", "pydantic_ai_harness")
@@ -3502,9 +3505,31 @@ def scan_python_file(path: Path) -> Graph:
                 "source_binding_scope": phase.scope,
                 "source_constructor_line": phase.line,
                 "source_decorator_line": decorator.lineno,
+                "source_function_resolution": "lexical_local",
+                "definition_line": function.lineno,
+                "transitive_source_effects_unresolved": True,
             })
             _merge_tool(agent.tools, tool)
             agent.metadata["scoped_decorator_binding"] = True
+
+        for phase, function, registration in scoped_local_registrations(tree, phases):
+            agent = scoped_agents[(alias, phase.scope)]
+            tool = _tool_from_function(
+                path, function,
+                approval=_approval_from_call(registration),
+                source=f"{alias}.scoped_registration",
+            )
+            tool.metadata.update({
+                "binding_origin": "scoped_local_registration",
+                "source_binding_scope": phase.scope,
+                "source_constructor_line": phase.line,
+                "source_registration_line": registration.lineno,
+                "source_function_resolution": "lexical_local",
+                "definition_line": function.lineno,
+                "transitive_source_effects_unresolved": True,
+            })
+            _merge_tool(agent.tools, tool)
+            agent.metadata["scoped_local_registration"] = True
 
     decorated_toolsets: dict[str, list[Tool]] = {}
     added_toolsets: dict[str, list[Tool]] = {}
@@ -4130,7 +4155,7 @@ def scan_python_file(path: Path) -> Graph:
 
     for agent in graph.agents:
         for tool in agent.tools:
-            if tool.metadata.get("binding_origin") == "scoped_adjacent_decorator":
+            if tool.metadata.get("source_function_resolution") == "lexical_local":
                 # Bare-name helper resolution can cross lexical scopes.
                 continue
             function = functions.get(tool.name)

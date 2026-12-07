@@ -9,16 +9,10 @@ from horustrace.pydantic_lifecycle import ConstructorPhase
 _Function = ast.FunctionDef | ast.AsyncFunctionDef
 
 
-def adjacent_scoped_decorators(
+def _constructor_tails(
     tree: ast.AST, phases: list[ConstructorPhase],
-) -> Iterator[tuple[ConstructorPhase, _Function, ast.AST]]:
-    """Only resolve an unguarded constructor followed immediately by decorators.
-
-    A single assignment in a function body is required. No intervening calls,
-    rebinding, conditional constructors, global/nonlocal declarations, nested
-    scopes or multiple lifecycle phases are inferred. This is a source binding
-    witness, not proof that a function is invoked at runtime.
-    """
+) -> Iterator[tuple[ConstructorPhase, list[ast.stmt]]]:
+    """Identify bounded straight-line regions after a unique constructor."""
     parents = {
         child: parent
         for parent in ast.walk(tree)
@@ -63,7 +57,15 @@ def adjacent_scoped_decorators(
         ]
         if len(targets) != 1 or ast.unparse(targets[0]) != phase.binding:
             continue
-        for statement in body[1:]:
+        yield phase, body[1:]
+
+
+def adjacent_scoped_decorators(
+    tree: ast.AST, phases: list[ConstructorPhase],
+) -> Iterator[tuple[ConstructorPhase, _Function, ast.AST]]:
+    """Resolve immediately adjacent, source-only decorator bindings."""
+    for phase, tail in _constructor_tails(tree, phases):
+        for statement in tail:
             if not isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 break
             if len(statement.decorator_list) != 1:
@@ -80,3 +82,88 @@ def adjacent_scoped_decorators(
             ):
                 break
             yield phase, statement, decorator
+
+
+def _plain_local_function(statement: _Function) -> bool:
+    """Exclude definitions that evaluate arbitrary expressions at creation."""
+    args = statement.args
+    parameters = [*args.posonlyargs, *args.args, *args.kwonlyargs]
+    if args.vararg is not None:
+        parameters.append(args.vararg)
+    if args.kwarg is not None:
+        parameters.append(args.kwarg)
+    return not (
+        statement.decorator_list
+        or args.defaults
+        or any(value is not None for value in args.kw_defaults)
+        or any(arg.annotation is not None for arg in parameters)
+        or statement.returns is not None
+        or getattr(statement, "type_params", [])
+    )
+
+
+def scoped_local_registrations(
+    tree: ast.AST, phases: list[ConstructorPhase],
+) -> Iterator[tuple[ConstructorPhase, _Function, ast.Call]]:
+    """Resolve simple local callable aliases and direct registrar calls.
+
+    A bounded straight-line prefix is interpreted as source evidence only.
+    Unsupported statements terminate the prefix, including rebinding the
+    agent, imports, branching, arbitrary calls and duplicate definitions.
+    Do not fall back to file-wide function names or infer factory returns.
+    """
+    for phase, tail in _constructor_tails(tree, phases):
+        symbols: dict[str, _Function] = {}
+        registered: set[str] = set()
+        for statement in tail:
+            if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if (
+                    statement.name in symbols
+                    or statement.name in {phase.binding, "self"}
+                    or not _plain_local_function(statement)
+                ):
+                    break
+                symbols[statement.name] = statement
+                continue
+            if isinstance(statement, ast.Assign):
+                if len(statement.targets) != 1:
+                    break
+                target = statement.targets[0]
+                if (
+                    not isinstance(target, ast.Name)
+                    or target.id in {phase.binding, "self"}
+                    or not isinstance(statement.value, ast.Name)
+                    or statement.value.id not in symbols
+                    or target.id in symbols
+                ):
+                    break
+                symbols[target.id] = symbols[statement.value.id]
+                continue
+            if not isinstance(statement, ast.Expr) or not isinstance(
+                statement.value, ast.Call
+            ):
+                break
+            call = statement.value
+            if (
+                not isinstance(call.func, ast.Attribute)
+                or ast.unparse(call.func.value) != phase.binding
+                or call.func.attr not in {"tool", "tool_plain"}
+                or len(call.args) != 1
+                or not isinstance(call.args[0], ast.Name)
+                or call.args[0].id not in symbols
+                or len(call.keywords) > 1
+            ):
+                break
+            if call.keywords:
+                keyword = call.keywords[0]
+                if (
+                    keyword.arg != "requires_approval"
+                    or not isinstance(keyword.value, ast.Constant)
+                    or not isinstance(keyword.value.value, bool)
+                ):
+                    break
+            definition = symbols[call.args[0].id]
+            if definition.name in registered:
+                break
+            registered.add(definition.name)
+            yield phase, definition, call

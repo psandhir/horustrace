@@ -181,6 +181,10 @@ def _tool_ref(
     imports: dict[tuple[str, str], ImportRef],
     modules: set[str],
 ) -> FunctionRef | None:
+    # The current repository index contains module-level functions only.
+    # Do not replace an exact nested definition with a same-name global.
+    if tool.metadata.get("source_function_resolution") == "lexical_local":
+        return None
     existing = tool.metadata.get("source_function_key")
     if isinstance(existing, str) and existing in by_key:
         return by_key[existing]
