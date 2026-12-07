@@ -497,6 +497,10 @@ def build_adg(graph: Graph, root: Path) -> AgentDependencyGraph:
                 "workflow": agent.metadata.get("workflow"),
                 "discovery_basis": agent.metadata.get("discovery_basis"),
                 "semantic_entity_id": agent.metadata.get("semantic_entity_id"),
+                **(
+                    {"canonical_agent_id": agent.metadata["canonical_agent_id"]}
+                    if agent.metadata.get("canonical_agent_id") else {}
+                ),
                 "semantic_entity_kind": agent.metadata.get("semantic_entity_kind"),
                 "source_entity_classification": agent.metadata.get(
                     "source_entity_classification"

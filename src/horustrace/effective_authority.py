@@ -505,6 +505,8 @@ def _repository_effect_evidence(tool: Tool) -> list[dict[str, Any]]:
 
 
 def _source_effect_status(tool: Tool) -> str | None:
+    if tool.metadata.get("transitive_source_effects_unresolved") is True:
+        return "partially_resolved" if tool.capabilities else "unknown"
     resolution = tool.metadata.get("repository_effect_resolution")
     if not isinstance(resolution, str) or not resolution:
         return None
@@ -587,6 +589,7 @@ class EffectiveAuthorityRelationship:
     unresolved: tuple[str, ...]
     evidence: tuple[dict[str, Any], ...]
     location: dict[str, Any] | None
+    canonical_agent_id: str | None = None
 
     @property
     def resolution(self) -> str:
@@ -612,6 +615,10 @@ class EffectiveAuthorityRelationship:
         return {
             "relationship_id": self.relationship_id,
             "agent": self.agent,
+            **(
+                {"canonical_agent_id": self.canonical_agent_id}
+                if self.canonical_agent_id is not None else {}
+            ),
             "source_context": self.source_context,
             "target": {
                 "kind": self.target_kind,
@@ -1439,7 +1446,23 @@ def effective_authority_relationships(
             item.relationship_id,
         ),
     )
-    return _unique_portable_relationship_ids(graph, ordered)
+    # The legacy instance key is already the relationship owner join.
+    # Publish the canonical owner only when that join is unique.
+    owners: dict[str, list[Agent]] = {}
+    for agent in graph.agents:
+        owners.setdefault(_agent_instance_key(agent), []).append(agent)
+    result = []
+    for relationship in _unique_portable_relationship_ids(graph, ordered):
+        candidates = owners.get(relationship.agent_instance_key, [])
+        canonical = (
+            candidates[0].metadata.get("canonical_agent_id")
+            if len(candidates) == 1 else None
+        )
+        result.append(
+            replace(relationship, canonical_agent_id=canonical)
+            if isinstance(canonical, str) and canonical else relationship
+        )
+    return result
 
 
 def _counter(values: list[str]) -> dict[str, int]:
