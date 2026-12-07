@@ -17,6 +17,8 @@ import subprocess
 import tempfile
 import tokenize
 
+from pydantic_supply_chain_candidates import collect, config_candidate, config_facts, counts
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "research/pydantic-source-accuracy-v1/cohort.json"
 
@@ -83,7 +85,7 @@ def parse_unit(text, cell=None):
             if isinstance(node.value, (ast.Name, ast.Attribute, ast.Subscript)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]
                 aliases.append({**loc(node), "targets": [name(x) for x in targets], "value": name(node.value)})
-    return {"imports": imports, "calls": calls, "definitions": defs, "aliases": aliases}
+    return {"imports": imports, "calls": calls, "definitions": defs, "aliases": aliases, "supply_chain_candidates": collect(tree, parents, loc)}
 
 
 def units(raw, path):
@@ -111,10 +113,29 @@ def inspect(repo, case):
         path = raw_path.decode("utf-8", errors="surrogateescape")
         entries.append((mode, kind, blob, path))
     files = []
+    configs = []
     symbols = {"Agent", "AbstractAgent", "WrapperAgent", "CollabAgent"}
     # First pass keeps syntactic facts for all units; review may resolve across files.
     for mode, kind, blob, path in entries:
         if kind != "blob" or not path.lower().endswith((".py", ".pyi", ".ipynb")):
+            if kind == "blob" and config_candidate(path):
+                rec = {"path": path, "blob_sha": blob, "mode": mode, "role_hint": role(path), "facts": [], "status": "read"}
+                try:
+                    if mode == "120000":
+                        raise ValueError("symlink_not_followed")
+                    if int(git(repo, "cat-file", "-s", blob)) > 2_000_000:
+                        raise ValueError("config_size_limit")
+                    raw = git(repo, "cat-file", "blob", blob)
+                    actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                    if actual != blob:
+                        raise ValueError("Git blob mismatch")
+                    if raw.startswith(b"version https://git-lfs.github.com/spec/v1"):
+                        raise ValueError("Git LFS pointer")
+                    rec["facts"] = config_facts(raw.decode("utf-8-sig"), path)
+                except Exception as exc:
+                    rec["status"] = "unresolved"
+                    rec["reason"] = type(exc).__name__
+                configs.append(rec)
             continue
         record = {"path": path, "blob_sha": blob, "mode": mode, "role_hint": role(path), "units": [], "errors": []}
         if mode == "120000":
@@ -169,6 +190,7 @@ def inspect(repo, case):
         "tree_entries": len(entries), "source_file_count": len(files),
         "non_python_tree_entries": [{"path": p, "mode": m, "kind": k, "sha": b} for m,k,b,p in entries if not (k=="blob" and p.lower().endswith((".py", ".pyi", ".ipynb")))],
         "files": files, "candidate_symbols": sorted(symbols),
+        "configuration_candidates": configs, "supply_chain_summary": counts(files, configs),
         "adjudication_complete": False, "certified_precision": None, "certified_recall": None,
     }
 
@@ -194,7 +216,7 @@ def main():
                 result = inspect(tmp, case)
             out = args.output / (case["case_id"] + ".json")
             out.write_text(json.dumps(result, ensure_ascii=True, separators=(",", ":")) + "\n")
-            summaries.append({"case_id": case["case_id"], "source_files": result["source_file_count"], "unresolved_files": sum(bool(f["errors"]) for f in result["files"]), "candidate_calls": sum(len(u["candidate_calls"]) for f in result["files"] for u in f["units"]), "adjudication_complete": False})
+            summaries.append({"case_id": case["case_id"], "source_files": result["source_file_count"], "unresolved_files": sum(bool(f["errors"]) for f in result["files"]), "candidate_calls": sum(len(u["candidate_calls"]) for f in result["files"] for u in f["units"]), "adjudication_complete": False, "supply_chain_summary": result["supply_chain_summary"]})
         except Exception as e:
             summaries.append({"case_id": case["case_id"], "error": str(e), "adjudication_complete": False})
         print(json.dumps(summaries[-1]), flush=True)
