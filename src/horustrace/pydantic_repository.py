@@ -644,6 +644,9 @@ def _resolve_imported_delegation(
         if parent.metadata.get("framework") != "pydantic-ai":
             continue
         for tool in parent.tools:
+            # Nested source-local functions must not resolve by module name.
+            if tool.metadata.get("source_function_resolution") == "lexical_local":
+                continue
             if tool.location is None:
                 continue
             info = by_path.get(tool.location.path.resolve())

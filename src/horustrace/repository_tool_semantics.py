@@ -752,6 +752,8 @@ def enrich_indirect_tool_content_semantics(
         return
 
     def ref_for_tool(tool: Tool) -> FunctionDefRef | None:
+        if tool.metadata.get("source_function_resolution") == "lexical_local":
+            return None
         source_path = tool.metadata.get("source_path")
         source_function = tool.metadata.get("source_function")
         if not isinstance(source_path, str) and tool.location is not None:

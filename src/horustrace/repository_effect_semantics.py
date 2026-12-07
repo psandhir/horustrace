@@ -1673,6 +1673,8 @@ def _tool_source_symbol(
     root: Path,
     modules: dict[str, _ModuleInfo],
 ) -> tuple[str, str] | None:
+    if tool.metadata.get("source_function_resolution") == "lexical_local":
+        return None
     import_module = tool.metadata.get("import_module")
     if isinstance(import_module, str) and import_module:
         resolved = _resolve_wrapper_symbol(modules, import_module, tool.name)
