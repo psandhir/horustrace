@@ -191,3 +191,13 @@ def scoped_literal_mcp_calls(
                     ), item,
                 )
                 yield phase, normalized, keyword.arg
+
+
+def unique_module_reference(tree: ast.AST, name: str) -> bool:
+    """Require one static binding and no wildcard imports for a module symbol."""
+    if not isinstance(tree, ast.Module) or _binding_counts(tree)[name] != 1:
+        return False
+    return not any(
+        isinstance(node, ast.ImportFrom) and any(alias.name == "*" for alias in node.names)
+        for node in ast.walk(tree)
+    )

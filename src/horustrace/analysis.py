@@ -6,6 +6,7 @@ from horustrace.heuristics import (
     UNTRUSTED_INPUT_KINDS,
 )
 from horustrace.models import (
+    Agent,
     AgentReachability,
     AttackPath,
     FlowExecutionContext,
@@ -63,8 +64,27 @@ def _path_metadata(*, basis: str, flow_id: str | None = None) -> dict:
     }
 
 
-def _flow_path_metadata(flow: FlowPath) -> dict:
+def _agent_path_metadata(agent: Agent, *, basis: str) -> dict:
+    result = _path_metadata(basis=basis)
+    canonical = agent.metadata.get("canonical_agent_id")
+    if isinstance(canonical, str) and canonical:
+        result["canonical_agent_id"] = canonical
+    return result
+
+
+def _flow_path_metadata(flow: FlowPath, graph: Graph) -> dict:
+    binding = flow.metadata.get("agent_binding")
+    canonical = None
+    if isinstance(binding, dict) and binding.get("agent_instance_key"):
+        owners = [
+            agent for agent in graph.agents
+            if agent.name == flow.agent
+            and agent.metadata.get("instance_key") == binding["agent_instance_key"]
+        ]
+        if len(owners) == 1:
+            canonical = owners[0].metadata.get("canonical_agent_id")
     return {
+        **({"canonical_agent_id": canonical} if canonical else {}),
         **_path_metadata(basis="static_dataflow", flow_id=flow.flow_id),
         "source_kind": flow.source_kind,
         "sink_kind": flow.sink_kind,
@@ -162,7 +182,7 @@ def _flow_backed_paths(graph: Graph) -> list[AttackPath]:
                         "a process/code execution sink."
                     ),
                     location=flow.steps[-1].location if flow.steps else None,
-                    metadata=_flow_path_metadata(flow),
+                    metadata=_flow_path_metadata(flow, graph),
                 )
             )
         elif flow.source_kind in _UNTRUSTED_FLOW_SOURCES and flow.sink_kind == "memory_write":
@@ -178,7 +198,7 @@ def _flow_backed_paths(graph: Graph) -> list[AttackPath]:
                         "an agent memory/checkpoint write sink."
                     ),
                     location=flow.steps[-1].location if flow.steps else None,
-                    metadata=_flow_path_metadata(flow),
+                    metadata=_flow_path_metadata(flow, graph),
                 )
             )
         elif (
@@ -199,7 +219,7 @@ def _flow_backed_paths(graph: Graph) -> list[AttackPath]:
                     ),
                     location=flow.steps[-1].location if flow.steps else None,
                     metadata={
-                        **_flow_path_metadata(flow),
+                        **_flow_path_metadata(flow, graph),
                         "destination_provenance": "model_selected_url_argument",
                         "indirect_destination": False,
                         "network_abstraction": "url_loader",
@@ -219,13 +239,21 @@ def _flow_backed_paths(graph: Graph) -> list[AttackPath]:
                         "source to an external send sink."
                     ),
                     location=flow.steps[-1].location if flow.steps else None,
-                    metadata=_flow_path_metadata(flow),
+                    metadata=_flow_path_metadata(flow, graph),
                 )
             )
     return paths
 
 
-def _resolve_delegated_agent(graph: Graph, target: str) -> object | None:
+def _resolve_delegated_agent(
+    graph: Graph, target: str, *, instance_key: str | None = None,
+) -> Agent | None:
+    if instance_key:
+        exact = [
+            agent for agent in graph.agents
+            if agent.name == target and agent.metadata.get("instance_key") == instance_key
+        ]
+        return exact[0] if len(exact) == 1 else None
     leaf = target.split(".")[-1]
     candidates = [
         agent
@@ -262,7 +290,14 @@ def _delegated_paths(graph: Graph) -> list[AttackPath]:
             target_name = str(delegate_tool.metadata.get("delegate_target") or "")
             if not target_name:
                 continue
-            delegated = _resolve_delegated_agent(graph, target_name)
+            exact_key = (
+                delegate_tool.metadata.get("delegate_target_instance_key")
+                if agent.metadata.get("framework") == "pydantic-ai" else None
+            )
+            delegated = _resolve_delegated_agent(
+                graph, target_name,
+                instance_key=exact_key if isinstance(exact_key, str) else None,
+            )
             if delegated is None:
                 continue
             for tool in delegated.tools:
@@ -288,7 +323,7 @@ def _delegated_paths(graph: Graph) -> list[AttackPath]:
                             ),
                             location=tool.location or delegated.location or agent.location,
                             metadata={
-                                **_path_metadata(basis="capability_cooccurrence"),
+                                **_agent_path_metadata(agent, basis="capability_cooccurrence"),
                                 "delegate_target": delegated.name,
                                 "delegate_tool": delegate_tool.name,
                             },
@@ -334,8 +369,8 @@ def _delegated_paths(graph: Graph) -> list[AttackPath]:
                                 ),
                                 location=tool.location or delegated.location or agent.location,
                                 metadata={
-                                    **_path_metadata(
-                                        basis="source_bound_delegated_authority"
+                                    **_agent_path_metadata(
+                                        agent, basis="source_bound_delegated_authority"
                                     ),
                                     "delegate_target": delegated.name,
                                     "delegate_tool": delegate_tool.name,
@@ -391,7 +426,7 @@ def _delegated_paths(graph: Graph) -> list[AttackPath]:
                             ),
                             location=tool.location or delegated.location or agent.location,
                             metadata={
-                                **_path_metadata(basis="capability_cooccurrence"),
+                                **_agent_path_metadata(agent, basis="capability_cooccurrence"),
                                 "delegate_target": delegated.name,
                                 "delegate_tool": delegate_tool.name,
                             },
@@ -405,10 +440,14 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
         *_flow_backed_paths(graph),
         *_delegated_paths(graph),
     ]
+    name_counts: dict[str, int] = {}
+    for agent in graph.agents:
+        name_counts[agent.name] = name_counts.get(agent.name, 0) + 1
     supported_rule_agents = {
-        (path.path_id, path.agent)
+        (path.path_id, path.metadata.get("canonical_agent_id") or path.agent)
         for path in paths
         if path.metadata.get("basis") == "static_dataflow"
+        and (path.metadata.get("canonical_agent_id") or name_counts.get(path.agent) == 1)
     }
 
     for agent in graph.agents:
@@ -502,7 +541,13 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                 untrusted
                 and tool.approval is not True
                 and _llm_synthetic_approval_gap_is_proven(tool)
-                and ("PATH001", agent.name) not in supported_rule_agents
+                and (
+                    "PATH001", agent.metadata.get("canonical_agent_id") or agent.name
+                ) not in supported_rule_agents
+                and not (
+                    name_counts[agent.name] == 1
+                    and ("PATH001", agent.name) in supported_rule_agents
+                )
             ):
                 ingress = (
                     runtime_bound_untrusted[0]
@@ -527,7 +572,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=tool.location or agent.location,
                         metadata={
-                            **_path_metadata(basis=basis),
+                            **_agent_path_metadata(agent, basis=basis),
                             "ingress_basis": ingress.metadata.get("basis"),
                             "target_kind": "tool",
                         },
@@ -569,7 +614,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=server.location or agent.location,
                         metadata={
-                            **_path_metadata(basis=basis),
+                            **_agent_path_metadata(agent, basis=basis),
                             "ingress_basis": ingress.metadata.get("basis"),
                             "target_kind": "mcp_server",
                         },
@@ -610,7 +655,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=tool.location or agent.location,
                         metadata={
-                            **_path_metadata(basis=basis),
+                            **_agent_path_metadata(agent, basis=basis),
                             "ingress_basis": ingress.metadata.get("basis"),
                             "target_kind": "tool",
                         },
@@ -649,8 +694,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=tool.location or agent.location,
                         metadata={
-                            **_path_metadata(
-                                basis="source_bound_ingress_authority"
+                            **_agent_path_metadata(
+                                agent, basis="source_bound_ingress_authority"
                             ),
                             "ingress_basis": ingress.metadata.get("basis"),
                             "authority_capability": capability,
@@ -694,8 +739,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=server.location or agent.location,
                         metadata={
-                            **_path_metadata(
-                                basis="source_bound_ingress_authority"
+                            **_agent_path_metadata(
+                                agent, basis="source_bound_ingress_authority"
                             ),
                             "ingress_basis": ingress.metadata.get("basis"),
                             "authority_capability": capability,
@@ -729,7 +774,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=server.location or agent.location,
                         metadata={
-                            **_path_metadata(basis="capability_cooccurrence"),
+                            **_agent_path_metadata(agent, basis="capability_cooccurrence"),
                             "target_kind": "mcp_server",
                         },
                     )
@@ -765,8 +810,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         ),
                         location=tool.location or agent.location,
                         metadata={
-                            **_path_metadata(
-                                basis="source_proven_tool_dataflow"
+                            **_agent_path_metadata(
+                                agent, basis="source_proven_tool_dataflow"
                             ),
                             "target_kind": "tool",
                             "path_parameters": parameters,
@@ -847,8 +892,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                             ),
                             location=tool.location or agent.location,
                             metadata={
-                                **_path_metadata(
-                                    basis="source_bound_ingress_authority"
+                                **_agent_path_metadata(
+                                    agent, basis="source_bound_ingress_authority"
                                 ),
                                 "ingress_basis": ingress.metadata.get("basis"),
                                 "target_kind": "tool",
@@ -912,8 +957,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                     ),
                     location=target.location or source.location or agent.location,
                     metadata={
-                        **_path_metadata(
-                            basis="source_proven_indirect_tool_content"
+                        **_agent_path_metadata(
+                            agent, basis="source_proven_indirect_tool_content"
                         ),
                         "source_tool": source.metadata.get("source_tool"),
                         "target_kind": "tool",
@@ -975,8 +1020,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                     ),
                     location=directory_input.location or retrieval_tool.location or agent.location,
                     metadata={
-                        **_path_metadata(
-                            basis="source_proven_rag_directory_retrieval"
+                        **_agent_path_metadata(
+                            agent, basis="source_proven_rag_directory_retrieval"
                         ),
                         "ingress_basis": runtime_bound_untrusted[0].metadata.get(
                             "basis"
@@ -1026,8 +1071,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                     ),
                     location=target.location or ingress.location or agent.location,
                     metadata={
-                        **_path_metadata(
-                            basis="source_proven_object_authorization_bypass"
+                        **_agent_path_metadata(
+                            agent, basis="source_proven_object_authorization_bypass"
                         ),
                         "ingress_basis": ingress.metadata.get("basis"),
                         "object_model": target.metadata.get("object_model"),
@@ -1099,8 +1144,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                     ),
                     location=ingress.location or target.location or agent.location,
                     metadata={
-                        **_path_metadata(
-                            basis="source_proven_public_realtime_mcp_state_change"
+                        **_agent_path_metadata(
+                            agent, basis="source_proven_public_realtime_mcp_state_change"
                         ),
                         "ingress_basis": ingress.metadata.get("basis"),
                         "session_transport": ingress.metadata.get("session_transport"),
@@ -1137,7 +1182,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                             "external write/egress capability without an approval requirement."
                         ),
                         location=tool.location or agent.location,
-                        metadata=_path_metadata(basis="capability_cooccurrence"),
+                        metadata=_agent_path_metadata(agent, basis="capability_cooccurrence"),
                     )
                 )
 
@@ -1169,8 +1214,8 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                     ),
                     location=tool.location or agent.location,
                     metadata={
-                        **_path_metadata(
-                            basis="source_bound_ingress_authority"
+                        **_agent_path_metadata(
+                            agent, basis="source_bound_ingress_authority"
                         ),
                         "wrapped_framework": tool.metadata.get(
                             "wrapped_framework"
@@ -1201,7 +1246,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         "arbitrary process execution."
                     ),
                     location=agent.location,
-                    metadata=_path_metadata(basis="capability_cooccurrence"),
+                    metadata=_agent_path_metadata(agent, basis="capability_cooccurrence"),
                 )
             )
 
@@ -1229,7 +1274,7 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         "capability and external-write or unconstrained network authority."
                     ),
                     location=agent.location,
-                    metadata=_path_metadata(basis="capability_cooccurrence"),
+                    metadata=_agent_path_metadata(agent, basis="capability_cooccurrence"),
                 )
             )
 
@@ -1269,11 +1314,19 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
                         "high-risk capabilities."
                     ),
                     location=agent.location,
-                    metadata=_path_metadata(basis="capability_cooccurrence"),
+                    metadata=_agent_path_metadata(agent, basis="capability_cooccurrence"),
                 )
             )
 
     agents_by_name = {agent.name: agent for agent in graph.agents}
+    canonical_owners = {
+        agent.metadata["canonical_agent_id"]: agent
+        for agent in graph.agents if agent.metadata.get("canonical_agent_id")
+    }
+    ambiguous_pydantic_names = {
+        agent.name for agent in graph.agents
+        if agent.metadata.get("framework") == "pydantic-ai" and name_counts[agent.name] > 1
+    }
     auth_keys = (
         "authentication_detected",
         "authentication_mode",
@@ -1281,7 +1334,12 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
         "authentication_environment_variables",
     )
     for path in paths:
-        agent = agents_by_name.get(path.agent)
+        canonical = path.metadata.get("canonical_agent_id")
+        agent = (
+            canonical_owners.get(canonical)
+            if canonical else
+            None if path.agent in ambiguous_pydantic_names else agents_by_name.get(path.agent)
+        )
         if agent is None:
             continue
         ingress = next(
@@ -1319,7 +1377,11 @@ def build_attack_paths(graph: Graph) -> list[AttackPath]:
             "limitations",
             _path_metadata(basis=path.metadata["basis"])["limitations"],
         )
-        key = (path.path_id, path.agent, tuple(path.nodes))
+        key = (
+            path.path_id,
+            path.metadata.get("canonical_agent_id") or path.agent,
+            tuple(path.nodes),
+        )
         if key not in seen:
             seen.add(key)
             result.append(path)
