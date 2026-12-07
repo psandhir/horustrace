@@ -54,9 +54,10 @@ def factory_source_witnesses(
 ) -> dict[str, tuple[ast.Call, dict[str, str | int]]]:
     """Prove a limited factory definition or direct module-level assignment.
 
-    Only uniquely bound, undecorated synchronous zero-argument factories with
-    one direct Agent return are considered. The source invocation site is
-    distinct from the constructor site. No runtime instance count is inferred.
+    Only uniquely bound, undecorated synchronous factories with a bounded
+    straight-line body and a direct Agent return are considered. Arguments
+    must be explicit literals at each materialized call. No runtime instance
+    count is inferred.
     """
     if not isinstance(tree, ast.Module):
         return {}
@@ -69,14 +70,27 @@ def factory_source_witnesses(
         if (
             node.decorator_list
             or node.args.posonlyargs
-            or node.args.args
             or node.args.kwonlyargs
             or node.args.vararg
             or node.args.kwarg
-            or len(node.body) != 1
+            or node.args.defaults
+            or not node.body
         ):
             continue
-        statement = node.body[0]
+        # Local literal/name/conditional expressions cannot execute arbitrary
+        # helper calls or rebind imported framework names.
+        if any(
+            not isinstance(statement, ast.Assign)
+            or len(statement.targets) != 1
+            or not isinstance(statement.targets[0], ast.Name)
+            or not all(
+                isinstance(part, (ast.Name, ast.Constant, ast.IfExp, ast.Load))
+                for part in ast.walk(statement.value)
+            )
+            for statement in node.body[:-1]
+        ):
+            continue
+        statement = node.body[-1]
         if (
             isinstance(statement, ast.Return)
             and isinstance(statement.value, ast.Call)
@@ -96,13 +110,27 @@ def factory_source_witnesses(
             or counts[target.id] != 1
             or not isinstance(value, ast.Call)
             or not isinstance(value.func, ast.Name)
-            or value.args
-            or value.keywords
             or value.func.id not in definitions
         ):
             continue
         definition, constructor = definitions[value.func.id]
         if definition.lineno >= value.lineno:
+            continue
+        parameters = [arg.arg for arg in definition.args.args]
+        if len(value.args) > len(parameters):
+            continue
+        supplied = dict(zip(parameters, value.args, strict=False))
+        valid = True
+        for keyword in value.keywords:
+            if keyword.arg not in parameters or keyword.arg in supplied:
+                valid = False
+                break
+            supplied[keyword.arg] = keyword.value
+        if (
+            not valid
+            or set(supplied) != set(parameters)
+            or not all(isinstance(argument, ast.Constant) for argument in supplied.values())
+        ):
             continue
         witnesses[target.id] = (constructor, {
             "kind": "factory_assignment",

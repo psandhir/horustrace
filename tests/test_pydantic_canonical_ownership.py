@@ -20,7 +20,10 @@ def test_two_same_name_agents_keep_distinct_path_and_finding_owners(tmp_path: Pa
                 "canonical_agent_id": f"source-{index}",
             },
             inputs=[InputSource(name="request", trust="untrusted", kind="user")],
-            tools=[Tool(name="execute", capabilities={"process.execute"}, location=location)],
+            tools=[Tool(
+                name="execute", kind="function",
+                capabilities={"process.execute"}, location=location,
+            )],
         )
         graph.agents.append(agent)
     graph.attack_paths = build_attack_paths(graph)
