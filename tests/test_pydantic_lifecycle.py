@@ -268,7 +268,10 @@ def second():
     assert {item.name for item in agents} == {"first::agent", "second::agent"}
     assert len(agents) == 2
     assert all(item.metadata["source_ownership_unresolved"] for item in agents)
-    assert all(not item.tools and not item.mcp_servers for item in agents)
+    assert {item.name: {tool.name for tool in item.tools} for item in agents} == {
+        "first::agent": {"read"}, "second::agent": {"write"},
+    }
+    assert all(not item.mcp_servers for item in agents)
 
 
 def test_colliding_classes_keep_separate_reconstruction_witnesses(

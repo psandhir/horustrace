@@ -31,6 +31,7 @@ from horustrace.models import (
     Tool,
 )
 from horustrace.pydantic_lifecycle import collect_pydantic_constructor_phases
+from horustrace.pydantic_scoped_binding import adjacent_scoped_decorators
 from horustrace.semantic_contract import set_data_resource_provenance, set_model_provenance
 
 _PYDANTIC_PREFIXES = ("pydantic_ai", "pydantic_ai_harness")
@@ -3440,6 +3441,7 @@ def scan_python_file(path: Path) -> Graph:
     # resolution. Bare-name registries cannot safely bind these constructors.
     # Keep each lexical definition and fail closed on ambiguous ownership.
     ambiguous_aliases: set[str] = set()
+    scoped_agents: dict[tuple[str, str], Agent] = {}
     for alias, phases in constructor_phases.items():
         if len({phase.scope for phase in phases}) <= 1:
             continue
@@ -3458,8 +3460,7 @@ def scan_python_file(path: Path) -> Graph:
             # A qualified display label prevents legacy bare-name consumers
             # from attributing relationships to an arbitrary collision member.
             qualified = f"{scope}::{alias}"
-            graph.agents.append(
-                Agent(
+            scoped_agent = Agent(
                     name=qualified,
                     location=_location(path, first.call),
                     metadata={
@@ -3478,8 +3479,32 @@ def scan_python_file(path: Path) -> Graph:
                         "lifecycle_reconstruction_source_only": True,
                         "lifecycle_effective_tool_authority": "unresolved",
                     },
-                )
             )
+            scoped_agents[(alias, scope)] = scoped_agent
+            graph.agents.append(scoped_agent)
+
+    # Recover only directly adjacent, single-constructor decorator bindings.
+    # Do not use the file-wide function or assignment dictionaries here.
+    for alias in ambiguous_aliases:
+        phases = constructor_phases[alias]
+        for phase, function, decorator in adjacent_scoped_decorators(tree, phases):
+            agent = scoped_agents[(alias, phase.scope)]
+            owner, kind, call = _decorator_target(decorator)
+            if owner != alias or kind not in {"tool", "tool_plain"}:
+                continue
+            tool = _tool_from_function(
+                path, function,
+                approval=_approval_from_call(call) if call is not None else None,
+                source=f"@{owner}.{kind}",
+            )
+            tool.metadata.update({
+                "binding_origin": "scoped_adjacent_decorator",
+                "source_binding_scope": phase.scope,
+                "source_constructor_line": phase.line,
+                "source_decorator_line": decorator.lineno,
+            })
+            _merge_tool(agent.tools, tool)
+            agent.metadata["scoped_decorator_binding"] = True
 
     decorated_toolsets: dict[str, list[Tool]] = {}
     added_toolsets: dict[str, list[Tool]] = {}
@@ -4105,6 +4130,9 @@ def scan_python_file(path: Path) -> Graph:
 
     for agent in graph.agents:
         for tool in agent.tools:
+            if tool.metadata.get("binding_origin") == "scoped_adjacent_decorator":
+                # Bare-name helper resolution can cross lexical scopes.
+                continue
             function = functions.get(tool.name)
             if function is None:
                 continue
