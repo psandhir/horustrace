@@ -1,0 +1,1775 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v7b.json",
+  "method": "Full tracked-Python static source review, exact tree population and blob identity/line bounds verified. MCP provider exports and agent-tool local registrations separately counted, earlier targeted V6 case superseded for aggregate coverage, not additive. Independent semantic/runtime verification not performed.",
+  "cases": [
+    {
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "source_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "tree_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "scope": "All ten tracked Python files, source declarations and code bodies reviewed (comments/docstrings omitted in display for large files); MCP provider export-to-library mapping, examples separate. Prior V6 metadata evidence retained, external package internals and runtime excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+          "line_start": 1,
+          "line_end": 107,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/advanced/3d_visualization.py",
+          "blob_sha": "751bedfced295e77d794f9cf92c90ba902c774d9",
+          "line_start": 1,
+          "line_end": 222,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/advanced/subplot_grid_example.py",
+          "blob_sha": "4a410f588fe9ae29dbe260b25dd67aa479b98eaa",
+          "line_start": 1,
+          "line_end": 187,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/advanced_features.py",
+          "blob_sha": "085d0ffe86cf0b3711abb43683686e43dfd859ba",
+          "line_start": 1,
+          "line_end": 273,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/basic/line_plot_example.py",
+          "blob_sha": "85c265e8dc3e24de7e6f335ba08318b129752637",
+          "line_start": 1,
+          "line_end": 127,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/basic_usage.py",
+          "blob_sha": "20b9341edc9158316160aca4965b1c5de48b9d45",
+          "line_start": 1,
+          "line_end": 189,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/statistical/statistical_plots.py",
+          "blob_sha": "15466b16e868a2c8e559be9c50cd40b6a8a2ea49",
+          "line_start": 1,
+          "line_end": 201,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "examples/statistical_plots.py",
+          "blob_sha": "652f2a2398873a40836850c01a1d1844bae76388",
+          "line_start": 1,
+          "line_end": 175,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "line_start": 1,
+          "line_end": 1010,
+          "role": "mcp_provider",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "line_start": 1,
+          "line_end": 1735,
+          "role": "library",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "MatplotlibVisualizer",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+            "line_start": 70,
+            "line_end": 76
+          },
+          "reason": "Single SDK agent declaration, semantic name from loaded prompt.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+                "line_start": 76,
+                "line_end": 76
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [],
+      "registrations": [],
+      "mcp_client_declarations": [
+        {
+          "name": "stdio_matplotlib",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+            "line_start": 64,
+            "line_end": 68
+          },
+          "reason": "Local provider script reference."
+        }
+      ],
+      "mcp_server_declarations": [
+        {
+          "name": "mcp_initial",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "reason": "Superseded construction.",
+          "status": "superseded_constructor"
+        },
+        {
+          "name": "mcp_active",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 77,
+            "line_end": 77
+          },
+          "reason": "Active source provider binding.",
+          "status": "active_source_provider_declaration",
+          "serve_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 1004,
+            "line_end": 1010
+          }
+        }
+      ],
+      "provider_exports": [
+        {
+          "name": "create_figure",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 323,
+            "line_end": 343
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 322,
+            "line_end": 322
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.create_figure",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 328,
+              "line_end": 328
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 575,
+              "line_end": 593
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "create_subplots",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 345,
+            "line_end": 381
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 344,
+            "line_end": 344
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.create_subplots",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 352,
+              "line_end": 352
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 615,
+              "line_end": 657
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "create_subplot_mosaic",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 383,
+            "line_end": 406
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 382,
+            "line_end": 382
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.create_subplot_mosaic",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 390,
+              "line_end": 390
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 658,
+              "line_end": 686
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_line",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 408,
+            "line_end": 429
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 407,
+            "line_end": 407
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.plot",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 414,
+              "line_end": 414
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 801,
+              "line_end": 853
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_scatter",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 431,
+            "line_end": 452
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 430,
+            "line_end": 430
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.scatter",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 437,
+              "line_end": 437
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 854,
+              "line_end": 876
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_bar",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 454,
+            "line_end": 475
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 453,
+            "line_end": 453
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.bar",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 460,
+              "line_end": 460
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 877,
+              "line_end": 899
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_histogram",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 477,
+            "line_end": 500
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 476,
+            "line_end": 476
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.histogram",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 485,
+              "line_end": 485
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 900,
+              "line_end": 922
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_contour",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 502,
+            "line_end": 523
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 501,
+            "line_end": 501
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.contour",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 508,
+              "line_end": 508
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 923,
+              "line_end": 950
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_imshow",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 525,
+            "line_end": 548
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 524,
+            "line_end": 524
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.imshow",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 533,
+              "line_end": 533
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 951,
+              "line_end": 973
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_pie",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 550,
+            "line_end": 573
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 549,
+            "line_end": 549
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.pie",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 558,
+              "line_end": 558
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 974,
+              "line_end": 996
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "create_special_axes",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 575,
+            "line_end": 600
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 574,
+            "line_end": 574
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.add_axes",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 584,
+              "line_end": 584
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 687,
+              "line_end": 720
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_polar",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 602,
+            "line_end": 623
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 601,
+            "line_end": 601
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.polar",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 608,
+              "line_end": 608
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 997,
+              "line_end": 1045
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_quiver",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 625,
+            "line_end": 646
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 624,
+            "line_end": 624
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.quiver",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 631,
+              "line_end": 631
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1046,
+              "line_end": 1068
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_3d",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 648,
+            "line_end": 669
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 647,
+            "line_end": 647
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.plot3d",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 654,
+              "line_end": 654
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1069,
+              "line_end": 1118
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_surface_3d",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 671,
+            "line_end": 692
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 670,
+            "line_end": 670
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.surface3d",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 677,
+              "line_end": 677
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1119,
+              "line_end": 1164
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "configure_axes",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 694,
+            "line_end": 715
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 693,
+            "line_end": 693
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.configure_axes",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 700,
+              "line_end": 700
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1165,
+              "line_end": 1255
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "add_legend",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 717,
+            "line_end": 738
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 716,
+            "line_end": 716
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.add_legend",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 723,
+              "line_end": 723
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1256,
+              "line_end": 1278
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "add_text",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 740,
+            "line_end": 761
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 739,
+            "line_end": 739
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.add_text",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 746,
+              "line_end": 746
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1279,
+              "line_end": 1305
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "save_figure",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 763,
+            "line_end": 796
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 762,
+            "line_end": 762
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.save_figure",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 781,
+              "line_end": 781
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 753,
+              "line_end": 800
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "set_style",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 798,
+            "line_end": 819
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 797,
+            "line_end": 797
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.set_style",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 804,
+              "line_end": 804
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1334,
+              "line_end": 1366
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "apply_tight_layout",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 821,
+            "line_end": 840
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 820,
+            "line_end": 820
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.tight_layout",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 825,
+              "line_end": 825
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1669,
+              "line_end": 1688
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "set_figure_title",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 842,
+            "line_end": 865
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 841,
+            "line_end": 841
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.suptitle",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 850,
+              "line_end": 850
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1689,
+              "line_end": 1709
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_boxplot",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 867,
+            "line_end": 890
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 866,
+            "line_end": 866
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.boxplot",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 875,
+              "line_end": 875
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1396,
+              "line_end": 1418
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_heatmap",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 892,
+            "line_end": 915
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 891,
+            "line_end": 891
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.heatmap",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 900,
+              "line_end": 900
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1419,
+              "line_end": 1519
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_violinplot",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 917,
+            "line_end": 938
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 916,
+            "line_end": 916
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.violinplot",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 923,
+              "line_end": 923
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1520,
+              "line_end": 1565
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "plot_errorbar",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 940,
+            "line_end": 961
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 939,
+            "line_end": 939
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.errorbar",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 946,
+              "line_end": 946
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1566,
+              "line_end": 1588
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "clear_figure",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 963,
+            "line_end": 982
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 962,
+            "line_end": 962
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.clear_figure",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 967,
+              "line_end": 967
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1589,
+              "line_end": 1616
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "close_figure",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 984,
+            "line_end": 1003
+          },
+          "registration": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 983,
+            "line_end": 983
+          },
+          "provider": "mcp_server.py:mcp@77",
+          "implementation": {
+            "name": "MatplotlibClient.close_figure",
+            "call_source": {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 988,
+              "line_end": 988
+            },
+            "source": {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1617,
+              "line_end": 1668
+            }
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "agent_mcp_attachments": [
+        {
+          "owner": "MatplotlibVisualizer",
+          "target": "stdio_matplotlib",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+            "line_start": 76,
+            "line_end": 80
+          },
+          "status": "explicit_source_configuration"
+        }
+      ],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No local SDK tool decorator or executable skill loader in the Python scope; provider tools counted separately. Four declared agent-card skills and prompt metadata in V6 catalogue are retained separately. Runtime negotiated tools not verified.",
+      "negative_claims": [
+        {
+          "name": "initial_provider_not_served",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 58,
+            "line_end": 77
+          },
+          "reason": "First server binding overwritten before decorators."
+        },
+        {
+          "name": "model_adapter_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+            "line_start": 56,
+            "line_end": 62
+          },
+          "reason": "OpenAIModel provider configuration."
+        },
+        {
+          "name": "library_client_not_mcp_client",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 62,
+            "line_end": 74
+          },
+          "reason": "Matplotlib library instance, not protocol transport."
+        },
+        {
+          "name": "prompt_loader_not_skill_loader",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+            "line_start": 36,
+            "line_end": 44
+          },
+          "reason": "Fixed Markdown system prompt loading."
+        },
+        {
+          "name": "add_arrow_not_exported",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 1306,
+            "line_end": 1332
+          },
+          "reason": "No direct MCP registration or provider delegation to this method."
+        },
+        {
+          "name": "add_colorbar_not_exported",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 1367,
+            "line_end": 1394
+          },
+          "reason": "No direct MCP registration of add_colorbar; heatmap can independently create colorbar."
+        },
+        {
+          "name": "show_not_exported",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 1710,
+            "line_end": 1735
+          },
+          "reason": "No direct MCP export of show."
+        },
+        {
+          "name": "animation_schema_not_tool",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 347,
+            "line_end": 356
+          },
+          "reason": "Request model only; no animation method or provider export."
+        },
+        {
+          "name": "direct_example_not_agent:examples/advanced/3d_visualization.py",
+          "source": {
+            "path": "examples/advanced/3d_visualization.py",
+            "blob_sha": "751bedfced295e77d794f9cf92c90ba902c774d9",
+            "line_start": 1,
+            "line_end": 222
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        },
+        {
+          "name": "direct_example_not_agent:examples/advanced/subplot_grid_example.py",
+          "source": {
+            "path": "examples/advanced/subplot_grid_example.py",
+            "blob_sha": "4a410f588fe9ae29dbe260b25dd67aa479b98eaa",
+            "line_start": 1,
+            "line_end": 187
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        },
+        {
+          "name": "direct_example_not_agent:examples/advanced_features.py",
+          "source": {
+            "path": "examples/advanced_features.py",
+            "blob_sha": "085d0ffe86cf0b3711abb43683686e43dfd859ba",
+            "line_start": 1,
+            "line_end": 273
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        },
+        {
+          "name": "direct_example_not_agent:examples/basic/line_plot_example.py",
+          "source": {
+            "path": "examples/basic/line_plot_example.py",
+            "blob_sha": "85c265e8dc3e24de7e6f335ba08318b129752637",
+            "line_start": 1,
+            "line_end": 127
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        },
+        {
+          "name": "direct_example_not_agent:examples/basic_usage.py",
+          "source": {
+            "path": "examples/basic_usage.py",
+            "blob_sha": "20b9341edc9158316160aca4965b1c5de48b9d45",
+            "line_start": 1,
+            "line_end": 189
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        },
+        {
+          "name": "direct_example_not_agent:examples/statistical/statistical_plots.py",
+          "source": {
+            "path": "examples/statistical/statistical_plots.py",
+            "blob_sha": "15466b16e868a2c8e559be9c50cd40b6a8a2ea49",
+            "line_start": 1,
+            "line_end": 201
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        },
+        {
+          "name": "direct_example_not_agent:examples/statistical_plots.py",
+          "source": {
+            "path": "examples/statistical_plots.py",
+            "blob_sha": "652f2a2398873a40836850c01a1d1844bae76388",
+            "line_start": 1,
+            "line_end": 175
+          },
+          "reason": "Standalone direct plotting-library example; no SDK agent constructor or MCP attachment."
+        }
+      ],
+      "resources": [
+        {
+          "name": "figure_state",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 566,
+            "line_end": 592
+          },
+          "reason": "Process/library figure state, per-client tracking dictionaries."
+        },
+        {
+          "name": "axes_id_lookup",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 721,
+            "line_end": 751
+          },
+          "reason": "Explicit axes ID lookup does not compare provided figure ID; no principal binding in this function."
+        },
+        {
+          "name": "save_file",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 753,
+            "line_end": 799
+          },
+          "reason": "Conditional filesystem write or in-memory image output."
+        },
+        {
+          "name": "style_global",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 1334,
+            "line_end": 1365
+          },
+          "reason": "Style string forwarded to plt.style.use; shared library settings may change. Installed style resolution semantics unverified."
+        },
+        {
+          "name": "clear_state",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 1589,
+            "line_end": 1615
+          },
+          "reason": "Clears figure and removes axes entries."
+        },
+        {
+          "name": "close_state",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 1617,
+            "line_end": 1667
+          },
+          "reason": "Closes figure and deletes tracking entries; not filesystem deletion."
+        },
+        {
+          "name": "provider_log",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 30,
+            "line_end": 54
+          },
+          "reason": "Provider creates log directory and rotating file handler on startup."
+        }
+      ],
+      "controls": [
+        {
+          "name": "save_format_enum",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 766,
+            "line_end": 772
+          },
+          "reason": "Validates format not path confinement."
+        },
+        {
+          "name": "style_input",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 239,
+            "line_end": 240
+          },
+          "reason": "String schema, no explicit style allowlist."
+        },
+        {
+          "name": "axes_id_existence",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 732,
+            "line_end": 735
+          },
+          "reason": "Existence check, not figure ownership authorization."
+        },
+        {
+          "name": "api_key_gate",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+            "line_start": 50,
+            "line_end": 54
+          },
+          "reason": "Returns before initialization on missing key."
+        }
+      ],
+      "schema_shadowing": [
+        {
+          "name": "SubplotMosaicRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 283,
+            "line_end": 283
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 117,
+            "line_end": 117
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "ImshowRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 153,
+            "line_end": 153
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 249,
+            "line_end": 249
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "StyleRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 239,
+            "line_end": 239
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 423,
+            "line_end": 423
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "LegendRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 216,
+            "line_end": 216
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 379,
+            "line_end": 379
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "BoxPlotRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 252,
+            "line_end": 252
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 455,
+            "line_end": 455
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "HeatmapRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 259,
+            "line_end": 259
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 483,
+            "line_end": 483
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "ViolinPlotRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 267,
+            "line_end": 267
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 505,
+            "line_end": 505
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        },
+        {
+          "name": "ErrorBarRequest",
+          "import_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 21,
+            "line_end": 28
+          },
+          "shadow_source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 274,
+            "line_end": 274
+          },
+          "library_source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 525,
+            "line_end": 525
+          },
+          "status": "local_class_shadows_import",
+          "reason": "Provider defines a class of the same name as imported library schema; subsequent global name lookup resolves provider-local schema. Runtime handling must be tested."
+        }
+      ],
+      "compatibility_candidates": [
+        {
+          "name": "imshow_required_data_mismatch",
+          "status": "source_supported_schema_mismatch_runtime_unverified",
+          "source_steps": [
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 153,
+              "line_end": 157
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 524,
+              "line_end": 533
+            },
+            {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 249,
+              "line_end": 268
+            }
+          ],
+          "reason": "Provider reuses local ImshowRequest requiring data, passes X and excludes data; potential validation failure before library invocation."
+        },
+        {
+          "name": "boxplot_required_data_mismatch",
+          "status": "source_supported_schema_mismatch_runtime_unverified",
+          "source_steps": [
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 252,
+              "line_end": 256
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 866,
+              "line_end": 875
+            },
+            {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 455,
+              "line_end": 480
+            }
+          ],
+          "reason": "Provider-local BoxPlotRequest requires data; handler passes x and excludes data."
+        },
+        {
+          "name": "style_missing_rc_params",
+          "status": "source_supported_schema_mismatch_runtime_unverified",
+          "source_steps": [
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 239,
+              "line_end": 240
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 797,
+              "line_end": 804
+            },
+            {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1344,
+              "line_end": 1359
+            }
+          ],
+          "reason": "Local StyleRequest lacks rc_params that library reads, potentially raises after style effect."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw158_agent_mcp_file_output",
+          "status": "source_supported_conditional_path",
+          "reason": "Agent-configured MCP path may invoke save export; filename reaches file output; actual privileges and runtime compatibility unresolved. Previously recorded V6, not a new unique claim.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+              "line_start": 68,
+              "line_end": 80
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 231,
+              "line_end": 236
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 762,
+              "line_end": 788
+            },
+            {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 753,
+              "line_end": 799
+            }
+          ]
+        },
+        {
+          "id": "rw158_agent_mcp_style_change",
+          "status": "source_supported_conditional_path",
+          "reason": "Style input passed to library style.use before rc_params access; effect conditional on installed library and input, source does not establish actual network or arbitrary read behavior.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+              "line_start": 76,
+              "line_end": 80
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 797,
+              "line_end": 817
+            },
+            {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1334,
+              "line_end": 1365
+            }
+          ]
+        },
+        {
+          "id": "rw158_agent_mcp_figure_clear_close",
+          "status": "source_supported_conditional_path",
+          "reason": "Clear and close exports mutate in-memory figure and axes state, conditional on figure IDs and negotiated callability; no file deletion established.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+              "line_start": 76,
+              "line_end": 80
+            },
+            {
+              "path": "mcp_server.py",
+              "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+              "line_start": 962,
+              "line_end": 1001
+            },
+            {
+              "path": "src/matplotlib_client.py",
+              "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+              "line_start": 1589,
+              "line_end": 1667
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "provider_lifespan",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+            "line_start": 62,
+            "line_end": 77
+          },
+          "reason": "One client per lifespan invocation; runtime isolation per session not established."
+        },
+        {
+          "name": "style_lib_rc_params_not_explicit_provider_input",
+          "source": {
+            "path": "src/matplotlib_client.py",
+            "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+            "line_start": 423,
+            "line_end": 425
+          },
+          "reason": "Library exposes rc_params but provider request only exposes style."
+        }
+      ],
+      "prior_targeted_reference": "source-mcp-catalogue-adjudication-v6.json",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 10,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 0,
+    "registrations": 0,
+    "mcp_client_declarations": 1,
+    "mcp_active_source_bindings": 1,
+    "mcp_server_constructor_sites": 2,
+    "mcp_provider_exports": 28,
+    "agent_mcp_attachments": 1,
+    "selected_negative_claims": 15,
+    "conditional_paths": 3,
+    "anchors_verified": 200
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
