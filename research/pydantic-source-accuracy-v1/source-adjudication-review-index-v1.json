@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "source_workflow": 47866271705,
+  "source_workflow_head": "562b71235f93c5dd984aecee1fc45a5007df9ae6",
+  "method": "Source-only model-assisted review of exact pinned AST facts and targeted pinned source files. This is a bounded source review index, not C02 truth or independently certified complete ground truth. Counts refer to typed source records, source configuration/invocation contexts and linked definition witnesses, not deployed entities. Zero in any column means no corresponding record in this pass, not absence.",
+  "cases": [
+    {
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "source_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line": 105,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 4,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 9,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "source_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "6270c5cd75b5e58e71ab295f9c4c8463eae75594",
+        "line": 201,
+        "subject": "pinescript_agent"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 1,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 9,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "agent_constructor_example": {
+        "path": "agent/base_agent.py",
+        "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+        "line": 131,
+        "subject": "SDK template"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 5,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 17,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "source_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "agent_constructor_example": {
+        "path": "src/agent.py",
+        "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+        "line": 360,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 2,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 6,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "agent_constructor_example": {
+        "path": "learning/dataset/generate.py",
+        "blob_sha": "fb4fe76ad301399d4554d07a8aea839f15d676d8",
+        "line": 75,
+        "subject": "learning agent constructor"
+      },
+      "configuration_or_invocation_contexts": 8,
+      "tool_definition_witnesses_non_test": 0,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 11,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line": 64,
+        "subject": "planner_agent"
+      },
+      "configuration_or_invocation_contexts": 3,
+      "tool_definition_witnesses_non_test": 8,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 31,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "source_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "agent_constructor_example": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line": 30,
+        "subject": "research_agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 2,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 5,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "agent_constructor_example": {
+        "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+        "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+        "line": 174,
+        "subject": "research_agent; cell 9 line 29"
+      },
+      "configuration_or_invocation_contexts": 14,
+      "tool_definition_witnesses_non_test": 27,
+      "mcp_provider_constructor_sites": 5,
+      "mcp_export_descriptor_sites": 13,
+      "mcp_client_transport_sites": 5,
+      "skill_documents": 0,
+      "typed_source_records": 93,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "agent_constructor_example": {
+        "path": "src/shotgun/agents/common.py",
+        "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+        "line": 308,
+        "subject": "shared SDK template"
+      },
+      "configuration_or_invocation_contexts": 15,
+      "tool_definition_witnesses_non_test": 33,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 3,
+      "skill_documents": 0,
+      "typed_source_records": 130,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "source_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "agent_constructor_example": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line": 55,
+        "subject": "rag_agent"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 7,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 16,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "source_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line": 8,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 2,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 5,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "source_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line": 76,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 28,
+      "mcp_provider_constructor_sites": 2,
+      "mcp_export_descriptor_sites": 28,
+      "mcp_client_transport_sites": 1,
+      "skill_documents": 0,
+      "typed_source_records": 62,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "source_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "agent_constructor_example": {
+        "path": "core/agent.py",
+        "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+        "line": 18,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 6,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 13,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "source_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+        "line": 47,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 2,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 1,
+      "skill_documents": 4,
+      "typed_source_records": 13,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "source_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "agent_constructor_example": {
+        "path": "backend/app/agent/assistant.py",
+        "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+        "line": 56,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 4,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 11,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "source_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+        "line": 28,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 2,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 5,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "agent_constructor_example": {
+        "path": "improved_agent.py",
+        "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+        "line": 43,
+        "subject": "self.agent"
+      },
+      "configuration_or_invocation_contexts": 7,
+      "tool_definition_witnesses_non_test": 4,
+      "mcp_provider_constructor_sites": 3,
+      "mcp_export_descriptor_sites": 8,
+      "mcp_client_transport_sites": 10,
+      "skill_documents": 0,
+      "typed_source_records": 54,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "source_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "agent_constructor_example": {
+        "path": "core/agent.py",
+        "blob_sha": "c699d2fe576d823d189eea8176af3206a79e6424",
+        "line": 77,
+        "subject": "self.agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 1,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 3,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "source_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "agent_constructor_example": {
+        "path": "ramon/agent.py",
+        "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+        "line": 40,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 12,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 25,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "source_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "agent_constructor_example": {
+        "path": "rag_agent.py",
+        "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+        "line": 47,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 1,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 3,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "agent_constructor_example": {
+        "path": "agent/agent.py",
+        "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+        "line": 68,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 3,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 7,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "source_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+        "line": 171,
+        "subject": "self.agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 13,
+      "mcp_provider_constructor_sites": 1,
+      "mcp_export_descriptor_sites": 13,
+      "mcp_client_transport_sites": 1,
+      "skill_documents": 0,
+      "typed_source_records": 31,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "agent_constructor_example": {
+        "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+        "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+        "line": 70,
+        "subject": "factory SDK template"
+      },
+      "configuration_or_invocation_contexts": 3,
+      "tool_definition_witnesses_non_test": 9,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 1,
+      "typed_source_records": 37,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "source_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "agent_constructor_example": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line": 53,
+        "subject": "factory SDK template"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 1,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 6,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+        "line": 156,
+        "subject": "clinical_assistant"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 3,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 8,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "source_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "139af522e6cf5ac016af9cfb1f8e4c3d7456f5ec",
+        "line": 75,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 3,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 7,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "source_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "agent_constructor_example": {
+        "path": "Agent.py",
+        "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+        "line": 79,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 5,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 18,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "agent_constructor_example": {
+        "path": "pydantic_collab/_types.py",
+        "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+        "line": 427,
+        "subject": "wrapper SDK template"
+      },
+      "configuration_or_invocation_contexts": 49,
+      "tool_definition_witnesses_non_test": 11,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 293,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "agent_constructor_example": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line": 101,
+        "subject": "support_agent"
+      },
+      "configuration_or_invocation_contexts": 3,
+      "tool_definition_witnesses_non_test": 4,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 27,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "agent_constructor_example": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 23,
+        "subject": "root example self.agent; backend mock separate"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 0,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 11,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "source_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+        "line": 48,
+        "subject": "agent"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 5,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 18,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "agent_constructor_example": {
+        "path": "src/ai/agent.py",
+        "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+        "line": 80,
+        "subject": "bot agent factory"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 5,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 12,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "agent_constructor_example": {
+        "path": "agent.py",
+        "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+        "line": 53,
+        "subject": "graphiti_agent"
+      },
+      "configuration_or_invocation_contexts": 2,
+      "tool_definition_witnesses_non_test": 2,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 6,
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "source_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "agent_constructor_example": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line": 54,
+        "subject": "ai_agent"
+      },
+      "configuration_or_invocation_contexts": 1,
+      "tool_definition_witnesses_non_test": 1,
+      "mcp_provider_constructor_sites": 0,
+      "mcp_export_descriptor_sites": 0,
+      "mcp_client_transport_sites": 0,
+      "skill_documents": 0,
+      "typed_source_records": 3,
+      "source_reference_complete": false
+    }
+  ],
+  "totals": {
+    "source_records": 1005,
+    "configuration_or_invocation_contexts": 136,
+    "tool_definition_witnesses_all_roles": 217,
+    "tool_definition_witnesses_non_test": 216,
+    "provider_constructor_sites": 11,
+    "mcp_export_declarations": 54,
+    "mcp_catalogue_descriptor_sites": 8,
+    "mcp_client_transport_sites": 21,
+    "skill_documents": 5
+  },
+  "reference_complete": false,
+  "certified_accuracy": null,
+  "open_items": [
+    "19 tool definition link unresolved, 7 dynamic symbols; 21 registration receiver candidates unresolved across roles; full ownership reconciliation still incomplete",
+    "510 expected construct scopes not exhaustively adjudicated; all 34 repository refs remain partial",
+    "Runtime/dependency authority, complete findings and attack paths not established; no independent adjudicator",
+    "Original source-gap review: six notebook files/12 cells recovered, three dependency manifests retrieved as bytes, large docs blob reviewed as documentation, one malformed Python file unresolved. Malformed notebook graph cells not repaired."
+  ]
+}
