@@ -10,7 +10,8 @@ _Function = ast.FunctionDef | ast.AsyncFunctionDef
 
 
 def _constructor_tails(
-    tree: ast.AST, phases: list[ConstructorPhase],
+    tree: ast.AST, phases: list[ConstructorPhase], *,
+    allow_prior_local_setup: bool = False,
 ) -> Iterator[tuple[ConstructorPhase, list[ast.stmt]]]:
     """Identify bounded straight-line regions after a unique constructor."""
     parents = {
@@ -39,9 +40,15 @@ def _constructor_tails(
                 continue
         elif not isinstance(container, ast.Module) or "." in phase.binding:
             continue
-        if any(isinstance(n, (ast.Global, ast.Nonlocal)) for n in ast.walk(function)):
+        receiver_name = phase.binding.split(".", 1)[0]
+        if any(
+            isinstance(n, (ast.Global, ast.Nonlocal)) and receiver_name in n.names
+            for n in ast.walk(function)
+        ):
             continue
-        # Require the constructor to be the first executable statement.
+        # A direct local assignment establishes a new source binding even
+        # after earlier setup. Keep instance receivers and explicit registrar
+        # analysis restricted to the first executable statement.
         body = function.body
         if (
             body and isinstance(body[0], ast.Expr)
@@ -49,7 +56,11 @@ def _constructor_tails(
             and isinstance(body[0].value.value, str)
         ):
             body = body[1:]
-        if not body or body[0] is not assignment:
+        if assignment not in body:
+            continue
+        if body[0] is not assignment and (
+            not allow_prior_local_setup or "." in phase.binding
+        ):
             continue
         # Require a single simple target; chained/unpacking binds are excluded.
         targets = assignment.targets if isinstance(assignment, ast.Assign) else [
@@ -57,14 +68,14 @@ def _constructor_tails(
         ]
         if len(targets) != 1 or ast.unparse(targets[0]) != phase.binding:
             continue
-        yield phase, body[1:]
+        yield phase, body[body.index(assignment) + 1:]
 
 
 def adjacent_scoped_decorators(
     tree: ast.AST, phases: list[ConstructorPhase],
 ) -> Iterator[tuple[ConstructorPhase, _Function, ast.AST]]:
     """Resolve immediately adjacent, source-only decorator bindings."""
-    for phase, tail in _constructor_tails(tree, phases):
+    for phase, tail in _constructor_tails(tree, phases, allow_prior_local_setup=True):
         for statement in tail:
             if not isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 break
@@ -77,7 +88,7 @@ def adjacent_scoped_decorators(
             if (
                 ast.unparse(receiver.value) != phase.binding
                 or receiver.attr not in {"tool", "tool_plain"}
-                or statement.name == phase.binding
+                or statement.name in {phase.binding, "self"}
                 or isinstance(decorator, ast.Call)
             ):
                 break

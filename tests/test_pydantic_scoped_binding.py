@@ -66,3 +66,62 @@ def second():
     graph = scan_python_file(path)
     assert len(graph.agents) == 2
     assert all(not a.tools for a in graph.agents)
+
+
+def test_local_setup_and_unrelated_nested_nonlocal_preserve_decorator(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "agents.py"
+    path.write_text(
+        """from pydantic_ai import Agent
+
+def first():
+    captured = {}
+    agent = Agent(model(captured))
+    @agent.tool_plain
+    def dig() -> str:
+        return "dug"
+    def callback():
+        nonlocal captured
+        captured = {}
+
+def second():
+    def model_fn():
+        return "model"
+    agent = Agent(model_fn())
+    @agent.tool_plain
+    async def hold() -> str:
+        return "held"
+""",
+        encoding="utf-8",
+    )
+    graph = scan_python_file(path)
+    assert {a.name: {t.name for t in a.tools} for a in graph.agents} == {
+        "first::agent": {"dig"}, "second::agent": {"hold"},
+    }
+
+
+def test_receiver_nonlocal_remains_unresolved_after_setup(tmp_path: Path) -> None:
+    path = tmp_path / "agents.py"
+    path.write_text(
+        """from pydantic_ai import Agent
+
+def first():
+    global agent
+    agent = Agent("openai:model")
+    @agent.tool_plain
+    def wrong():
+        return "unknown"
+
+def second():
+    agent = Agent("openai:model")
+    @agent.tool_plain
+    def correct():
+        return "known"
+""",
+        encoding="utf-8",
+    )
+    graph = scan_python_file(path)
+    assert {a.name: {t.name for t in a.tools} for a in graph.agents} == {
+        "first::agent": set(), "second::agent": {"correct"},
+    }
