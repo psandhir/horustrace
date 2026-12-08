@@ -99,6 +99,15 @@ def validate(root):
                         edges += 1
                     elif record["status"] != "unresolved_endpoint":
                         errors.append(("unresolved_endpoint_status", rid))
+                if record["kind"] == "authority_source_disposition":
+                    attrs = record["attributes"]
+                    refs = attrs.get("canonical_component_ids")
+                    if not isinstance(refs, list) or len(refs) != len(set(refs)):
+                        errors.append(("authority_component_refs", rid))
+                    elif any(component not in nodes for component in refs):
+                        errors.append(("authority_component_missing", rid))
+                    if attrs.get("score_eligible") is not False or not attrs.get("runtime_unknown"):
+                        errors.append(("authority_qualification", rid))
                 if record["kind"] == "agent_identity_witness":
                     if record["attributes"]["canonical_component_id"] in nodes:
                         linked += 1
@@ -110,9 +119,52 @@ def validate(root):
         singular = {"nodes": "node", "relationships": "relationship", "claims": "claim"}[key]
         if dict(counter) != data["counts"][singular + "_kinds"] or sum(counter.values()) != data["counts"][key]:
             errors.append(("count_mismatch", key))
+    # Scope accountability is an explicit queue, not a completeness or scoring claim.
+    accountability = data.get("scope_accountability", {})
+    obligation_path = root / "expected-scopes.json"
+    obligations = read(obligation_path)["expected_scopes"]
+    expected = {r["scope_id"]: r for r in obligations}
+    rows = accountability.get("rows", [])
+    status_counts = Counter()
+    scope_ids = set()
+    scope_origin = accountability.get("origin", {})
+    if (scope_origin.get("file") != "expected-scopes.json"
+            or scope_origin.get("blob_sha") != git_blob(obligation_path)):
+        errors.append(("scope_origin",))
+    allowed_statuses = {
+        "bounded_static_declarations_reviewed", "bounded_fixed_declarations_reviewed",
+        "partial_parse_boundary", "partial_registration_boundary", "partial",
+        "partial_runtime_unknown", "pending_security_reconciliation",
+        "partial_universe_not_established",
+    }
+    for row in rows:
+        sid = row["scope_id"]
+        exp = expected.get(sid)
+        if sid in scope_ids or exp is None:
+            errors.append(("scope_identity", sid))
+            continue
+        scope_ids.add(sid)
+        status = row.get("disposition")
+        status_counts[status] += 1
+        if (any(row.get(k) != exp[k] for k in ("case_id", "construct", "source_role"))
+                or row.get("reference_case_id") != exp["case_id"]
+                or row.get("score_eligible") is not False
+                or not row.get("reason") or status not in allowed_statuses):
+            errors.append(("scope_disposition", sid))
+        try:
+            if pointer({"expected_scopes": obligations}, row["obligation_pointer"]) != exp:
+                errors.append(("scope_pointer_mismatch", sid))
+        except (KeyError, IndexError, ValueError, TypeError):
+            errors.append(("scope_pointer", sid))
+    if (len(obligations) != 510 or len(rows) != 510 or scope_ids != set(expected)
+            or dict(status_counts) != accountability.get("counts")):
+        errors.append(("scope_coverage", len(rows), len(scope_ids)))
+    if (anchors != data["validation"]["source_anchor_occurrences_checked"]
+            or no_direct_anchor != data["validation"]["records_without_direct_anchor"]):
+        errors.append(("anchor_count_mismatch", anchors, no_direct_anchor))
     if data["reference_complete"] or data["metrics"]["score_eligible"]:
         errors.append(("premature_freeze_or_scoring",))
-    report = {"cases": len(case_ids), "records": len(seen), "anchor_occurrences": anchors, "resolved_edges": edges, "linked_identity_witnesses": linked, "unanchored_boundary_claims": no_direct_anchor, "origin_files_verified": len(cache), "errors": errors}
+    report = {"cases": len(case_ids), "records": len(seen), "anchor_occurrences": anchors, "resolved_edges": edges, "linked_identity_witnesses": linked, "unanchored_boundary_claims": no_direct_anchor, "origin_files_verified": len(cache), "scope_obligations_accounted_for": len(scope_ids), "scope_dispositions": dict(status_counts), "errors": errors}
     return report
 
 if __name__ == "__main__":
