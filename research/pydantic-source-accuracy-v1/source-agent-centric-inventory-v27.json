@@ -1802,8 +1802,8 @@
           "source": {
             "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
             "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
-            "line_start": 19,
-            "line_end": 19,
+            "line_start": 8,
+            "line_end": 10,
             "cell": 23
           },
           "reason": "Graph code malformed; no executable whole-graph relationship inferred."
@@ -4077,14 +4077,15 @@
             "cell": null
           },
           "condition": "Drafting or Planning with plan and no pending approval",
-          "delegates_to": "specification",
+          "delegates_to": "specify",
           "prepare": {
             "path": "src/shotgun/agents/router/tools/delegation_tools.py",
             "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
             "line_start": 65,
             "line_end": 92,
             "cell": null
-          }
+          },
+          "target_display_name": "specification"
         },
         {
           "owner": "router",
