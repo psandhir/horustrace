@@ -1,0 +1,1260 @@
+{
+  "schema_version": 1,
+  "revision": "v22",
+  "prior_commit": "24f8b01df109cc1babd699231de60d7ef592ed71",
+  "method": "Reconcile every V21 unresolved_symbol_or_binding row using original pinned source AST definitions/imports and targeted source reads. Source roles, conditional registration and identity only; runtime exposure, effects and all-source completeness not inferred. Notebook help and shell syntax separately dispositioned without changing source.",
+  "counts": {
+    "input_inventory_symbol_rows": 44,
+    "source_symbol_rows_dispositioned": 44,
+    "remaining_symbol_kind_unresolved": 0,
+    "notebook_failed_cells_reviewed": 12,
+    "non_python_notebook_cells": 10,
+    "genuinely_malformed_notebook_cells": 2,
+    "remaining_malformed_files_including_template_backend": 2,
+    "strict_full_body_bounded_scopes": 26,
+    "semantic_adjudication_complete": false,
+    "certified_precision": null,
+    "certified_recall": null
+  },
+  "cases": [
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "resolutions": [
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "pyai_agent.tool_plain",
+          "source": {
+            "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+            "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+            "cell": 15,
+            "line_start": 13,
+            "line_end": 13
+          },
+          "disposition": "conditional_registration",
+          "reason": "Two direct tool declarations: weather_report and handle_calculation. Same-cell constructor at 5.",
+          "witnesses": [
+            {
+              "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+              "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+              "cell": 15,
+              "line_start": 5,
+              "line_end": 13
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self.agent.tool_plain",
+          "source": {
+            "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+            "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+            "cell": 20,
+            "line_start": 15,
+            "line_end": 15
+          },
+          "disposition": "conditional_registration",
+          "reason": "Wrapper constructor at cell 20 line 9; iterates supplied tools, caller at cell 21 line 10. SDK decorator return compatibility not proven.",
+          "witnesses": [
+            {
+              "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+              "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+              "cell": 20,
+              "line_start": 9,
+              "line_end": 15
+            },
+            {
+              "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+              "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+              "cell": 21,
+              "line_start": 10,
+              "line_end": 10
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "researcher_agent.tool_plain",
+          "source": {
+            "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+            "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+            "cell": 4,
+            "line_start": 31,
+            "line_end": 31
+          },
+          "disposition": "conditional_registration",
+          "reason": "Local search_web definition in cell 3, explicitly registered on cell 4 constructor; execution unverified.",
+          "witnesses": [
+            {
+              "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+              "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+              "cell": 3,
+              "line_start": 27,
+              "line_end": 31
+            },
+            {
+              "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+              "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+              "cell": 4,
+              "line_start": 25,
+              "line_end": 31
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "agent.tool_plain",
+          "source": {
+            "path": "labs/module5/notebooks/4_streaming.ipynb",
+            "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+            "cell": 12,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "disposition": "conditional_registration",
+          "reason": "get_weather is a simulated string response, not a network weather capability; constructor in cell 7.",
+          "witnesses": [
+            {
+              "path": "labs/module5/notebooks/4_streaming.ipynb",
+              "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+              "cell": 7,
+              "line_start": 10,
+              "line_end": 14
+            },
+            {
+              "path": "labs/module5/notebooks/4_streaming.ipynb",
+              "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+              "cell": 11,
+              "line_start": 1,
+              "line_end": 3
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "agent",
+          "source": {
+            "path": "labs/module5/notebooks/99999_llm_gateway.ipynb",
+            "blob_sha": "3ca32980dd2d549835a603e6489ff408c45b9dae",
+            "cell": 9,
+            "line_start": 15,
+            "line_end": 15
+          },
+          "disposition": "other_framework_invocation",
+          "reason": "Strands Agent at cell 9 line 14, not PydanticAI.",
+          "witnesses": [
+            {
+              "path": "labs/module5/notebooks/99999_llm_gateway.ipynb",
+              "blob_sha": "3ca32980dd2d549835a603e6489ff408c45b9dae",
+              "cell": 9,
+              "line_start": 2,
+              "line_end": 14
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self.agent",
+          "source": {
+            "path": "src/agentic_platform/agent/agentic_chat/agent/agentic_chat_agent.py",
+            "blob_sha": "2855a34803bc3c85d64ce7e3f8ccfdf7de934f9d",
+            "cell": null,
+            "line_start": 52,
+            "line_end": 52
+          },
+          "disposition": "other_framework_invocation",
+          "reason": "Strands import and self.agent constructor.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/agent/agentic_chat/agent/agentic_chat_agent.py",
+              "blob_sha": "2855a34803bc3c85d64ce7e3f8ccfdf7de934f9d",
+              "cell": null,
+              "line_start": 7,
+              "line_end": 7
+            },
+            {
+              "path": "src/agentic_platform/agent/agentic_chat/agent/agentic_chat_agent.py",
+              "blob_sha": "2855a34803bc3c85d64ce7e3f8ccfdf7de934f9d",
+              "cell": null,
+              "line_start": 43,
+              "line_end": 43
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self.agent",
+          "source": {
+            "path": "src/agentic_platform/agent/agentic_rag/agent/agentic_rag_agent.py",
+            "blob_sha": "409554015d49dab9b3760b9859bee1dae429460c",
+            "cell": null,
+            "line_start": 51,
+            "line_end": 51
+          },
+          "disposition": "other_framework_invocation",
+          "reason": "Strands import and self.agent constructor.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/agent/agentic_rag/agent/agentic_rag_agent.py",
+              "blob_sha": "409554015d49dab9b3760b9859bee1dae429460c",
+              "cell": null,
+              "line_start": 7,
+              "line_end": 7
+            },
+            {
+              "path": "src/agentic_platform/agent/agentic_rag/agent/agentic_rag_agent.py",
+              "blob_sha": "409554015d49dab9b3760b9859bee1dae429460c",
+              "cell": null,
+              "line_start": 41,
+              "line_end": 41
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "agent",
+          "source": {
+            "path": "src/agentic_platform/agent/jira_agent/jira_agent.py",
+            "blob_sha": "dcb51898939eed09fdcae4e5a1dc0b1861c2a26a",
+            "cell": null,
+            "line_start": 61,
+            "line_end": 61
+          },
+          "disposition": "other_framework_invocation",
+          "reason": "Strands constructor in same invocation; MCP catalogue may vary at runtime.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/agent/jira_agent/jira_agent.py",
+              "blob_sha": "dcb51898939eed09fdcae4e5a1dc0b1861c2a26a",
+              "cell": null,
+              "line_start": 8,
+              "line_end": 8
+            },
+            {
+              "path": "src/agentic_platform/agent/jira_agent/jira_agent.py",
+              "blob_sha": "dcb51898939eed09fdcae4e5a1dc0b1861c2a26a",
+              "cell": null,
+              "line_start": 55,
+              "line_end": 56
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self.create_agent",
+          "source": {
+            "path": "src/agentic_platform/agent/langgraph_chat/chat_workflow.py",
+            "blob_sha": "c1965ac53f7b536ee96704f70496f27a796a54a9",
+            "cell": null,
+            "line_start": 16,
+            "line_end": 16
+          },
+          "disposition": "other_framework_factory_reference",
+          "reason": "LangGraph graph factory, not Pydantic SDK constructor.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/agent/langgraph_chat/chat_workflow.py",
+              "blob_sha": "c1965ac53f7b536ee96704f70496f27a796a54a9",
+              "cell": null,
+              "line_start": 4,
+              "line_end": 4
+            },
+            {
+              "path": "src/agentic_platform/agent/langgraph_chat/chat_workflow.py",
+              "blob_sha": "c1965ac53f7b536ee96704f70496f27a796a54a9",
+              "cell": null,
+              "line_start": 31,
+              "line_end": 44
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self.agent",
+          "source": {
+            "path": "src/agentic_platform/agent/strands_glue_athena/agent_service.py",
+            "blob_sha": "98efb2263ac4fedf0a7333ac1de85c5d10460cb2",
+            "cell": null,
+            "line_start": 83,
+            "line_end": 83
+          },
+          "disposition": "other_framework_invocation",
+          "reason": "Strands Agent assigned in constructor.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/agent/strands_glue_athena/agent_service.py",
+              "blob_sha": "98efb2263ac4fedf0a7333ac1de85c5d10460cb2",
+              "cell": null,
+              "line_start": 4,
+              "line_end": 4
+            },
+            {
+              "path": "src/agentic_platform/agent/strands_glue_athena/agent_service.py",
+              "blob_sha": "98efb2263ac4fedf0a7333ac1de85c5d10460cb2",
+              "cell": null,
+              "line_start": 56,
+              "line_end": 56
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "MCPRequest",
+          "source": {
+            "path": "src/agentic_platform/core/converter/mcp_converters.py",
+            "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+            "cell": null,
+            "line_start": 41,
+            "line_end": 41
+          },
+          "disposition": "protocol_schema_or_helper",
+          "reason": "Pydantic BaseModel protocol record or ordinary field access; not MCP server, tool or agent declaration.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/converter/mcp_converters.py",
+              "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+              "cell": null,
+              "line_start": 13,
+              "line_end": 18
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "MCPResponse",
+          "source": {
+            "path": "src/agentic_platform/core/converter/mcp_converters.py",
+            "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+            "cell": null,
+            "line_start": 111,
+            "line_end": 111
+          },
+          "disposition": "protocol_schema_or_helper",
+          "reason": "Pydantic BaseModel protocol record or ordinary field access; not MCP server, tool or agent declaration.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/converter/mcp_converters.py",
+              "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+              "cell": null,
+              "line_start": 20,
+              "line_end": 25
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "MCPResponse",
+          "source": {
+            "path": "src/agentic_platform/core/converter/mcp_converters.py",
+            "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+            "cell": null,
+            "line_start": 121,
+            "line_end": 121
+          },
+          "disposition": "protocol_schema_or_helper",
+          "reason": "Pydantic BaseModel protocol record or ordinary field access; not MCP server, tool or agent declaration.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/converter/mcp_converters.py",
+              "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+              "cell": null,
+              "line_start": 20,
+              "line_end": 25
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "mcp_response.error.get",
+          "source": {
+            "path": "src/agentic_platform/core/converter/mcp_converters.py",
+            "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+            "cell": null,
+            "line_start": 74,
+            "line_end": 74
+          },
+          "disposition": "protocol_schema_or_helper",
+          "reason": "Pydantic BaseModel protocol record or ordinary field access; not MCP server, tool or agent declaration.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/converter/mcp_converters.py",
+              "blob_sha": "41f64f9368cff3a3b5d05f7b823170c752156195",
+              "cell": null,
+              "line_start": 20,
+              "line_end": 25
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "BedrockKnowledgeBaseMCPServer",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+            "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+            "cell": null,
+            "line_start": 106,
+            "line_end": 106
+          },
+          "disposition": "mcp_provider_wrapper_instance",
+          "reason": "Wrapper construction with underlying FastMCP at line 25; not an additional provider definition.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+              "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+              "cell": null,
+              "line_start": 16,
+              "line_end": 25
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "CodeGraphMCPServer",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 425,
+            "line_end": 425
+          },
+          "disposition": "mcp_provider_wrapper_instance",
+          "reason": "Wrapper class instantiated; count separately from underlying FastMCP constructor only as lifecycle evidence.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+              "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+              "cell": null,
+              "line_start": 55,
+              "line_end": 421
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "is_cache_valid",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 100,
+            "line_end": 100
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/cache.py",
+              "blob_sha": "345762515bc23d63928d2991cd74180940ec1ec0",
+              "cell": null,
+              "line_start": 57,
+              "line_end": 69
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "create_graph_store",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 108,
+            "line_end": 108
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/graph.py",
+              "blob_sha": "f24f19ee54a85d9d21e02a017715261e5bf13e11",
+              "cell": null,
+              "line_start": 385,
+              "line_end": 387
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "extract_branches",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 414,
+            "line_end": 414
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+              "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+              "cell": null,
+              "line_start": 703,
+              "line_end": 796
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "load_cache",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 102,
+            "line_end": 102
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/cache.py",
+              "blob_sha": "345762515bc23d63928d2991cd74180940ec1ec0",
+              "cell": null,
+              "line_start": 72,
+              "line_end": 89
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "parse_directory",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 105,
+            "line_end": 105
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+              "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+              "cell": null,
+              "line_start": 567,
+              "line_end": 594
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "save_cache",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 106,
+            "line_end": 106
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/cache.py",
+              "blob_sha": "345762515bc23d63928d2991cd74180940ec1ec0",
+              "cell": null,
+              "line_start": 92,
+              "line_end": 106
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "parse_file",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 269,
+            "line_end": 269
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+              "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+              "cell": null,
+              "line_start": 500,
+              "line_end": 564
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "invalidate_cache",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 271,
+            "line_end": 271
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/cache.py",
+              "blob_sha": "345762515bc23d63928d2991cd74180940ec1ec0",
+              "cell": null,
+              "line_start": 109,
+              "line_end": 114
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "branch_report_to_dict",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+            "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+            "cell": null,
+            "line_start": 418,
+            "line_end": 418
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported local implementation helper, not separate MCP export. Effects/reachability assessed separately.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+              "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+              "cell": null,
+              "line_start": 799,
+              "line_end": 829
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "_get_parser",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+            "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+            "cell": null,
+            "line_start": 99,
+            "line_end": 99
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Parser helper; not callable tool export.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+              "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+              "cell": null,
+              "line_start": 27,
+              "line_end": 52
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "_get_parser",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+            "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+            "cell": null,
+            "line_start": 298,
+            "line_end": 298
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Parser helper; not callable tool export.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+              "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+              "cell": null,
+              "line_start": 27,
+              "line_end": 52
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "_get_parser",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+            "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+            "cell": null,
+            "line_start": 496,
+            "line_end": 496
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Parser helper; not callable tool export.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+              "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+              "cell": null,
+              "line_start": 27,
+              "line_end": 52
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "EXTENSION_TO_LANGUAGE.get",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+            "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+            "cell": null,
+            "line_start": 730,
+            "line_end": 730
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Language mapping lookup, not agent/tool/server.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+              "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+              "cell": null,
+              "line_start": 703,
+              "line_end": 796
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "extract_branches",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+            "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+            "cell": null,
+            "line_start": 534,
+            "line_end": 534
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported branch parsing helper; not separate export.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+              "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+              "cell": null,
+              "line_start": 703,
+              "line_end": 796
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "branch_report_to_dict",
+          "source": {
+            "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/parser.py",
+            "blob_sha": "260080b4db102a93b437b1a98f13af6d15b5cc16",
+            "cell": null,
+            "line_start": 538,
+            "line_end": 538
+          },
+          "disposition": "mcp_implementation_helper",
+          "reason": "Imported result conversion helper; not separate export.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/branch_extractor.py",
+              "blob_sha": "321519e742ecb74887c195ae00add64586bf6cff",
+              "cell": null,
+              "line_start": 799,
+              "line_end": 829
+            }
+          ],
+          "runtime_effect_verified": false
+        }
+      ],
+      "notebook_parse_review": [
+        {
+          "source": {
+            "path": "labs/module2/notebooks/1_setup.ipynb",
+            "blob_sha": "787b78c314f32c2b1d3d65b40a72feb9fb2058e8",
+            "cell": 2,
+            "line_start": 1,
+            "line_end": 8
+          },
+          "disposition": "shell_setup_cell",
+          "reason": "Not Python; setup filesystem/clone effect declared; never executed."
+        },
+        {
+          "source": {
+            "path": "labs/module3/notebooks/2_agent_memory.ipynb",
+            "blob_sha": "a85382a708e51072d2fcb03ec44bee741272c0d8",
+            "cell": 4,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "disposition": "ipython_help",
+          "reason": "Message introspection; no new agent."
+        },
+        {
+          "source": {
+            "path": "labs/module3/notebooks/2_agent_memory.ipynb",
+            "blob_sha": "a85382a708e51072d2fcb03ec44bee741272c0d8",
+            "cell": 5,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "disposition": "ipython_help",
+          "reason": "SessionContext introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module3/notebooks/2_agent_memory.ipynb",
+            "blob_sha": "a85382a708e51072d2fcb03ec44bee741272c0d8",
+            "cell": 8,
+            "line_start": 1,
+            "line_end": 3
+          },
+          "disposition": "ipython_help",
+          "reason": "Imports and introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module3/notebooks/2_agent_memory.ipynb",
+            "blob_sha": "a85382a708e51072d2fcb03ec44bee741272c0d8",
+            "cell": 9,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "disposition": "ipython_help",
+          "reason": "LLMResponse introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module3/notebooks/3_agent_tools.ipynb",
+            "blob_sha": "daa00123ca76e07189429e605ca9c3fead5e88f7",
+            "cell": 6,
+            "line_start": 1,
+            "line_end": 3
+          },
+          "disposition": "ipython_help",
+          "reason": "ToolSpec import and introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module3/notebooks/4_agent_retrieval.ipynb",
+            "blob_sha": "46835bbb3ef1308fcb9f8adc0063118e19fff77d",
+            "cell": 3,
+            "line_start": 1,
+            "line_end": 7
+          },
+          "disposition": "ipython_help",
+          "reason": "Schema imports and introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module5/notebooks/4_streaming.ipynb",
+            "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+            "cell": 3,
+            "line_start": 1,
+            "line_end": 4
+          },
+          "disposition": "ipython_help",
+          "reason": "Event imports and introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module5/notebooks/4_streaming.ipynb",
+            "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+            "cell": 4,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "disposition": "ipython_help",
+          "reason": "TextDeltaEvent introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module5/notebooks/4_streaming.ipynb",
+            "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+            "cell": 5,
+            "line_start": 1,
+            "line_end": 1
+          },
+          "disposition": "ipython_help",
+          "reason": "ToolCallEvent introspection."
+        },
+        {
+          "source": {
+            "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+            "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+            "cell": 19,
+            "line_start": 1,
+            "line_end": 16
+          },
+          "disposition": "malformed_python_unresolved",
+          "reason": "Unterminated f-string; intended researcher invocation is textual only; no repaired or executable path claimed."
+        },
+        {
+          "source": {
+            "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+            "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+            "cell": 23,
+            "line_start": 1,
+            "line_end": 15
+          },
+          "disposition": "malformed_python_unresolved",
+          "reason": "Unterminated f-string; intended writer invocation is textual only."
+        }
+      ],
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "resolutions": [
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._create_judge_agent",
+          "source": {
+            "path": "evals/judges/file_requests_judge.py",
+            "blob_sha": "87576aa4dc16000711bd513acc0fac23fbc70fc9",
+            "cell": null,
+            "line_start": 306,
+            "line_end": 306
+          },
+          "disposition": "evaluation_factory_invocation",
+          "reason": "Local judge factory invocation; constructor already represented in evaluation role. No extra fixed agent count.",
+          "witnesses": [
+            {
+              "path": "evals/judges/file_requests_judge.py",
+              "blob_sha": "87576aa4dc16000711bd513acc0fac23fbc70fc9",
+              "cell": null,
+              "line_start": 194,
+              "line_end": 246
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._create_combined_judge_agent",
+          "source": {
+            "path": "evals/judges/router_quality_judge.py",
+            "blob_sha": "d1253ad98b0c0ac15bf917b1d9f48aa132396579",
+            "cell": null,
+            "line_start": 313,
+            "line_end": 313
+          },
+          "disposition": "evaluation_factory_invocation",
+          "reason": "Local judge factory invocation; constructor already represented in evaluation role. No extra fixed agent count.",
+          "witnesses": [
+            {
+              "path": "evals/judges/router_quality_judge.py",
+              "blob_sha": "d1253ad98b0c0ac15bf917b1d9f48aa132396579",
+              "cell": null,
+              "line_start": 151,
+              "line_end": 198
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._create_judge_agent",
+          "source": {
+            "path": "evals/judges/web_search_efficiency_judge.py",
+            "blob_sha": "d48d830ed9b5c3861e0192fb883b4bfde8cad6e6",
+            "cell": null,
+            "line_start": 302,
+            "line_end": 302
+          },
+          "disposition": "evaluation_factory_invocation",
+          "reason": "Local judge factory invocation; constructor already represented in evaluation role. No extra fixed agent count.",
+          "witnesses": [
+            {
+              "path": "evals/judges/web_search_efficiency_judge.py",
+              "blob_sha": "d48d830ed9b5c3861e0192fb883b4bfde8cad6e6",
+              "cell": null,
+              "line_start": 179,
+              "line_end": 231
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._get_agent",
+          "source": {
+            "path": "src/shotgun/agents/agent_manager.py",
+            "blob_sha": "25accce00bebbbbe39a8480586e43e67206dce5b",
+            "cell": null,
+            "line_start": 580,
+            "line_end": 580
+          },
+          "disposition": "existing_agent_lookup",
+          "reason": "Type-indexed lookup of six existing manager agent bindings, not constructor.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/agent_manager.py",
+              "blob_sha": "25accce00bebbbbe39a8480586e43e67206dce5b",
+              "cell": null,
+              "line_start": 688,
+              "line_end": 705
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._ensure_agents_initialized",
+          "source": {
+            "path": "src/shotgun/agents/agent_manager.py",
+            "blob_sha": "25accce00bebbbbe39a8480586e43e67206dce5b",
+            "cell": null,
+            "line_start": 880,
+            "line_end": 880
+          },
+          "disposition": "conditional_factory_lifecycle",
+          "reason": "Lazy initialization guard and six factory calls; no additional distinct source definition.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/agent_manager.py",
+              "blob_sha": "25accce00bebbbbe39a8480586e43e67206dce5b",
+              "cell": null,
+              "line_start": 418,
+              "line_end": 442
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._get_status_agent",
+          "source": {
+            "path": "src/shotgun/agents/autopilot/lightweight_parser.py",
+            "blob_sha": "59093dfd24c8078e8bc1bebb66e6d996c8621c84",
+            "cell": null,
+            "line_start": 191,
+            "line_end": 191
+          },
+          "disposition": "existing_factory_invocation",
+          "reason": "Cached status parser constructor at 136.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/autopilot/lightweight_parser.py",
+              "blob_sha": "59093dfd24c8078e8bc1bebb66e6d996c8621c84",
+              "cell": null,
+              "line_start": 128,
+              "line_end": 143
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._get_single_stage_agent",
+          "source": {
+            "path": "src/shotgun/agents/autopilot/lightweight_parser.py",
+            "blob_sha": "59093dfd24c8078e8bc1bebb66e6d996c8621c84",
+            "cell": null,
+            "line_start": 258,
+            "line_end": 258
+          },
+          "disposition": "existing_factory_invocation",
+          "reason": "Separate cached single-stage parser constructor at 153.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/autopilot/lightweight_parser.py",
+              "blob_sha": "59093dfd24c8078e8bc1bebb66e6d996c8621c84",
+              "cell": null,
+              "line_start": 145,
+              "line_end": 160
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._get_agent",
+          "source": {
+            "path": "src/shotgun/agents/autopilot/llm_parser.py",
+            "blob_sha": "21e876fbf689225f4671a05d20214d7aa7a9632c",
+            "cell": null,
+            "line_start": 142,
+            "line_end": 142
+          },
+          "disposition": "existing_factory_invocation",
+          "reason": "Same cached LLM parser constructor at 83, not extra agent.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/autopilot/llm_parser.py",
+              "blob_sha": "21e876fbf689225f4671a05d20214d7aa7a9632c",
+              "cell": null,
+              "line_start": 65,
+              "line_end": 90
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._get_agent",
+          "source": {
+            "path": "src/shotgun/agents/autopilot/llm_parser.py",
+            "blob_sha": "21e876fbf689225f4671a05d20214d7aa7a9632c",
+            "cell": null,
+            "line_start": 260,
+            "line_end": 260
+          },
+          "disposition": "existing_factory_invocation",
+          "reason": "Same cached LLM parser constructor at 83, not extra agent.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/autopilot/llm_parser.py",
+              "blob_sha": "21e876fbf689225f4671a05d20214d7aa7a9632c",
+              "cell": null,
+              "line_start": 65,
+              "line_end": 90
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "self._get_agent",
+          "source": {
+            "path": "src/shotgun/agents/autopilot/stage_monitor.py",
+            "blob_sha": "f4e69af106bf9d259d634d8c2e4c700727964b58",
+            "cell": null,
+            "line_start": 192,
+            "line_end": 192
+          },
+          "disposition": "existing_factory_invocation",
+          "reason": "Cached monitor Agent at 88, four tool decorators in factory.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/autopilot/stage_monitor.py",
+              "blob_sha": "f4e69af106bf9d259d634d8c2e4c700727964b58",
+              "cell": null,
+              "line_start": 78,
+              "line_end": 144
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "_get_or_create_sub_agent",
+          "source": {
+            "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+            "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+            "cell": null,
+            "line_start": 355,
+            "line_end": 355
+          },
+          "disposition": "conditional_factory_dispatch",
+          "reason": "Selects supported factory by type, caches result; delegation does not imply unbounded or separate fixed instances.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+              "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+              "cell": null,
+              "line_start": 172,
+              "line_end": 207
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "register_special_tool",
+          "source": {
+            "path": "src/shotgun/agents/tools/registry.py",
+            "blob_sha": "fb329da69f84f2f418ff261ec294830a73119762",
+            "cell": null,
+            "line_start": 248,
+            "line_end": 248
+          },
+          "disposition": "registry_metadata_not_callable",
+          "reason": "final_result categorization and display metadata; explicitly not a Python function.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/tools/registry.py",
+              "blob_sha": "fb329da69f84f2f418ff261ec294830a73119762",
+              "cell": null,
+              "line_start": 190,
+              "line_end": 203
+            },
+            {
+              "path": "src/shotgun/agents/tools/registry.py",
+              "blob_sha": "fb329da69f84f2f418ff261ec294830a73119762",
+              "cell": null,
+              "line_start": 248,
+              "line_end": 249
+            }
+          ],
+          "runtime_effect_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_symbol_or_binding",
+          "symbol": "anthropic_web_search_tool",
+          "source": {
+            "path": "src/shotgun/agents/tools/web_search/anthropic.py",
+            "blob_sha": "dccc08da29acc5227ee72143ca658d3b34beb473",
+            "cell": null,
+            "line_start": 160,
+            "line_end": 160
+          },
+          "disposition": "diagnostic_direct_invocation",
+          "reason": "CLI diagnostic invocation of existing tool implementation, not new registration or owner.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/tools/web_search/anthropic.py",
+              "blob_sha": "dccc08da29acc5227ee72143ca658d3b34beb473",
+              "cell": null,
+              "line_start": 28,
+              "line_end": 120
+            },
+            {
+              "path": "src/shotgun/agents/tools/web_search/anthropic.py",
+              "blob_sha": "dccc08da29acc5227ee72143ca658d3b34beb473",
+              "cell": null,
+              "line_start": 159,
+              "line_end": 165
+            }
+          ],
+          "runtime_effect_verified": false
+        }
+      ],
+      "notebook_parse_review": [],
+      "source_reference_complete": false
+    }
+  ],
+  "limitations": [
+    "Original V21 syntax population only; not proof of missed candidate completeness.",
+    "Eight Template AI Chat Stack registration compatibility rows remain unknown.",
+    "Other invocation, control and reachability rows remain open. No automatic promotion of source declarations to executable relationships.",
+    "Notebook graph writer cross-cell constructor at cell 8 line 36 remains conditional on prior cell import and execution order."
+  ]
+}
