@@ -28,7 +28,7 @@
 | skill_catalogue | 1 |
 | All nodes | 775 |
 | All typed relationships | 514 |
-| Supporting claims | 796 |
+| Supporting claims | 816 |
 
 | Relationship type | Count |
 |---|---:|
@@ -105,6 +105,14 @@ Agent definition counts include shared SDK templates. Variants are separate non-
 - 26 prior strict bounded source reviews, six additional bounded declaration inventories, AWS malformed notebook and Template registration boundaries unchanged.
 - 1,218 remaining operation candidates (768 prioritised; 450 without established root paths), 46 earlier unresolved invocation targets, dynamic catalogues, effective authority, security finding/attack-path completeness and independent review remain open.
 - Other prior adjudication inputs are indexed but not all authority dispositions are normalized into this graph; retain them and do not score absent claims as false negatives.
+
+## Milestone 5 checkpoint — source semantic and authority review
+
+- Phoenix OS (rw-151): 11 additional source authority dispositions across 9 pinned source blobs, 32 anchor occurrences. Registry and lifecycle attachment, optional hooks, delegate context boundary, tool-local approval modes, memory category checks, document upload, and file/shell control differences.
+- Zero Ichi (rw-178): 9 additional source authority dispositions across 8 pinned source blobs, 28 anchor occurrences. Command discovery and dispatch gates, direct reply and feature tools, ingress separation, skill ingestion and persistence, and model data flow. Group-info receiver compatibility remains explicitly unresolved.
+- The 20 dispositions are integrated in the single canonical JSON as `authority_source_disposition` claims linked to existing component IDs and exact original evidence pointers. No new nodes, relationships, deployed authority or complete-scope claims inferred.
+- Connector verification: 20/20 origin pointers and 60/60 anchor occurrences reconciled; 36 component references checked; all 34 case node/edge/claim IDs unique and relationship endpoints present. New total anchor occurrences: 3,201. This is not an execution of the offline validator or independent semantic certification.
+- V28 queue accounting remains 1,216 retained other candidates plus two rooted compatibility unknowns = 1,218 total. The detailed V28 row archive is not available in the present review context; do not decrement aggregate counts based on source-body dispositions without original row IDs. Strict bounded source scopes remain 26/34. No freeze or scoring.
 
 ## Reproduce structural validation
 From the repository root:
