@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "revision": "milestone5-zero-ichi-authority-1",
+  "base_reference_commit": "b80748f3aa329b10615c48186ca483eab04d1d6b",
+  "case_id": "rw-178",
+  "repository": "MhankBarBar/zero-ichi",
+  "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+  "method": "Fresh pinned source-body review, model-assisted, source-only, non-independent. No row-level queue closure inferred.",
+  "claims": [
+    {
+      "key": "command_discovery_not_execution",
+      "status": "source_conditional",
+      "root_name": "get_commands",
+      "component_names": [
+        "get_commands",
+        "runtime_command_registry"
+      ],
+      "reason": "Runtime command discovery imports candidate classes and registers successful imports. Listing filters policy and permissions; it does not execute commands. A fixed deployed catalogue is not established.",
+      "runtime_unknown": "Successful imports, runtime configuration, role and registry contents unknown.",
+      "source": [
+        {
+          "path": "src/core/command.py",
+          "blob_sha": "73e2c9dcb4016f77ea7147e75fd2e46e736eeb18",
+          "cell": null,
+          "line_start": 348,
+          "line_end": 396
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 107,
+          "line_end": 129
+        }
+      ]
+    },
+    {
+      "key": "command_dispatch_gates",
+      "status": "source_conditional",
+      "root_name": "run_command",
+      "component_names": [
+        "run_command",
+        "runtime_command_registry"
+      ],
+      "reason": "Command lookup precedes canonical-name allow/block check and per-command permission check. Permission code checks chat type, configured role, bootstrap exception, bot-admin condition and enabled status. Only then is command execute invoked; empty allow list is not a deny-all.",
+      "runtime_unknown": "Actual role, config, loaded command and external effects unknown.",
+      "source": [
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 52,
+          "line_end": 75
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 131,
+          "line_end": 162
+        },
+        {
+          "path": "src/core/permissions.py",
+          "blob_sha": "2148b8d3762d93130a9c54bf63b177242ed05681",
+          "cell": null,
+          "line_start": 128,
+          "line_end": 182
+        }
+      ]
+    },
+    {
+      "key": "direct_feature_mutation",
+      "status": "source_conditional",
+      "root_name": "toggle_feature",
+      "component_names": [
+        "toggle_feature",
+        "bot_agent"
+      ],
+      "reason": "Direct registered tool changes feature configuration via set_feature. Its body does not call the dynamic command policy or command permission helper. This is not proof that ingress owner protection is absent.",
+      "runtime_unknown": "Caller entrypoint, runtime owner-only configuration and persistence outcome unknown.",
+      "source": [
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 168,
+          "line_end": 172
+        },
+        {
+          "path": "src/core/runtime_config.py",
+          "blob_sha": "64fe03722865a02c7b0c8f557c868b474a05a583",
+          "cell": null,
+          "line_start": 750,
+          "line_end": 756
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 322,
+          "line_end": 329
+        }
+      ]
+    },
+    {
+      "key": "direct_reply_boundary",
+      "status": "source_conditional",
+      "root_name": "reply",
+      "component_names": [
+        "reply",
+        "bot_agent"
+      ],
+      "reason": "Direct registered reply uses current message context and bot client; it does not go through run_command permission checks. No arbitrary chat destination parameter in this tool signature.",
+      "runtime_unknown": "Actual bot session, service permission and message delivery unknown.",
+      "source": [
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 96,
+          "line_end": 105
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 131,
+          "line_end": 159
+        }
+      ]
+    },
+    {
+      "key": "group_info_compatibility",
+      "status": "unresolved",
+      "root_name": "get_group_info",
+      "component_names": [
+        "get_group_info"
+      ],
+      "reason": "Registered tool calls get_group_info on BotClient and expects mapping fields. Inspected BotClient has a different group-name helper that calls underlying client and consumes attribute-based response. No matching wrapper method or dynamic attribute forwarder was found in pinned file. Keep method compatibility and downstream mapping reads unresolved, not proven group data access.",
+      "runtime_unknown": "Installed or substituted client behavior and wrapper compatibility unknown.",
+      "source": [
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 174,
+          "line_end": 181
+        },
+        {
+          "path": "src/core/client.py",
+          "blob_sha": "a332712e187040fe8ea30f7c27605c0e6b612e24",
+          "cell": null,
+          "line_start": 1237,
+          "line_end": 1268
+        }
+      ]
+    },
+    {
+      "key": "ingress_vs_process",
+      "status": "source_conditional",
+      "root_name": "bot_agent",
+      "component_names": [
+        "bot_agent"
+      ],
+      "reason": "should_respond enforces enabled/key and conditional owner-only gate, then trigger mode. process separately checks key and token budget before model execution; do not infer should_respond universally dominates every possible caller without call-site review.",
+      "runtime_unknown": "Call-site coverage, config, quota and runtime owner resolution unknown.",
+      "source": [
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 222,
+          "line_end": 250
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 322,
+          "line_end": 381
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 441,
+          "line_end": 460
+        }
+      ]
+    },
+    {
+      "key": "skill_ingress_and_activation",
+      "status": "source_conditional",
+      "root_name": "runtime_markdown_skills",
+      "component_names": [
+        "runtime_markdown_skills",
+        "runtime_markdown_skill_loader",
+        "bot_agent",
+        "run_command"
+      ],
+      "reason": "Owner-marked addskill command accepts URL, attached document or inline/quoted text; parsed content is saved and added to in-memory catalogue. Process incorporates loaded skill text in model prompt without a per-skill trigger check in that loop. This is a conditional instruction ingress, not an additional callable SDK tool.",
+      "runtime_unknown": "Command permission, loaded content, source trust, network and model response unknown.",
+      "source": [
+        {
+          "path": "src/commands/owner/addskill.py",
+          "blob_sha": "09c832454e29b964bf991acd50d242f95f07683c",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 96
+        },
+        {
+          "path": "src/commands/owner/addskill.py",
+          "blob_sha": "09c832454e29b964bf991acd50d242f95f07683c",
+          "cell": null,
+          "line_start": 98,
+          "line_end": 144
+        },
+        {
+          "path": "src/ai/skills.py",
+          "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+          "cell": null,
+          "line_start": 46,
+          "line_end": 72
+        },
+        {
+          "path": "src/ai/skills.py",
+          "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+          "cell": null,
+          "line_start": 93,
+          "line_end": 107
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 257,
+          "line_end": 267
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 441,
+          "line_end": 460
+        }
+      ]
+    },
+    {
+      "key": "skill_storage_boundary",
+      "status": "source_conditional",
+      "root_name": "runtime_markdown_skill_loader",
+      "component_names": [
+        "runtime_markdown_skill_loader",
+        "runtime_markdown_skills",
+        "run_command"
+      ],
+      "reason": "Skill filename derives from parsed or supplied name; save/delete helpers do not explicitly verify path containment in their reviewed bodies. Add/delete commands are owner-marked; do not infer unauthenticated write/delete or a successful escape.",
+      "runtime_unknown": "Runtime command policy, effective role, filesystem state and permissions unknown.",
+      "source": [
+        {
+          "path": "src/ai/skills.py",
+          "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 69
+        },
+        {
+          "path": "src/ai/skills.py",
+          "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+          "cell": null,
+          "line_start": 110,
+          "line_end": 141
+        },
+        {
+          "path": "src/commands/owner/addskill.py",
+          "blob_sha": "09c832454e29b964bf991acd50d242f95f07683c",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 83
+        },
+        {
+          "path": "src/commands/owner/delskill.py",
+          "blob_sha": "6bdf8024c40bd4582e368093b756733b0a9a7cbe",
+          "cell": null,
+          "line_start": 9,
+          "line_end": 33
+        }
+      ]
+    },
+    {
+      "key": "model_data_flow",
+      "status": "source_conditional",
+      "root_name": "bot_agent",
+      "component_names": [
+        "bot_agent"
+      ],
+      "reason": "Process composes message context, quoted content, conditional memory, skill text and optional downloaded image bytes into model input; memory writes occur conditionally after the model call. This establishes a configured-provider data-flow candidate rather than verified disclosure.",
+      "runtime_unknown": "Selected provider/key, privacy setting, data content, runtime execution and provider retention unknown.",
+      "source": [
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 383,
+          "line_end": 407
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 409,
+          "line_end": 460
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 462,
+          "line_end": 472
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No runtime authority, confirmed exploit, or full scope completeness inferred.",
+    "Two prior downstream group-info compatibility rows remain unknown.",
+    "No operation queue decrement without row IDs."
+  ]
+}
