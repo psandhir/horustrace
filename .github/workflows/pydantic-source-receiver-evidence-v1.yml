@@ -1,0 +1,43 @@
+name: Pydantic remaining source receiver evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/pydantic_source_receiver_evidence_v1.py'
+      - '.github/workflows/pydantic-source-receiver-evidence-v1.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-receiver-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Validate collector and collect source receiver provenance
+        run: |
+          python -m py_compile scripts/pydantic_source_receiver_evidence_v1.py
+          PYTHONPATH=scripts python - <<'PY'
+          from pydantic_source_receiver_evidence_v1 import evidence
+          x = evidence("def f(data: dict):\n    x = {'private_literal': 3}\n    return x.get('private_literal')\n", None)
+          assert len(x["calls"]) == 1
+          assert x["calls"][0]["origins"][0]["literal_kind"] == "dict"
+          assert "private_literal" not in str(x)
+          PY
+          python scripts/pydantic_source_receiver_evidence_v1.py --shard ${{ matrix.shard }} --output receiver-evidence
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: pydantic-source-receiver-evidence-v1-shard-${{ matrix.shard }}
+          path: receiver-evidence/
+          retention-days: 30
+          if-no-files-found: error
