@@ -143,7 +143,8 @@ jobs:
                       "reference_edge_counts": dict(Counter(e["kind"] for e in ref["relationships"])),
                       "scanner_node_counts": dict(Counter(n["kind"] for n in nodes)),
                       "scanner_edge_counts": dict(Counter(e["kind"] for e in edges)),
-                      "reference_construct_status": ref["construct_status"],
+                      "reference_construct_status": ref.get("construct_status"),
+                      "reference_construct_status_available": "construct_status" in ref,
                       "reference_review_status": ref["review_status"],
                       "candidate_node_indices_by_reference_id": pairs,
                       "mutually_unique_exact_location_candidates": unique,
@@ -156,7 +157,7 @@ jobs:
               cid = c["case_id"]
               folder = OUT / cid
               folder.mkdir()
-              row = {"case_id": cid, "repo": c["repo"], "sha": c["sha"], "status": "error"}
+              row = {"case_id": cid, "repo": c["repo"], "sha": c["sha"], "status": "error", "raw_scan_status": "not_completed", "comparison_status": "not_attempted"}
               try:
                   with tempfile.TemporaryDirectory(prefix="pydantic-source-") as temp:
                       target = Path(temp) / "target"
@@ -177,9 +178,11 @@ jobs:
                           json.loads(p.stdout)
                       graph = json.loads((folder / "security-graph.json").read_text())
                       scan = json.loads((folder / "scan.json").read_text())
+                      row["raw_scan_status"] = "success"
+                      row["comparison_status"] = "error"
                       result = compare(refs[cid], graph, target)
                       dump(folder / "correspondence-candidates.json", result)
-                      row.update(status="success", reference_nodes=result["reference_node_counts"],
+                      row.update(status="success", comparison_status="success", reference_nodes=result["reference_node_counts"],
                                  scanner_nodes=result["scanner_node_counts"],
                                  reference_edges=result["reference_edge_counts"],
                                  scanner_edges=result["scanner_edge_counts"],
@@ -193,6 +196,7 @@ jobs:
                                  authority_relationships=len((graph.get("effective_authority") or {}).get("relationships") or []))
               except Exception as exc:
                   row["error"] = str(exc)
+                  print(cid, type(exc).__name__, str(exc), flush=True)
                   if isinstance(exc, subprocess.CalledProcessError):
                       (folder / "error.stderr").write_text(exc.stderr or "")
                   elif isinstance(exc, subprocess.TimeoutExpired):
@@ -210,7 +214,7 @@ jobs:
               for row in ok:
                   counter.update(row[key])
               aggregate[key] = dict(counter)
-          summary = {**manifest, "completed": len(ok), "total": len(rows), "aggregate_successful_cases_only": aggregate,
+          summary = {**manifest, "completed": len(ok), "raw_scans_completed": sum(r["raw_scan_status"] == "success" for r in rows), "total": len(rows), "aggregate_successful_cases_only": aggregate,
                      "findings": sum(r["findings"] for r in ok),
                      "attack_paths": sum(r["attack_paths"] for r in ok),
                      "authority_relationships": sum(r["authority_relationships"] for r in ok),
@@ -228,10 +232,11 @@ jobs:
               lines.append(f"| {r['case_id']} | {r['status']} | {a.get('agent_definition', 0)} | {b.get('agent', 0)} | {a.get('local_tool', 0)} | {b.get('tool', 0)} | {r.get('findings', 'NA')} | {r.get('attack_paths', 'NA')} |" if r["status"] == "success" else f"| {r['case_id']} | {r['status']} | NA | NA | NA | NA | NA | NA |")
           report = "\n".join(lines) + "\n"
           (OUT / "COMPARISON.md").write_text(report)
+          print(report, flush=True)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               f.write(report)
           if len(ok) != 34:
-              raise SystemExit("Some scans failed; see preserved partial results")
+              raise SystemExit("Some scans or comparisons failed; see preserved partial results")
           PY
       - name: Preserve complete raw scan and diagnostic comparison artifacts
         if: always()
