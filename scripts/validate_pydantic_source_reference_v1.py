@@ -64,6 +64,7 @@ def validate(root):
             errors.append(("cohort_pin", cid))
         check_origin(case["origin"])
         nodes = {n["id"]: n for n in case["nodes"]}
+        local_record_ids = {r["id"] for group in counters for r in case[group]}
         for group, counts in counters.items():
             for record in case[group]:
                 rid = record["id"]
@@ -108,6 +109,15 @@ def validate(root):
                         errors.append(("authority_component_missing", rid))
                     if attrs.get("score_eligible") is not False or not attrs.get("runtime_unknown"):
                         errors.append(("authority_qualification", rid))
+                if record["kind"] == "supplemental_source_disposition":
+                    attrs = record["attributes"]
+                    refs = attrs.get("linked_canonical_records")
+                    if not isinstance(refs, list) or any(not isinstance(x, str) for x in refs) or len(refs) != len(set(refs)):
+                        errors.append(("supplemental_record_refs", rid))
+                    elif any(x not in local_record_ids or x == rid for x in refs):
+                        errors.append(("supplemental_record_missing", rid))
+                    if attrs.get("non_additive_prior_evidence") is not True or attrs.get("score_eligible") is not False:
+                        errors.append(("supplemental_qualification", rid))
                 if record["kind"] == "agent_identity_witness":
                     if record["attributes"]["canonical_component_id"] in nodes:
                         linked += 1
