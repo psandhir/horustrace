@@ -1,0 +1,243 @@
+name: Pydantic source reference exploratory comparison
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/pydantic-source-comparison-v1.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 1733454c0e2f0696a9a9684f460cf1e4bb81d301
+          path: scanner
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 50aa8281fe12e7721d8556593734dff37c917a11
+          path: reference
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install pinned scanner only
+        run: python -m pip install ./scanner
+      - name: Validate candidate reference and retain result
+        run: |
+          mkdir -p results
+          set +e
+          (cd reference && python scripts/validate_pydantic_source_reference_v1.py) > results/reference-validation.log 2>&1
+          echo "$?" > results/reference-validation-exit-code.txt
+      - name: Scan exact 34 repository-wide source checkouts and compare evidence
+        run: |
+          python - <<'PY'
+          import concurrent.futures
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          import tempfile
+          from collections import Counter, defaultdict
+          from pathlib import Path
+
+          OUT = Path("results").resolve()
+          ROOT = Path("reference/research/pydantic-source-accuracy-v1")
+          COHORT = ROOT / "cohort.json"
+          REF = ROOT / "pydantic-source-reference-v1.json"
+          scanner_sha = "1733454c0e2f0696a9a9684f460cf1e4bb81d301"
+          reference_sha = "50aa8281fe12e7721d8556593734dff37c917a11"
+          scanner = shutil.which("horustrace")
+          assert scanner
+          assert subprocess.check_output(["git", "-C", "scanner", "rev-parse", "HEAD"], text=True).strip() == scanner_sha
+          assert subprocess.check_output(["git", "-C", "reference", "rev-parse", "HEAD"], text=True).strip() == reference_sha
+          cohort = json.loads(COHORT.read_text())["cases"]
+          refdoc = json.loads(REF.read_text())
+          refs = {c["case_id"]: c for c in refdoc["cases"]}
+          assert len(cohort) == len(refs) == 34
+          assert len({c["case_id"] for c in cohort}) == 34
+          assert len({(c["repo"], c["sha"]) for c in cohort}) == 34
+          for c in cohort:
+              assert re.fullmatch(r"rw-\d+", c["case_id"])
+              assert re.fullmatch(r"[\w.-]+/[\w.-]+", c["repo"])
+              assert re.fullmatch(r"[a-f0-9]{40}", c["sha"])
+              assert (c["repo"], c["sha"]) == (refs[c["case_id"]]["repository"], refs[c["case_id"]]["source_sha"])
+          def dump(path, data):
+              path.write_text(json.dumps(data, indent=2) + "\n")
+          shutil.copyfile(COHORT, OUT / "cohort.json")
+          shutil.copyfile(REF, OUT / "reference-candidate.json")
+          manifest = {"scanner_sha": scanner_sha, "reference_commit": reference_sha,
+                      "reference_sha256": hashlib.sha256(REF.read_bytes()).hexdigest(),
+                      "cohort_sha256": hashlib.sha256(COHORT.read_bytes()).hexdigest(),
+                      "scope": "repository-wide, default scanner configuration; not application-root replay",
+                      "reference_status": refdoc["status"], "score_eligible": False,
+                      "reference_validation_exit_code": int((OUT / "reference-validation-exit-code.txt").read_text()),
+                      "qualification": "Exploratory source-location candidates and count diagnostics only; no TP/FP/FN or precision/recall. No historical truth or target code execution."}
+          dump(OUT / "manifest.json", manifest)
+          mapping = {"agent_definition": {"agent"}, "local_tool": {"tool"},
+                     "mcp_export": {"tool"}, "mcp_provider_site": {"mcp_server"},
+                     "mcp_client": {"mcp_client"}, "skill": {"skill"}}
+          def run(args, cwd=None, timeout=300):
+              return subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout,
+                                    check=True, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+          def loc(node, root):
+              x = node.get("location") or {}
+              p = x.get("path")
+              if not isinstance(p, str) or not isinstance(x.get("line"), int):
+                  return None
+              path = Path(p)
+              if path.is_absolute():
+                  try:
+                      path = path.relative_to(root)
+                  except ValueError:
+                      return None
+              return (path.as_posix(), x["line"])
+          def compare(ref, graph, root):
+              topology = graph["topology"]
+              nodes, edges = topology["nodes"], topology["edges"]
+              indexed = defaultdict(list)
+              for i, node in enumerate(nodes):
+                  anchor = loc(node, root)
+                  if anchor:
+                      indexed[anchor].append(i)
+              pairs = {}
+              reverse = defaultdict(set)
+              for n in ref["nodes"]:
+                  kinds = mapping.get(n["kind"])
+                  if kinds is None:
+                      continue
+                  hits = set()
+                  for eid in n["evidence_ids"]:
+                      witness = ref["source_evidence"][eid]
+                      # Notebook cell-relative line numbers are not comparable
+                      # with ordinary graph file coordinates.
+                      if witness.get("cell") is not None:
+                          continue
+                      for i in indexed.get((witness["path"], witness["line_start"]), []):
+                          if nodes[i]["kind"] in kinds:
+                              hits.add(i)
+                  pairs[n["id"]] = sorted(hits)
+                  for i in hits:
+                      reverse[i].add(n["id"])
+              unique = {rid: indices[0] for rid, indices in pairs.items()
+                        if len(indices) == 1 and len(reverse[indices[0]]) == 1}
+              # Graph identity and edge kinds are kept verbatim; endpoint
+              # correspondence alone does not establish semantic equivalence.
+              by_endpoint = defaultdict(list)
+              for j, edge in enumerate(edges):
+                  by_endpoint[(edge.get("source"), edge.get("target"))].append(j)
+              edge_candidates = []
+              for e in ref["relationships"]:
+                  a, b = unique.get(e["from"]), unique.get(e["to"])
+                  hits = [] if a is None or b is None else by_endpoint.get(
+                      (nodes[a].get("id"), nodes[b].get("id")), [])
+                  edge_candidates.append({"reference_id": e["id"], "reference_kind": e["kind"],
+                                          "endpoint_candidate_edge_indices": hits,
+                                          "scanner_edge_kinds": [edges[j].get("kind") for j in hits]})
+              return {"reference_node_counts": dict(Counter(n["kind"] for n in ref["nodes"])),
+                      "reference_edge_counts": dict(Counter(e["kind"] for e in ref["relationships"])),
+                      "scanner_node_counts": dict(Counter(n["kind"] for n in nodes)),
+                      "scanner_edge_counts": dict(Counter(e["kind"] for e in edges)),
+                      "reference_construct_status": ref["construct_status"],
+                      "reference_review_status": ref["review_status"],
+                      "candidate_node_indices_by_reference_id": pairs,
+                      "mutually_unique_exact_location_candidates": unique,
+                      "unmatched_reference_ids": [rid for rid, hits in pairs.items() if not hits],
+                      "ambiguous_reference_ids": [rid for rid, hits in pairs.items() if hits and rid not in unique],
+                      "unmatched_scanner_node_indices": [i for i in range(len(nodes)) if i not in reverse],
+                      "edge_endpoint_candidates": edge_candidates,
+                      "qualification": "Exact path/start-line and compatible broad kind only, not verified semantic matches. Unmatched is not FN or FP. Scanner tool and MCP categories may use a different ontology."}
+          def one(c):
+              cid = c["case_id"]
+              folder = OUT / cid
+              folder.mkdir()
+              row = {"case_id": cid, "repo": c["repo"], "sha": c["sha"], "status": "error"}
+              try:
+                  with tempfile.TemporaryDirectory(prefix="pydantic-source-") as temp:
+                      target = Path(temp) / "target"
+                      target.mkdir()
+                      run(["git", "init", "-q"], target)
+                      run(["git", "-c", "protocol.file.allow=never", "fetch", "--depth=1", "--no-tags",
+                           "https://github.com/" + c["repo"] + ".git", c["sha"]], target)
+                      run(["git", "-c", "core.hooksPath=/dev/null", "checkout", "--detach", "FETCH_HEAD"], target)
+                      assert run(["git", "rev-parse", "HEAD"], target).stdout.strip() == c["sha"]
+                      for command, output in [
+                          ([scanner, "scan", str(target), "--format", "json", "--fail-on", "none",
+                            "--semantic-trace-output", str(folder / "semantic-trace.json"),
+                            "--shadow-observation-output", str(folder / "shadow-observation.json")], "scan.json"),
+                          ([scanner, "security-graph", str(target)], "security-graph.json")]:
+                          p = run(command, timeout=600)
+                          (folder / (output + ".stderr")).write_text(p.stderr)
+                          (folder / output).write_text(p.stdout)
+                          json.loads(p.stdout)
+                      graph = json.loads((folder / "security-graph.json").read_text())
+                      scan = json.loads((folder / "scan.json").read_text())
+                      result = compare(refs[cid], graph, target)
+                      dump(folder / "correspondence-candidates.json", result)
+                      row.update(status="success", reference_nodes=result["reference_node_counts"],
+                                 scanner_nodes=result["scanner_node_counts"],
+                                 reference_edges=result["reference_edge_counts"],
+                                 scanner_edges=result["scanner_edge_counts"],
+                                 unique_site_candidates=len(result["mutually_unique_exact_location_candidates"]),
+                                 ambiguous_site_candidates=len(result["ambiguous_reference_ids"]),
+                                 reference_no_site_candidate=len(result["unmatched_reference_ids"]),
+                                 review_status=result["reference_review_status"],
+                                 scan_summary=scan.get("summary"),
+                                 findings=len(scan.get("findings") or []),
+                                 attack_paths=len(graph.get("attack_paths") or []),
+                                 authority_relationships=len((graph.get("effective_authority") or {}).get("relationships") or []))
+              except Exception as exc:
+                  row["error"] = str(exc)
+                  if isinstance(exc, subprocess.CalledProcessError):
+                      (folder / "error.stderr").write_text(exc.stderr or "")
+                  elif isinstance(exc, subprocess.TimeoutExpired):
+                      (folder / "error.stderr").write_text(str(exc.stderr or ""))
+              dump(folder / "status.json", row)
+              print(cid, row["status"], flush=True)
+              return row
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              rows = list(pool.map(one, cohort))
+          ok = [r for r in rows if r["status"] == "success"]
+          aggregate = {}
+          for key in ("reference_nodes", "scanner_nodes", "reference_edges", "scanner_edges"):
+              counter = Counter()
+              for row in ok:
+                  counter.update(row[key])
+              aggregate[key] = dict(counter)
+          summary = {**manifest, "completed": len(ok), "total": len(rows), "aggregate_successful_cases_only": aggregate,
+                     "findings": sum(r["findings"] for r in ok),
+                     "attack_paths": sum(r["attack_paths"] for r in ok),
+                     "authority_relationships": sum(r["authority_relationships"] for r in ok),
+                     "per_case": rows}
+          dump(OUT / "comparison.json", summary)
+          lines = ["# Pydantic source reference exploratory comparison", "",
+                   f"Scans successful: {len(ok)}/34",
+                   f"Scanner: {scanner_sha}", f"Reference: {reference_sha}",
+                   f"Reference validator exit: {manifest['reference_validation_exit_code']}",
+                   "No certified accuracy metrics. Raw source-site correspondences require semantic review.", "",
+                   "| Case | Status | Source agent defs | Scanner agents | Source local tools | Scanner tools (all) | Findings | Paths |",
+                   "|---|---|---:|---:|---:|---:|---:|---:|"]
+          for r in rows:
+              a, b = r.get("reference_nodes", {}), r.get("scanner_nodes", {})
+              lines.append(f"| {r['case_id']} | {r['status']} | {a.get('agent_definition', 0)} | {b.get('agent', 0)} | {a.get('local_tool', 0)} | {b.get('tool', 0)} | {r.get('findings', 'NA')} | {r.get('attack_paths', 'NA')} |" if r["status"] == "success" else f"| {r['case_id']} | {r['status']} | NA | NA | NA | NA | NA | NA |")
+          report = "\n".join(lines) + "\n"
+          (OUT / "COMPARISON.md").write_text(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write(report)
+          if len(ok) != 34:
+              raise SystemExit("Some scans failed; see preserved partial results")
+          PY
+      - name: Preserve complete raw scan and diagnostic comparison artifacts
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: pydantic-source-comparison-v1
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
