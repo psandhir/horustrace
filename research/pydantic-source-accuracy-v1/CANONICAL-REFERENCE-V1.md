@@ -28,7 +28,7 @@
 | skill_catalogue | 1 |
 | All nodes | 775 |
 | All typed relationships | 514 |
-| Supporting claims | 816 |
+| Supporting claims | 980 |
 
 | Relationship type | Count |
 |---|---:|
@@ -96,10 +96,10 @@ Agent definition counts include shared SDK templates. Variants are separate non-
 
 ## Structural audit
 
-- 3141 anchor occurrences matched to pinned tree path and blob SHA; ordered positive line ranges checked when supplied.
+- 3,646 anchor occurrences matched to pinned tree path and blob SHA; ordered positive line ranges checked when supplied.
 - 149/149 identity/context witnesses link to existing records; seven previously unlinked factory contexts mapped without creating agents. Dynamic Phoenix delegate context maps to its shared template, not a guessed concrete target.
 - 514/514 edges have present endpoints; zero duplicate record IDs or dangling endpoints. This is graph integrity, not proof of actual callability.
-- 5 textual unresolved-boundary claims retain only prior record provenance; no direct source anchor. Full line-body and semantic QA remains outstanding.
+- All five previously text-only unresolved-boundary records now have direct source anchors; none were promoted to resolved claims. Full line-body and semantic QA remains outstanding.
 - Phoenix V27 count corrected from ten abilities + one extra to eleven abilities + delegate (12 definitions). No extra binding inferred.
 - Collab retains 33 conditional configurations, 12 attempted invalid constructor configurations, and four topology-only configurations. They are not 49 deployed agents.
 - 26 prior strict bounded source reviews, six additional bounded declaration inventories, AWS malformed notebook and Template registration boundaries unchanged.
@@ -108,17 +108,46 @@ Agent definition counts include shared SDK templates. Variants are separate non-
 
 ## Milestone 5 checkpoint — source semantic and authority review
 
-- Phoenix OS (rw-151): 11 additional source authority dispositions across 9 pinned source blobs, 32 anchor occurrences. Registry and lifecycle attachment, optional hooks, delegate context boundary, tool-local approval modes, memory category checks, document upload, and file/shell control differences.
-- Zero Ichi (rw-178): 9 additional source authority dispositions across 8 pinned source blobs, 28 anchor occurrences. Command discovery and dispatch gates, direct reply and feature tools, ingress separation, skill ingestion and persistence, and model data flow. Group-info receiver compatibility remains explicitly unresolved.
-- The 20 dispositions are integrated in the single canonical JSON as `authority_source_disposition` claims linked to existing component IDs and exact original evidence pointers. No new nodes, relationships, deployed authority or complete-scope claims inferred.
-- Connector verification: 20/20 origin pointers and 60/60 anchor occurrences reconciled; 36 component references checked; all 34 case node/edge/claim IDs unique and relationship endpoints present. New total anchor occurrences: 3,201. This is not an execution of the offline validator or independent semantic certification.
-- V28 queue accounting remains 1,216 retained other candidates plus two rooted compatibility unknowns = 1,218 total. The detailed V28 row archive is not available in the present review context; do not decrement aggregate counts based on source-body dispositions without original row IDs. Strict bounded source scopes remain 26/34. No freeze or scoring.
+Targeted source-body review now covers all eight previously outstanding repositories. The 40 new authority dispositions are supporting claims, not additional agents, tools or proven runtime relationships.
+
+| Repository | Fresh dispositions |
+|---|---:|
+| Phoenix OS | 11 |
+| Zero Ichi | 9 |
+| Shotgun | 7 |
+| AWS sample-agentic-platform | 5 |
+| Research Dashboard | 2 |
+| Pydantic Collab | 2 |
+| Template AI Chat Stack | 2 |
+| Exp Agent | 2 |
+
+The canonical ledger also preserves 144 prior source dispositions as non-additive supporting claims: 47 registration/gap, 19 control, 44 symbol, 12 notebook-parse and 22 miscellaneous dispositions. Agent-C V15/V15b/V15c authority records were reconciled against V16; the superseded records are not counted as additional components. Supplemental claims have original evidence pointers and do not establish runtime authority or score eligibility.
+
+### Scope accountability
+
+| Disposition | Obligations |
+|---|---:|
+| Bounded static declarations reviewed | 156 |
+| Bounded fixed declarations reviewed | 36 |
+| Partial parse boundary | 6 |
+| Partial registration boundary | 6 |
+| Partial universe not established | 204 |
+| Partial runtime unknown | 34 |
+| Pending security reconciliation | 68 |
+| Total accounted for | 510 |
+| Score eligible | 0 |
+
+Accounted-for scopes are not necessarily completed scopes. The strict bounded full-body review remains 26/34 repositories. V28 queue accounting remains 1,216 retained other candidates plus two rooted compatibility unknowns = 1,218 total (768 prioritised, 450 without established root paths). The 46 earlier unresolved invocation targets are a separate prior count, not an additional disjoint queue. Original V28 row IDs and the V21/V23/V25 detailed archives are unavailable in this review context. Retain their summaries and do not infer row closure from aggregate counts or substitute a new candidate population without declaring the changed baseline.
+
+### Validation checkpoint
+
+The offline checkout validator passed on commit `26753cd8e6fe72a68998fdfd65626bedb9034d17` ([run](https://github.com/psandhir/horustrace/actions/runs/48171242364), job 147849500839): 34 cases, 2,125 records, 3,278 source-anchor occurrences, 514 resolved graph endpoints, 149 linked identity witnesses, zero missing anchors, all 510 obligations, zero errors. Subsequent supplemental integration increased the candidate to 2,269 records and 3,646 anchors; it requires exact-head validation. Structural checks cannot certify semantic completeness, deployed authority or security findings.
 
 ## Reproduce structural validation
 From the repository root:
 ```sh
 python scripts/validate_pydantic_source_reference_v1.py
 ```
-This uses only the committed JSON inputs, Python standard library, and Git blob hashes; it does not execute target code or the scanner. The connector-side structural audit above was executed; the added offline validator is provided for repeatable checkout verification.
+This uses only the committed JSON inputs, Python standard library, and Git blob hashes; it does not execute target code or the scanner. The validator is also executed by the dedicated reference-validation research CI job. See the exact-head result before considering any freeze.
 
 **Do not score yet.** The canonical ledger is a candidate for final source QA and freeze, not a certified benchmark. 
