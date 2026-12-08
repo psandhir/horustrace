@@ -1,0 +1,2169 @@
+{
+  "schema_version": 1,
+  "study": "pydantic-source-accuracy-v1",
+  "prior_commit": "26544e24adf3db77b1996915904b309d9f49aab7",
+  "case_id": "rw-174",
+  "repository": "Unfold-Security/pydantic-collab",
+  "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+  "scope_review_status": "all_tracked_python_declaration_candidates_reviewed",
+  "source_reference_complete": false,
+  "method": "All 34 tracked Python source bodies retrieved; review focused on declaration/registration/topology/control candidates, not all source body semantics. All returned path/blob pairs matched pinned tree. Per-example identities and edge candidates separated, not deployed runtime claims. Test rows contain lexical line counts, not independent semantic counts or test execution.",
+  "source_population": [
+    {
+      "path": "examples/01_simple_chain.py",
+      "blob_sha": "1e751ac00707ee5bd18e81373e8c052f30e335f0",
+      "line_count_as_returned": 88,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/02_bidirectional_chain.py",
+      "blob_sha": "2fd00051686e9c39a90761b11112678a0e1cb4bc",
+      "line_count_as_returned": 85,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/03_parallel_fanout.py",
+      "blob_sha": "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+      "line_count_as_returned": 94,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/04_mesh_network.py",
+      "blob_sha": "17df8a45b7dae1e38c5ebfdbe397dca47d59874f",
+      "line_count_as_returned": 102,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/05_hierarchical_escalation.py",
+      "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+      "line_count_as_returned": 121,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/06_complex_pipeline.py",
+      "blob_sha": "3dd1b41599d46fd0644f9c060d3b007a6f0e6baa",
+      "line_count_as_returned": 97,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/07_dns_query_implementation.py",
+      "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+      "line_count_as_returned": 263,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/07_handoff_options.py",
+      "blob_sha": "04348d3a78bdc2e6be71c9f2c6927255a30b6fa0",
+      "line_count_as_returned": 58,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/08_mesh_with_tools.py",
+      "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+      "line_count_as_returned": 72,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/09_mixed_tools_handoff.py",
+      "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+      "line_count_as_returned": 58,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/10_handoff_include_history.py",
+      "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+      "line_count_as_returned": 45,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/11_handoff_exclude_history_tool_calls.py",
+      "blob_sha": "25a6ebd85c273f060ecf466f20c0523113154999",
+      "line_count_as_returned": 62,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/12_data_analysis_pipeline.py",
+      "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+      "line_count_as_returned": 344,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/13_create_topology_visualization.py",
+      "blob_sha": "dd64ab5e490b6b10b89685b35e3e541856a065a8",
+      "line_count_as_returned": 50,
+      "role": "example",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "examples/example_tools.py",
+      "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+      "line_count_as_returned": 421,
+      "role": "example_tool_definitions",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "pydantic_collab/__init__.py",
+      "blob_sha": "ffabdcd497af4421e1bc247bbb64949e7bd6ce93",
+      "line_count_as_returned": 35,
+      "role": "package",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "pydantic_collab/_types.py",
+      "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+      "line_count_as_returned": 660,
+      "role": "framework_wrapper",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "pydantic_collab/_utils.py",
+      "blob_sha": "9456e8662c5341a9b6e8eaac7b4dc9880b1f8d83",
+      "line_count_as_returned": 309,
+      "role": "framework_context",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "pydantic_collab/_viz.py",
+      "blob_sha": "1c70021a6d2189f39d487f868616dab61b2b3a10",
+      "line_count_as_returned": 257,
+      "role": "framework_visualization",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "pydantic_collab/collab.py",
+      "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+      "line_count_as_returned": 1431,
+      "role": "framework_orchestration",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "pydantic_collab/custom_collabs.py",
+      "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+      "line_count_as_returned": 164,
+      "role": "framework_topology",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "tests/fixtures_handoff.py",
+      "blob_sha": "42aab032813b39d01e402bf39aec5524d14f7348",
+      "line_count_as_returned": 247,
+      "role": "test_fixture",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 0,
+      "lexical_wrapper_lines": 0
+    },
+    {
+      "path": "tests/test_agent_memory.py",
+      "blob_sha": "f05eba6b41c6472784560970d55c88e4849f8852",
+      "line_count_as_returned": 840,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 1,
+      "lexical_wrapper_lines": 37
+    },
+    {
+      "path": "tests/test_context_passing.py",
+      "blob_sha": "e9c0b8bd74ed67d9d1f2c1b06ce58402e799aa65",
+      "line_count_as_returned": 431,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 0,
+      "lexical_wrapper_lines": 24
+    },
+    {
+      "path": "tests/test_custom_collabs.py",
+      "blob_sha": "f82e0f7f310163369932a5db5cf579224b170329",
+      "line_count_as_returned": 478,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 16,
+      "lexical_wrapper_lines": 27
+    },
+    {
+      "path": "tests/test_decorators.py",
+      "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+      "line_count_as_returned": 355,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 7,
+      "lexical_wrapper_lines": 2
+    },
+    {
+      "path": "tests/test_handoff_data_control.py",
+      "blob_sha": "ebf1b890d09908068f34cc62bb6d8a2992d115e3",
+      "line_count_as_returned": 380,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 0,
+      "lexical_wrapper_lines": 22
+    },
+    {
+      "path": "tests/test_handoff_tool_control.py",
+      "blob_sha": "c15ec7d536889ecaeb3f9a25289a892a6b7927ac",
+      "line_count_as_returned": 583,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 1,
+      "lexical_wrapper_lines": 41
+    },
+    {
+      "path": "tests/test_imports.py",
+      "blob_sha": "0ab76d51102e06a6c35aeff2900041fd1e7bd2be",
+      "line_count_as_returned": 77,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 0,
+      "lexical_wrapper_lines": 0
+    },
+    {
+      "path": "tests/test_prompt_output.py",
+      "blob_sha": "6cd8b6ff76c67a2774c8e4a2f253f8d893cf434e",
+      "line_count_as_returned": 149,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 4,
+      "lexical_wrapper_lines": 11
+    },
+    {
+      "path": "tests/test_topology_validation.py",
+      "blob_sha": "bc4a964cb65cdcc288a5ec558e716f514b27b06c",
+      "line_count_as_returned": 1089,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 123,
+      "lexical_wrapper_lines": 83
+    },
+    {
+      "path": "tests/test_types.py",
+      "blob_sha": "9290cc93a2e0057be3e6a1853fddf4df549eca93",
+      "line_count_as_returned": 632,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 14,
+      "lexical_wrapper_lines": 19
+    },
+    {
+      "path": "tests/test_utils.py",
+      "blob_sha": "5f6f48473d918322f3966a0638fcb8633d9dff75",
+      "line_count_as_returned": 571,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 2,
+      "lexical_wrapper_lines": 2
+    },
+    {
+      "path": "tests/test_viz.py",
+      "blob_sha": "a991705701ad6d4a10bcd0d4c4c4920180fff84b",
+      "line_count_as_returned": 395,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed",
+      "lexical_sdk_constructor_lines": 0,
+      "lexical_wrapper_lines": 0
+    }
+  ],
+  "counts": {
+    "python_files": 34,
+    "example_files": 15,
+    "framework_files": 6,
+    "test_files": 13,
+    "wrapper_configuration_sites": 49,
+    "topology_only_configuration_sites": 4,
+    "sdk_template_sites": 1,
+    "local_tool_definition_sites": 14,
+    "local_declared_bindings": 30,
+    "hosted_builtin_binding_declarations": 4,
+    "handoff_candidates": 24,
+    "agent_call_edge_candidates": 21,
+    "invalid_star_constructor_examples": 4,
+    "test_lexical_sdk_constructor_lines": 168,
+    "test_lexical_wrapper_lines": 268,
+    "selected_dispositions": 32
+  },
+  "examples": [
+    {
+      "path": "examples/01_simple_chain.py",
+      "topology": "pipeline",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/01_simple_chain.py:31:Intake",
+          "name": "Intake",
+          "source": {
+            "path": "examples/01_simple_chain.py",
+            "blob_sha": "1e751ac00707ee5bd18e81373e8c052f30e335f0",
+            "line_start": 31,
+            "line_end": 31
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/01_simple_chain.py:39:Analyst",
+          "name": "Analyst",
+          "source": {
+            "path": "examples/01_simple_chain.py",
+            "blob_sha": "1e751ac00707ee5bd18e81373e8c052f30e335f0",
+            "line_start": 39,
+            "line_end": 39
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/01_simple_chain.py:47:Reporter",
+          "name": "Reporter",
+          "source": {
+            "path": "examples/01_simple_chain.py",
+            "blob_sha": "1e751ac00707ee5bd18e81373e8c052f30e335f0",
+            "line_start": 47,
+            "line_end": 47
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/01_simple_chain.py:31:Intake",
+          "to": "examples/01_simple_chain.py:39:Analyst",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/01_simple_chain.py:39:Analyst",
+          "to": "examples/01_simple_chain.py:47:Reporter",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/02_bidirectional_chain.py",
+      "topology": "star",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/02_bidirectional_chain.py:31:Assistant",
+          "name": "Assistant",
+          "source": {
+            "path": "examples/02_bidirectional_chain.py",
+            "blob_sha": "2fd00051686e9c39a90761b11112678a0e1cb4bc",
+            "line_start": 31,
+            "line_end": 31
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/02_bidirectional_chain.py:42:Expert",
+          "name": "Expert",
+          "source": {
+            "path": "examples/02_bidirectional_chain.py",
+            "blob_sha": "2fd00051686e9c39a90761b11112678a0e1cb4bc",
+            "line_start": 42,
+            "line_end": 42
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [],
+      "agent_call_edges": [
+        {
+          "from": "examples/02_bidirectional_chain.py:31:Assistant",
+          "to": "examples/02_bidirectional_chain.py:42:Expert",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/03_parallel_fanout.py",
+      "topology": "star_invalid_keyword",
+      "edge_status": "attempted_config_constructor_keyword_mismatch",
+      "agents": [
+        {
+          "id": "examples/03_parallel_fanout.py:32:Coordinator",
+          "name": "Coordinator",
+          "source": {
+            "path": "examples/03_parallel_fanout.py",
+            "blob_sha": "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+            "line_start": 32,
+            "line_end": 32
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/03_parallel_fanout.py:43:Technical",
+          "name": "Technical",
+          "source": {
+            "path": "examples/03_parallel_fanout.py",
+            "blob_sha": "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+            "line_start": 43,
+            "line_end": 43
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/03_parallel_fanout.py:51:Creative",
+          "name": "Creative",
+          "source": {
+            "path": "examples/03_parallel_fanout.py",
+            "blob_sha": "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+            "line_start": 51,
+            "line_end": 51
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [],
+      "agent_call_edges": [
+        {
+          "from": "examples/03_parallel_fanout.py:32:Coordinator",
+          "to": "examples/03_parallel_fanout.py:43:Technical",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        },
+        {
+          "from": "examples/03_parallel_fanout.py:32:Coordinator",
+          "to": "examples/03_parallel_fanout.py:51:Creative",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        }
+      ],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/04_mesh_network.py",
+      "topology": "mesh",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/04_mesh_network.py:32:Strategist",
+          "name": "Strategist",
+          "source": {
+            "path": "examples/04_mesh_network.py",
+            "blob_sha": "17df8a45b7dae1e38c5ebfdbe397dca47d59874f",
+            "line_start": 32,
+            "line_end": 32
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/04_mesh_network.py:45:Technologist",
+          "name": "Technologist",
+          "source": {
+            "path": "examples/04_mesh_network.py",
+            "blob_sha": "17df8a45b7dae1e38c5ebfdbe397dca47d59874f",
+            "line_start": 45,
+            "line_end": 45
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/04_mesh_network.py:58:Designer",
+          "name": "Designer",
+          "source": {
+            "path": "examples/04_mesh_network.py",
+            "blob_sha": "17df8a45b7dae1e38c5ebfdbe397dca47d59874f",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [],
+      "agent_call_edges": [
+        {
+          "from": "examples/04_mesh_network.py:32:Strategist",
+          "to": "examples/04_mesh_network.py:45:Technologist",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/04_mesh_network.py:32:Strategist",
+          "to": "examples/04_mesh_network.py:58:Designer",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/04_mesh_network.py:45:Technologist",
+          "to": "examples/04_mesh_network.py:32:Strategist",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/04_mesh_network.py:45:Technologist",
+          "to": "examples/04_mesh_network.py:58:Designer",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/04_mesh_network.py:58:Designer",
+          "to": "examples/04_mesh_network.py:32:Strategist",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/04_mesh_network.py:58:Designer",
+          "to": "examples/04_mesh_network.py:45:Technologist",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/05_hierarchical_escalation.py",
+      "topology": "star_invalid_keyword",
+      "edge_status": "attempted_config_constructor_keyword_mismatch",
+      "agents": [
+        {
+          "id": "examples/05_hierarchical_escalation.py:32:Coordinator",
+          "name": "Coordinator",
+          "source": {
+            "path": "examples/05_hierarchical_escalation.py",
+            "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+            "line_start": 32,
+            "line_end": 32
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/05_hierarchical_escalation.py:47:L1Support",
+          "name": "L1Support",
+          "source": {
+            "path": "examples/05_hierarchical_escalation.py",
+            "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+            "line_start": 47,
+            "line_end": 47
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/05_hierarchical_escalation.py:59:L2Support",
+          "name": "L2Support",
+          "source": {
+            "path": "examples/05_hierarchical_escalation.py",
+            "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+            "line_start": 59,
+            "line_end": 59
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/05_hierarchical_escalation.py:71:Escalation",
+          "name": "Escalation",
+          "source": {
+            "path": "examples/05_hierarchical_escalation.py",
+            "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+            "line_start": 71,
+            "line_end": 71
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [],
+      "agent_call_edges": [
+        {
+          "from": "examples/05_hierarchical_escalation.py:32:Coordinator",
+          "to": "examples/05_hierarchical_escalation.py:47:L1Support",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        },
+        {
+          "from": "examples/05_hierarchical_escalation.py:32:Coordinator",
+          "to": "examples/05_hierarchical_escalation.py:59:L2Support",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        },
+        {
+          "from": "examples/05_hierarchical_escalation.py:32:Coordinator",
+          "to": "examples/05_hierarchical_escalation.py:71:Escalation",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        }
+      ],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/06_complex_pipeline.py",
+      "topology": "pipeline",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/06_complex_pipeline.py:30:Intake",
+          "name": "Intake",
+          "source": {
+            "path": "examples/06_complex_pipeline.py",
+            "blob_sha": "3dd1b41599d46fd0644f9c060d3b007a6f0e6baa",
+            "line_start": 30,
+            "line_end": 30
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/06_complex_pipeline.py:39:Researcher",
+          "name": "Researcher",
+          "source": {
+            "path": "examples/06_complex_pipeline.py",
+            "blob_sha": "3dd1b41599d46fd0644f9c060d3b007a6f0e6baa",
+            "line_start": 39,
+            "line_end": 39
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/06_complex_pipeline.py:48:Writer",
+          "name": "Writer",
+          "source": {
+            "path": "examples/06_complex_pipeline.py",
+            "blob_sha": "3dd1b41599d46fd0644f9c060d3b007a6f0e6baa",
+            "line_start": 48,
+            "line_end": 48
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/06_complex_pipeline.py:57:Publisher",
+          "name": "Publisher",
+          "source": {
+            "path": "examples/06_complex_pipeline.py",
+            "blob_sha": "3dd1b41599d46fd0644f9c060d3b007a6f0e6baa",
+            "line_start": 57,
+            "line_end": 57
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/06_complex_pipeline.py:30:Intake",
+          "to": "examples/06_complex_pipeline.py:39:Researcher",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/06_complex_pipeline.py:39:Researcher",
+          "to": "examples/06_complex_pipeline.py:48:Writer",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/06_complex_pipeline.py:48:Writer",
+          "to": "examples/06_complex_pipeline.py:57:Publisher",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/07_dns_query_implementation.py",
+      "topology": "explicit_and_pipeline_alternatives",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/07_dns_query_implementation.py:55:CodeWriter",
+          "name": "CodeWriter",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 55,
+            "line_end": 55
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_dns_query_implementation.py:76:Reviewer",
+          "name": "Reviewer",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 76,
+            "line_end": 76
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_dns_query_implementation.py:104:Orchestrator",
+          "name": "Orchestrator",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 104,
+            "line_end": 104
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_dns_query_implementation.py:120:Researcher",
+          "name": "Researcher",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 120,
+            "line_end": 120
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_dns_query_implementation.py:206:CodeWriter",
+          "name": "CodeWriter",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 206,
+            "line_end": 206
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_dns_query_implementation.py:217:Reviewer",
+          "name": "Reviewer",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 217,
+            "line_end": 217
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_dns_query_implementation.py:228:Researcher",
+          "name": "Researcher",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 228,
+            "line_end": 228
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/07_dns_query_implementation.py:104:Orchestrator",
+          "to": "examples/07_dns_query_implementation.py:120:Researcher",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/07_dns_query_implementation.py:120:Researcher",
+          "to": "examples/07_dns_query_implementation.py:55:CodeWriter",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/07_dns_query_implementation.py:55:CodeWriter",
+          "to": "examples/07_dns_query_implementation.py:76:Reviewer",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/07_dns_query_implementation.py:228:Researcher",
+          "to": "examples/07_dns_query_implementation.py:206:CodeWriter",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/07_dns_query_implementation.py:206:CodeWriter",
+          "to": "examples/07_dns_query_implementation.py:217:Reviewer",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [
+        {
+          "from": "examples/07_dns_query_implementation.py:104:Orchestrator",
+          "to": "examples/07_dns_query_implementation.py:120:Researcher",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/07_dns_query_implementation.py:76:Reviewer",
+          "to": "examples/07_dns_query_implementation.py:55:CodeWriter",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "local_tool_bindings": [
+        {
+          "agent": "examples/07_dns_query_implementation.py:55:CodeWriter",
+          "name": "write_file_tool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 74,
+            "line_end": 74
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:76:Reviewer",
+          "name": "read_file_tool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 98,
+            "line_end": 98
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:76:Reviewer",
+          "name": "modify_file_tool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 99,
+            "line_end": 99
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:76:Reviewer",
+          "name": "run_python_code",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 100,
+            "line_end": 100
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:206:CodeWriter",
+          "name": "write_file_tool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 215,
+            "line_end": 215
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:217:Reviewer",
+          "name": "read_file_tool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 222,
+            "line_end": 222
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:217:Reviewer",
+          "name": "modify_file_tool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 223,
+            "line_end": 223
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:217:Reviewer",
+          "name": "run_python_code",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 224,
+            "line_end": 224
+          },
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "hosted_builtin_bindings": [
+        {
+          "agent": "examples/07_dns_query_implementation.py:120:Researcher",
+          "name": "WebSearchTool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 123,
+            "line_end": 123
+          },
+          "status": "provider_availability_unresolved"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:120:Researcher",
+          "name": "WebFetchTool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 123,
+            "line_end": 123
+          },
+          "status": "provider_availability_unresolved"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:228:Researcher",
+          "name": "WebSearchTool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 231,
+            "line_end": 231
+          },
+          "status": "provider_availability_unresolved"
+        },
+        {
+          "agent": "examples/07_dns_query_implementation.py:228:Researcher",
+          "name": "WebFetchTool",
+          "source": {
+            "path": "examples/07_dns_query_implementation.py",
+            "blob_sha": "e3a66ba3292b3b6ac69269a0e3558d265dd204d9",
+            "line_start": 231,
+            "line_end": 231
+          },
+          "status": "provider_availability_unresolved"
+        }
+      ]
+    },
+    {
+      "path": "examples/07_handoff_options.py",
+      "topology": "pipeline",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/07_handoff_options.py:23:Intake",
+          "name": "Intake",
+          "source": {
+            "path": "examples/07_handoff_options.py",
+            "blob_sha": "04348d3a78bdc2e6be71c9f2c6927255a30b6fa0",
+            "line_start": 23,
+            "line_end": 23
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_handoff_options.py:30:Expert",
+          "name": "Expert",
+          "source": {
+            "path": "examples/07_handoff_options.py",
+            "blob_sha": "04348d3a78bdc2e6be71c9f2c6927255a30b6fa0",
+            "line_start": 30,
+            "line_end": 30
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/07_handoff_options.py:35:Support",
+          "name": "Support",
+          "source": {
+            "path": "examples/07_handoff_options.py",
+            "blob_sha": "04348d3a78bdc2e6be71c9f2c6927255a30b6fa0",
+            "line_start": 35,
+            "line_end": 35
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/07_handoff_options.py:23:Intake",
+          "to": "examples/07_handoff_options.py:30:Expert",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/07_handoff_options.py:30:Expert",
+          "to": "examples/07_handoff_options.py:35:Support",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/08_mesh_with_tools.py",
+      "topology": "star_invalid_keyword",
+      "edge_status": "attempted_config_constructor_keyword_mismatch",
+      "agents": [
+        {
+          "id": "examples/08_mesh_with_tools.py:25:Strategist",
+          "name": "Strategist",
+          "source": {
+            "path": "examples/08_mesh_with_tools.py",
+            "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+            "line_start": 25,
+            "line_end": 25
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/08_mesh_with_tools.py:30:Technologist",
+          "name": "Technologist",
+          "source": {
+            "path": "examples/08_mesh_with_tools.py",
+            "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+            "line_start": 30,
+            "line_end": 30
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/08_mesh_with_tools.py:37:Designer",
+          "name": "Designer",
+          "source": {
+            "path": "examples/08_mesh_with_tools.py",
+            "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+            "line_start": 37,
+            "line_end": 37
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [],
+      "agent_call_edges": [
+        {
+          "from": "examples/08_mesh_with_tools.py:25:Strategist",
+          "to": "examples/08_mesh_with_tools.py:30:Technologist",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        },
+        {
+          "from": "examples/08_mesh_with_tools.py:25:Strategist",
+          "to": "examples/08_mesh_with_tools.py:37:Designer",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        }
+      ],
+      "local_tool_bindings": [
+        {
+          "agent": "examples/08_mesh_with_tools.py:30:Technologist",
+          "name": "fake_search",
+          "source": {
+            "path": "examples/08_mesh_with_tools.py",
+            "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+            "line_start": 34,
+            "line_end": 34
+          },
+          "status": "attempted_config_constructor_keyword_mismatch"
+        },
+        {
+          "agent": "examples/08_mesh_with_tools.py:37:Designer",
+          "name": "fake_search",
+          "source": {
+            "path": "examples/08_mesh_with_tools.py",
+            "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+            "line_start": 41,
+            "line_end": 41
+          },
+          "status": "attempted_config_constructor_keyword_mismatch"
+        }
+      ],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/09_mixed_tools_handoff.py",
+      "topology": "pipeline",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/09_mixed_tools_handoff.py:23:Gatherer",
+          "name": "Gatherer",
+          "source": {
+            "path": "examples/09_mixed_tools_handoff.py",
+            "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+            "line_start": 23,
+            "line_end": 23
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/09_mixed_tools_handoff.py:28:Editor",
+          "name": "Editor",
+          "source": {
+            "path": "examples/09_mixed_tools_handoff.py",
+            "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+            "line_start": 28,
+            "line_end": 28
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/09_mixed_tools_handoff.py:34:Publisher",
+          "name": "Publisher",
+          "source": {
+            "path": "examples/09_mixed_tools_handoff.py",
+            "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+            "line_start": 34,
+            "line_end": 34
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/09_mixed_tools_handoff.py:23:Gatherer",
+          "to": "examples/09_mixed_tools_handoff.py:28:Editor",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/09_mixed_tools_handoff.py:28:Editor",
+          "to": "examples/09_mixed_tools_handoff.py:34:Publisher",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [],
+      "local_tool_bindings": [
+        {
+          "agent": "examples/09_mixed_tools_handoff.py:23:Gatherer",
+          "name": "summarize",
+          "source": {
+            "path": "examples/09_mixed_tools_handoff.py",
+            "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+            "line_start": 41,
+            "line_end": 41
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/09_mixed_tools_handoff.py:28:Editor",
+          "name": "summarize",
+          "source": {
+            "path": "examples/09_mixed_tools_handoff.py",
+            "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+            "line_start": 41,
+            "line_end": 41
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/09_mixed_tools_handoff.py:34:Publisher",
+          "name": "summarize",
+          "source": {
+            "path": "examples/09_mixed_tools_handoff.py",
+            "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+            "line_start": 41,
+            "line_end": 41
+          },
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/10_handoff_include_history.py",
+      "topology": "star_invalid_keyword",
+      "edge_status": "attempted_config_constructor_keyword_mismatch",
+      "agents": [
+        {
+          "id": "examples/10_handoff_include_history.py:24:Lead",
+          "name": "Lead",
+          "source": {
+            "path": "examples/10_handoff_include_history.py",
+            "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+            "line_start": 24,
+            "line_end": 24
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/10_handoff_include_history.py:25:Expert",
+          "name": "Expert",
+          "source": {
+            "path": "examples/10_handoff_include_history.py",
+            "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+            "line_start": 25,
+            "line_end": 25
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [],
+      "agent_call_edges": [
+        {
+          "from": "examples/10_handoff_include_history.py:24:Lead",
+          "to": "examples/10_handoff_include_history.py:25:Expert",
+          "status": "attempted_config_constructor_keyword_mismatch"
+        }
+      ],
+      "local_tool_bindings": [
+        {
+          "agent": "examples/10_handoff_include_history.py:24:Lead",
+          "name": "fake_tool",
+          "source": {
+            "path": "examples/10_handoff_include_history.py",
+            "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+            "line_start": 28,
+            "line_end": 28
+          },
+          "status": "attempted_config_constructor_keyword_mismatch"
+        },
+        {
+          "agent": "examples/10_handoff_include_history.py:25:Expert",
+          "name": "fake_tool",
+          "source": {
+            "path": "examples/10_handoff_include_history.py",
+            "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+            "line_start": 28,
+            "line_end": 28
+          },
+          "status": "attempted_config_constructor_keyword_mismatch"
+        }
+      ],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/11_handoff_exclude_history_tool_calls.py",
+      "topology": "pipeline",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/11_handoff_exclude_history_tool_calls.py:33:Front",
+          "name": "Front",
+          "source": {
+            "path": "examples/11_handoff_exclude_history_tool_calls.py",
+            "blob_sha": "25a6ebd85c273f060ecf466f20c0523113154999",
+            "line_start": 33,
+            "line_end": 33
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/11_handoff_exclude_history_tool_calls.py:43:Back",
+          "name": "Back",
+          "source": {
+            "path": "examples/11_handoff_exclude_history_tool_calls.py",
+            "blob_sha": "25a6ebd85c273f060ecf466f20c0523113154999",
+            "line_start": 43,
+            "line_end": 43
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/11_handoff_exclude_history_tool_calls.py:33:Front",
+          "to": "examples/11_handoff_exclude_history_tool_calls.py:43:Back",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [],
+      "local_tool_bindings": [
+        {
+          "agent": "examples/11_handoff_exclude_history_tool_calls.py:33:Front",
+          "name": "fake_search",
+          "source": {
+            "path": "examples/11_handoff_exclude_history_tool_calls.py",
+            "blob_sha": "25a6ebd85c273f060ecf466f20c0523113154999",
+            "line_start": 46,
+            "line_end": 46
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/11_handoff_exclude_history_tool_calls.py:43:Back",
+          "name": "fake_search",
+          "source": {
+            "path": "examples/11_handoff_exclude_history_tool_calls.py",
+            "blob_sha": "25a6ebd85c273f060ecf466f20c0523113154999",
+            "line_start": 46,
+            "line_end": 46
+          },
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/12_data_analysis_pipeline.py",
+      "topology": "explicit",
+      "edge_status": "declared_or_library_derived_conditional",
+      "agents": [
+        {
+          "id": "examples/12_data_analysis_pipeline.py:75:ProjectManager",
+          "name": "ProjectManager",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 75,
+            "line_end": 75
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/12_data_analysis_pipeline.py:94:DataCollector",
+          "name": "DataCollector",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 94,
+            "line_end": 94
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/12_data_analysis_pipeline.py:119:DataCleaner",
+          "name": "DataCleaner",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 119,
+            "line_end": 119
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/12_data_analysis_pipeline.py:147:StatisticalAnalyzer",
+          "name": "StatisticalAnalyzer",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 147,
+            "line_end": 147
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/12_data_analysis_pipeline.py:180:Visualizer",
+          "name": "Visualizer",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 180,
+            "line_end": 180
+          },
+          "role": "example"
+        },
+        {
+          "id": "examples/12_data_analysis_pipeline.py:208:ReportWriter",
+          "name": "ReportWriter",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 208,
+            "line_end": 208
+          },
+          "role": "example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/12_data_analysis_pipeline.py:75:ProjectManager",
+          "to": "examples/12_data_analysis_pipeline.py:94:DataCollector",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/12_data_analysis_pipeline.py:94:DataCollector",
+          "to": "examples/12_data_analysis_pipeline.py:119:DataCleaner",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/12_data_analysis_pipeline.py:119:DataCleaner",
+          "to": "examples/12_data_analysis_pipeline.py:147:StatisticalAnalyzer",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/12_data_analysis_pipeline.py:147:StatisticalAnalyzer",
+          "to": "examples/12_data_analysis_pipeline.py:180:Visualizer",
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "from": "examples/12_data_analysis_pipeline.py:180:Visualizer",
+          "to": "examples/12_data_analysis_pipeline.py:208:ReportWriter",
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "agent_call_edges": [],
+      "local_tool_bindings": [
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:94:DataCollector",
+          "name": "write_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 242,
+            "line_end": 242
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:119:DataCleaner",
+          "name": "read_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 244,
+            "line_end": 244
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:119:DataCleaner",
+          "name": "write_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 245,
+            "line_end": 245
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:119:DataCleaner",
+          "name": "analyze_dataset_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 246,
+            "line_end": 246
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:147:StatisticalAnalyzer",
+          "name": "read_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 248,
+            "line_end": 248
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:147:StatisticalAnalyzer",
+          "name": "write_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 249,
+            "line_end": 249
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:147:StatisticalAnalyzer",
+          "name": "calculate_statistics_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 250,
+            "line_end": 250
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:180:Visualizer",
+          "name": "read_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 252,
+            "line_end": 252
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:180:Visualizer",
+          "name": "write_text_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 253,
+            "line_end": 253
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:180:Visualizer",
+          "name": "run_python_script_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 254,
+            "line_end": 254
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:208:ReportWriter",
+          "name": "read_json_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 256,
+            "line_end": 256
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:208:ReportWriter",
+          "name": "read_text_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 257,
+            "line_end": 257
+          },
+          "status": "declared_or_library_derived_conditional"
+        },
+        {
+          "agent": "examples/12_data_analysis_pipeline.py:208:ReportWriter",
+          "name": "write_text_tool",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 258,
+            "line_end": 258
+          },
+          "status": "declared_or_library_derived_conditional"
+        }
+      ],
+      "hosted_builtin_bindings": []
+    },
+    {
+      "path": "examples/13_create_topology_visualization.py",
+      "topology": "topology_only",
+      "edge_status": "topology_only_no_run",
+      "agents": [
+        {
+          "id": "examples/13_create_topology_visualization.py:11:Researcher",
+          "name": "Researcher",
+          "source": {
+            "path": "examples/13_create_topology_visualization.py",
+            "blob_sha": "dd64ab5e490b6b10b89685b35e3e541856a065a8",
+            "line_start": 11,
+            "line_end": 11
+          },
+          "role": "topology_example"
+        },
+        {
+          "id": "examples/13_create_topology_visualization.py:17:Writer",
+          "name": "Writer",
+          "source": {
+            "path": "examples/13_create_topology_visualization.py",
+            "blob_sha": "dd64ab5e490b6b10b89685b35e3e541856a065a8",
+            "line_start": 17,
+            "line_end": 17
+          },
+          "role": "topology_example"
+        },
+        {
+          "id": "examples/13_create_topology_visualization.py:23:Editor",
+          "name": "Editor",
+          "source": {
+            "path": "examples/13_create_topology_visualization.py",
+            "blob_sha": "dd64ab5e490b6b10b89685b35e3e541856a065a8",
+            "line_start": 23,
+            "line_end": 23
+          },
+          "role": "topology_example"
+        },
+        {
+          "id": "examples/13_create_topology_visualization.py:29:Publisher",
+          "name": "Publisher",
+          "source": {
+            "path": "examples/13_create_topology_visualization.py",
+            "blob_sha": "dd64ab5e490b6b10b89685b35e3e541856a065a8",
+            "line_start": 29,
+            "line_end": 29
+          },
+          "role": "topology_example"
+        }
+      ],
+      "handoffs": [
+        {
+          "from": "examples/13_create_topology_visualization.py:11:Researcher",
+          "to": "examples/13_create_topology_visualization.py:17:Writer",
+          "status": "topology_only_no_run"
+        },
+        {
+          "from": "examples/13_create_topology_visualization.py:11:Researcher",
+          "to": "examples/13_create_topology_visualization.py:23:Editor",
+          "status": "topology_only_no_run"
+        },
+        {
+          "from": "examples/13_create_topology_visualization.py:17:Writer",
+          "to": "examples/13_create_topology_visualization.py:23:Editor",
+          "status": "topology_only_no_run"
+        },
+        {
+          "from": "examples/13_create_topology_visualization.py:23:Editor",
+          "to": "examples/13_create_topology_visualization.py:29:Publisher",
+          "status": "topology_only_no_run"
+        }
+      ],
+      "agent_call_edges": [
+        {
+          "from": "examples/13_create_topology_visualization.py:11:Researcher",
+          "to": "examples/13_create_topology_visualization.py:17:Writer",
+          "status": "topology_only_no_run"
+        },
+        {
+          "from": "examples/13_create_topology_visualization.py:17:Writer",
+          "to": "examples/13_create_topology_visualization.py:11:Researcher",
+          "status": "topology_only_no_run"
+        },
+        {
+          "from": "examples/13_create_topology_visualization.py:17:Writer",
+          "to": "examples/13_create_topology_visualization.py:23:Editor",
+          "status": "topology_only_no_run"
+        },
+        {
+          "from": "examples/13_create_topology_visualization.py:23:Editor",
+          "to": "examples/13_create_topology_visualization.py:17:Writer",
+          "status": "topology_only_no_run"
+        }
+      ],
+      "local_tool_bindings": [],
+      "hosted_builtin_bindings": []
+    }
+  ],
+  "local_tool_definitions": [
+    {
+      "name": "write_file_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 57,
+        "line_end": 69
+      },
+      "role": "example"
+    },
+    {
+      "name": "read_file_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 73,
+        "line_end": 89
+      },
+      "role": "example"
+    },
+    {
+      "name": "write_text_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 97,
+        "line_end": 109
+      },
+      "role": "example"
+    },
+    {
+      "name": "read_text_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 119,
+        "line_end": 132
+      },
+      "role": "example"
+    },
+    {
+      "name": "modify_file_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 135,
+        "line_end": 156
+      },
+      "role": "example"
+    },
+    {
+      "name": "write_json_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 165,
+        "line_end": 179
+      },
+      "role": "example"
+    },
+    {
+      "name": "read_json_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 189,
+        "line_end": 202
+      },
+      "role": "example"
+    },
+    {
+      "name": "run_python_code",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 209,
+        "line_end": 239
+      },
+      "role": "example"
+    },
+    {
+      "name": "run_python_script_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 245,
+        "line_end": 275
+      },
+      "role": "example"
+    },
+    {
+      "name": "analyze_dataset_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 285,
+        "line_end": 294
+      },
+      "role": "example"
+    },
+    {
+      "name": "calculate_statistics_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 324,
+        "line_end": 333
+      },
+      "role": "example"
+    },
+    {
+      "name": "fake_search",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 378,
+        "line_end": 387
+      },
+      "role": "example"
+    },
+    {
+      "name": "fake_tool",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 390,
+        "line_end": 399
+      },
+      "role": "example"
+    },
+    {
+      "name": "summarize",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 402,
+        "line_end": 411
+      },
+      "role": "example"
+    }
+  ],
+  "generated_tool_templates": [
+    {
+      "name": "call_agent",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 984,
+        "line_end": 1068
+      }
+    },
+    {
+      "name": "add_to_memory",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 947,
+        "line_end": 982
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-174-v20-1",
+      "kind": "identity",
+      "reason": "One SDK constructor template only when existing Agent not supplied; passed agents are reused.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/_types.py",
+        "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+        "line_start": 426,
+        "line_end": 456
+      }
+    },
+    {
+      "id": "rw-174-v20-2",
+      "kind": "identity",
+      "reason": "Normalizes and reuses wrappers based on underlying SDK object identity when possible.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 297,
+        "line_end": 370
+      }
+    },
+    {
+      "id": "rw-174-v20-3",
+      "kind": "control",
+      "reason": "Duplicate names rejected within one collab; does not collapse same names across examples.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1411,
+        "line_end": 1413
+      }
+    },
+    {
+      "id": "rw-174-v20-4",
+      "kind": "conditional_identity_issue",
+      "reason": "Hash incorporates description while equality compares name alone; actual consequences constrained by duplicate-name guard, not asserted as exploitation.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/_types.py",
+        "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+        "line_start": 468,
+        "line_end": 480
+      }
+    },
+    {
+      "id": "rw-174-v20-5",
+      "kind": "toolset",
+      "reason": "Global user toolset plus supplied toolsets; generic MCP support is not specific server declaration.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 248,
+        "line_end": 252
+      }
+    },
+    {
+      "id": "rw-174-v20-6",
+      "kind": "relationship",
+      "reason": "Explicit topology splits call and handoff relations and rejects self-edges.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 595,
+        "line_end": 610
+      }
+    },
+    {
+      "id": "rw-174-v20-7",
+      "kind": "topology",
+      "reason": "Star routes first/router agent to all others as tools; max_handoffs forced zero, argument not accepted by signature.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/custom_collabs.py",
+        "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+        "line_start": 20,
+        "line_end": 61
+      }
+    },
+    {
+      "id": "rw-174-v20-8",
+      "kind": "topology",
+      "reason": "Mesh links every agent to every other as tools; no handoffs.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/custom_collabs.py",
+        "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+        "line_start": 64,
+        "line_end": 79
+      }
+    },
+    {
+      "id": "rw-174-v20-9",
+      "kind": "topology",
+      "reason": "Pipeline builds sequential handoffs only; does not populate explicit agent_calls from examples.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/custom_collabs.py",
+        "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+        "line_start": 82,
+        "line_end": 102
+      }
+    },
+    {
+      "id": "rw-174-v20-10",
+      "kind": "unresolved_example_constructor",
+      "reason": "Unsupported max_handoffs passed to StarCollab.",
+      "status": "unresolved",
+      "source": {
+        "path": "examples/03_parallel_fanout.py",
+        "blob_sha": "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+        "line_start": 60,
+        "line_end": 60
+      }
+    },
+    {
+      "id": "rw-174-v20-11",
+      "kind": "unresolved_example_constructor",
+      "reason": "Unsupported max_handoffs passed to StarCollab.",
+      "status": "unresolved",
+      "source": {
+        "path": "examples/05_hierarchical_escalation.py",
+        "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+        "line_start": 86,
+        "line_end": 86
+      }
+    },
+    {
+      "id": "rw-174-v20-12",
+      "kind": "unresolved_example_constructor",
+      "reason": "Unsupported max_handoffs passed to StarCollab.",
+      "status": "unresolved",
+      "source": {
+        "path": "examples/08_mesh_with_tools.py",
+        "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+        "line_start": 45,
+        "line_end": 45
+      }
+    },
+    {
+      "id": "rw-174-v20-13",
+      "kind": "unresolved_example_constructor",
+      "reason": "Unsupported max_handoffs passed to StarCollab.",
+      "status": "unresolved",
+      "source": {
+        "path": "examples/10_handoff_include_history.py",
+        "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+        "line_start": 27,
+        "line_end": 28
+      }
+    },
+    {
+      "id": "rw-174-v20-14",
+      "kind": "negative_effective_edge",
+      "reason": "Explicit agent_calls on Intake are declarations not populated by PipelineCollab override; only sequential handoff map established.",
+      "status": "source_disposition",
+      "source": {
+        "path": "examples/07_handoff_options.py",
+        "blob_sha": "04348d3a78bdc2e6be71c9f2c6927255a30b6fa0",
+        "line_start": 23,
+        "line_end": 28
+      }
+    },
+    {
+      "id": "rw-174-v20-15",
+      "kind": "negative_effective_edge",
+      "reason": "Editor declares Gatherer call, but PipelineCollab override does not populate call map.",
+      "status": "source_disposition",
+      "source": {
+        "path": "examples/09_mixed_tools_handoff.py",
+        "blob_sha": "8f0d908efc3dc88b820919b70ed74ef50012d5f8",
+        "line_start": 28,
+        "line_end": 32
+      }
+    },
+    {
+      "id": "rw-174-v20-16",
+      "kind": "generated_tools",
+      "reason": "One call_agent Tool per caller/run when allowed targets and depth remain; one add_to_<memory>_mem per write-enabled memory, not one separate callable per target.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 722,
+        "line_end": 760
+      }
+    },
+    {
+      "id": "rw-174-v20-17",
+      "kind": "conditional_run",
+      "reason": "Passes scoped and global toolsets, usage controls and model settings to reused agent; SDK runtime enforcement unverified.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 784,
+        "line_end": 795
+      }
+    },
+    {
+      "id": "rw-174-v20-18",
+      "kind": "control",
+      "reason": "Bounds handoff loop and checks allowed target before transition; source control not runtime test.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 851,
+        "line_end": 884
+      }
+    },
+    {
+      "id": "rw-174-v20-19",
+      "kind": "data_flow",
+      "reason": "Handoff can include prior handoff, conversation, thinking and tool call data according to settings.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 888,
+        "line_end": 899
+      }
+    },
+    {
+      "id": "rw-174-v20-20",
+      "kind": "control",
+      "reason": "Force/disallow uses static ClassVars; allow uses mutable output field default false.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/_types.py",
+        "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+        "line_start": 609,
+        "line_end": 655
+      }
+    },
+    {
+      "id": "rw-174-v20-21",
+      "kind": "control_boundary",
+      "reason": "Tool call trace extraction nested under message_history; include_conversation false means no message history from run, so intended tool-only example not established.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/_utils.py",
+        "blob_sha": "9456e8662c5341a9b6e8eaac7b4dc9880b1f8d83",
+        "line_start": 104,
+        "line_end": 132
+      }
+    },
+    {
+      "id": "rw-174-v20-22",
+      "kind": "control_boundary",
+      "reason": "Prompt requests tool-only history, not enforced policy; context builder conditions differ.",
+      "status": "source_disposition",
+      "source": {
+        "path": "examples/11_handoff_exclude_history_tool_calls.py",
+        "blob_sha": "25a6ebd85c273f060ecf466f20c0523113154999",
+        "line_start": 33,
+        "line_end": 40
+      }
+    },
+    {
+      "id": "rw-174-v20-23",
+      "kind": "generated_memory_tool",
+      "reason": "Append memory only when generated for write-enabled artifact; length checks on new info.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 959,
+        "line_end": 982
+      }
+    },
+    {
+      "id": "rw-174-v20-24",
+      "kind": "delegation_control",
+      "reason": "Allowed-target check, depth decrement, shared usage object, tool call counter decrement; nested tool run suppresses handoffs.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1004,
+        "line_end": 1049
+      }
+    },
+    {
+      "id": "rw-174-v20-25",
+      "kind": "memory_context",
+      "reason": "Conditional history reuse and parallel-call setting, no guaranteed isolation across all calls.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1060,
+        "line_end": 1068
+      }
+    },
+    {
+      "id": "rw-174-v20-26",
+      "kind": "registration_scope",
+      "reason": "Default global toolset vs explicit agent selector.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1091,
+        "line_end": 1110
+      }
+    },
+    {
+      "id": "rw-174-v20-27",
+      "kind": "registration_template",
+      "reason": "Registers context tools, passes requires_approval and other metadata; enforcement not proven.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1192,
+        "line_end": 1216
+      }
+    },
+    {
+      "id": "rw-174-v20-28",
+      "kind": "registration_template",
+      "reason": "Plain tool registration passes requires_approval and controls.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1313,
+        "line_end": 1335
+      }
+    },
+    {
+      "id": "rw-174-v20-29",
+      "kind": "dynamic_toolset",
+      "reason": "Conditional dynamic Toolset wrapper; actual contents unresolved.",
+      "status": "source_disposition",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line_start": 1376,
+        "line_end": 1382
+      }
+    },
+    {
+      "id": "rw-174-v20-30",
+      "kind": "negative_duplicate_definition",
+      "reason": "Three Tool wrapper descriptors map existing fake_search, fake_tool, summarize definitions; do not double count callable implementations.",
+      "status": "source_disposition",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 418,
+        "line_end": 420
+      }
+    },
+    {
+      "id": "rw-174-v20-31",
+      "kind": "negative_external_effect",
+      "reason": "Simulated web search and generic test tool return strings, not real network or command authority.",
+      "status": "source_disposition",
+      "source": {
+        "path": "examples/example_tools.py",
+        "blob_sha": "8648ee0c72cf95de10256148e14062c1e2b25379",
+        "line_start": 378,
+        "line_end": 399
+      }
+    },
+    {
+      "id": "rw-174-v20-32",
+      "kind": "negative_runtime",
+      "reason": "Visualization example constructs topology; no model execution established.",
+      "status": "source_disposition",
+      "source": {
+        "path": "examples/13_create_topology_visualization.py",
+        "blob_sha": "dd64ab5e490b6b10b89685b35e3e541856a065a8",
+        "line_start": 41,
+        "line_end": 49
+      }
+    }
+  ],
+  "limitations": [
+    "No exact fixture-level mapping of all test wrapper and constructor calls; role separation only for lexical candidates.",
+    "Four StarCollab examples pass unsupported max_handoffs; all associated edges remain attempted configuration, not callable runtime proof.",
+    "No explicit concrete MCP server declaration in reviewed Python candidates; generic toolset forwarding and installed SDK behavior remain unknown.",
+    "All full-repository source effect/finding/path scopes remain incomplete. No target execution, independent certification, or scanner accuracy."
+  ],
+  "scanner_blind": false,
+  "independent_certified": false,
+  "accuracy": null
+}
