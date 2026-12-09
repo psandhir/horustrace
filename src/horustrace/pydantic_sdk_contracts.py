@@ -24,8 +24,8 @@ _EXACT = re.compile(r"^==\s*(\d+\.\d+\.\d+)\s*$")
 _MAX_FILE_BYTES = 2_000_000
 _REGISTRY = "https://pypi.org/simple"
 
-# Upstream tag v1.70.0 resolves to this commit and blob. Only this exact SDK
-# source contract is modeled; do not extrapolate to neighboring releases.
+# Upstream tag v1.70.0 resolves to this commit and blob; other exact versions
+# are separately source-reviewed below.
 _CONTRACT_170 = {
     "version": "1.70.0",
     "repository": "pydantic/pydantic-ai",
@@ -121,7 +121,8 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
     """Read tracked dependency files only; keep project scopes and raw evidence.
 
     Deliberately narrow support: PEP 621 runtime/optional dependency lists,
-    requirements*.txt and uv.lock. Other managers and requirement directives
+    direct PEP 735 dependency groups, requirements*.txt and uv.lock.
+    Other managers and requirement directives
     are surfaced as boundaries; never assume a lock reflects the environment.
     """
     root = root.resolve()
@@ -232,7 +233,7 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
     required = {"pydantic-ai-slim"} | {row["distribution"] for row in declarations}
     consistent = bool(version and root_runtime) and all(
         len(lock_by_name[name]) == 1 for name in required
-    )
+    ) and all(len(rows) <= 1 for rows in lock_by_name.values())
     if any(
         row["version"] != version or row["source"] != {"registry": _REGISTRY}
         or row["resolution_markers"] or row["path"] != "uv.lock"
@@ -242,14 +243,12 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
     # Parse and compare with PEP 508/440; never resolve a dependency or
     # evaluate environment markers against the scanner's own environment.
     try:
-        if version is not None:
-            parsed_version = Version(version)
-            if any(
-                row["url"] or row["marker"] or not row["specifier"]
-                or not SpecifierSet(row["specifier"]).contains(parsed_version)
-                for row in declarations
-            ):
-                consistent = False
+        if version is not None and any(
+            row["url"] or row["marker"] or not row["specifier"]
+            or not SpecifierSet(row["specifier"]).contains(Version(version))
+            for row in declarations
+        ):
+            consistent = False
         if not _root_lock_agrees(root_name, root_lock_entries, root_runtime):
             blockers.append("root_lock_metadata_unresolved")
     except (ValueError, TypeError, AttributeError, KeyError):
@@ -306,7 +305,11 @@ def _reviewed_version(dependency: dict[str, Any] | None) -> str | None:
     if not dependency:
         return None
     version = dependency.get("declared_lock_version_candidate")
-    if version in _CONTRACTS and dependency.get("contract") == _CONTRACTS[version]:
+    if (
+        isinstance(version, str) and version in _CONTRACTS
+        and dependency.get("contract") == _CONTRACTS[version]
+        and not dependency.get("boundaries")
+    ):
         return version
     return None
 
