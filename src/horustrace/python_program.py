@@ -584,9 +584,12 @@ def _function_receiver_uses(
                     owners[target.id] = sites[key]
             elif isinstance(value, ast.Name) and value.id in owners:
                 owners[target.id] = owners[value.id]
-        if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef)):
-            if writes.names[statement.name] == 1 and not statement.decorator_list:
-                definitions[statement.name] = Symbol(
-                    module, statement.name, "function", _span(unit.path, statement), statement,
-                )
+        if (
+            isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and writes.names[statement.name] == 1
+            and not statement.decorator_list
+        ):
+            definitions[statement.name] = Symbol(
+                module, statement.name, "function", _span(unit.path, statement), statement,
+            )
         yield from uses([statement])
