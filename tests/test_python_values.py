@@ -2,7 +2,10 @@ from pathlib import Path
 
 import pytest
 
-from horustrace.pydantic_program_candidate import build_pydantic_program_candidate
+from horustrace.pydantic_program_candidate import (
+    build_pydantic_program_candidate,
+    build_pydantic_program_report,
+)
 from horustrace.python_program import PythonSourceIndex
 from horustrace.python_values import Collection, ExternalCall, Literal, PythonValueResolver, Unknown
 from horustrace.semantic_discovery import SemanticBindingKind, SemanticEntityKind
@@ -142,3 +145,59 @@ def test_budget_validation(tmp_path):
     index = make_index(tmp_path, {})
     with pytest.raises(ValueError):
         PythonValueResolver(index, max_depth=0)
+
+
+@pytest.mark.parametrize("tail", [
+    "from fake import Agent",
+    "try:\n        pass\n    except Exception as Agent:\n        pass",
+    "match value:\n        case {'x': Agent}:\n            pass",
+    "Agent: object",
+])
+def test_compiler_local_bindings_after_return(tmp_path, tail):
+    source = (
+        "from pydantic_ai import Agent\n"
+        "def build():\n    return Agent()\n    " + tail + "\na = build()\n"
+    )
+    index = make_index(tmp_path, {"app.py": source})
+    assert not build_pydantic_program_candidate(index).entities
+    assert PythonValueResolver(index).assignment("app", "a") == Unknown(
+        "call_target_unresolved"
+    )
+
+
+def test_report_retains_unresolved_attempt_not_agent(tmp_path):
+    index = make_index(tmp_path, {
+        "factory.py": FACTORY,
+        "app.py": "from factory import build\na = build('a', unknown)\n",
+    })
+    report = build_pydantic_program_report(index)
+    assert not report["score_eligible"]
+    assert not report["semantic_discovery"]["entities"]
+    assert report["unresolved_attempts"] == [{
+        "path": "app.py", "line": 2, "column": 1, "binding": "app.a",
+        "reason": "argument_value_unresolved", "role": "assignment_attempt",
+        "resolution": "unresolved",
+    }]
+
+
+def test_partial_tool_collection_reports_boundary(tmp_path):
+    index = make_index(tmp_path, {
+        "app.py": "from pydantic_ai import Agent\ndef tool():\n    pass\n"
+                  "a = Agent(tools=[tool, missing])\n",
+    })
+    report = build_pydantic_program_report(index)
+    graph = report["semantic_discovery"]
+    assert graph["schema_version"] == 2
+    agent = next(item for item in graph["entities"] if item["kind"] == "agent")
+    assert agent["metadata"]["constructor_tools_status"] == "partial"
+    assert len(graph["bindings"]) == 1
+    assert graph["observations"][0]["resolution"] == "partial"
+    assert report["unresolved_attempts"][0]["role"] == "constructor_tool_item:1"
+    assert report["unresolved_attempts"][0]["binding"] == "app.a"
+
+
+def test_missing_tool_argument_not_complete_registration(tmp_path):
+    index = make_index(tmp_path, {"app.py": "from pydantic_ai import Agent\na = Agent()\n"})
+    entity = build_pydantic_program_candidate(index).entities[0]
+    assert entity.metadata["constructor_tools_status"] == "argument_not_supplied"
+    assert entity.metadata["tool_registration"] == "unresolved"
