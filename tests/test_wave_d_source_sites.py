@@ -85,3 +85,49 @@ def uncertain():
     pass
 """)
     assert not data["semantic_discovery"]["bindings"]
+
+
+def test_module_qualified_constructor_and_shadowed_parameter(tmp_path):
+    data = report(tmp_path, """import pydantic_ai as ai
+a = ai.Agent(name='a')
+def build():
+    return ai.Agent()
+def bad(ai):
+    return ai.Agent()
+""")
+    assert len(data["semantic_discovery"]["entities"]) == 1
+    assert [(s["line"], s["lexical_scope"]) for s in data["source_constructor_sites"]] == [
+        (2, []), (4, ["build"]),
+    ]
+
+
+def test_local_package_is_not_external_sdk(tmp_path):
+    app = tmp_path / "app.py"
+    app.write_text("import pydantic_ai as ai\na = ai.Agent()\n", encoding="utf-8")
+    fake = tmp_path / "pydantic_ai.py"
+    fake.write_text("def Agent():\n    return None\n", encoding="utf-8")
+    data = build_pydantic_program_report(PythonSourceIndex(tmp_path, [app, fake]))
+    assert not data["source_constructor_sites"]
+    assert not data["semantic_discovery"]["entities"]
+
+
+def test_vars_fallback_retains_only_lexical_witness(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, kwargs):
+        self.agent = Agent(**kwargs)
+    def inspect(self, obj):
+        return vars(obj)
+a = Agent()
+""")
+    assert not data["semantic_discovery"]["entities"]
+    assert [s["line"] for s in data["source_constructor_sites"]] == [4, 7]
+    assert {s["binding_basis"] for s in data["source_constructor_sites"]} == {
+        "lexical_import_only_mutation_unresolved",
+    }
+
+
+def test_dynamic_namespace_calls_still_veto_witness(tmp_path):
+    data = report(tmp_path, "from pydantic_ai import Agent\nexec(code)\na = Agent()\n")
+    assert not data["source_constructor_sites"]
+    assert not data["semantic_discovery"]["entities"]

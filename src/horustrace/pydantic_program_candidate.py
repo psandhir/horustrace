@@ -258,6 +258,7 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
                 "lexical_scope": list(call.lexical_scope),
                 "source_context": classify_source_context(Path(call.site.path)),
                 "import_witness": _key(call.target.span),
+                "binding_basis": call.binding_basis,
                 "resolution": "partial",
                 "identity_kind": "source_call_occurrence",
                 "runtime_reachability": "not_verified",

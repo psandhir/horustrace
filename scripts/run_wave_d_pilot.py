@@ -139,6 +139,41 @@ def correspond(
     }
 
 
+def correspond_constructor_sites(
+    ref: dict[str, Any], sites: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Compare source occurrences separately from configured agent identities."""
+    indexed = defaultdict(list)
+    for site in sites:
+        indexed[(site["path"], site["line"])].append(site)
+    candidates = {}
+    excluded = 0
+    for node in ref["nodes"]:
+        if node["kind"] != "agent_definition":
+            continue
+        anchors = {
+            (ref["source_evidence"][i]["path"], ref["source_evidence"][i]["line_start"])
+            for i in node["evidence_ids"]
+            if ref["source_evidence"][i].get("cell") is None
+            and ref["source_evidence"][i]["path"].endswith(".py")
+        }
+        if not anchors:
+            excluded += 1
+            continue
+        candidates[node["id"]] = [
+            site for anchor in sorted(anchors) for site in indexed[anchor]
+        ]
+    return {
+        "qualification": "Source occurrence correspondence only; no runtime multiplicity or score.",
+        "reference_definition_population": len(candidates),
+        "excluded_non_python_definitions": excluded,
+        "matched_definition_count": sum(bool(value) for value in candidates.values()),
+        "candidates_by_reference_id": candidates,
+        "source_occurrence_context_counts": dict(Counter(s["source_context"] for s in sites)),
+        "source_occurrence_basis_counts": dict(Counter(s["binding_basis"] for s in sites)),
+    }
+
+
 def measured(args: list[str], output: Path) -> dict[str, Any]:
     time_file = output.with_suffix(".time")
     process = subprocess.run(
@@ -237,13 +272,19 @@ def main() -> int:
                 graph = candidate["semantic_discovery"]
                 b = correspond(ref, baseline["topology"]["nodes"], target, candidate=False)
                 n = correspond(ref, graph["entities"], target, candidate=True)
-                dump(folder / "correspondence.json", {"baseline": b, "candidate": n})
+                sites = correspond_constructor_sites(ref, candidate["source_constructor_sites"])
+                dump(folder / "correspondence.json", {
+                    "baseline": b, "candidate": n, "constructor_occurrences": sites,
+                })
                 row.update(
                     status="success",
                     baseline_nodes=dict(Counter(x["kind"] for x in baseline["topology"]["nodes"])),
                     candidate_nodes=dict(Counter(x["kind"] for x in graph["entities"])),
                     candidate_bindings=len(graph["bindings"]),
                     source_constructor_sites=len(candidate["source_constructor_sites"]),
+                    source_site_definition_matches=sites["matched_definition_count"],
+                    source_site_context_counts=sites["source_occurrence_context_counts"],
+                    source_site_basis_counts=sites["source_occurrence_basis_counts"],
                     unresolved_attempts=len(candidate["unresolved_attempts"]),
                     scope_accounting=candidate["scope_accounting"],
                     reference_anchor_population=n["reference_anchor_population"],

@@ -1,4 +1,4 @@
-from scripts.run_wave_d_pilot import correspond
+from scripts.run_wave_d_pilot import correspond, correspond_constructor_sites
 
 
 def test_correspondence_is_not_identity_equivalence(tmp_path):
@@ -47,3 +47,24 @@ def test_baseline_absolute_paths_are_normalized(tmp_path):
     result = correspond(ref, nodes, tmp_path, candidate=False)
     assert result["mutually_unique_site_candidates"] == {"a": "baseline"}
     assert result["analysis_ids_without_site_candidate"] == ["external"]
+
+
+def test_source_occurrences_are_separate_from_identity_matches():
+    ref = {
+        "nodes": [
+            {"id": "definition", "kind": "agent_definition", "evidence_ids": [0]},
+            {"id": "variant", "kind": "agent_variant", "evidence_ids": [0]},
+        ],
+        "source_evidence": [{"path": "factory.py", "line_start": 4, "cell": None}],
+    }
+    sites = [
+        {"path": "factory.py", "line": 4, "column": 9, "source_context": "runtime",
+         "binding_basis": "lexical_import_only_mutation_unresolved"},
+        {"path": "tests/test_factory.py", "line": 5, "column": 2, "source_context": "test",
+         "binding_basis": "resolved_source_declaration"},
+    ]
+    result = correspond_constructor_sites(ref, sites)
+    assert result["matched_definition_count"] == 1
+    assert result["reference_definition_population"] == 1
+    assert result["candidates_by_reference_id"] == {"definition": [sites[0]]}
+    assert result["source_occurrence_context_counts"] == {"runtime": 1, "test": 1}
