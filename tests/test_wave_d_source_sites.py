@@ -191,3 +191,33 @@ def second(agent):
     rows = data["scoped_registration_witnesses"]
     assert len(rows) == 1
     assert rows[0]["lexical_scope"] == ["first"]
+
+
+def test_free_callable_not_joined_to_global_same_name(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+def outer(tool):
+    def inner(model):
+        a = Agent(model)
+        a.tool(tool)
+    return inner
+""")
+    rows = data["scoped_registration_witnesses"]
+    assert len(rows) == 1
+    assert rows[0]["tool_definition_site"] is None
+    assert rows[0]["resolution"] == "unresolved"
+
+
+def test_branch_after_return_not_registered(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+def build(model, flag):
+    a = Agent(model)
+    if flag:
+        return a
+        a.tool(tool)
+    return a
+""")
+    assert not data["scoped_registration_witnesses"]

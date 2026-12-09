@@ -478,8 +478,9 @@ def scoped_receiver_uses(
         for site in allocations
         if site.lexical_scope
     }
+    paths = {path for path, _, _ in sites}
     for module, unit in sorted(index.modules.items()):
-        if not any(path == unit.path for path, _, _ in sites):
+        if unit.path not in paths:
             continue
         yield from _scoped_uses(
             index, module, unit, unit.tree.body, unit.scope, sites, members,
@@ -525,6 +526,12 @@ def _function_receiver_uses(
             return None
         if expr.id in locals_:
             return definitions.get(expr.id)
+        try:
+            symbol = table.lookup(expr.id)
+        except KeyError:
+            return None
+        if not symbol.is_global():
+            return None
         result = index.resolve(module, expr.id, before=expr.lineno)
         if result.symbol is not None and result.symbol.kind == "function":
             return result.symbol
@@ -534,6 +541,8 @@ def _function_receiver_uses(
         block: list[ast.stmt], conditions: tuple[SourceSpan, ...] = (),
     ) -> Iterator[ScopedReceiverUse]:
         for statement in block:
+            if isinstance(statement, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+                break
             if isinstance(statement, ast.If):
                 # Distinguish the two branches using their first statement.
                 for branch in (statement.body, statement.orelse):
@@ -560,7 +569,7 @@ def _function_receiver_uses(
             )
 
     for statement in function.body:
-        if isinstance(statement, ast.Return | ast.Raise | ast.Break | ast.Continue):
+        if isinstance(statement, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
             break
         target: ast.expr | None = None
         value: ast.expr | None = None
