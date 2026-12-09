@@ -650,9 +650,11 @@ def _class_receiver_uses(
     owners: dict[str, DirectCallSite] = {}
 
     def attribute(expr: ast.expr, owner: str) -> str | None:
-        if isinstance(expr, ast.Attribute) and isinstance(expr.value, ast.Name):
-            if expr.value.id == owner:
-                return expr.attr
+        if (
+            isinstance(expr, ast.Attribute) and isinstance(expr.value, ast.Name)
+            and expr.value.id == owner
+        ):
+            return expr.attr
         return None
 
     def method_scope(method: ast.FunctionDef) -> symtable.SymbolTable | None:
@@ -751,7 +753,10 @@ def _class_receiver_uses(
             call = stmt.value
             name = attribute(call.func, receiver)
             helper = methods.get(name) if name is not None else None
-            if helper is not None and helper is not init and not call.args and not call.keywords:
+            if (
+                helper is not None and helper is not init and attr_writes[helper.name] == 0
+                and not call.args and not call.keywords
+            ):
                 positional = [*helper.args.posonlyargs, *helper.args.args]
                 helper_receiver = _receiver_parameter(helper)
                 helper_scope = method_scope(helper)

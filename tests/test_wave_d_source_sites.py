@@ -321,3 +321,18 @@ class Wrapper:
             pass
 """)
     assert not data["scoped_registration_witnesses"]
+
+
+def test_replaced_helper_method_is_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.agent = Agent(model)
+        self.register = other
+        self.register()
+    def register(self):
+        @self.agent.tool
+        def read(ctx):
+            pass
+""")
+    assert not data["scoped_registration_witnesses"]
