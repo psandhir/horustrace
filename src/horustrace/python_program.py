@@ -786,3 +786,152 @@ def _class_receiver_uses(
                         helper.body, helper_receiver, helper_scope, _span(unit.path, call),
                     )
         yield from uses([stmt], receiver, scope, None)
+
+
+@dataclass(frozen=True, slots=True)
+class FactoryInvocation:
+    """One source call to a function returning a known allocation occurrence."""
+
+    allocation: DirectCallSite
+    factory: Symbol
+    caller: DirectCallSite
+    return_site: SourceSpan
+    tuple_index: int | None
+    boolean_arguments: tuple[tuple[str, bool], ...]
+    branch_values: tuple[tuple[SourceSpan, bool], ...]
+
+
+def _function_body_nodes(statements: list[ast.stmt]) -> Iterator[ast.AST]:
+    """Walk one function body without entering independent lexical scopes."""
+    for statement in statements:
+        yield statement
+        if isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        children = list(ast.iter_child_nodes(statement))
+        while children:
+            child = children.pop()
+            yield child
+            if not isinstance(child, (
+                ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda,
+                ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp,
+            )):
+                children.extend(ast.iter_child_nodes(child))
+
+
+def factory_invocations(
+    index: PythonSourceIndex, allocations: Iterable[DirectCallSite],
+    calls: Iterable[DirectCallSite],
+) -> Iterator[FactoryInvocation]:
+    """Recognize a narrow return contract, including awaited tuple factories.
+
+    A unique top-level local allocation returned in the final statement is a
+    source template, not a runtime object. Direct callers must bind a supported
+    signature; async calls require immediate await. Boolean parameter branches
+    are specialized only for immutable, unassigned parameters with literal
+    caller/default values. Exceptions, effects and reachability are unproved.
+    """
+    by_path = {unit.path: unit for unit in index.modules.values()}
+    templates = {}
+    for allocation in allocations:
+        if len(allocation.lexical_scope) != 1:
+            continue
+        unit = by_path[allocation.site.path]
+        if unit.unsafe:
+            continue
+        factory = unit.bindings.get(allocation.lexical_scope[0])
+        if factory is None or factory.kind != "function":
+            continue
+        fn = factory.node
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)) or fn.decorator_list:
+            continue
+        if not fn.body or not isinstance(fn.body[-1], ast.Return):
+            continue
+        ret = fn.body[-1]
+        body_nodes = list(_function_body_nodes(fn.body))
+        if any(
+            isinstance(node, (ast.Yield, ast.YieldFrom, ast.Global, ast.Nonlocal))
+            or isinstance(node, ast.Return) and node is not ret
+            for node in body_nodes
+        ):
+            continue
+        writes = _Writes()
+        for stmt in fn.body:
+            writes.visit(stmt)
+        owner = None
+        for stmt in fn.body[:-1]:
+            target: ast.expr | None = None
+            value: ast.expr | None = None
+            if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
+                target, value = stmt.targets[0], stmt.value
+            elif isinstance(stmt, ast.AnnAssign):
+                target, value = stmt.target, stmt.value
+            if (
+                isinstance(target, ast.Name) and writes.names[target.id] == 1
+                and isinstance(value, ast.Call) and _span(unit.path, value) == allocation.site
+            ):
+                owner = target.id
+                break
+        if owner is None:
+            continue
+        value = ret.value
+        slot = None
+        if isinstance(value, ast.Tuple):
+            matches = [
+                i for i, item in enumerate(value.elts)
+                if isinstance(item, ast.Name) and item.id == owner
+            ]
+            if len(matches) != 1:
+                continue
+            slot = matches[0]
+        elif not isinstance(value, ast.Name) or value.id != owner:
+            continue
+        key = (factory.module, factory.name)
+        templates.setdefault(key, []).append((allocation, factory, ret, slot, writes, body_nodes))
+
+    # Reuse the source index and its call resolution, not a parallel symbol table.
+    # Parent links distinguish actual await expressions from coroutine creation.
+    ast_calls = {}
+    awaited = set()
+    for unit in index.modules.values():
+        for node in ast.walk(unit.tree):
+            if isinstance(node, ast.Call):
+                ast_calls[_span(unit.path, node)] = node
+            elif isinstance(node, ast.Await) and isinstance(node.value, ast.Call):
+                awaited.add(_span(unit.path, node.value))
+    for caller in calls:
+        if caller.target.kind != "function":
+            continue
+        matches = templates.get((caller.target.module, caller.target.name), [])
+        if len(matches) != 1:
+            continue
+        allocation, factory, ret, slot, writes, body_nodes = matches[0]
+        if isinstance(factory.node, ast.AsyncFunctionDef) != (caller.site in awaited):
+            continue
+        call = ast_calls.get(caller.site)
+        if call is None:
+            continue
+        bound = bind_call_arguments(factory.node, call)
+        if bound is None:
+            continue
+        bools = {
+            name: arg.expression.value for name, arg in bound.items()
+            if isinstance(arg.expression, ast.Constant)
+            and isinstance(arg.expression.value, bool) and not writes.names[name]
+        }
+        branches = {}
+        for node in body_nodes:
+            if isinstance(node, ast.If) and isinstance(node.test, ast.Name):
+                if node.test.id not in bools:
+                    continue
+                for branch, polarity in ((node.body, True), (node.orelse, False)):
+                    if branch:
+                        branches[_span(factory.span.path, branch[0])] = (
+                            bools[node.test.id] == polarity
+                        )
+        yield FactoryInvocation(
+            allocation, factory, caller, _span(factory.span.path, ret), slot,
+            tuple(sorted(bools.items())),
+            tuple(sorted(branches.items(), key=lambda item: (
+                item[0].path, item[0].line, item[0].column,
+            ))),
+        )
