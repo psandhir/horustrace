@@ -1,0 +1,318 @@
+"""Bounded, source-only Python program primitives for Wave D.
+
+This candidate index accepts approved paths; it never imports target code.
+A resolved name is a unique supported source declaration, not runtime proof.
+"""
+from __future__ import annotations
+
+import ast
+import symtable
+import tokenize
+from collections import Counter
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+@dataclass(frozen=True, slots=True)
+class SourceSpan:
+    path: str
+    line: int
+    column: int
+
+
+@dataclass(frozen=True, slots=True)
+class Symbol:
+    module: str
+    name: str
+    kind: str
+    span: SourceSpan
+    node: ast.AST = field(compare=False, repr=False)
+
+
+@dataclass(frozen=True, slots=True)
+class Resolution:
+    symbol: Symbol | None
+    reason: str
+    witnesses: tuple[SourceSpan, ...] = ()
+
+
+@dataclass(slots=True)
+class SourceUnit:
+    module: str
+    path: str
+    package: str
+    tree: ast.Module
+    scope: symtable.SymbolTable
+    bindings: dict[str, Symbol]
+    writes: Counter[str]
+    unsafe: bool
+
+
+class _Writes(ast.NodeVisitor):
+    """Collect module writes, including conditional writes, not nested locals."""
+
+    def __init__(self) -> None:
+        self.names: Counter[str] = Counter()
+
+    def visit_Name(self, node: ast.Name) -> None:
+        if isinstance(node.ctx, (ast.Store, ast.Del)):
+            self.names[node.id] += 1
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        self.names[node.name] += 1
+
+    visit_AsyncFunctionDef = visit_FunctionDef
+    visit_ClassDef = visit_FunctionDef
+
+    def visit_Lambda(self, node: ast.Lambda) -> None:
+        return
+
+    def visit_Import(self, node: ast.Import) -> None:
+        for alias in node.names:
+            self.names[alias.asname or alias.name.split(".")[0]] += 1
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        for alias in node.names:
+            self.names[alias.asname or alias.name] += 1
+
+    def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None:
+        if node.name:
+            self.names[node.name] += 1
+        self.generic_visit(node)
+
+    def visit_MatchAs(self, node: ast.MatchAs) -> None:
+        if node.name:
+            self.names[node.name] += 1
+        self.generic_visit(node)
+
+    visit_MatchStar = visit_MatchAs
+
+    def visit_MatchMapping(self, node: ast.MatchMapping) -> None:
+        if node.rest:
+            self.names[node.rest] += 1
+        self.generic_visit(node)
+
+
+def _span(path: str, node: ast.AST) -> SourceSpan:
+    return SourceSpan(path, getattr(node, "lineno", 1), getattr(node, "col_offset", 0) + 1)
+
+
+def _unit(module: str, path: str, package: str, source: str) -> SourceUnit:
+    tree = ast.parse(source, filename=path)
+    scope = symtable.symtable(source, path, "exec")
+    writes = _Writes()
+    writes.visit(tree)
+    # Dynamic global mutation is outside this narrow proof envelope.
+    unsafe = any(
+        isinstance(node, (ast.Global, ast.NamedExpr))
+        or (
+            isinstance(node, ast.ImportFrom)
+            and any(alias.name == "*" for alias in node.names)
+        )
+        or (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Name)
+            and node.func.id in {"exec", "eval", "globals", "locals", "vars", "setattr"}
+        )
+        for node in ast.walk(tree)
+    )
+    bindings = {}
+
+    def add(name: str, kind: str, node: ast.AST) -> None:
+        if writes.names[name] == 1:
+            bindings[name] = Symbol(module, name, kind, _span(path, node), node)
+
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            add(node.name, "function", node)
+        elif isinstance(node, ast.ClassDef):
+            add(node.name, "class", node)
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
+            for alias in node.names:
+                name = alias.asname or (
+                    alias.name.split(".")[0] if isinstance(node, ast.Import) else alias.name
+                )
+                add(name, "import", node)
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1:
+            if isinstance(node.targets[0], ast.Name):
+                add(node.targets[0].id, "assignment", node)
+        elif (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.value is not None
+        ):
+            add(node.target.id, "assignment", node)
+    return SourceUnit(module, path, package, tree, scope, bindings, writes.names, unsafe)
+
+
+class PythonSourceIndex:
+    """Explicit roots and unique source module names; no sys.path guessing."""
+
+    def __init__(
+        self,
+        root: Path,
+        paths: list[Path],
+        *,
+        source_roots: tuple[Path, ...] = (),
+        max_hops: int = 16,
+        max_source_bytes: int = 1_000_000,
+    ) -> None:
+        if max_hops < 1 or max_source_bytes < 1:
+            raise ValueError("analysis budgets must be positive")
+        self.root = root.resolve()
+        self.max_hops = max_hops
+        self.modules: dict[str, SourceUnit] = {}
+        self.blocked: set[str] = set()
+        self.diagnostics: dict[str, str] = {}
+        roots = {self.root}
+        for item in source_roots:
+            candidate = (self.root / item).resolve()
+            if not candidate.is_relative_to(self.root):
+                raise ValueError("source root outside approved repository")
+            roots.add(candidate)
+        ordered_roots = sorted(roots, key=lambda item: (-len(item.parts), str(item)))
+        seen_paths: set[Path] = set()
+        for item in sorted(paths, key=str):
+            path = (self.root / item).resolve()
+            if not path.is_relative_to(self.root) or path.suffix != ".py":
+                self.diagnostics[str(item)] = "unapproved_path"
+                continue
+            if path in seen_paths:
+                continue
+            seen_paths.add(path)
+            relative = path.relative_to(self.root).as_posix()
+            layout = next(base for base in ordered_roots if path.is_relative_to(base))
+            parts = list(path.relative_to(layout).with_suffix("").parts)
+            is_package = parts[-1] == "__init__"
+            if is_package:
+                parts.pop()
+            if not parts or not all(part.isidentifier() for part in parts):
+                self.diagnostics[relative] = "unsupported_module_name"
+                continue
+            module = ".".join(parts)
+            if module in self.modules or module in self.blocked:
+                self.modules.pop(module, None)
+                self.blocked.add(module)
+                self.diagnostics[relative] = "ambiguous_module"
+                continue
+            try:
+                if path.stat().st_size > max_source_bytes:
+                    self.blocked.add(module)
+                    self.diagnostics[relative] = "source_budget_exhausted"
+                    continue
+                with tokenize.open(path) as handle:
+                    source = handle.read(max_source_bytes + 1)
+                if len(source) > max_source_bytes:
+                    self.blocked.add(module)
+                    self.diagnostics[relative] = "source_budget_exhausted"
+                    continue
+                package = module if is_package else module.rpartition(".")[0]
+                self.modules[module] = _unit(module, relative, package, source)
+            except (OSError, UnicodeError, SyntaxError, ValueError, RecursionError):
+                self.blocked.add(module)
+                self.diagnostics[relative] = "unreadable_or_invalid_source"
+
+    def resolve(self, module: str, name: str, *, before: int | None = None) -> Resolution:
+        """Resolve a unique supported module binding, following imports and aliases."""
+        return self._resolve(module, name, before, ())
+
+    def _resolve(
+        self, module: str, name: str, before: int | None,
+        trail: tuple[tuple[str, str], ...],
+    ) -> Resolution:
+        key = (module, name)
+        if key in trail:
+            return Resolution(None, "resolution_cycle")
+        if len(trail) >= self.max_hops:
+            return Resolution(None, "resolution_budget_exhausted")
+        unit = self.modules.get(module)
+        if unit is None:
+            return Resolution(None, "missing_or_ambiguous_module")
+        if unit.unsafe:
+            return Resolution(None, "unsupported_module_mutation")
+        symbol = unit.bindings.get(name)
+        if symbol is None:
+            return Resolution(None, "missing_or_ambiguous_binding")
+        if before is not None and symbol.span.line >= before:
+            return Resolution(None, "binding_not_prior")
+        if symbol.kind == "assignment":
+            value = symbol.node.value
+            if isinstance(value, ast.Name):
+                result = self._resolve(module, value.id, symbol.span.line, (*trail, key))
+                return Resolution(
+                    result.symbol, result.reason, (symbol.span, *result.witnesses),
+                )
+            return Resolution(symbol, "source_assignment", (symbol.span,))
+        if symbol.kind != "import":
+            return Resolution(symbol, "source_declaration", (symbol.span,))
+        node = symbol.node
+        if isinstance(node, ast.Import):
+            alias = next(
+                item for item in node.names
+                if (item.asname or item.name.split(".")[0]) == name
+            )
+            target = alias.name if alias.asname else alias.name.split(".")[0]
+            imported = Symbol(target, "", "module_import", symbol.span, node)
+            return Resolution(imported, "module_import_declaration", (symbol.span,))
+        alias = next(item for item in node.names if (item.asname or item.name) == name)
+        target = node.module or ""
+        if node.level:
+            parts = unit.package.split(".") if unit.package else []
+            if len(parts) < node.level:
+                return Resolution(None, "invalid_relative_import", (symbol.span,))
+            prefix = parts[:len(parts) - node.level + 1]
+            target = ".".join([*prefix, *([target] if target else [])])
+        if target in self.blocked:
+            return Resolution(None, "missing_or_ambiguous_module", (symbol.span,))
+        if target in self.modules:
+            result = self._resolve(target, alias.name, None, (*trail, key))
+            return Resolution(result.symbol, result.reason, (symbol.span, *result.witnesses))
+        if node.level or any(
+            item == target or item.startswith(target + ".")
+            for item in (*self.modules, *self.blocked)
+        ):
+            return Resolution(None, "unresolved_local_import", (symbol.span,))
+        external = Symbol(target, alias.name, "external_import", symbol.span, node)
+        return Resolution(external, "external_import_declaration", (symbol.span,))
+
+
+@dataclass(frozen=True, slots=True)
+class BoundArgument:
+    expression: ast.expr
+    origin: str  # caller or definition
+
+
+def bind_call_arguments(
+    function: ast.FunctionDef | ast.AsyncFunctionDef, call: ast.Call,
+) -> dict[str, BoundArgument] | None:
+    """Bind explicit arguments and defaults without evaluating either.
+
+    Expanded arguments, variadics and invalid signatures are unresolved.
+    Default expressions retain their definition context.
+    """
+    args = function.args
+    if args.vararg or args.kwarg or any(isinstance(item, ast.Starred) for item in call.args):
+        return None
+    positional = [item.arg for item in (*args.posonlyargs, *args.args)]
+    keyword_only = [item.arg for item in args.kwonlyargs]
+    if len(call.args) > len(positional):
+        return None
+    bound = {
+        name: BoundArgument(value, "caller")
+        for name, value in zip(positional, call.args, strict=False)
+    }
+    allowed = set(positional[len(args.posonlyargs):] + keyword_only)
+    for item in call.keywords:
+        if item.arg is None or item.arg not in allowed or item.arg in bound:
+            return None
+        bound[item.arg] = BoundArgument(item.value, "caller")
+    defaults = dict(zip(positional[len(positional) - len(args.defaults):], args.defaults,
+                        strict=True))
+    defaults.update(zip(keyword_only, args.kw_defaults, strict=True))
+    for name in [*positional, *keyword_only]:
+        if name not in bound:
+            value = defaults.get(name)
+            if value is None:
+                return None
+            bound[name] = BoundArgument(value, "definition")
+    return bound

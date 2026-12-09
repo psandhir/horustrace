@@ -1,0 +1,17 @@
+# Wave D — program analysis and semantic supply chain
+
+Tracking: #682. Baseline: scanner 1733454c0e2f0696a9a9684f460cf1e4bb81d301, exploratory study #681 run 48173168598; reference #680 is not frozen or score eligible.
+
+## Architecture contract
+
+Source ingestion -> repository index <-> bounded program resolution and versioned framework contracts -> existing SemanticDiscovery IR -> existing graph/security engines. Scope, import and object ownership belong to the shared resolver; framework API meaning belongs to framework models. Identity precedes relationships. Conditions, registration, availability, reachability and runtime execution are distinct. Do not execute/import target code, infer deployment from paths, or turn a declaration into authority. Preserve ambiguity and budget boundaries. Canonical ownership, not display names, is the eventual join key. No permanent parallel graph schema.
+
+## Batch 1: D00/D01 candidate foundation
+
+The new module provides an allowlisted repository index, explicit source roots, unique module declarations, import/re-export resolution and static function argument binding. It uses CPython AST and symtable; no new dependency. It is intentionally not a Python interpreter. Only unconditional module-level bindings are accepted, with conservative rejection of competing writes, wildcard imports, global mutation, dynamic aliases, module collisions, import cycles and bounded traversal. External imports are declaration witnesses, not installed SDK verification. It does not yet establish lexical receiver ownership in nested scopes, branch feasibility, invocation-time global mutation or object lifecycle. The index must not be used as an effective-authority proof.
+
+The first batch is additive and candidate-only. No production adapter, graph, security findings or gate changes. Subsequent slice must compare the candidate against source-verified factory and registration cases, reuse existing SemanticDiscovery and reconcile exact ownership before cutover.
+
+## Gate and pilot
+
+Pilot rw-147,149,151,154,155,158,163,174; remaining 26 regression; separate unseen holdout. Correct Collab incompatible positional arguments; align tests/examples and templates with reference units. Freeze individually completed declaration scopes, keep incomplete authority outside certified denominators. Compare AST/symtable against a selective existing analysis tool prototype before choosing dependencies. Baseline time and peak memory, per-case identity/binding precision and recall, unresolved coverage and source evidence. Stop/go after first end-to-end slice across multiple patterns with no unexplained regressions. All existing CI and accuracy gates stay enabled. No D00-D08 completion claim until evidence is verified.
