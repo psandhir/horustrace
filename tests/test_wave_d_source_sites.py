@@ -442,3 +442,32 @@ a = build('model', False)
     rows = data["variant_registration_witnesses"]
     assert len(rows) == 1
     assert rows[0]["condition_status"] == "conditional_unresolved"
+
+
+def test_coroutine_call_nested_inside_await_is_not_direct_await(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+async def build(model):
+    a = Agent(model)
+    return a
+async def run():
+    await build('model')()
+""")
+    assert not data["factory_invocation_witnesses"]
+
+
+def test_nonlocal_parameter_mutation_retains_unknown_branch(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+def build(model, enabled):
+    a = Agent(model)
+    def change():
+        nonlocal enabled
+        enabled = True
+    change()
+    if enabled:
+        a.tool(tool)
+    return a
+a = build('model', False)
+""")
+    assert data["variant_registration_witnesses"][0]["condition_status"] == "conditional_unresolved"

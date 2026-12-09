@@ -385,6 +385,7 @@ class DirectCallSite:
     site: SourceSpan
     lexical_scope: tuple[str, ...]
     binding_basis: str = "resolved_source_declaration"
+    expression: ast.Call | None = field(default=None, compare=False, repr=False)
 
 
 def direct_global_call_sites(index: PythonSourceIndex) -> Iterator[DirectCallSite]:
@@ -441,7 +442,9 @@ def _direct_calls(
                     if target is not None and member is not None:
                         target = index.external_module_member(target, member).symbol
                     if target is not None:
-                        yield DirectCallSite(target, _span(unit.path, node), scope, basis)
+                        yield DirectCallSite(
+                            target, _span(unit.path, node), scope, basis, node,
+                        )
         yield from _direct_calls(
             index, module, unit, list(ast.iter_child_nodes(node)), table, scope,
         )
@@ -876,6 +879,8 @@ def factory_invocations(
         value = ret.value
         slot = None
         if isinstance(value, ast.Tuple):
+            if any(isinstance(item, ast.Starred) for item in value.elts):
+                continue
             matches = [
                 i for i, item in enumerate(value.elts)
                 if isinstance(item, ast.Name) and item.id == owner
@@ -890,14 +895,12 @@ def factory_invocations(
 
     # Reuse the source index and its call resolution, not a parallel symbol table.
     # Parent links distinguish actual await expressions from coroutine creation.
-    ast_calls = {}
-    awaited = set()
-    for unit in index.modules.values():
-        for node in ast.walk(unit.tree):
-            if isinstance(node, ast.Call):
-                ast_calls[_span(unit.path, node)] = node
-            elif isinstance(node, ast.Await) and isinstance(node.value, ast.Call):
-                awaited.add(_span(unit.path, node.value))
+    awaited = {
+        id(node.value)
+        for unit in index.modules.values()
+        for node in ast.walk(unit.tree)
+        if isinstance(node, ast.Await) and isinstance(node.value, ast.Call)
+    }
     for caller in calls:
         if caller.target.kind != "function":
             continue
@@ -905,18 +908,23 @@ def factory_invocations(
         if len(matches) != 1:
             continue
         allocation, factory, ret, slot, writes, body_nodes = matches[0]
-        if isinstance(factory.node, ast.AsyncFunctionDef) != (caller.site in awaited):
-            continue
-        call = ast_calls.get(caller.site)
+        call = caller.expression
         if call is None:
+            continue
+        if isinstance(factory.node, ast.AsyncFunctionDef) != (id(call) in awaited):
             continue
         bound = bind_call_arguments(factory.node, call)
         if bound is None:
             continue
+        nonlocal_names = {
+            name for node in ast.walk(factory.node)
+            if isinstance(node, ast.Nonlocal) for name in node.names
+        }
         bools = {
             name: arg.expression.value for name, arg in bound.items()
             if isinstance(arg.expression, ast.Constant)
             and isinstance(arg.expression.value, bool) and not writes.names[name]
+            and name not in nonlocal_names
         }
         branches = {}
         for node in body_nodes:
