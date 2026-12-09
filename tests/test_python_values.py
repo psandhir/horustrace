@@ -1,0 +1,145 @@
+from pathlib import Path
+
+import pytest
+
+from horustrace.pydantic_program_candidate import build_pydantic_program_candidate
+from horustrace.python_program import PythonSourceIndex
+from horustrace.python_values import Collection, ExternalCall, Literal, PythonValueResolver
+from horustrace.python_values import Unknown
+from horustrace.semantic_discovery import SemanticBindingKind, SemanticEntityKind
+
+
+def make_index(tmp_path: Path, files: dict[str, str]) -> PythonSourceIndex:
+    paths = []
+    for name, source in files.items():
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(source, encoding="utf-8")
+        paths.append(path)
+    return PythonSourceIndex(tmp_path, paths)
+
+
+FACTORY = """from pydantic_ai import Agent
+
+def search():
+    pass
+
+def write():
+    pass
+
+def build(name, privileged=False):
+    if privileged:
+        tools = [search, write]
+    else:
+        tools = [search]
+    return Agent(name=name, tools=tools)
+"""
+
+
+def test_cross_module_factory_and_conditional_ownership(tmp_path):
+    index = make_index(tmp_path, {
+        "factory.py": FACTORY,
+        "app.py": "from factory import build\n"
+                  "reader = build('reader')\n"
+                  "writer = build('writer', privileged=True)\n"
+                  "alias = reader\n",
+    })
+    result = build_pydantic_program_candidate(index)
+    agents = {a.name: a for a in result.entities if a.kind is SemanticEntityKind.AGENT}
+    tools = {t.entity_id: t.name for t in result.entities if t.kind is SemanticEntityKind.TOOL}
+    assert set(agents) == {"reader", "writer"}
+    assert set(tools.values()) == {"search", "write"}
+    assert set(agents["reader"].metadata["aliases"]) == {"app.alias", "app.reader"}
+    assert {
+        name: {tools[b.target_id] for b in result.bindings if b.source_id == agent.entity_id}
+        for name, agent in agents.items()
+    } == {"reader": {"search"}, "writer": {"search", "write"}}
+    assert len(result.bindings) == 3
+    assert all(b.kind is SemanticBindingKind.CONTAINS for b in result.bindings)
+    assert all(b.resolution.value == "partial" for b in result.bindings)
+
+
+def test_unknown_condition_not_flattened(tmp_path):
+    index = make_index(tmp_path, {
+        "factory.py": FACTORY,
+        "app.py": "from factory import build\nagent = build('a', privilege)\n",
+    })
+    assert isinstance(PythonValueResolver(index).assignment("app", "agent"), Unknown)
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_alias_and_direct_constructor(tmp_path):
+    index = make_index(tmp_path, {
+        "app.py": "from pydantic_ai import Agent as A\n"
+                  "first = A(name='one')\nsecond = A(name='two')\nalias = first\n",
+    })
+    graph = build_pydantic_program_candidate(index)
+    assert len(graph.entities) == 2
+    assert len({e.entity_id for e in graph.entities}) == 2
+    assert not graph.bindings
+
+
+def test_local_constructor_shadowing(tmp_path):
+    index = make_index(tmp_path, {"app.py": "from pydantic_ai import Agent\n"
+        "def build():\n    result = Agent()\n    Agent = other\n    return result\n"
+        "a = build()\n"})
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_local_fake_agent_not_framework(tmp_path):
+    index = make_index(tmp_path, {"app.py": "def Agent():\n    return None\na = Agent()\n"})
+    assert not build_pydantic_program_candidate(index).entities
+
+
+@pytest.mark.parametrize(("source", "reason"), [
+    ("def f():\n    return f()\na = f()\n", "call_target_unresolved"),
+    ("def f():\n    while True:\n        pass\n    return 1\na = f()\n",
+     "unsupported_statement"),
+    ("def f(x):\n    return x\na = f()\n", "signature_unresolved"),
+    ("@decorate\ndef f():\n    return 1\na = f()\n", "unsupported_callable"),
+    ("def f():\n    return [x for x in xs]\na = f()\n", "unsupported_function_scope"),
+    ("a = [1, 2, 3]\n", "collection_budget_exhausted"),
+    ("a = [1] + (2,)\n", "collection_type_unresolved"),
+    ("a = 1 + 2\n", "unsupported_addition"),
+    ("a = 1 if predicate else 2\n", "conditional_value_unresolved"),
+    ("from pydantic_ai import Agent\na = Agent(*args)\n", "expanded_call_arguments"),
+    ("from pydantic_ai import Agent\na = Agent(**kwargs)\n",
+     "expanded_or_duplicate_keywords"),
+])
+def test_unsupported_constructs(tmp_path, source, reason):
+    index = make_index(tmp_path, {"app.py": source})
+    assert PythonValueResolver(index, max_collection=2).assignment("app", "a") == Unknown(
+        reason
+    )
+
+
+def test_explicit_value_and_context(tmp_path):
+    index = make_index(tmp_path, {
+        "app.py": "from pydantic_ai import Agent\n"
+                  "def build(name='default'):\n    return Agent(name=name, tools=[1] + [2])\n"
+                  "a = build()\n",
+    })
+    value = PythonValueResolver(index).assignment("app", "a")
+    assert isinstance(value, ExternalCall)
+    assert value.context[0].line == 4
+    assert value.site.line == 3
+    assert dict(value.keywords) == {
+        "name": Literal("default"), "tools": Collection((Literal(1), Literal(2))),
+    }
+    assert isinstance(PythonValueResolver(index, max_steps=1).assignment("app", "a"), Unknown)
+
+
+def test_default_context_is_definition_not_caller(tmp_path):
+    index = make_index(tmp_path, {
+        "factory.py": "from pydantic_ai import Agent\nNAME = 'factory'\n"
+                      "def build(name=NAME):\n    return Agent(name=name)\n",
+        "app.py": "from factory import build\nNAME = 'caller'\na = build()\n",
+    })
+    graph = build_pydantic_program_candidate(index)
+    assert [entity.name for entity in graph.entities] == ["factory"]
+
+
+def test_budget_validation(tmp_path):
+    index = make_index(tmp_path, {})
+    with pytest.raises(ValueError):
+        PythonValueResolver(index, max_depth=0)
