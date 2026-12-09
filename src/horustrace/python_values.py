@@ -132,6 +132,13 @@ class PythonValueResolver:
             return Literal(node.value)
         if isinstance(node, ast.Name):
             return self._name(node.id, frame)
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            receiver = self._name(node.value.id, frame)
+            if isinstance(receiver, Reference):
+                result = self.index.external_module_member(receiver.symbol, node.attr)
+                if result.symbol is not None:
+                    return Reference(result.symbol)
+            return Unknown("module_member_unresolved")
         if isinstance(node, (ast.List, ast.Tuple)):
             if len(node.elts) > self.max_collection:
                 return Unknown("collection_budget_exhausted")

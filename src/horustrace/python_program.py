@@ -217,6 +217,64 @@ class PythonSourceIndex:
         """Resolve a unique supported module binding, following imports and aliases."""
         return self._resolve(module, name, before, ())
 
+    def external_module_member(self, module: Symbol, name: str) -> Resolution:
+        """Resolve one explicitly imported module member as declaration evidence.
+
+        Never mistake a repository-local package or blocked module for an
+        external dependency. Attribute rebinding at runtime is unverified.
+        """
+        if module.kind != "module_import":
+            return Resolution(None, "unsupported_receiver")
+        root = module.module.split(".")[0]
+        if any(item == root or item.startswith(root + ".")
+               for item in (*self.modules, *self.blocked)):
+            return Resolution(None, "local_or_ambiguous_module_member", (module.span,))
+        external = Symbol(module.module, name, "external_import", module.span, module.node)
+        return Resolution(external, "external_member_declaration", (module.span,))
+
+    def direct_import_witness(self, module: str, name: str, *, before: int) -> Resolution:
+        """Weaker lexical evidence, never usable as an abstract object value.
+
+        A module veto due solely to explicit one-argument vars() calls
+        retains prior unique direct imports as source hypotheses. Other
+        mutation markers still veto this fallback; the value resolver is
+        unchanged. vars(obj) may expose mutable state.
+        """
+        unit = self.modules.get(module)
+        if unit is None or not unit.unsafe:
+            return Resolution(None, "no_lexical_fallback")
+        for node in ast.walk(unit.tree):
+            if isinstance(node, (ast.Global, ast.NamedExpr)):
+                return Resolution(None, "unsafe_lexical_import")
+            if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
+                return Resolution(None, "unsafe_lexical_import")
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                if node.func.id in {"exec", "eval", "globals", "locals", "setattr"}:
+                    return Resolution(None, "unsafe_lexical_import")
+                if node.func.id == "vars" and not (
+                    len(node.args) == 1 and not node.keywords
+                    and isinstance(node.args[0], ast.Name)
+                ):
+                    return Resolution(None, "unsafe_lexical_import")
+        symbol = unit.bindings.get(name)
+        if symbol is None or symbol.kind != "import" or symbol.span.line >= before:
+            return Resolution(None, "no_prior_unique_import")
+        node = symbol.node
+        if isinstance(node, ast.Import):
+            alias = next(a for a in node.names if (a.asname or a.name.split(".")[0]) == name)
+            target = alias.name if alias.asname else alias.name.split(".")[0]
+            imported = Symbol(target, "", "module_import", symbol.span, node)
+            return Resolution(imported, "lexical_import_only_mutation_unresolved", (symbol.span,))
+        if not isinstance(node, ast.ImportFrom) or node.level or not node.module:
+            return Resolution(None, "unsupported_lexical_import")
+        root = node.module.split(".")[0]
+        if any(item == root or item.startswith(root + ".")
+               for item in (*self.modules, *self.blocked)):
+            return Resolution(None, "local_or_ambiguous_lexical_import")
+        alias = next(a for a in node.names if (a.asname or a.name) == name)
+        imported = Symbol(node.module, alias.name, "external_import", symbol.span, node)
+        return Resolution(imported, "lexical_import_only_mutation_unresolved", (symbol.span,))
+
     def _resolve(
         self, module: str, name: str, before: int | None,
         trail: tuple[tuple[str, str], ...],
@@ -326,14 +384,15 @@ class DirectCallSite:
     target: Symbol
     site: SourceSpan
     lexical_scope: tuple[str, ...]
+    binding_basis: str = "resolved_source_declaration"
 
 
 def direct_global_call_sites(index: PythonSourceIndex) -> Iterator[DirectCallSite]:
-    """Find Name calls to unique prior global bindings, even inside functions.
+    """Find direct and single-module-qualified calls to prior global imports.
 
     Scope tables reject parameters, local and free names. Function/class header
     expressions and implicit comprehension/lambda scopes are not traversed.
-    Does not resolve receiver attributes or prove invocation-time global state.
+    Lexical-only fallbacks stay distinct; no runtime receiver proof.
     """
     for module, unit in sorted(index.modules.items()):
         yield from _direct_calls(index, module, unit, unit.tree.body, unit.scope, ())
@@ -359,15 +418,30 @@ def _direct_calls(
         if isinstance(node, (ast.Lambda, ast.ListComp, ast.SetComp,
                              ast.DictComp, ast.GeneratorExp)):
             continue
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            try:
-                symbol = table.lookup(node.func.id)
-            except KeyError:
-                symbol = None
-            if symbol is not None and (not scope or symbol.is_global()):
-                result = index.resolve(module, node.func.id, before=node.lineno)
-                if result.symbol is not None:
-                    yield DirectCallSite(result.symbol, _span(unit.path, node), scope)
+        if isinstance(node, ast.Call):
+            receiver = node.func
+            member = None
+            if isinstance(receiver, ast.Attribute) and isinstance(receiver.value, ast.Name):
+                member = receiver.attr
+                receiver = receiver.value
+            if isinstance(receiver, ast.Name):
+                try:
+                    symbol = table.lookup(receiver.id)
+                except KeyError:
+                    symbol = None
+                if symbol is not None and (not scope or symbol.is_global()):
+                    result = index.resolve(module, receiver.id, before=node.lineno)
+                    basis = "resolved_source_declaration"
+                    if result.reason == "unsupported_module_mutation":
+                        result = index.direct_import_witness(
+                            module, receiver.id, before=node.lineno,
+                        )
+                        basis = "lexical_import_only_mutation_unresolved"
+                    target = result.symbol
+                    if target is not None and member is not None:
+                        target = index.external_module_member(target, member).symbol
+                    if target is not None:
+                        yield DirectCallSite(target, _span(unit.path, node), scope, basis)
         yield from _direct_calls(
             index, module, unit, list(ast.iter_child_nodes(node)), table, scope,
         )
