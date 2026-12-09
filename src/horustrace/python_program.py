@@ -9,6 +9,7 @@ import ast
 import symtable
 import tokenize
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -316,3 +317,57 @@ def bind_call_arguments(
                 return None
             bound[name] = BoundArgument(value, "definition")
     return bound
+
+
+@dataclass(frozen=True, slots=True)
+class DirectCallSite:
+    """A source call occurrence, not a materialized object or runtime execution."""
+
+    target: Symbol
+    site: SourceSpan
+    lexical_scope: tuple[str, ...]
+
+
+def direct_global_call_sites(index: PythonSourceIndex) -> Iterator[DirectCallSite]:
+    """Find Name calls to unique prior global bindings, even inside functions.
+
+    Scope tables reject parameters, local and free names. Function/class header
+    expressions and implicit comprehension/lambda scopes are not traversed.
+    Does not resolve receiver attributes or prove invocation-time global state.
+    """
+    for module, unit in sorted(index.modules.items()):
+        yield from _direct_calls(index, module, unit, unit.tree.body, unit.scope, ())
+
+
+def _direct_calls(
+    index: PythonSourceIndex, module: str, unit: SourceUnit,
+    nodes: list[ast.AST], table: symtable.SymbolTable, scope: tuple[str, ...],
+) -> Iterator[DirectCallSite]:
+    for node in nodes:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            kind = "class" if isinstance(node, ast.ClassDef) else "function"
+            children = [
+                child for child in table.get_children()
+                if child.get_type() == kind and child.get_name() == node.name
+                and child.get_lineno() == node.lineno
+            ]
+            if len(children) == 1:
+                yield from _direct_calls(
+                    index, module, unit, node.body, children[0], (*scope, node.name),
+                )
+            continue
+        if isinstance(node, (ast.Lambda, ast.ListComp, ast.SetComp,
+                             ast.DictComp, ast.GeneratorExp)):
+            continue
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            try:
+                symbol = table.lookup(node.func.id)
+            except KeyError:
+                symbol = None
+            if symbol is not None and (not scope or symbol.is_global()):
+                result = index.resolve(module, node.func.id, before=node.lineno)
+                if result.symbol is not None:
+                    yield DirectCallSite(result.symbol, _span(unit.path, node), scope)
+        yield from _direct_calls(
+            index, module, unit, list(ast.iter_child_nodes(node)), table, scope,
+        )

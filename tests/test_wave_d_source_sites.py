@@ -1,0 +1,87 @@
+"""Pilot-driven source site and decorator registration boundaries."""
+from pathlib import Path
+
+from horustrace.pydantic_program_candidate import build_pydantic_program_report
+from horustrace.python_program import PythonSourceIndex
+
+
+def report(tmp_path: Path, source: str) -> dict:
+    path = tmp_path / "app.py"
+    path.write_text(source, encoding="utf-8")
+    return build_pydantic_program_report(PythonSourceIndex(tmp_path, [path]))
+
+
+def test_scoped_constructor_occurrences_are_not_materialized_agents(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Base:
+    def __init__(self, kwargs):
+        self.agent = Agent(**kwargs)
+async def main(model):
+    a = Agent(model)
+def build():
+    try:
+        return Agent('model')
+    except Exception:
+        return None
+def bad(Agent):
+    return Agent()
+def shadowed():
+    return Agent()
+    from other import Agent
+""")
+    assert not data["semantic_discovery"]["entities"]
+    assert [(s["line"], s["lexical_scope"]) for s in data["source_constructor_sites"]] == [
+        (4, ["Base", "__init__"]), (6, ["main"]), (9, ["build"]),
+    ]
+    assert all(s["resolution"] == "partial" for s in data["source_constructor_sites"])
+
+
+def test_decorator_receivers_use_allocation_identity(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+a = Agent(name='reader')
+b = Agent(name='writer')
+alias = a
+@alias.tool
+def read(ctx):
+    pass
+@b.tool_plain
+async def write():
+    pass
+""")
+    graph = data["semantic_discovery"]
+    names = {n["entity_id"]: n["name"] for n in graph["entities"]}
+    assert {(names[e["source_id"]], names[e["target_id"]]) for e in graph["bindings"]} == {
+        ("reader", "read"), ("writer", "write"),
+    }
+    assert all(e["resolution"] == "partial" for e in graph["bindings"])
+    assert all(e["metadata"]["effective_authority"] == "unresolved" for e in graph["bindings"])
+
+
+def test_future_or_rebound_receiver_is_not_resolved(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+@future.tool
+def no():
+    pass
+future = Agent()
+other = Agent()
+other = unknown
+@other.tool
+def also_no():
+    pass
+""")
+    assert not data["semantic_discovery"]["bindings"]
+
+
+def test_non_agent_and_stacked_decorators_do_not_bind(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+a = Agent()
+b = object()
+@b.tool
+def nope():
+    pass
+@a.tool
+@wrap
+def uncertain():
+    pass
+""")
+    assert not data["semantic_discovery"]["bindings"]

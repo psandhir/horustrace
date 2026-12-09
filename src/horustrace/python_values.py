@@ -81,10 +81,10 @@ class PythonValueResolver:
         self.steps = 0
         self._assignments: set[tuple[str, str]] = set()
 
-    def assignment(self, module: str, name: str) -> Value:
+    def assignment(self, module: str, name: str, *, before: int | None = None) -> Value:
         self.steps = 0
         self._assignments.clear()
-        frame = _Frame(module, None, {}, set(), (), ())
+        frame = _Frame(module, before, {}, set(), (), ())
         return self._name(name, frame)
 
     def _tick(self) -> bool:
