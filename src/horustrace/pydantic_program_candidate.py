@@ -11,6 +11,7 @@ from horustrace.models import EvidenceFact, SourceLocation
 from horustrace.python_program import (
     PythonSourceIndex,
     SourceSpan,
+    Symbol,
     direct_global_call_sites,
     factory_invocations,
     scoped_receiver_uses,
@@ -247,6 +248,20 @@ def build_pydantic_program_candidate(
     return result
 
 
+def _callable_decorator_sites(symbol: Symbol | None) -> list[str]:
+    """Exact AST decorator starts belonging to this callable, not nearby lines.
+
+    These are declaration-coordinate alternatives, not evidence that the
+    decorator preserves the callable or supplies any Pydantic capability.
+    """
+    if symbol is None or not isinstance(symbol.node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        return []
+    return [
+        _key(SourceSpan(symbol.span.path, decorator.lineno, decorator.col_offset + 1))
+        for decorator in symbol.node.decorator_list
+    ]
+
+
 def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
     """Candidate evidence plus diagnostic attempts; no accuracy or runtime claim."""
     diagnostics: list[dict[str, Any]] = []
@@ -273,6 +288,7 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
             "tool_definition_site": (
                 _key(use.callable_definition.span) if use.callable_definition else None
             ),
+            "tool_decorator_sites": _callable_decorator_sites(use.callable_definition),
             "conditions": [_key(span) for span in use.conditions],
             "resolution": "partial" if use.callable_definition else "unresolved",
             "boundary": use.boundary,

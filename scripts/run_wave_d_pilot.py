@@ -175,7 +175,8 @@ def correspond_constructor_sites(
 
 
 def correspond_registration_witnesses(
-    ref: dict[str, Any], witnesses: list[dict[str, Any]],
+    ref: dict[str, Any], witnesses: list[dict[str, Any]], *,
+    allow_decorator_anchors: bool = False,
 ) -> dict[str, Any]:
     """Owner + callable + registration anchors, not verified semantic edges.
 
@@ -217,7 +218,12 @@ def correspond_registration_witnesses(
         candidates[edge["id"]] = [
             i for i, witness in enumerate(witnesses)
             if anchor(witness["owner_site"]) in owner_anchors
-            and anchor(witness["tool_definition_site"]) in tool_anchors
+            and (
+                anchor(witness["tool_definition_site"]) in tool_anchors
+                or allow_decorator_anchors and any(
+                    anchor(site) in tool_anchors for site in witness.get("tool_decorator_sites", [])
+                )
+            )
             and anchor(witness["registration_site"]) in edge_anchors
         ]
     reverse: dict[int, set[str]] = defaultdict(set)
@@ -230,6 +236,7 @@ def correspond_registration_witnesses(
     }
     return {
         "qualification": "Three source anchors only; not TP/FP/FN, conditions or authority.",
+        "allow_exact_callable_decorator_anchors": allow_decorator_anchors,
         "reference_edge_population": len(candidates),
         "excluded_reference_edges": dict(excluded),
         "candidate_indices_by_reference_edge": candidates,
@@ -245,7 +252,8 @@ def correspond_registration_witnesses(
 
 def correspond_factory_variants(
     ref: dict[str, Any], invocations: list[dict[str, Any]],
-    registrations: list[dict[str, Any]],
+    registrations: list[dict[str, Any]], *,
+    allow_decorator_anchors: bool = False,
 ) -> dict[str, Any]:
     """Match caller/template anchors independently of tool edge correspondence.
 
@@ -319,7 +327,13 @@ def correspond_factory_variants(
             if (
                 owner_invocation is not None
                 and registration["invocation_index"] == owner_invocation
-                and anchor(registration["tool_definition_site"]) in tool_anchors
+                and (
+                    anchor(registration["tool_definition_site"]) in tool_anchors
+                    or allow_decorator_anchors and any(
+                        anchor(site) in tool_anchors
+                        for site in registration.get("tool_decorator_sites", [])
+                    )
+                )
                 and anchor(registration["registration_site"]) in edge_anchors
             ):
                 if registration["condition_status"] == "literal_branch_excluded":
@@ -339,6 +353,7 @@ def correspond_factory_variants(
     }
     return {
         "qualification": "Source call/return and registration anchors, not semantic edges or score.",
+        "allow_exact_callable_decorator_anchors": allow_decorator_anchors,
         "reference_variant_population": len(variant_matches),
         "variant_invocation_candidates": variant_matches,
         "mutually_unique_variant_candidates": unique_variants,
@@ -459,9 +474,18 @@ def main() -> int:
                     ref, candidate["factory_invocation_witnesses"],
                     candidate["variant_registration_witnesses"],
                 )
+                reconciled_registration = correspond_registration_witnesses(
+                    ref, candidate["scoped_registration_witnesses"], allow_decorator_anchors=True,
+                )
+                reconciled_variants = correspond_factory_variants(
+                    ref, candidate["factory_invocation_witnesses"],
+                    candidate["variant_registration_witnesses"], allow_decorator_anchors=True,
+                )
                 dump(folder / "correspondence.json", {
                     "baseline": b, "candidate": n, "constructor_occurrences": sites,
                     "scoped_registration": registration, "factory_variants": variants,
+                    "scoped_registration_coordinate_reconciliation": reconciled_registration,
+                    "factory_variant_coordinate_reconciliation": reconciled_variants,
                 })
                 row.update(
                     status="success",
@@ -477,6 +501,12 @@ def main() -> int:
                         registration["mutually_unique_edge_candidates"]
                     ),
                     registration_context_counts=registration["witness_context_counts"],
+                    registration_reconciled_edge_candidates=len(
+                        reconciled_registration["mutually_unique_edge_candidates"]
+                    ),
+                    variant_registration_reconciled_edge_candidates=len(
+                        reconciled_variants["mutually_unique_variant_binding_candidates"]
+                    ),
                     factory_invocation_witnesses=len(candidate["factory_invocation_witnesses"]),
                     variant_unique_candidates=len(variants["mutually_unique_variant_candidates"]),
                     variant_registration_unique_candidates=len(

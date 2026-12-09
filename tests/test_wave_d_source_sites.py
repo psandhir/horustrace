@@ -471,3 +471,40 @@ def build(model, enabled):
 a = build('model', False)
 """)
     assert data["variant_registration_witnesses"][0]["condition_status"] == "conditional_unresolved"
+
+
+def test_callable_decorator_anchors_are_exact_and_keep_definition(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+@metadata(
+    name='read',
+)
+@other
+def read():
+    pass
+def build(model):
+    a = Agent(model)
+    a.tool(read)
+    return a
+""")
+    row = data["scoped_registration_witnesses"][0]
+    assert row["tool_definition_site"] == "app.py:6:1"
+    assert row["tool_decorator_sites"] == ["app.py:2:2", "app.py:5:2"]
+    assert row["effective_authority"] == "unresolved"
+
+
+def test_nonlocal_owner_rebinding_blocks_registration_and_factory_join(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+def build(model):
+    a = Agent(model)
+    def change():
+        nonlocal a
+        a = other
+    change()
+    a.tool(tool)
+    return a
+a = build('model')
+""")
+    assert not data["scoped_registration_witnesses"]
+    assert not data["factory_invocation_witnesses"]

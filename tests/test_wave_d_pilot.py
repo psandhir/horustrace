@@ -142,3 +142,75 @@ def test_variant_correspondence_requires_independent_caller_and_template():
     )
     assert not result["mutually_unique_variant_candidates"]
     assert not result["mutually_unique_variant_binding_candidates"]
+
+
+def test_exact_decorator_coordinate_reconciliation_preserves_strict_metric():
+    ref = {
+        "nodes": [
+            {"id": "agent", "kind": "agent_definition", "evidence_ids": [0]},
+            {"id": "tool", "kind": "local_tool", "evidence_ids": [1]},
+        ],
+        "relationships": [
+            {"id": "binding", "kind": "local_tool_binding", "from": "agent",
+             "to": "tool", "evidence_ids": [2]},
+        ],
+        "source_evidence": [
+            {"path": "factory.py", "line_start": 4, "cell": None},
+            {"path": "tools.py", "line_start": 2, "cell": None},
+            {"path": "factory.py", "line_start": 8, "cell": None},
+        ],
+    }
+    witness = {
+        "owner_site": "factory.py:4:5", "tool_definition_site": "tools.py:7:1",
+        "tool_decorator_sites": ["tools.py:2:2"],
+        "registration_site": "factory.py:8:5", "source_context": "runtime",
+    }
+    assert not correspond_registration_witnesses(
+        ref, [witness],
+    )["mutually_unique_edge_candidates"]
+    reconciled = correspond_registration_witnesses(ref, [witness], allow_decorator_anchors=True)
+    assert reconciled["mutually_unique_edge_candidates"] == {"binding": 0}
+    for wrong in [
+        {**witness, "tool_decorator_sites": ["tools.py:3:2"]},
+        {**witness, "registration_site": "factory.py:9:5"},
+        {**witness, "owner_site": "factory.py:5:5"},
+    ]:
+        assert not correspond_registration_witnesses(
+            ref, [wrong], allow_decorator_anchors=True,
+        )["mutually_unique_edge_candidates"]
+
+
+def test_variant_decorator_coordinate_never_resurrects_excluded_branch():
+    ref = {
+        "nodes": [
+            {"id": "template", "kind": "agent_definition", "evidence_ids": [0]},
+            {"id": "variant", "kind": "agent_variant", "evidence_ids": [1]},
+            {"id": "tool", "kind": "local_tool", "evidence_ids": [2]},
+        ],
+        "relationships": [
+            {"id": "v", "kind": "variant_of", "from": "variant",
+             "to": "template", "evidence_ids": [1]},
+            {"id": "b", "kind": "local_tool_binding", "from": "variant",
+             "to": "tool", "evidence_ids": [3]},
+        ],
+        "source_evidence": [
+            {"path": "factory.py", "line_start": 4, "cell": None},
+            {"path": "app.py", "line_start": 3, "cell": None},
+            {"path": "tools.py", "line_start": 2, "cell": None},
+            {"path": "factory.py", "line_start": 5, "cell": None},
+        ],
+    }
+    inv = {"caller_site": "app.py:3:5", "template_site": "factory.py:4:9"}
+    row = {
+        "invocation_index": 0, "tool_definition_site": "tools.py:7:1",
+        "tool_decorator_sites": ["tools.py:2:2"], "registration_site": "factory.py:5:5",
+        "condition_status": "literal_branch_excluded",
+    }
+    result = correspond_factory_variants(ref, [inv], [row], allow_decorator_anchors=True)
+    assert not result["mutually_unique_variant_binding_candidates"]
+    assert result["literal_excluded_reference_edge_candidates"] == {"b": [0]}
+    positive = correspond_factory_variants(
+        ref, [inv], [{**row, "condition_status": "literal_branch_selected"}],
+        allow_decorator_anchors=True,
+    )
+    assert positive["mutually_unique_variant_binding_candidates"] == {"b": 0}
