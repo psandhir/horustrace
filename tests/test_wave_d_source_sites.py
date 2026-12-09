@@ -373,3 +373,101 @@ class Wrapper:
         self.agent.tool(read)
 """)
     assert not data["scoped_registration_witnesses"]
+
+
+def test_awaited_factory_tuple_and_literal_branch_specialization(tmp_path):
+    factory = tmp_path / "factory.py"
+    factory.write_text("""from pydantic_ai import Agent
+def read():
+    pass
+def write():
+    pass
+async def build(model, enabled=True):
+    agent = Agent(model)
+    agent.tool(read)
+    if enabled:
+        agent.tool(write)
+    return agent, model
+""", encoding="utf-8")
+    app = tmp_path / "app.py"
+    app.write_text("""from factory import build
+async def variants(model):
+    reader, deps = await build(model, enabled=False)
+    writer, deps2 = await build(model)
+    not_awaited = build(model)
+""", encoding="utf-8")
+    data = build_pydantic_program_report(PythonSourceIndex(tmp_path, [factory, app]))
+    invocations = data["factory_invocation_witnesses"]
+    assert [row["caller_site"] for row in invocations] == ["app.py:3:26", "app.py:4:27"]
+    assert all(row["return_tuple_index"] == 0 for row in invocations)
+    assert [row["boolean_arguments"] for row in invocations] == [
+        {"enabled": False}, {"enabled": True},
+    ]
+    rows = data["variant_registration_witnesses"]
+    assert [row["condition_status"] for row in rows] == [
+        "no_local_branch_anchor", "literal_branch_excluded",
+        "no_local_branch_anchor", "literal_branch_selected",
+    ]
+    assert not data["semantic_discovery"]["entities"]
+    assert all(row["effective_authority"] == "unresolved" for row in rows)
+
+
+def test_factory_reassigned_return_and_invalid_call_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def build(model):
+    a = Agent(model)
+    a = other
+    return a
+def good(model):
+    a = Agent(model)
+    return a
+x = build('model')
+y = good()
+""")
+    assert not data["factory_invocation_witnesses"]
+
+
+def test_factory_parameter_mutation_does_not_specialize_branch(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def read():
+    pass
+def build(model, enabled):
+    a = Agent(model)
+    enabled = other
+    if enabled:
+        a.tool(read)
+    return a
+a = build('model', False)
+""")
+    rows = data["variant_registration_witnesses"]
+    assert len(rows) == 1
+    assert rows[0]["condition_status"] == "conditional_unresolved"
+
+
+def test_coroutine_call_nested_inside_await_is_not_direct_await(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+async def build(model):
+    a = Agent(model)
+    return a
+async def run():
+    await build('model')()
+""")
+    assert not data["factory_invocation_witnesses"]
+
+
+def test_nonlocal_parameter_mutation_retains_unknown_branch(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+def build(model, enabled):
+    a = Agent(model)
+    def change():
+        nonlocal enabled
+        enabled = True
+    change()
+    if enabled:
+        a.tool(tool)
+    return a
+a = build('model', False)
+""")
+    assert data["variant_registration_witnesses"][0]["condition_status"] == "conditional_unresolved"

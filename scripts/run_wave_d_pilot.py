@@ -243,6 +243,116 @@ def correspond_registration_witnesses(
     }
 
 
+def correspond_factory_variants(
+    ref: dict[str, Any], invocations: list[dict[str, Any]],
+    registrations: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Match caller/template anchors independently of tool edge correspondence.
+
+    Only an explicit variant_of relation in the reference and an independently
+    discovered source call/return witness can qualify a variant. Registration
+    witnesses additionally require tool and registration anchors; an excluded
+    literal branch cannot be a positive edge candidate. No authority inference.
+    """
+    def anchor(value: str | None) -> tuple[str, int] | None:
+        if value is None:
+            return None
+        path, line, _column = value.rsplit(":", 2)
+        return path, int(line)
+
+    def anchors(record: dict[str, Any]) -> set[tuple[str, int]]:
+        return {
+            (item["path"], item["line_start"])
+            for i in record["evidence_ids"]
+            if (item := ref["source_evidence"][i]).get("cell") is None
+            and item["path"].endswith(".py")
+        }
+
+    nodes = {node["id"]: node for node in ref["nodes"]}
+    variant_matches: dict[str, list[int]] = {}
+    excluded: Counter[str] = Counter()
+    for edge in ref["relationships"]:
+        if edge["kind"] != "variant_of":
+            continue
+        owner, template = nodes[edge["from"]], nodes[edge["to"]]
+        if owner["kind"] != "agent_variant" or template["kind"] != "agent_definition":
+            excluded["unsupported_variant_endpoint"] += 1
+            continue
+        caller_anchors, template_anchors = anchors(owner), anchors(template)
+        if not caller_anchors or not template_anchors:
+            excluded["missing_variant_anchor"] += 1
+            continue
+        hits = variant_matches.setdefault(owner["id"], [])
+        for i, invocation in enumerate(invocations):
+            if (
+                anchor(invocation["caller_site"]) in caller_anchors
+                and anchor(invocation["template_site"]) in template_anchors
+                and anchor(invocation["caller_site"]) in anchors(edge)
+                and i not in hits
+            ):
+                hits.append(i)
+
+    edge_matches: dict[str, list[int]] = {}
+    excluded_branch_matches: dict[str, list[int]] = {}
+    reverse_invocations: dict[int, set[str]] = defaultdict(set)
+    for variant_id, hits in variant_matches.items():
+        for i in hits:
+            reverse_invocations[i].add(variant_id)
+    unique_variants = {
+        key: hits[0] for key, hits in variant_matches.items()
+        if len(hits) == 1 and len(reverse_invocations[hits[0]]) == 1
+    }
+    for edge in ref["relationships"]:
+        if edge["kind"] != "local_tool_binding" or edge["from"] not in variant_matches:
+            continue
+        tool = nodes[edge["to"]]
+        if tool["kind"] != "local_tool":
+            excluded["unsupported_tool_endpoint"] += 1
+            continue
+        tool_anchors, edge_anchors = anchors(tool), anchors(edge)
+        if not tool_anchors or not edge_anchors:
+            excluded["missing_tool_anchor"] += 1
+            continue
+        matches, rejected = [], []
+        owner_invocation = unique_variants.get(edge["from"])
+        for i, registration in enumerate(registrations):
+            if (
+                owner_invocation is not None
+                and registration["invocation_index"] == owner_invocation
+                and anchor(registration["tool_definition_site"]) in tool_anchors
+                and anchor(registration["registration_site"]) in edge_anchors
+            ):
+                if registration["condition_status"] == "literal_branch_excluded":
+                    rejected.append(i)
+                else:
+                    matches.append(i)
+        edge_matches[edge["id"]] = matches
+        if rejected:
+            excluded_branch_matches[edge["id"]] = rejected
+    reverse: dict[int, set[str]] = defaultdict(set)
+    for edge_id, hits in edge_matches.items():
+        for i in hits:
+            reverse[i].add(edge_id)
+    unique_edges = {
+        edge_id: hits[0] for edge_id, hits in edge_matches.items()
+        if len(hits) == 1 and len(reverse[hits[0]]) == 1
+    }
+    return {
+        "qualification": "Source call/return and registration anchors, not semantic edges or score.",
+        "reference_variant_population": len(variant_matches),
+        "variant_invocation_candidates": variant_matches,
+        "mutually_unique_variant_candidates": unique_variants,
+        "reference_variant_binding_population": len(edge_matches),
+        "registration_candidates": edge_matches,
+        "mutually_unique_variant_binding_candidates": unique_edges,
+        "literal_excluded_reference_edge_candidates": excluded_branch_matches,
+        "excluded": dict(excluded),
+        "registration_condition_counts": dict(Counter(
+            row["condition_status"] for row in registrations
+        )),
+    }
+
+
 def measured(args: list[str], output: Path) -> dict[str, Any]:
     time_file = output.with_suffix(".time")
     process = subprocess.run(
@@ -345,9 +455,13 @@ def main() -> int:
                 registration = correspond_registration_witnesses(
                     ref, candidate["scoped_registration_witnesses"],
                 )
+                variants = correspond_factory_variants(
+                    ref, candidate["factory_invocation_witnesses"],
+                    candidate["variant_registration_witnesses"],
+                )
                 dump(folder / "correspondence.json", {
                     "baseline": b, "candidate": n, "constructor_occurrences": sites,
-                    "scoped_registration": registration,
+                    "scoped_registration": registration, "factory_variants": variants,
                 })
                 row.update(
                     status="success",
@@ -363,6 +477,12 @@ def main() -> int:
                         registration["mutually_unique_edge_candidates"]
                     ),
                     registration_context_counts=registration["witness_context_counts"],
+                    factory_invocation_witnesses=len(candidate["factory_invocation_witnesses"]),
+                    variant_unique_candidates=len(variants["mutually_unique_variant_candidates"]),
+                    variant_registration_unique_candidates=len(
+                        variants["mutually_unique_variant_binding_candidates"]
+                    ),
+                    variant_registration_condition_counts=variants["registration_condition_counts"],
                     scoped_registration_with_callable=sum(
                         item["tool_definition_site"] is not None
                         for item in candidate["scoped_registration_witnesses"]

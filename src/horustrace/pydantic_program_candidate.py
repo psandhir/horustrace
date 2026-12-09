@@ -12,6 +12,7 @@ from horustrace.python_program import (
     PythonSourceIndex,
     SourceSpan,
     direct_global_call_sites,
+    factory_invocations,
     scoped_receiver_uses,
 )
 from horustrace.python_values import (
@@ -250,8 +251,9 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
     """Candidate evidence plus diagnostic attempts; no accuracy or runtime claim."""
     diagnostics: list[dict[str, Any]] = []
     discovery = build_pydantic_program_candidate(index, diagnostics=diagnostics)
+    calls = list(direct_global_call_sites(index))
     constructor_calls = [
-        call for call in direct_global_call_sites(index)
+        call for call in calls
         if call.target.kind == "external_import"
         and (call.target.module, call.target.name) == ("pydantic_ai", "Agent")
     ]
@@ -280,6 +282,51 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
             index, constructor_calls, members=frozenset({"tool", "tool_plain"}),
         )
     ]
+    invocations = []
+    variant_registrations = []
+    registrations_by_owner: dict[str, list[int]] = {}
+    for i, registration in enumerate(registrations):
+        registrations_by_owner.setdefault(registration["owner_site"], []).append(i)
+    for invocation in factory_invocations(index, constructor_calls, calls):
+        owner = _key(invocation.allocation.site)
+        caller = _key(invocation.caller.site)
+        invocation_id = len(invocations)
+        invocations.append({
+            "caller_site": caller,
+            "template_site": owner,
+            "factory_definition_site": _key(invocation.factory.span),
+            "return_site": _key(invocation.return_site),
+            "return_tuple_index": invocation.tuple_index,
+            "source_context": classify_source_context(Path(invocation.caller.site.path)),
+            "boolean_arguments": dict(invocation.boolean_arguments),
+            "resolution": "partial",
+            "runtime_reachability": "not_verified",
+        })
+        branch_values = {_key(span): value for span, value in invocation.branch_values}
+        for i in registrations_by_owner.get(owner, []):
+            registration = registrations[i]
+            # Only same-function local registrations are in this return contract.
+            if registration["helper_call_site"] or "." in registration["receiver"]:
+                continue
+            conditions = registration["conditions"]
+            values = [branch_values.get(condition) for condition in conditions]
+            if False in values:
+                status = "literal_branch_excluded"
+            elif None in values:
+                status = "conditional_unresolved"
+            elif conditions:
+                status = "literal_branch_selected"
+            else:
+                status = "no_local_branch_anchor"
+            variant_registrations.append({
+                **registration,
+                "invocation_index": invocation_id,
+                "registration_index": i,
+                "caller_site": caller,
+                "source_context": classify_source_context(Path(invocation.caller.site.path)),
+                "condition_status": status,
+                "effective_authority": "unresolved",
+            })
     return {
         "scope": "bounded_module_assignment_candidates_not_complete_inventory",
         "score_eligible": False,
@@ -301,5 +348,7 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
             for call in constructor_calls
         ],
         "scoped_registration_witnesses": registrations,
+        "factory_invocation_witnesses": invocations,
+        "variant_registration_witnesses": variant_registrations,
         "semantic_discovery": discovery.as_dict(),
     }
