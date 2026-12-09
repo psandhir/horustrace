@@ -131,3 +131,63 @@ def test_dynamic_namespace_calls_still_veto_witness(tmp_path):
     data = report(tmp_path, "from pydantic_ai import Agent\nexec(code)\na = Agent()\n")
     assert not data["source_constructor_sites"]
     assert not data["semantic_discovery"]["entities"]
+
+
+def test_scoped_local_owner_registration_and_conditional_witness(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def read():
+    pass
+def write():
+    pass
+def build(model, privileged):
+    agent = Agent(model)
+    alias = agent
+    alias.tool(read)
+    if privileged:
+        agent.tool_plain(write)
+    return agent
+""")
+    assert not data["semantic_discovery"]["entities"]
+    assert not data["semantic_discovery"]["bindings"]
+    rows = data["scoped_registration_witnesses"]
+    assert [row["argument_name"] for row in rows] == ["read", "write"]
+    assert rows[0]["owner_site"] == "app.py:7:13"
+    assert rows[0]["tool_definition_site"] == "app.py:2:1"
+    assert rows[1]["owner_site"] == rows[0]["owner_site"]
+    assert rows[0]["conditions"] == []
+    assert rows[1]["conditions"] == ["app.py:11:9"]
+    assert all(row["effective_authority"] == "unresolved" for row in rows)
+
+
+def test_rebound_receiver_and_shadowed_callable_are_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+def build(model, tool):
+    a = Agent(model)
+    a = other
+    a.tool(tool)
+    b = Agent(model)
+    b.tool(tool)
+    return b
+""")
+    rows = data["scoped_registration_witnesses"]
+    assert len(rows) == 1
+    assert rows[0]["receiver"] == "b"
+    assert rows[0]["tool_definition_site"] is None
+    assert rows[0]["resolution"] == "unresolved"
+
+
+def test_scoped_owners_do_not_leak_between_functions(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def read():
+    pass
+def first(model):
+    agent = Agent(model)
+    agent.tool(read)
+def second(agent):
+    agent.tool(read)
+""")
+    rows = data["scoped_registration_witnesses"]
+    assert len(rows) == 1
+    assert rows[0]["lexical_scope"] == ["first"]

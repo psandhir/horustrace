@@ -285,6 +285,11 @@ def main() -> int:
                     source_site_definition_matches=sites["matched_definition_count"],
                     source_site_context_counts=sites["source_occurrence_context_counts"],
                     source_site_basis_counts=sites["source_occurrence_basis_counts"],
+                    scoped_registration_witnesses=len(candidate["scoped_registration_witnesses"]),
+                    scoped_registration_with_callable=sum(
+                        item["tool_definition_site"] is not None
+                        for item in candidate["scoped_registration_witnesses"]
+                    ),
                     unresolved_attempts=len(candidate["unresolved_attempts"]),
                     scope_accounting=candidate["scope_accounting"],
                     reference_anchor_population=n["reference_anchor_population"],
