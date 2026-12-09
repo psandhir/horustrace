@@ -540,6 +540,10 @@ def main() -> int:
                         variants["mutually_unique_variant_binding_candidates"]
                     ),
                     variant_registration_condition_counts=variants["registration_condition_counts"],
+                    sdk_registration_shape_counts=dict(Counter(
+                        row["sdk_registration_contract"]["argument_shape"]
+                        for row in candidate["scoped_registration_witnesses"]
+                    )),
                     scoped_registration_with_callable=sum(
                         item["tool_definition_site"] is not None
                         for item in candidate["scoped_registration_witnesses"]

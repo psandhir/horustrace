@@ -2,7 +2,7 @@
 
 No target package import, dependency resolution, environment assumption, or
 runtime compatibility proof. Lock entries and explicit declarations are
-different evidence; only a matching, unambiguous root pin/lock is modeled.
+different evidence; only a compatible, unambiguous root declaration/lock is modeled.
 """
 from __future__ import annotations
 
@@ -13,10 +13,13 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
-from horustrace.python_program import DirectCallSite
+from packaging.requirements import Requirement
+from packaging.specifiers import SpecifierSet
+from packaging.version import Version
+
+from horustrace.python_program import DirectCallSite, ScopedReceiverUse
 
 _DISTRIBUTIONS = {"pydantic-ai", "pydantic-ai-slim"}
-_REQUIREMENT = re.compile(r"^\s*([A-Za-z0-9_.-]+)(?:\[[^\]]*\])?\s*(.*)$")
 _EXACT = re.compile(r"^==\s*(\d+\.\d+\.\d+)\s*$")
 _MAX_FILE_BYTES = 2_000_000
 _REGISTRY = "https://pypi.org/simple"
@@ -46,19 +49,71 @@ _KEYWORDS_170 = frozenset({
 })
 
 
+# Each contract was checked against its own upstream source, not inferred
+# from a neighboring release or the version range in a project manifest.
+_CONTRACT_159 = {
+    **_CONTRACT_170,
+    "version": "1.59.0",
+    "source_commit": "282e68d1489b84759c6f6a3732db4ca3f14c86a4",
+    "blob_sha": "7ebfe7601fa1946ea52b629e983adc4c92ee3079",
+    "constructor_signature": [236, 264],
+    "constructor_deprecation_and_registration": [349, 392],
+    "tool_signature": [1180, 1198],
+    "tool_registration": [1251, 1272],
+    "tool_plain_signature": [1296, 1314],
+    "tool_plain_registration": [1365, 1386],
+}
+_CONTRACT_194 = {
+    **_CONTRACT_170,
+    "version": "1.94.0",
+    "source_commit": "db68badd8234c1bf48bcb347d1f3b5269a9f22d4",
+    "blob_sha": "3ddb005854c1b351ca2e36451ebe54fb5bc437a3",
+    "constructor_signature": [297, 329],
+    "constructor_deprecation_and_registration": [449, 523],
+    "tool_signature": [2204, 2224],
+    "tool_registration": [2288, 2312],
+    "tool_plain_signature": [2339, 2359],
+    "tool_plain_registration": [2422, 2446],
+}
+_CONTRACTS = {
+    "1.59.0": _CONTRACT_159, "1.70.0": _CONTRACT_170, "1.94.0": _CONTRACT_194,
+}
+_CONSTRUCTOR_KEYWORDS = {
+    "1.59.0": _KEYWORDS_170 - {"description"},
+    "1.70.0": _KEYWORDS_170,
+    "1.94.0": _KEYWORDS_170 | {"tool_retries", "capabilities"},
+}
+_TOOL_COMMON = frozenset({
+    "name", "description", "retries", "prepare", "docstring_format",
+    "require_parameter_descriptions", "schema_generator", "strict", "sequential",
+    "requires_approval", "metadata", "timeout",
+})
+_TOOL_KEYWORDS = {
+    "1.59.0": _TOOL_COMMON,
+    "1.70.0": _TOOL_COMMON | {"args_validator"},
+    "1.94.0": _TOOL_COMMON | {"args_validator", "defer_loading", "include_return_schema"},
+}
+
+
 def _name(value: str) -> str:
     return re.sub(r"[-_.]+", "-", value).lower()
 
 
 def _requirement(value: str, path: str, group: str) -> dict[str, Any] | None:
-    match = _REQUIREMENT.fullmatch(value)
-    if match is None or _name(match[1]) not in _DISTRIBUTIONS:
+    requirement = Requirement(value)
+    distribution = _name(requirement.name)
+    if distribution not in _DISTRIBUTIONS:
         return None
-    spec = match[2].strip()
+    spec = str(requirement.specifier)
     exact = _EXACT.fullmatch(spec)
     return {
-        "distribution": _name(match[1]), "declaration": value, "path": path,
-        "group": group, "exact_unconditional_version": exact[1] if exact else None,
+        "distribution": distribution, "declaration": value, "path": path,
+        "group": group, "specifier": spec, "extras": sorted(requirement.extras),
+        "marker": str(requirement.marker) if requirement.marker else None,
+        "url": requirement.url,
+        "exact_unconditional_version": (
+            exact[1] if exact and not requirement.marker and not requirement.url else None
+        ),
     }
 
 
@@ -76,6 +131,8 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
     blockers: list[str] = []
     diagnostics: dict[str, str] = {}
     scopes: set[str] = set()
+    root_name = None
+    root_lock_entries: list[dict[str, Any]] = []
     for rel in sorted(set(approved_paths), key=str):
         path = root / rel
         if not path.resolve().is_relative_to(root) or path.is_symlink():
@@ -106,6 +163,7 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
                         continue
                     if value.startswith("-") or "\\" in value:
                         blockers.append("requirements_directive_or_continuation")
+                        continue
                     item = _requirement(value, rel.as_posix(), "requirements")
                     if item:
                         declarations.append({**item, "line": number})
@@ -120,13 +178,20 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
                     or any(key in uv for key in (
                         "sources", "workspace", "override-dependencies",
                         "constraint-dependencies", "index", "default-index",
+                        "environments", "conflicts", "dependency-metadata",
                     ))
                 ):
                     blockers.append("dynamic_or_overridden_project_dependencies")
+                if rel.as_posix() == "pyproject.toml":
+                    root_name = _name(project.get("name", ""))
                 groups = {"runtime": project.get("dependencies", [])}
                 groups.update({
                     "optional:" + key: value
                     for key, value in project.get("optional-dependencies", {}).items()
+                })
+                groups.update({
+                    "dependency-group:" + key: value
+                    for key, value in parsed.get("dependency-groups", {}).items()
                 })
                 for group, values in groups.items():
                     if not isinstance(values, list):
@@ -137,10 +202,12 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
                         item = _requirement(value, rel.as_posix(), group)
                         if item:
                             declarations.append(item)
-                if parsed.get("dependency-groups"):
-                    blockers.append("additional_dependency_groups_unresolved")
                 continue
             for entry in parsed.get("package", []):
+                if rel.as_posix() == "uv.lock" and entry.get("source") in (
+                    {"editable": "."}, {"virtual": "."},
+                ):
+                    root_lock_entries.append(entry)
                 distribution = _name(entry.get("name", ""))
                 if distribution in _DISTRIBUTIONS:
                     locked.append({
@@ -156,52 +223,100 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
         row for row in declarations
         if row["path"] == "pyproject.toml" and row["group"] == "runtime"
     ]
-    pins = {row["exact_unconditional_version"] for row in root_runtime}
-    version = next(iter(pins)) if len(pins) == 1 and None not in pins else None
+    versions = {row["version"] for row in locked if isinstance(row["version"], str)}
+    version = next(iter(versions)) if len(versions) == 1 else None
     lock_by_name = {
         name: [row for row in locked if row["distribution"] == name]
         for name in _DISTRIBUTIONS
     }
-    required = {"pydantic-ai-slim"} | {row["distribution"] for row in root_runtime}
-    consistent = bool(version) and all(
-        len(lock_by_name[name]) == 1
-        and lock_by_name[name][0]["version"] == version
-        and lock_by_name[name][0]["path"] == "uv.lock"
-        and lock_by_name[name][0]["source"] == {"registry": _REGISTRY}
-        and not lock_by_name[name][0]["resolution_markers"]
-        for name in required
+    required = {"pydantic-ai-slim"} | {row["distribution"] for row in declarations}
+    consistent = bool(version and root_runtime) and all(
+        len(lock_by_name[name]) == 1 for name in required
     )
-    # Conflicting optional/alternate package versions are never hidden.
     if any(
         row["version"] != version or row["source"] != {"registry": _REGISTRY}
         or row["resolution_markers"] or row["path"] != "uv.lock"
         for row in locked
     ):
         consistent = False
+    # Parse and compare with PEP 508/440; never resolve a dependency or
+    # evaluate environment markers against the scanner's own environment.
+    try:
+        if version is not None:
+            parsed_version = Version(version)
+            if any(
+                row["url"] or row["marker"] or not row["specifier"]
+                or not SpecifierSet(row["specifier"]).contains(parsed_version)
+                for row in declarations
+            ):
+                consistent = False
+        if not _root_lock_agrees(root_name, root_lock_entries, root_runtime):
+            blockers.append("root_lock_metadata_unresolved")
+    except (ValueError, TypeError, AttributeError, KeyError):
+        blockers.append("dependency_consistency_parse_boundary")
     if scopes - {"."}:
         blockers.append("multiple_project_scopes_unresolved")
-    if any(row["group"] != "runtime" for row in declarations):
-        blockers.append("alternate_dependency_groups_unresolved")
+    if any(row["group"] == "requirements" for row in declarations):
+        blockers.append("alternate_requirements_scope_unresolved")
     if not consistent:
-        blockers.append("no_matching_unconditional_root_pin_and_lock")
+        blockers.append("no_matching_unconditional_root_declaration_and_lock")
     selected = version if not blockers else None
     return {
         "files": files, "declarations": declarations, "lock_entries": locked,
         "diagnostics": diagnostics, "project_scopes": sorted(scopes),
         "boundaries": sorted(set(blockers)),
         "declared_lock_version_candidate": selected,
-        "selection": "root_pin_and_lock_candidate" if selected else "unresolved",
-        "contract": dict(_CONTRACT_170) if selected == "1.70.0" else None,
+        "selection": "root_declaration_and_lock_candidate" if selected else "unresolved",
+        "contract": dict(_CONTRACTS[selected]) if selected in _CONTRACTS else None,
         "installed_version": "not_verified",
         "runtime_compatibility": "not_verified",
     }
+
+
+def _root_lock_agrees(
+    root_name: str | None, entries: list[dict[str, Any]], runtime: list[dict[str, Any]],
+) -> bool:
+    """Reject detached/stale root SDK metadata, even if package versions agree."""
+    if not root_name or len(entries) != 1 or _name(entries[0]["name"]) != root_name:
+        return False
+    root = entries[0]
+    declared = {
+        (row["distribution"], frozenset(_name(extra) for extra in row["extras"]),
+         SpecifierSet(row["specifier"]))
+        for row in runtime
+    }
+    metadata = root.get("metadata", {}).get("requires-dist", [])
+    locked = {
+        (_name(row["name"]), frozenset(_name(extra) for extra in row.get("extras", [])),
+         SpecifierSet(row.get("specifier", "")))
+        for row in metadata
+        if _name(row["name"]) in _DISTRIBUTIONS
+        and not row.get("marker") and not row.get("url")
+    }
+    direct = {
+        _name(row["name"]) for row in root.get("dependencies", [])
+        if not row.get("marker")
+    }
+    return bool(declared) and declared == locked and all(
+        name in direct for name, _, _ in declared
+    )
+
+
+def _reviewed_version(dependency: dict[str, Any] | None) -> str | None:
+    if not dependency:
+        return None
+    version = dependency.get("declared_lock_version_candidate")
+    if version in _CONTRACTS and dependency.get("contract") == _CONTRACTS[version]:
+        return version
+    return None
 
 
 def constructor_shape(
     call: DirectCallSite, dependency: dict[str, Any] | None,
 ) -> str:
     """Classify explicit source argument shape under one reviewed SDK contract."""
-    if not dependency or dependency.get("contract") != _CONTRACT_170:
+    version = _reviewed_version(dependency)
+    if version is None:
         return "version_contract_unresolved"
     if call.binding_basis != "resolved_source_declaration" or call.expression is None:
         return "receiver_or_expression_unresolved"
@@ -217,6 +332,68 @@ def constructor_shape(
         return "explicit_argument_shape_incompatible"
     if "mcp_servers" in keys:
         return "deprecated_keyword_semantics_unresolved"
-    if any(key not in _KEYWORDS_170 for key in keys):
+    if any(key not in _CONSTRUCTOR_KEYWORDS[version] for key in keys):
         return "explicit_argument_shape_incompatible"
     return "explicit_argument_shape_supported"
+
+
+def registration_contract(
+    use: ScopedReceiverUse, dependency: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Recognize explicit registration shapes, never infer effective authority."""
+    version = _reviewed_version(dependency)
+    result: dict[str, Any] = {
+        "version": version, "argument_shape": "version_contract_unresolved",
+        "controls": {}, "callable_semantics": "unresolved",
+        "availability": "unresolved", "authority": "unresolved",
+    }
+    if version is None:
+        return result
+    if constructor_shape(use.allocation, dependency) != "explicit_argument_shape_supported":
+        result["argument_shape"] = "owner_constructor_shape_unresolved"
+        return result
+    expression = use.registration_expression
+    if use.member not in {"tool", "tool_plain"} or expression is None:
+        result["argument_shape"] = "registration_expression_unresolved"
+        return result
+    result["takes_context"] = use.member == "tool"
+    result["source_lines"] = _CONTRACTS[version][use.member + "_registration"]
+    if use.registration_form == "bare_decorator" and isinstance(expression, ast.Attribute):
+        result["argument_shape"] = "explicit_registration_shape_supported"
+    elif isinstance(expression, ast.Call):
+        keys = [keyword.arg for keyword in expression.keywords]
+        if any(isinstance(arg, ast.Starred) for arg in expression.args) or None in keys:
+            result["argument_shape"] = "expanded_registration_arguments_unresolved"
+            return result
+        if len(keys) != len(set(keys)) or any(key not in _TOOL_KEYWORDS[version] for key in keys):
+            result["argument_shape"] = "explicit_registration_shape_incompatible"
+            return result
+        if len(expression.args) != 1:
+            result["argument_shape"] = "decorator_application_or_callable_unresolved"
+            return result
+        if isinstance(expression.args[0], ast.Constant) and expression.args[0].value is None:
+            result["argument_shape"] = "decorator_factory_not_registration"
+            return result
+        result["argument_shape"] = "explicit_registration_shape_supported"
+        for keyword in expression.keywords:
+            if keyword.arg not in {
+                "requires_approval", "prepare", "args_validator", "defer_loading", "sequential",
+            }:
+                continue
+            value = keyword.value
+            result["controls"][keyword.arg] = {
+                "explicit": True,
+                "literal": value.value if isinstance(value, ast.Constant)
+                and (value.value is None or isinstance(value.value, bool)) else None,
+                "expression": "literal" if isinstance(value, ast.Constant)
+                and (value.value is None or isinstance(value.value, bool)) else "unresolved",
+            }
+    symbol = use.callable_definition
+    if symbol is not None and isinstance(symbol.node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        decorators = symbol.node.decorator_list
+        result["callable_semantics"] = (
+            "decorator_effects_unresolved"
+            if decorators and use.registration_form != "bare_decorator"
+            else "source_callable_declaration_only"
+        )
+    return result

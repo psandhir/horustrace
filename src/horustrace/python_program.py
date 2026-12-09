@@ -465,6 +465,7 @@ class ScopedReceiverUse:
     boundary: str
     helper_call: SourceSpan | None = None
     registration_form: str = "member_call"
+    registration_expression: ast.expr | None = field(default=None, compare=False, repr=False)
 
 
 def scoped_receiver_uses(
@@ -570,13 +571,14 @@ def _function_receiver_uses(
             ):
                 continue
             allocation = owners[target.value.id]
-            arg = call.args[0] if len(call.args) == 1 and not call.keywords else None
+            arg = call.args[0] if len(call.args) == 1 else None
             definition = callable_definition(arg) if arg is not None else None
             yield ScopedReceiverUse(
                 allocation, _span(unit.path, call), target.value.id, target.attr,
                 _span(unit.path, arg) if arg is not None else None,
                 arg.id if isinstance(arg, ast.Name) else None, definition, conditions,
                 "source_only_lifecycle_and_mutation_unverified",
+                registration_expression=call,
             )
 
     for statement in function.body:
@@ -726,7 +728,7 @@ def _class_receiver_uses(
             elif isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
                 site = stmt.value
                 target = site.func
-                if len(site.args) == 1 and not site.keywords:
+                if len(site.args) == 1:
                     arg = site.args[0]
                     if isinstance(arg, ast.Name):
                         argument_name = arg.id
@@ -750,7 +752,7 @@ def _class_receiver_uses(
                 _span(unit.path, arg) if arg is not None else None,
                 argument_name, definition, conditions,
                 "same_class_source_witness_dispatch_and_lifecycle_unverified",
-                helper, form,
+                helper, form, site,
             )
 
     scope = method_scope(init)

@@ -9,8 +9,15 @@ def manifests(root: Path, *, spec="pydantic-ai==1.70.0", version="1.70.0"):
     (root / "pyproject.toml").write_text(
         f'[project]\nname = "app"\ndependencies = ["{spec}"]\n', encoding="utf-8",
     )
+    specifier = spec.split("pydantic-ai", 1)[1]
     (root / "uv.lock").write_text(
         f"""[[package]]
+name = "app"
+source = {{editable = "."}}
+dependencies = [{{name = "pydantic-ai"}}]
+[package.metadata]
+requires-dist = [{{name = "pydantic-ai", specifier = "{specifier}"}}]
+[[package]]
 name = "pydantic-ai"
 version = "{version}"
 source = {{registry = "https://pypi.org/simple"}}
@@ -33,19 +40,19 @@ def test_exact_pin_and_lock_select_only_reviewed_contract(tmp_path):
     assert all(len(row["sha256"]) == 64 for row in evidence["files"])
 
 
-def test_lock_mismatch_and_range_are_not_version_selection(tmp_path):
+def test_lock_mismatch_and_compatible_range_selection(tmp_path):
     files = manifests(tmp_path, version="1.59.0")
     assert sdk_dependency_evidence(tmp_path, files)["contract"] is None
     files = manifests(tmp_path, spec="pydantic-ai>=1.0")
     evidence = sdk_dependency_evidence(tmp_path, files)
-    assert evidence["contract"] is None
+    assert evidence["contract"]["version"] == "1.70.0"
     assert len(evidence["lock_entries"]) == 2
 
 
 def test_unreviewed_version_does_not_reuse_contract(tmp_path):
-    files = manifests(tmp_path, spec="pydantic-ai==1.94.0", version="1.94.0")
+    files = manifests(tmp_path, spec="pydantic-ai==1.95.0", version="1.95.0")
     evidence = sdk_dependency_evidence(tmp_path, files)
-    assert evidence["declared_lock_version_candidate"] == "1.94.0"
+    assert evidence["declared_lock_version_candidate"] == "1.95.0"
     assert evidence["contract"] is None
 
 
@@ -92,3 +99,64 @@ f = Agent(mcp_servers=servers)
     assert {row["sdk_argument_shape"] for row in unknown["source_constructor_sites"]} == {
         "version_contract_unresolved",
     }
+
+
+def test_compatible_groups_and_conflicting_requirements(tmp_path):
+    files = manifests(tmp_path, spec="pydantic-ai>=1.0")
+    project = tmp_path / "pyproject.toml"
+    with project.open("a", encoding="utf-8") as stream:
+        stream.write('\n[dependency-groups]\ndev = ["pytest>=8", "pydantic-ai<2"]\n')
+    assert sdk_dependency_evidence(tmp_path, files)["contract"]["version"] == "1.70.0"
+    requirements = tmp_path / "requirements.txt"
+    requirements.write_text("pydantic-ai==1.59.0\n", encoding="utf-8")
+    assert sdk_dependency_evidence(tmp_path, [*files, Path("requirements.txt")])["contract"] is None
+
+
+def test_stale_root_metadata_and_malformed_groups_fail_closed(tmp_path):
+    files = manifests(tmp_path)
+    lock = tmp_path / "uv.lock"
+    lock.write_text(lock.read_text(encoding="utf-8").replace("==1.70.0", ">=1.0"),
+                    encoding="utf-8")
+    assert sdk_dependency_evidence(tmp_path, files)["contract"] is None
+    files = manifests(tmp_path)
+    with (tmp_path / "pyproject.toml").open("a", encoding="utf-8") as stream:
+        stream.write('\n[dependency-groups]\ndev = [{include-group = "other"}]\n')
+    assert sdk_dependency_evidence(tmp_path, files)["contract"] is None
+
+
+def test_version_specific_constructor_and_tool_control_shapes(tmp_path):
+    source = tmp_path / "app.py"
+    source.write_text("""from pydantic_ai import Agent
+def read(ctx):
+    pass
+def build(model):
+    a = Agent(model)
+    a.tool(read, requires_approval=True, prepare=prepare)
+    a.tool(read, defer_loading=True)
+    a.tool(read, args_validator=validator)
+    a.tool(None)
+    return a
+b = Agent(description='x')
+c = Agent(capabilities=[])
+""", encoding="utf-8")
+    for version, expected in [
+        ("1.59.0", [False, False, False]),
+        ("1.70.0", [False, True, True]),
+        ("1.94.0", [True, True, True]),
+    ]:
+        files = manifests(tmp_path, spec="pydantic-ai>=1.0", version=version)
+        evidence = sdk_dependency_evidence(tmp_path, files)
+        data = build_pydantic_program_report(
+            PythonSourceIndex(tmp_path, [source]), dependency_evidence=evidence,
+        )
+        assert evidence["contract"]["version"] == version
+        sites = data["source_constructor_sites"]
+        assert (sites[1]["sdk_argument_shape"] == "explicit_argument_shape_supported") == expected[2]
+        assert (sites[2]["sdk_argument_shape"] == "explicit_argument_shape_supported") == expected[0]
+        rows = [row["sdk_registration_contract"] for row in data["scoped_registration_witnesses"]]
+        assert rows[0]["controls"]["requires_approval"]["literal"] is True
+        assert rows[0]["controls"]["prepare"]["expression"] == "unresolved"
+        assert (rows[1]["argument_shape"] == "explicit_registration_shape_supported") == expected[0]
+        assert (rows[2]["argument_shape"] == "explicit_registration_shape_supported") == expected[1]
+        assert rows[3]["argument_shape"] == "decorator_factory_not_registration"
+        assert all(row["authority"] == "unresolved" for row in rows)
