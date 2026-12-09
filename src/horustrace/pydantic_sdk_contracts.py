@@ -396,7 +396,7 @@ def registration_contract(
         decorators = symbol.node.decorator_list
         result["callable_semantics"] = (
             "decorator_effects_unresolved"
-            if decorators and use.registration_form != "bare_decorator"
+            if any(decorator is not expression for decorator in decorators)
             else "source_callable_declaration_only"
         )
     return result

@@ -160,3 +160,29 @@ c = Agent(capabilities=[])
         assert (rows[2]["argument_shape"] == "explicit_registration_shape_supported") == expected[1]
         assert rows[3]["argument_shape"] == "decorator_factory_not_registration"
         assert all(row["authority"] == "unresolved" for row in rows)
+
+
+def test_stacked_bare_decorator_retains_callable_uncertainty():
+    import ast
+    from types import SimpleNamespace
+
+    from horustrace.pydantic_sdk_contracts import _CONTRACTS, registration_contract
+
+    node = ast.parse("@a.tool\n@opaque\ndef read(ctx):\n    pass\n").body[0]
+    expression = node.decorator_list[0]
+    use = SimpleNamespace(
+        allocation=SimpleNamespace(binding_basis="resolved_source_declaration",
+                                   expression=ast.parse("Agent()", mode="eval").body),
+        registration_expression=expression, member="tool",
+        registration_form="bare_decorator", callable_definition=SimpleNamespace(node=node),
+    )
+    dependency = {"declared_lock_version_candidate": "1.70.0",
+                  "contract": _CONTRACTS["1.70.0"], "boundaries": []}
+    result = registration_contract(use, dependency)
+    assert result["argument_shape"] == "explicit_registration_shape_supported"
+    assert result["callable_semantics"] == "decorator_effects_unresolved"
+    assert result["authority"] == "unresolved"
+    node.decorator_list = [expression]
+    assert registration_contract(use, dependency)["callable_semantics"] == (
+        "source_callable_declaration_only"
+    )
