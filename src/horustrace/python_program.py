@@ -524,6 +524,10 @@ def _function_receiver_uses(
     writes = _Writes()
     for statement in function.body:
         writes.visit(statement)
+    # A nested function can rebind a captured receiver or callable.
+    for node in ast.walk(function):
+        if isinstance(node, ast.Nonlocal):
+            writes.names.update(node.names)
     locals_ = {entry.get_name() for entry in table.get_symbols() if entry.is_local()}
     owners: dict[str, DirectCallSite] = {}
     definitions: dict[str, Symbol] = {}
@@ -860,6 +864,9 @@ def factory_invocations(
         writes = _Writes()
         for stmt in fn.body:
             writes.visit(stmt)
+        for node in ast.walk(fn):
+            if isinstance(node, ast.Nonlocal):
+                writes.names.update(node.names)
         owner = None
         for stmt in fn.body[:-1]:
             target: ast.expr | None = None
