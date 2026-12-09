@@ -243,6 +243,7 @@ def main() -> int:
                     baseline_nodes=dict(Counter(x["kind"] for x in baseline["topology"]["nodes"])),
                     candidate_nodes=dict(Counter(x["kind"] for x in graph["entities"])),
                     candidate_bindings=len(graph["bindings"]),
+                    source_constructor_sites=len(candidate["source_constructor_sites"]),
                     unresolved_attempts=len(candidate["unresolved_attempts"]),
                     scope_accounting=candidate["scope_accounting"],
                     reference_anchor_population=n["reference_anchor_population"],

@@ -3,11 +3,12 @@
 This is not the production adapter. Unknown SDK version, registration,
 reachability and effects remain separate from source expression resolution.
 """
+import ast
 from pathlib import Path
 from typing import Any
 
 from horustrace.models import EvidenceFact, SourceLocation
-from horustrace.python_program import PythonSourceIndex, SourceSpan
+from horustrace.python_program import PythonSourceIndex, SourceSpan, direct_global_call_sites
 from horustrace.python_values import (
     Collection,
     ExternalCall,
@@ -174,6 +175,64 @@ def build_pydantic_program_candidate(
             agent.metadata["constructor_tools_status"] = (
                 "partial" if unresolved else "source_collection_enumerated"
             )
+    # Resolve decorator receiver at its source position, using the same
+    # allocation-context key as constructor membership. No name-only joins.
+    for module, unit in sorted(index.modules.items()):
+        for node in unit.tree.body:
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if len(node.decorator_list) != 1:
+                continue
+            decorator = node.decorator_list[0]
+            if not (
+                isinstance(decorator, ast.Attribute)
+                and decorator.attr in {"tool", "tool_plain"}
+                and isinstance(decorator.value, ast.Name)
+            ):
+                continue
+            value = resolver.assignment(module, decorator.value.id, before=decorator.lineno)
+            if not isinstance(value, ExternalCall) or (
+                value.target.module, value.target.name
+            ) != ("pydantic_ai", "Agent"):
+                continue
+            source_key = "|".join(_key(span) for span in (*value.context, value.site))
+            agent_id = stable_entity_id(
+                framework="pydantic-ai", kind=SemanticEntityKind.AGENT,
+                name="Agent", source_key=source_key, line=value.site.line,
+            )
+            if agent_id not in entities:
+                continue
+            span = SourceSpan(unit.path, node.lineno, node.col_offset + 1)
+            registration = SourceSpan(
+                unit.path, decorator.lineno, decorator.col_offset + 1,
+            )
+            tool_id = stable_entity_id(
+                framework="pydantic-ai", kind=SemanticEntityKind.TOOL,
+                name=node.name, source_key=_key(span), line=span.line,
+            )
+            entities.setdefault(tool_id, SemanticEntity(
+                tool_id, node.name, SemanticEntityKind.TOOL, "pydantic-ai",
+                location=_loc(span),
+                provenance=[EvidenceFact(
+                    tool_id, "source decorated callable candidate", "observed", _loc(span),
+                )],
+                metadata={"candidate_only": True},
+            ))
+            basis = "module_decorator_registration_candidate"
+            binding_id = stable_binding_id(
+                source_id=agent_id, target_id=tool_id,
+                kind=SemanticBindingKind.CONTAINS, basis=basis,
+            )
+            bindings[binding_id] = SemanticBinding(
+                binding_id, agent_id, tool_id, SemanticBindingKind.CONTAINS,
+                basis, SemanticResolution.PARTIAL, location=_loc(registration),
+                provenance=[EvidenceFact(
+                    agent_id, f"source {decorator.attr} decorator",
+                    "observed", _loc(registration),
+                )],
+                metadata={"effective_authority": "unresolved"},
+            )
+
     result = SemanticDiscovery(
         entities=list(entities.values()), bindings=list(bindings.values()),
         observations=list(observations.values()), schema_version=2,
@@ -191,5 +250,21 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
         "score_eligible": False,
         "index_diagnostics": dict(sorted(index.diagnostics.items())),
         "unresolved_attempts": diagnostics,
+        # Distinct evidence population: sites may be shared factory templates
+        # or test constructs. Never sum them with materialized candidates.
+        "source_constructor_sites": [
+            {
+                "path": call.site.path, "line": call.site.line, "column": call.site.column,
+                "lexical_scope": list(call.lexical_scope),
+                "source_context": classify_source_context(Path(call.site.path)),
+                "import_witness": _key(call.target.span),
+                "resolution": "partial",
+                "identity_kind": "source_call_occurrence",
+                "runtime_reachability": "not_verified",
+            }
+            for call in direct_global_call_sites(index)
+            if call.target.kind == "external_import"
+            and (call.target.module, call.target.name) == ("pydantic_ai", "Agent")
+        ],
         "semantic_discovery": discovery.as_dict(),
     }
