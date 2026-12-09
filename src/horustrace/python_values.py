@@ -204,11 +204,20 @@ class PythonValueResolver:
                or (isinstance(part, ast.FunctionDef) and part is not function)
                for part in ast.walk(function)):
             return Unknown("unsupported_function_scope")
-        local_names = set(values)
-        local_names.update(
-            part.id for part in ast.walk(function)
-            if isinstance(part, ast.Name) and isinstance(part.ctx, ast.Store)
-        )
+        # The compiler symbol table includes bindings without ast.Name(Store)
+        # (imports, exception aliases, pattern captures, annotation-only names).
+        # Match the exact module-level function, never a same-name child scope.
+        unit = self.index.modules[symbol.module]
+        scopes = [
+            child for child in unit.scope.get_children()
+            if child.get_type() == "function"
+            and child.get_name() == function.name
+            and child.get_lineno() == function.lineno
+        ]
+        if len(scopes) != 1:
+            return Unknown("function_scope_unresolved")
+        local_names = {entry.get_name() for entry in scopes[0].get_symbols() if entry.is_local()}
+        local_names.update(values)
         # Restrict globals to declarations preceding the definition. Later
         # rebinding and runtime initialization need stronger lifecycle analysis.
         callee = _Frame(

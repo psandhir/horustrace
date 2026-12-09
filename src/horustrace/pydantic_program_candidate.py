@@ -4,6 +4,7 @@ This is not the production adapter. Unknown SDK version, registration,
 reachability and effects remain separate from source expression resolution.
 """
 from pathlib import Path
+from typing import Any
 
 from horustrace.models import EvidenceFact, SourceLocation
 from horustrace.python_program import PythonSourceIndex, SourceSpan
@@ -13,6 +14,7 @@ from horustrace.python_values import (
     Literal,
     PythonValueResolver,
     Reference,
+    Unknown,
 )
 from horustrace.semantic_discovery import (
     SemanticBinding,
@@ -20,9 +22,11 @@ from horustrace.semantic_discovery import (
     SemanticDiscovery,
     SemanticEntity,
     SemanticEntityKind,
+    SemanticObservation,
     SemanticResolution,
     stable_binding_id,
     stable_entity_id,
+    stable_observation_id,
 )
 from horustrace.source_context import classify_source_context
 
@@ -35,7 +39,9 @@ def _key(span: SourceSpan) -> str:
     return f"{span.path}:{span.line}:{span.column}"
 
 
-def build_pydantic_program_candidate(index: PythonSourceIndex) -> SemanticDiscovery:
+def build_pydantic_program_candidate(
+    index: PythonSourceIndex, *, diagnostics: list[dict[str, Any]] | None = None,
+) -> SemanticDiscovery:
     """Project explicit module-assigned Agent calls and constructor tool candidates.
 
     Aliases to the same resolved allocation/call-context share an identity.
@@ -44,12 +50,26 @@ def build_pydantic_program_candidate(index: PythonSourceIndex) -> SemanticDiscov
     """
     entities: dict[str, SemanticEntity] = {}
     bindings: dict[str, SemanticBinding] = {}
+    observations: dict[str, SemanticObservation] = {}
     resolver = PythonValueResolver(index)
+
+    def boundary(span: SourceSpan, name: str, reason: str, role: str) -> None:
+        # Not an agent identity claim: arbitrary failed expressions are not
+        # known framework components and do not belong in entity counts.
+        if diagnostics is not None:
+            diagnostics.append({
+                "path": span.path, "line": span.line, "column": span.column,
+                "binding": name, "reason": reason, "role": role,
+                "resolution": "unresolved",
+            })
     for module, unit in sorted(index.modules.items()):
         for name, symbol in sorted(unit.bindings.items()):
             if symbol.kind != "assignment":
                 continue
             value = resolver.assignment(module, name)
+            if isinstance(value, Unknown):
+                boundary(symbol.span, f"{module}.{name}", value.reason, "assignment_attempt")
+                continue
             if not isinstance(value, ExternalCall) or (
                 value.target.module, value.target.name
             ) != ("pydantic_ai", "Agent"):
@@ -70,10 +90,19 @@ def build_pydantic_program_candidate(index: PythonSourceIndex) -> SemanticDiscov
                 agent = SemanticEntity(
                     entity_id, label, SemanticEntityKind.AGENT, "pydantic-ai",
                     location=_loc(origin),
-                    provenance=[EvidenceFact(
-                        entity_id, "imported Agent constructor candidate",
-                        "observed", _loc(value.site),
-                    )],
+                    provenance=[
+                        EvidenceFact(
+                            entity_id, "imported Agent constructor candidate",
+                            "observed", _loc(value.site),
+                        ),
+                        EvidenceFact(
+                            entity_id, "external import declaration",
+                            "observed", _loc(value.target.span),
+                        ),
+                        *(EvidenceFact(
+                            entity_id, "source invocation context", "observed", _loc(span),
+                        ) for span in value.context),
+                    ],
                     metadata={
                         "candidate_only": True,
                         "sdk_version": "unknown",
@@ -86,14 +115,33 @@ def build_pydantic_program_candidate(index: PythonSourceIndex) -> SemanticDiscov
                     },
                 )
                 entities[entity_id] = agent
+                observation_id = stable_observation_id(
+                    entity_id=entity_id, role="constructor_candidate", source_key=source_key,
+                )
+                observations[observation_id] = SemanticObservation(
+                    observation_id, entity_id, "constructor_candidate",
+                    SemanticResolution.PARTIAL, "pydantic-program-candidate-v1",
+                    source_key, "external SDK signature and runtime reachability unverified",
+                    _loc(value.site),
+                )
             alias = f"{module}.{name}"
             if alias not in agent.metadata["aliases"]:
                 agent.metadata["aliases"].append(alias)
             tools = kwargs.get("tools")
-            if not isinstance(tools, Collection):
+            if tools is None:
+                agent.metadata["constructor_tools_status"] = "argument_not_supplied"
                 continue
-            for tool in tools.items:
+            if not isinstance(tools, Collection):
+                agent.metadata["constructor_tools_status"] = "unresolved"
+                reason = tools.reason if isinstance(tools, Unknown) else "unsupported_tool_value"
+                boundary(value.site, alias, reason, "constructor_tools")
+                continue
+            unresolved = 0
+            for position, tool in enumerate(tools.items):
                 if not isinstance(tool, Reference) or tool.symbol.kind != "function":
+                    unresolved += 1
+                    reason = tool.reason if isinstance(tool, Unknown) else "unsupported_tool_item"
+                    boundary(value.site, alias, reason, f"constructor_tool_item:{position}")
                     continue
                 definition = tool.symbol
                 tool_id = stable_entity_id(
@@ -123,8 +171,25 @@ def build_pydantic_program_candidate(index: PythonSourceIndex) -> SemanticDiscov
                     )],
                     metadata={"effective_authority": "unresolved"},
                 )
+            agent.metadata["constructor_tools_status"] = (
+                "partial" if unresolved else "source_collection_enumerated"
+            )
     result = SemanticDiscovery(
         entities=list(entities.values()), bindings=list(bindings.values()),
+        observations=list(observations.values()), schema_version=2,
     )
     result.validate()
     return result
+
+
+def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
+    """Candidate evidence plus diagnostic attempts; no accuracy or runtime claim."""
+    diagnostics: list[dict[str, Any]] = []
+    discovery = build_pydantic_program_candidate(index, diagnostics=diagnostics)
+    return {
+        "scope": "bounded_module_assignment_candidates_not_complete_inventory",
+        "score_eligible": False,
+        "index_diagnostics": dict(sorted(index.diagnostics.items())),
+        "unresolved_attempts": diagnostics,
+        "semantic_discovery": discovery.as_dict(),
+    }
