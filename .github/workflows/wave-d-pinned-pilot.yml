@@ -1,0 +1,55 @@
+name: Wave D pinned source pilot
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wave-d-pinned-pilot.yml"
+      - "scripts/run_wave_d_pilot.py"
+      - "src/horustrace/python_program.py"
+      - "src/horustrace/python_values.py"
+      - "src/horustrace/pydantic_program_candidate.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 1733454c0e2f0696a9a9684f460cf1e4bb81d301
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cd1bb850e22fbe590f16d6cf7df32c05ed5afe6f
+          path: reference
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install scanner revisions only
+        run: |
+          python -m pip install ./candidate
+          python -m venv baseline-env
+          baseline-env/bin/python -m pip install ./baseline
+      - name: Measure eight pinned source repositories
+        env:
+          PYTHONSAFEPATH: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          python candidate/scripts/run_wave_d_pilot.py \
+            --candidate candidate --baseline baseline --reference reference \
+            --legacy baseline-env/bin/horustrace --out results
+      - name: Retain pilot evidence even when incomplete
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: wave-d-pinned-pilot
+          path: results/
+          if-no-files-found: error
+          retention-days: 90
