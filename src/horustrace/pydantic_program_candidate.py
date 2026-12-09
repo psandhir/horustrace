@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from horustrace.models import EvidenceFact, SourceLocation
+from horustrace.pydantic_sdk_contracts import constructor_shape
 from horustrace.python_program import (
     PythonSourceIndex,
     SourceSpan,
@@ -262,7 +263,9 @@ def _callable_decorator_sites(symbol: Symbol | None) -> list[str]:
     ]
 
 
-def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
+def build_pydantic_program_report(
+    index: PythonSourceIndex, *, dependency_evidence: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Candidate evidence plus diagnostic attempts; no accuracy or runtime claim."""
     diagnostics: list[dict[str, Any]] = []
     discovery = build_pydantic_program_candidate(index, diagnostics=diagnostics)
@@ -346,6 +349,7 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
     return {
         "scope": "bounded_module_assignment_candidates_not_complete_inventory",
         "score_eligible": False,
+        "sdk_dependency_evidence": dependency_evidence,
         "index_diagnostics": dict(sorted(index.diagnostics.items())),
         "unresolved_attempts": diagnostics,
         # Distinct evidence population: sites may be shared factory templates
@@ -359,6 +363,7 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
                 "binding_basis": call.binding_basis,
                 "resolution": "partial",
                 "identity_kind": "source_call_occurrence",
+                "sdk_argument_shape": constructor_shape(call, dependency_evidence),
                 "runtime_reachability": "not_verified",
             }
             for call in constructor_calls

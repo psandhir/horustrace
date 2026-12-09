@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from horustrace.pydantic_program_candidate import build_pydantic_program_report
+from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
 from horustrace.python_program import PythonSourceIndex
 
 PILOT = {"rw-147", "rw-149", "rw-151", "rw-154", "rw-155", "rw-158", "rw-163", "rw-174"}
@@ -39,6 +40,7 @@ def worker(root: Path) -> dict[str, Any]:
     # Only regular tracked Python files enter the candidate index.
     # Notebook cells remain outside this first pilot's supported scope.
     paths = []
+    dependency_paths = []
     modes: Counter[str] = Counter()
     for record in git(root, "ls-files", "--stage", "-z").split("\0"):
         if not record:
@@ -47,6 +49,15 @@ def worker(root: Path) -> dict[str, Any]:
         mode = header.split()[0]
         if path.endswith(".ipynb"):
             modes["notebook_excluded"] += 1
+        name = Path(path).name
+        if name in {
+            "pyproject.toml", "uv.lock", "poetry.lock", "Pipfile", "Pipfile.lock",
+            "setup.py", "setup.cfg", "pdm.lock",
+        } or (name.startswith("requirements") and name.endswith(".txt")):
+            if mode in {"100644", "100755"}:
+                dependency_paths.append(Path(path))
+            else:
+                modes["non_regular_dependency_excluded"] += 1
         if not path.endswith(".py"):
             continue
         if mode not in {"100644", "100755"}:
@@ -55,7 +66,13 @@ def worker(root: Path) -> dict[str, Any]:
         paths.append(Path(path))
     roots = (Path("src"),) if any(p.parts[0] == "src" for p in paths) else ()
     index = PythonSourceIndex(root, paths, source_roots=roots)
-    result = build_pydantic_program_report(index)
+    dependency = sdk_dependency_evidence(root, dependency_paths)
+    if modes["non_regular_dependency_excluded"]:
+        dependency["boundaries"].append("non_regular_dependency_excluded")
+        dependency["selection"] = "unresolved"
+        dependency["declared_lock_version_candidate"] = None
+        dependency["contract"] = None
+    result = build_pydantic_program_report(index, dependency_evidence=dependency)
     result["scope_accounting"] = {
         "regular_tracked_python_paths": len(paths),
         "indexed_modules": len(index.modules),
@@ -493,6 +510,16 @@ def main() -> int:
                     candidate_nodes=dict(Counter(x["kind"] for x in graph["entities"])),
                     candidate_bindings=len(graph["bindings"]),
                     source_constructor_sites=len(candidate["source_constructor_sites"]),
+                    sdk_dependency_selection=candidate["sdk_dependency_evidence"]["selection"],
+                    sdk_lock_version_candidate=candidate["sdk_dependency_evidence"][
+                        "declared_lock_version_candidate"
+                    ],
+                    sdk_contract_version=(
+                        candidate["sdk_dependency_evidence"]["contract"] or {}
+                    ).get("version"),
+                    sdk_argument_shape_counts=dict(Counter(
+                        row["sdk_argument_shape"] for row in candidate["source_constructor_sites"]
+                    )),
                     source_site_definition_matches=sites["matched_definition_count"],
                     source_site_context_counts=sites["source_occurrence_context_counts"],
                     source_site_basis_counts=sites["source_occurrence_basis_counts"],
