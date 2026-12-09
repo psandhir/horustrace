@@ -174,6 +174,75 @@ def correspond_constructor_sites(
     }
 
 
+def correspond_registration_witnesses(
+    ref: dict[str, Any], witnesses: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Owner + callable + registration anchors, not verified semantic edges.
+
+    Match only reference local_tool_binding edges whose endpoints and edge
+    evidence all match source start lines. Shared template-to-variant edges,
+    alternate evidence, and multiple matches remain explicit.
+    """
+    def anchor(key: str | None) -> tuple[str, int] | None:
+        if key is None:
+            return None
+        path, line, _column = key.rsplit(":", 2)
+        return path, int(line)
+
+    def anchors(record: dict[str, Any]) -> set[tuple[str, int]]:
+        return {
+            (item["path"], item["line_start"])
+            for i in record["evidence_ids"]
+            if (item := ref["source_evidence"][i]).get("cell") is None
+            and item["path"].endswith(".py")
+        }
+
+    nodes = {node["id"]: node for node in ref["nodes"]}
+    candidates: dict[str, list[int]] = {}
+    excluded: Counter[str] = Counter()
+    for edge in ref["relationships"]:
+        if edge["kind"] != "local_tool_binding":
+            continue
+        owner = nodes[edge["from"]]
+        tool = nodes[edge["to"]]
+        if owner["kind"] != "agent_definition" or tool["kind"] != "local_tool":
+            excluded["endpoint_kind"] += 1
+            continue
+        owner_anchors, tool_anchors, edge_anchors = (
+            anchors(owner), anchors(tool), anchors(edge),
+        )
+        if not all((owner_anchors, tool_anchors, edge_anchors)):
+            excluded["non_python_or_missing_anchor"] += 1
+            continue
+        candidates[edge["id"]] = [
+            i for i, witness in enumerate(witnesses)
+            if anchor(witness["owner_site"]) in owner_anchors
+            and anchor(witness["tool_definition_site"]) in tool_anchors
+            and anchor(witness["registration_site"]) in edge_anchors
+        ]
+    reverse: dict[int, set[str]] = defaultdict(set)
+    for edge_id, matches in candidates.items():
+        for i in matches:
+            reverse[i].add(edge_id)
+    unique = {
+        edge_id: matches[0] for edge_id, matches in candidates.items()
+        if len(matches) == 1 and len(reverse[matches[0]]) == 1
+    }
+    return {
+        "qualification": "Three source anchors only; not TP/FP/FN, conditions or authority.",
+        "reference_edge_population": len(candidates),
+        "excluded_reference_edges": dict(excluded),
+        "candidate_indices_by_reference_edge": candidates,
+        "mutually_unique_edge_candidates": unique,
+        "ambiguous_reference_edges": [
+            edge_id for edge_id, matches in candidates.items()
+            if matches and edge_id not in unique
+        ],
+        "unmatched_witness_indices": sorted(set(range(len(witnesses))) - set(reverse)),
+        "witness_context_counts": dict(Counter(w["source_context"] for w in witnesses)),
+    }
+
+
 def measured(args: list[str], output: Path) -> dict[str, Any]:
     time_file = output.with_suffix(".time")
     process = subprocess.run(
@@ -273,8 +342,12 @@ def main() -> int:
                 b = correspond(ref, baseline["topology"]["nodes"], target, candidate=False)
                 n = correspond(ref, graph["entities"], target, candidate=True)
                 sites = correspond_constructor_sites(ref, candidate["source_constructor_sites"])
+                registration = correspond_registration_witnesses(
+                    ref, candidate["scoped_registration_witnesses"],
+                )
                 dump(folder / "correspondence.json", {
                     "baseline": b, "candidate": n, "constructor_occurrences": sites,
+                    "scoped_registration": registration,
                 })
                 row.update(
                     status="success",
@@ -286,6 +359,10 @@ def main() -> int:
                     source_site_context_counts=sites["source_occurrence_context_counts"],
                     source_site_basis_counts=sites["source_occurrence_basis_counts"],
                     scoped_registration_witnesses=len(candidate["scoped_registration_witnesses"]),
+                    registration_unique_edge_candidates=len(
+                        registration["mutually_unique_edge_candidates"]
+                    ),
+                    registration_context_counts=registration["witness_context_counts"],
                     scoped_registration_with_callable=sum(
                         item["tool_definition_site"] is not None
                         for item in candidate["scoped_registration_witnesses"]

@@ -460,6 +460,8 @@ class ScopedReceiverUse:
     callable_definition: Symbol | None
     conditions: tuple[SourceSpan, ...]
     boundary: str
+    helper_call: SourceSpan | None = None
+    registration_form: str = "member_call"
 
 
 def scoped_receiver_uses(
@@ -506,6 +508,8 @@ def _scoped_uses(
         scope = children[0]
         if kind == "function":
             yield from _function_receiver_uses(index, module, unit, node, scope, sites, members)
+        elif isinstance(node, ast.ClassDef):
+            yield from _class_receiver_uses(index, module, unit, node, scope, sites, members)
         yield from _scoped_uses(index, module, unit, node.body, scope, sites, members)
 
 
@@ -593,3 +597,170 @@ def _function_receiver_uses(
                 module, statement.name, "function", _span(unit.path, statement), statement,
             )
         yield from uses([statement])
+
+
+def _receiver_parameter(method: ast.FunctionDef) -> str | None:
+    positional = [*method.args.posonlyargs, *method.args.args]
+    if method.decorator_list or not positional:
+        return None
+    name = positional[0].arg
+    writes = _Writes()
+    for statement in method.body:
+        writes.visit(statement)
+    if writes.names[name]:
+        return None
+    return name
+
+
+def _class_receiver_uses(
+    index: PythonSourceIndex, module: str, unit: SourceUnit, cls: ast.ClassDef,
+    table: symtable.SymbolTable, sites: dict[tuple[str, int, int], DirectCallSite],
+    members: frozenset[str],
+) -> Iterator[ScopedReceiverUse]:
+    """Bounded lexical witnesses for initialization and direct same-class helpers.
+
+    Unique source attribute writes are required. No virtual dispatch, object
+    identity, constructor compatibility, inheritance or escape proof is implied.
+    """
+    if cls.decorator_list:
+        return
+    writes = _Writes()
+    for stmt in cls.body:
+        writes.visit(stmt)
+    methods = {
+        stmt.name: stmt for stmt in cls.body
+        if isinstance(stmt, ast.FunctionDef) and writes.names[stmt.name] == 1
+    }
+    if any(name in writes.names for name in (
+        "__getattribute__", "__getattr__", "__setattr__", "__delattr__", "__new__",
+    )):
+        return
+    init = methods.get("__init__")
+    if init is None:
+        return
+    receiver = _receiver_parameter(init)
+    if receiver is None:
+        return
+    # Any other syntactic attribute write anywhere in the class blocks this
+    # source join, even if it may in fact refer to an unrelated receiver.
+    attr_writes = Counter(
+        node.attr for node in ast.walk(cls)
+        if isinstance(node, ast.Attribute) and isinstance(node.ctx, (ast.Store, ast.Del))
+    )
+    owners: dict[str, DirectCallSite] = {}
+
+    def attribute(expr: ast.expr, owner: str) -> str | None:
+        if isinstance(expr, ast.Attribute) and isinstance(expr.value, ast.Name):
+            if expr.value.id == owner:
+                return expr.attr
+        return None
+
+    def method_scope(method: ast.FunctionDef) -> symtable.SymbolTable | None:
+        matches = [
+            child for child in table.get_children()
+            if child.get_type() == "function" and child.get_name() == method.name
+            and child.get_lineno() == method.lineno
+        ]
+        return matches[0] if len(matches) == 1 else None
+
+    def uses(
+        block: list[ast.stmt], owner: str, scope: symtable.SymbolTable,
+        helper: SourceSpan | None, conditions: tuple[SourceSpan, ...] = (),
+        loop_names: frozenset[str] = frozenset(),
+    ) -> Iterator[ScopedReceiverUse]:
+        for stmt in block:
+            if isinstance(stmt, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+                break
+            if isinstance(stmt, ast.If):
+                for branch in (stmt.body, stmt.orelse):
+                    if branch:
+                        yield from uses(
+                            branch, owner, scope, helper,
+                            (*conditions, _span(unit.path, branch[0])), loop_names,
+                        )
+                continue
+            if isinstance(stmt, ast.For) and isinstance(stmt.target, ast.Name):
+                # A loop source location is not an enumerated collection.
+                yield from uses(
+                    stmt.body, owner, scope, helper,
+                    (*conditions, _span(unit.path, stmt)), loop_names | {stmt.target.id},
+                )
+                continue
+            form = "member_call"
+            definition = None
+            arg = None
+            argument_name = None
+            if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if len(stmt.decorator_list) != 1:
+                    continue
+                target = stmt.decorator_list[0]
+                site = target
+                form = "bare_decorator"
+                definition = Symbol(
+                    module, stmt.name, "function", _span(unit.path, stmt), stmt,
+                )
+                argument_name = stmt.name
+            elif isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+                site = stmt.value
+                target = site.func
+                if len(site.args) == 1 and not site.keywords:
+                    arg = site.args[0]
+                    if isinstance(arg, ast.Name):
+                        argument_name = arg.id
+                        try:
+                            symbol = scope.lookup(arg.id)
+                        except KeyError:
+                            symbol = None
+                        if symbol is not None and symbol.is_global() and arg.id not in loop_names:
+                            result = index.resolve(module, arg.id, before=arg.lineno)
+                            if result.symbol is not None and result.symbol.kind == "function":
+                                definition = result.symbol
+            else:
+                continue
+            if not isinstance(target, ast.Attribute) or target.attr not in members:
+                continue
+            attr = attribute(target.value, owner)
+            if attr is None or attr not in owners:
+                continue
+            yield ScopedReceiverUse(
+                owners[attr], _span(unit.path, site), f"{owner}.{attr}", target.attr,
+                _span(unit.path, arg) if arg is not None else None,
+                argument_name, definition, conditions,
+                "same_class_source_witness_dispatch_and_lifecycle_unverified",
+                helper, form,
+            )
+
+    scope = method_scope(init)
+    if scope is None:
+        return
+    for stmt in init.body:
+        if isinstance(stmt, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+            break
+        target: ast.expr | None = None
+        value: ast.expr | None = None
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
+            target, value = stmt.targets[0], stmt.value
+        elif isinstance(stmt, ast.AnnAssign):
+            target, value = stmt.target, stmt.value
+        if target is not None and isinstance(value, ast.Call):
+            attr = attribute(target, receiver)
+            key = (unit.path, value.lineno, value.col_offset + 1)
+            if attr is not None and attr_writes[attr] == 1 and key in sites:
+                owners[attr] = sites[key]
+        if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
+            call = stmt.value
+            name = attribute(call.func, receiver)
+            helper = methods.get(name) if name is not None else None
+            if helper is not None and helper is not init and not call.args and not call.keywords:
+                positional = [*helper.args.posonlyargs, *helper.args.args]
+                helper_receiver = _receiver_parameter(helper)
+                helper_scope = method_scope(helper)
+                if (
+                    helper_receiver is not None and helper_scope is not None
+                    and len(positional) == 1 and not helper.args.kwonlyargs
+                    and helper.args.vararg is None and helper.args.kwarg is None
+                ):
+                    yield from uses(
+                        helper.body, helper_receiver, helper_scope, _span(unit.path, call),
+                    )
+        yield from uses([stmt], receiver, scope, None)

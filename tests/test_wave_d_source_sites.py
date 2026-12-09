@@ -221,3 +221,103 @@ def build(model, flag):
     return a
 """)
     assert not data["scoped_registration_witnesses"]
+
+
+def test_same_class_helper_decorator_registration(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.agent = Agent(model)
+        self.register()
+    def register(owner):
+        @owner.agent.tool
+        def read(ctx):
+            pass
+        @owner.agent.tool_plain
+        async def write():
+            pass
+""")
+    rows = data["scoped_registration_witnesses"]
+    assert len(rows) == 2
+    assert {r["owner_site"] for r in rows} == {"app.py:4:22"}
+    assert {r["helper_call_site"] for r in rows} == {"app.py:5:9"}
+    assert {r["tool_definition_site"] for r in rows} == {"app.py:8:9", "app.py:11:9"}
+    assert {r["registration_form"] for r in rows} == {"bare_decorator"}
+    assert all(r["effective_authority"] == "unresolved" for r in rows)
+    assert not data["semantic_discovery"]["entities"]
+
+
+def test_class_helper_without_initialization_call_is_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.agent = Agent(model)
+    def register(self):
+        @self.agent.tool
+        def read(ctx):
+            pass
+""")
+    assert not data["scoped_registration_witnesses"]
+
+
+def test_class_receiver_reassigned_is_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.agent = Agent(model)
+        self.register()
+    def reset(self):
+        self.agent = other
+    def register(self):
+        @self.agent.tool
+        def read(ctx):
+            pass
+""")
+    assert not data["scoped_registration_witnesses"]
+
+
+def test_class_loop_preserves_unresolved_tool_not_global_same_name(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+def tool():
+    pass
+class Wrapper:
+    def __init__(self, model, tools):
+        self.agent = Agent(model)
+        for tool in tools:
+            self.agent.tool(tool)
+""")
+    rows = data["scoped_registration_witnesses"]
+    assert len(rows) == 1
+    assert rows[0]["conditions"] == ["app.py:7:9"]
+    assert rows[0]["tool_definition_site"] is None
+    assert rows[0]["resolution"] == "unresolved"
+
+
+def test_class_helper_before_allocation_is_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.register()
+        self.agent = Agent(model)
+    def register(self):
+        @self.agent.tool
+        def read(ctx):
+            pass
+""")
+    assert not data["scoped_registration_witnesses"]
+
+
+def test_class_custom_dispatch_is_not_joined(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.agent = Agent(model)
+        self.register()
+    def __getattribute__(self, name):
+        return other
+    def register(self):
+        @self.agent.tool
+        def read(ctx):
+            pass
+""")
+    assert not data["scoped_registration_witnesses"]

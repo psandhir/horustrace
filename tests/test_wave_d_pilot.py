@@ -1,4 +1,8 @@
-from scripts.run_wave_d_pilot import correspond, correspond_constructor_sites
+from scripts.run_wave_d_pilot import (
+    correspond,
+    correspond_constructor_sites,
+    correspond_registration_witnesses,
+)
 
 
 def test_correspondence_is_not_identity_equivalence(tmp_path):
@@ -68,3 +72,32 @@ def test_source_occurrences_are_separate_from_identity_matches():
     assert result["reference_definition_population"] == 1
     assert result["candidates_by_reference_id"] == {"definition": [sites[0]]}
     assert result["source_occurrence_context_counts"] == {"runtime": 1, "test": 1}
+
+
+def test_registration_requires_all_three_anchors_and_unique_matches():
+    ref = {
+        "nodes": [
+            {"id": "agent", "kind": "agent_definition", "evidence_ids": [0]},
+            {"id": "tool", "kind": "local_tool", "evidence_ids": [1]},
+        ],
+        "relationships": [
+            {"id": "binding", "kind": "local_tool_binding", "from": "agent",
+             "to": "tool", "evidence_ids": [2]},
+        ],
+        "source_evidence": [
+            {"path": "factory.py", "line_start": 4, "cell": None},
+            {"path": "tools.py", "line_start": 2, "cell": None},
+            {"path": "factory.py", "line_start": 8, "cell": None},
+        ],
+    }
+    witness = {
+        "owner_site": "factory.py:4:5", "tool_definition_site": "tools.py:2:1",
+        "registration_site": "factory.py:8:5", "source_context": "runtime",
+    }
+    wrong = {**witness, "registration_site": "factory.py:9:5"}
+    result = correspond_registration_witnesses(ref, [witness, wrong])
+    assert result["mutually_unique_edge_candidates"] == {"binding": 0}
+    assert result["unmatched_witness_indices"] == [1]
+    ambiguous = correspond_registration_witnesses(ref, [witness, witness])
+    assert not ambiguous["mutually_unique_edge_candidates"]
+    assert ambiguous["ambiguous_reference_edges"] == ["binding"]
