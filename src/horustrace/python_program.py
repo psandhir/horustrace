@@ -136,9 +136,12 @@ def _unit(module: str, path: str, package: str, source: str) -> SourceUnit:
         elif isinstance(node, ast.Assign) and len(node.targets) == 1:
             if isinstance(node.targets[0], ast.Name):
                 add(node.targets[0].id, "assignment", node)
-        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-            if node.value is not None:
-                add(node.target.id, "assignment", node)
+        elif (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.value is not None
+        ):
+            add(node.target.id, "assignment", node)
     return SourceUnit(module, path, package, tree, scope, bindings, writes.names, unsafe)
 
 
