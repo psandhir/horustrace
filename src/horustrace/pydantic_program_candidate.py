@@ -8,7 +8,12 @@ from pathlib import Path
 from typing import Any
 
 from horustrace.models import EvidenceFact, SourceLocation
-from horustrace.python_program import PythonSourceIndex, SourceSpan, direct_global_call_sites
+from horustrace.python_program import (
+    PythonSourceIndex,
+    SourceSpan,
+    direct_global_call_sites,
+    scoped_receiver_uses,
+)
 from horustrace.python_values import (
     Collection,
     ExternalCall,
@@ -245,6 +250,33 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
     """Candidate evidence plus diagnostic attempts; no accuracy or runtime claim."""
     diagnostics: list[dict[str, Any]] = []
     discovery = build_pydantic_program_candidate(index, diagnostics=diagnostics)
+    constructor_calls = [
+        call for call in direct_global_call_sites(index)
+        if call.target.kind == "external_import"
+        and (call.target.module, call.target.name) == ("pydantic_ai", "Agent")
+    ]
+    registrations = [
+        {
+            "owner_site": _key(use.allocation.site),
+            "owner_binding_basis": use.allocation.binding_basis,
+            "lexical_scope": list(use.allocation.lexical_scope),
+            "receiver": use.receiver,
+            "registration_site": _key(use.use),
+            "member": use.member,
+            "argument_site": _key(use.argument) if use.argument else None,
+            "argument_name": use.argument_name,
+            "tool_definition_site": (
+                _key(use.callable_definition.span) if use.callable_definition else None
+            ),
+            "conditions": [_key(span) for span in use.conditions],
+            "resolution": "partial" if use.callable_definition else "unresolved",
+            "boundary": use.boundary,
+            "effective_authority": "unresolved",
+        }
+        for use in scoped_receiver_uses(
+            index, constructor_calls, members=frozenset({"tool", "tool_plain"}),
+        )
+    ]
     return {
         "scope": "bounded_module_assignment_candidates_not_complete_inventory",
         "score_eligible": False,
@@ -263,9 +295,8 @@ def build_pydantic_program_report(index: PythonSourceIndex) -> dict[str, Any]:
                 "identity_kind": "source_call_occurrence",
                 "runtime_reachability": "not_verified",
             }
-            for call in direct_global_call_sites(index)
-            if call.target.kind == "external_import"
-            and (call.target.module, call.target.name) == ("pydantic_ai", "Agent")
+            for call in constructor_calls
         ],
+        "scoped_registration_witnesses": registrations,
         "semantic_discovery": discovery.as_dict(),
     }

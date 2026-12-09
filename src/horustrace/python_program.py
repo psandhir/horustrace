@@ -9,7 +9,7 @@ import ast
 import symtable
 import tokenize
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -445,3 +445,151 @@ def _direct_calls(
         yield from _direct_calls(
             index, module, unit, list(ast.iter_child_nodes(node)), table, scope,
         )
+
+
+@dataclass(frozen=True, slots=True)
+class ScopedReceiverUse:
+    """Source use of a unique local allocation, not a materialized object."""
+
+    allocation: DirectCallSite
+    use: SourceSpan
+    receiver: str
+    member: str
+    argument: SourceSpan | None
+    argument_name: str | None
+    callable_definition: Symbol | None
+    conditions: tuple[SourceSpan, ...]
+    boundary: str
+
+
+def scoped_receiver_uses(
+    index: PythonSourceIndex, allocations: Iterable[DirectCallSite],
+    *, members: frozenset[str],
+) -> Iterator[ScopedReceiverUse]:
+    """Link explicit local allocation assignments to same-function member uses.
+
+    Only unique, unconditional local Name assignments participate. Conditional
+    registration locations remain attached; no union into runtime authority.
+    Attribute receivers, escaped objects, invocation contexts and lifecycle
+    effects remain unresolved. This is a source witness, not a points-to proof.
+    """
+    sites = {
+        (site.site.path, site.site.line, site.site.column): site
+        for site in allocations
+        if site.lexical_scope
+    }
+    paths = {path for path, _, _ in sites}
+    for module, unit in sorted(index.modules.items()):
+        if unit.path not in paths:
+            continue
+        yield from _scoped_uses(
+            index, module, unit, unit.tree.body, unit.scope, sites, members,
+        )
+
+
+def _scoped_uses(
+    index: PythonSourceIndex, module: str, unit: SourceUnit, body: list[ast.stmt],
+    table: symtable.SymbolTable, sites: dict[tuple[str, int, int], DirectCallSite],
+    members: frozenset[str],
+) -> Iterator[ScopedReceiverUse]:
+    for node in body:
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        kind = "class" if isinstance(node, ast.ClassDef) else "function"
+        children = [
+            child for child in table.get_children()
+            if child.get_type() == kind and child.get_name() == node.name
+            and child.get_lineno() == node.lineno
+        ]
+        if len(children) != 1:
+            continue
+        scope = children[0]
+        if kind == "function":
+            yield from _function_receiver_uses(index, module, unit, node, scope, sites, members)
+        yield from _scoped_uses(index, module, unit, node.body, scope, sites, members)
+
+
+def _function_receiver_uses(
+    index: PythonSourceIndex, module: str, unit: SourceUnit,
+    function: ast.FunctionDef | ast.AsyncFunctionDef, table: symtable.SymbolTable,
+    sites: dict[tuple[str, int, int], DirectCallSite], members: frozenset[str],
+) -> Iterator[ScopedReceiverUse]:
+    writes = _Writes()
+    for statement in function.body:
+        writes.visit(statement)
+    locals_ = {entry.get_name() for entry in table.get_symbols() if entry.is_local()}
+    owners: dict[str, DirectCallSite] = {}
+    definitions: dict[str, Symbol] = {}
+
+    def callable_definition(expr: ast.expr) -> Symbol | None:
+        if not isinstance(expr, ast.Name):
+            return None
+        if expr.id in locals_:
+            return definitions.get(expr.id)
+        try:
+            symbol = table.lookup(expr.id)
+        except KeyError:
+            return None
+        if not symbol.is_global():
+            return None
+        result = index.resolve(module, expr.id, before=expr.lineno)
+        if result.symbol is not None and result.symbol.kind == "function":
+            return result.symbol
+        return None
+
+    def uses(
+        block: list[ast.stmt], conditions: tuple[SourceSpan, ...] = (),
+    ) -> Iterator[ScopedReceiverUse]:
+        for statement in block:
+            if isinstance(statement, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+                break
+            if isinstance(statement, ast.If):
+                # Distinguish the two branches using their first statement.
+                for branch in (statement.body, statement.orelse):
+                    if branch:
+                        yield from uses(branch, (*conditions, _span(unit.path, branch[0])))
+                continue
+            if not isinstance(statement, ast.Expr) or not isinstance(statement.value, ast.Call):
+                continue
+            call = statement.value
+            target = call.func
+            if not (
+                isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name)
+                and target.attr in members and target.value.id in owners
+            ):
+                continue
+            allocation = owners[target.value.id]
+            arg = call.args[0] if len(call.args) == 1 and not call.keywords else None
+            definition = callable_definition(arg) if arg is not None else None
+            yield ScopedReceiverUse(
+                allocation, _span(unit.path, call), target.value.id, target.attr,
+                _span(unit.path, arg) if arg is not None else None,
+                arg.id if isinstance(arg, ast.Name) else None, definition, conditions,
+                "source_only_lifecycle_and_mutation_unverified",
+            )
+
+    for statement in function.body:
+        if isinstance(statement, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+            break
+        target: ast.expr | None = None
+        value: ast.expr | None = None
+        if isinstance(statement, ast.Assign) and len(statement.targets) == 1:
+            target, value = statement.targets[0], statement.value
+        elif isinstance(statement, ast.AnnAssign):
+            target, value = statement.target, statement.value
+        if isinstance(target, ast.Name) and target.id in locals_ and writes.names[target.id] == 1:
+            if isinstance(value, ast.Call):
+                key = (unit.path, value.lineno, value.col_offset + 1)
+                if key in sites:
+                    owners[target.id] = sites[key]
+            elif isinstance(value, ast.Name) and value.id in owners:
+                owners[target.id] = owners[value.id]
+        if (
+            isinstance(statement, (ast.FunctionDef, ast.AsyncFunctionDef))
+            and writes.names[statement.name] == 1
+            and not statement.decorator_list
+        ):
+            definitions[statement.name] = Symbol(
+                module, statement.name, "function", _span(unit.path, statement), statement,
+            )
+        yield from uses([statement])
