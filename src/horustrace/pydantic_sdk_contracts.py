@@ -130,10 +130,10 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
                 })
                 for group, values in groups.items():
                     if not isinstance(values, list):
-                        raise ValueError("unsupported_dependency_group")
+                        raise TypeError("unsupported_dependency_group")
                     for value in values:
                         if not isinstance(value, str):
-                            raise ValueError("unsupported_dependency_declaration")
+                            raise TypeError("unsupported_dependency_declaration")
                         item = _requirement(value, rel.as_posix(), group)
                         if item:
                             declarations.append(item)
