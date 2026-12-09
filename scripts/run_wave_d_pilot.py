@@ -1,0 +1,283 @@
+"""Non-scoring Wave D pilot. Never install, import, or execute target code."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+from horustrace.pydantic_program_candidate import build_pydantic_program_report
+from horustrace.python_program import PythonSourceIndex
+
+PILOT = {"rw-147", "rw-149", "rw-151", "rw-154", "rw-155", "rw-158", "rw-163", "rw-174"}
+BASELINE = "1733454c0e2f0696a9a9684f460cf1e4bb81d301"
+REFERENCE = "cd1bb850e22fbe590f16d6cf7df32c05ed5afe6f"
+REFERENCE_DIR = "research/pydantic-source-accuracy-v1"
+SCRIPT = Path(__file__).resolve()
+
+
+def dump(path: Path, data: Any) -> None:
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def git(root: Path, *args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=True, capture_output=True, text=True, timeout=240,
+        env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
+    ).stdout
+
+
+def worker(root: Path) -> dict[str, Any]:
+    # Only regular tracked Python files enter the candidate index.
+    # Notebook cells remain outside this first pilot's supported scope.
+    paths = []
+    modes: Counter[str] = Counter()
+    for record in git(root, "ls-files", "--stage", "-z").split("\0"):
+        if not record:
+            continue
+        header, path = record.split("\t", 1)
+        mode = header.split()[0]
+        if path.endswith(".ipynb"):
+            modes["notebook_excluded"] += 1
+        if not path.endswith(".py"):
+            continue
+        if mode not in {"100644", "100755"}:
+            modes["non_regular_python_excluded"] += 1
+            continue
+        paths.append(Path(path))
+    roots = (Path("src"),) if any(p.parts[0] == "src" for p in paths) else ()
+    index = PythonSourceIndex(root, paths, source_roots=roots)
+    result = build_pydantic_program_report(index)
+    result["scope_accounting"] = {
+        "regular_tracked_python_paths": len(paths),
+        "indexed_modules": len(index.modules),
+        "blocked_modules": sorted(index.blocked),
+        "unsafe_modules": sorted(name for name, unit in index.modules.items() if unit.unsafe),
+        "source_roots": [str(path) for path in roots],
+        "other_exclusions": dict(modes),
+    }
+    return result
+
+
+def location(node: dict[str, Any], root: Path) -> tuple[str, int] | None:
+    loc = node.get("location") or {}
+    path, line = loc.get("path"), loc.get("line")
+    if not isinstance(path, str) or not isinstance(line, int):
+        return None
+    p = Path(path)
+    if p.is_absolute():
+        try:
+            p = p.relative_to(root)
+        except ValueError:
+            return None
+    return p.as_posix(), line
+
+
+def correspond(
+    ref: dict[str, Any], nodes: list[dict[str, Any]], root: Path, *, candidate: bool,
+) -> dict[str, Any]:
+    """Exact start-line candidates, not semantic or identity equivalence."""
+    indexed: dict[tuple[str, str, int], set[str]] = defaultdict(set)
+    by_id = {}
+    for n in nodes:
+        nid = n["entity_id"] if candidate else n["id"]
+        by_id[nid] = n
+        loc = location(n, root)
+        if loc is not None:
+            indexed[(n["kind"], *loc)].add(nid)
+        # A shared factory allocation anchor is diagnostic only; each call
+        # context is retained and one-to-many hits remain ambiguous.
+        if candidate and n["kind"] == "agent":
+            constructor = n.get("metadata", {}).get("constructor")
+            if isinstance(constructor, str):
+                path, line, _column = constructor.rsplit(":", 2)
+                indexed[("agent", path, int(line))].add(nid)
+    mapping = {"agent_definition": "agent", "local_tool": "tool"}
+    hits: dict[str, list[str]] = {}
+    reverse: dict[str, set[str]] = defaultdict(set)
+    excluded: Counter[str] = Counter()
+    for node in ref["nodes"]:
+        kind = mapping.get(node["kind"])
+        if kind is None:
+            excluded[node["kind"]] += 1
+            continue
+        anchors = [
+            ref["source_evidence"][i] for i in node["evidence_ids"]
+            if ref["source_evidence"][i].get("cell") is None
+            and ref["source_evidence"][i]["path"].endswith(".py")
+        ]
+        if not anchors:
+            excluded["non_python_or_notebook_" + node["kind"]] += 1
+            continue
+        matches = set()
+        for witness in anchors:
+            matches.update(indexed[(kind, witness["path"], witness["line_start"])])
+        hits[node["id"]] = sorted(matches)
+        for match in matches:
+            reverse[match].add(node["id"])
+    unique = {
+        ref_id: matches[0] for ref_id, matches in hits.items()
+        if len(matches) == 1 and len(reverse[matches[0]]) == 1
+    }
+    return {
+        "qualification": "Broad kind and exact source start line; not TP/FP/FN or score.",
+        "reference_anchor_population": len(hits),
+        "reference_excluded_by_kind_or_scope": dict(excluded),
+        "node_candidates": hits,
+        "mutually_unique_site_candidates": unique,
+        "ambiguous_reference_ids": [key for key, v in hits.items() if v and key not in unique],
+        "reference_ids_without_site_candidate": [key for key, v in hits.items() if not v],
+        "analysis_ids_without_site_candidate": sorted(set(by_id) - set(reverse)),
+    }
+
+
+def measured(args: list[str], output: Path) -> dict[str, Any]:
+    time_file = output.with_suffix(".time")
+    process = subprocess.run(
+        ["/usr/bin/time", "-f", "%e %M", "-o", str(time_file), *args],
+        capture_output=True, text=True, timeout=600, check=False,
+    )
+    output.with_suffix(".stderr").write_text(process.stderr, encoding="utf-8")
+    output.write_text(process.stdout, encoding="utf-8")
+    process.check_returncode()
+    seconds, rss = time_file.read_text(encoding="utf-8").split()
+    return {"wall_seconds": float(seconds), "peak_rss_kib": int(rss)}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--worker", type=Path)
+    parser.add_argument("--candidate", type=Path)
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--reference", type=Path)
+    parser.add_argument("--legacy", type=Path)
+    parser.add_argument("--out", type=Path)
+    args = parser.parse_args()
+    if args.worker:
+        print(json.dumps(worker(args.worker.resolve()), sort_keys=True))
+        return 0
+    if not all((args.candidate, args.baseline, args.reference, args.legacy, args.out)):
+        parser.error("candidate, baseline, reference, legacy and out are required")
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if git(args.baseline, "rev-parse", "HEAD").strip() != BASELINE:
+        raise ValueError("baseline checkout differs from pin")
+    if git(args.reference, "rev-parse", "HEAD").strip() != REFERENCE:
+        raise ValueError("reference checkout differs from pin")
+    candidate_sha = git(args.candidate, "rev-parse", "HEAD").strip()
+    reference_dir = args.reference / REFERENCE_DIR
+    cohort_file = reference_dir / "cohort.json"
+    reference_file = reference_dir / "pydantic-source-reference-v1.json"
+    cohort = json.loads(cohort_file.read_text(encoding="utf-8"))["cases"]
+    refdoc = json.loads(reference_file.read_text(encoding="utf-8"))
+    references = {c["case_id"]: c for c in refdoc["cases"]}
+    cases = [c for c in cohort if c["case_id"] in PILOT]
+    if len(cases) != len(PILOT) or {c["case_id"] for c in cases} != PILOT:
+        raise ValueError("pilot cohort mismatch")
+    manifest = {
+        "candidate_sha": candidate_sha,
+        "baseline_sha": BASELINE,
+        "reference_sha": REFERENCE,
+        "reference_digest": hashlib.sha256(reference_file.read_bytes()).hexdigest(),
+        "cohort_digest": hashlib.sha256(cohort_file.read_bytes()).hexdigest(),
+        "reference_status": refdoc["status"],
+        "score_eligible": False,
+        "qualification": (
+            "Diagnostic pilot. Baseline production security graph versus bounded "
+            "candidate-only source analysis; scopes and work differ. Timing/RSS "
+            "are observations, not speedup claims. No precision/recall."
+        ),
+    }
+    dump(out / "manifest.json", manifest)
+    rows = []
+    for c in cases:
+        cid, repo, sha = c["case_id"], c["repo"], c["sha"]
+        folder = out / cid
+        folder.mkdir(exist_ok=True)
+        row: dict[str, Any] = {"case_id": cid, "repository": repo, "source_sha": sha,
+                               "status": "error"}
+        try:
+            ref = references[cid]
+            if (ref["repository"], ref["source_sha"]) != (repo, sha):
+                raise ValueError("reference source mismatch")
+            if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+                raise ValueError("invalid repository")
+            if not re.fullmatch(r"[a-f0-9]{40}", sha):
+                raise ValueError("invalid source pin")
+            with tempfile.TemporaryDirectory(prefix="wave-d-pilot-") as temporary:
+                target = Path(temporary) / "target"
+                target.mkdir()
+                git(target, "init", "-q")
+                git(target, "-c", "protocol.file.allow=never", "fetch", "--depth=1",
+                    "--no-tags", "https://github.com/" + repo + ".git", sha)
+                git(target, "-c", "core.hooksPath=/dev/null", "checkout", "--detach",
+                    "FETCH_HEAD")
+                if git(target, "rev-parse", "HEAD").strip() != sha:
+                    raise ValueError("target checkout differs from pin")
+                row["baseline_measurement"] = measured(
+                    [str(args.legacy.resolve()), "security-graph", str(target)],
+                    folder / "baseline.json",
+                )
+                row["candidate_measurement"] = measured(
+                    [sys.executable, str(SCRIPT), "--worker", str(target)],
+                    folder / "candidate.json",
+                )
+                baseline = json.loads((folder / "baseline.json").read_text(encoding="utf-8"))
+                candidate = json.loads((folder / "candidate.json").read_text(encoding="utf-8"))
+                if candidate["score_eligible"]:
+                    raise ValueError("candidate unexpectedly score eligible")
+                graph = candidate["semantic_discovery"]
+                b = correspond(ref, baseline["topology"]["nodes"], target, candidate=False)
+                n = correspond(ref, graph["entities"], target, candidate=True)
+                dump(folder / "correspondence.json", {"baseline": b, "candidate": n})
+                row.update(
+                    status="success",
+                    baseline_nodes=dict(Counter(x["kind"] for x in baseline["topology"]["nodes"])),
+                    candidate_nodes=dict(Counter(x["kind"] for x in graph["entities"])),
+                    candidate_bindings=len(graph["bindings"]),
+                    unresolved_attempts=len(candidate["unresolved_attempts"]),
+                    scope_accounting=candidate["scope_accounting"],
+                    reference_anchor_population=n["reference_anchor_population"],
+                    baseline_unique_sites=len(b["mutually_unique_site_candidates"]),
+                    candidate_unique_sites=len(n["mutually_unique_site_candidates"]),
+                )
+        except Exception as exc:
+            row["error"] = f"{type(exc).__name__}: {exc}"
+        dump(folder / "status.json", row)
+        print(cid, row["status"], flush=True)
+        rows.append(row)
+    done = sum(row["status"] == "success" for row in rows)
+    dump(out / "summary.json", {**manifest, "completed": done, "cases": rows})
+    lines = [
+        "# Wave D diagnostic pilot", "",
+        f"Completed: {done}/{len(PILOT)}",
+        "No certified accuracy or performance improvement claims.", "",
+        "| Case | Status | Baseline unique sites | Candidate unique sites | Unresolved attempts |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for row in rows:
+        lines.append(
+            f"| {row['case_id']} | {row['status']} | "
+            f"{row.get('baseline_unique_sites', 'NA')} | "
+            f"{row.get('candidate_unique_sites', 'NA')} | "
+            f"{row.get('unresolved_attempts', 'NA')} |"
+        )
+    report = "\n".join(lines) + "\n"
+    (out / "SUMMARY.md").write_text(report, encoding="utf-8")
+    print(report)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as f:
+            f.write(report)
+    return 0 if done == len(PILOT) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
