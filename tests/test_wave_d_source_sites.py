@@ -336,3 +336,40 @@ class Wrapper:
             pass
 """)
     assert not data["scoped_registration_witnesses"]
+
+
+def test_class_descriptor_blocks_receiver_join(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    @property
+    def agent(self):
+        return other
+    @agent.setter
+    def agent(self, value):
+        pass
+    def __init__(self, model):
+        self.agent = Agent(model)
+        self.agent.tool(read)
+""")
+    assert not data["scoped_registration_witnesses"]
+
+
+def test_inherited_descriptor_boundary(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper(Base):
+    def __init__(self, model):
+        self.agent = Agent(model)
+        self.agent.tool(read)
+""")
+    assert not data["scoped_registration_witnesses"]
+
+
+def test_dynamic_attribute_mutation_blocks_receiver_join(tmp_path):
+    data = report(tmp_path, """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, model):
+        self.agent = Agent(model)
+        setattr(self, "agent", other)
+        self.agent.tool(read)
+""")
+    assert not data["scoped_registration_witnesses"]

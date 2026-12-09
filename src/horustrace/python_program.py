@@ -622,7 +622,21 @@ def _class_receiver_uses(
     Unique source attribute writes are required. No virtual dispatch, object
     identity, constructor compatibility, inheritance or escape proof is implied.
     """
-    if cls.decorator_list:
+    # Inherited descriptors and metaclass dispatch are not modeled.
+    if cls.decorator_list or cls.bases or cls.keywords:
+        return
+    # Dynamic attribute mutation can bypass syntactic Store/Del accounting.
+    if any(
+        isinstance(node, ast.Call)
+        and (
+            isinstance(node.func, ast.Name)
+            and node.func.id in {"setattr", "delattr", "vars", "exec", "eval"}
+            or isinstance(node.func, ast.Attribute)
+            and node.func.attr in {"__setattr__", "__delattr__", "setattr", "delattr"}
+        )
+        or isinstance(node, ast.Attribute) and node.attr == "__dict__"
+        for node in ast.walk(cls)
+    ):
         return
     writes = _Writes()
     for stmt in cls.body:
@@ -747,7 +761,10 @@ def _class_receiver_uses(
         if target is not None and isinstance(value, ast.Call):
             attr = attribute(target, receiver)
             key = (unit.path, value.lineno, value.col_offset + 1)
-            if attr is not None and attr_writes[attr] == 1 and key in sites:
+            if (
+                attr is not None and attr_writes[attr] == 1
+                and not writes.names[attr] and key in sites
+            ):
                 owners[attr] = sites[key]
         if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call):
             call = stmt.value
