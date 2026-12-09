@@ -7,8 +7,13 @@ from pathlib import Path
 
 from horustrace.models import EvidenceFact, SourceLocation
 from horustrace.python_program import PythonSourceIndex, SourceSpan
-from horustrace.python_values import Collection, ExternalCall, Literal, PythonValueResolver
-from horustrace.python_values import Reference
+from horustrace.python_values import (
+    Collection,
+    ExternalCall,
+    Literal,
+    PythonValueResolver,
+    Reference,
+)
 from horustrace.semantic_discovery import (
     SemanticBinding,
     SemanticBindingKind,

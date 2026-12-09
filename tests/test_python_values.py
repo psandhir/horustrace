@@ -4,8 +4,7 @@ import pytest
 
 from horustrace.pydantic_program_candidate import build_pydantic_program_candidate
 from horustrace.python_program import PythonSourceIndex
-from horustrace.python_values import Collection, ExternalCall, Literal, PythonValueResolver
-from horustrace.python_values import Unknown
+from horustrace.python_values import Collection, ExternalCall, Literal, PythonValueResolver, Unknown
 from horustrace.semantic_discovery import SemanticBindingKind, SemanticEntityKind
 
 
