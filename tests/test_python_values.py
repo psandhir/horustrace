@@ -481,6 +481,7 @@ def test_inherited_class_collection_parameter_template(tmp_path):
     assert template["collection_site"].startswith("app.py:10:")
     assert template["registration_site"].startswith("app.py:13:")
     assert template["class_dispatch_unresolved"]
+    assert template["class_has_explicit_dispatch_boundary"]
     assert template["caller_collection_membership"] == "unresolved"
     assert template["effective_authority"] == "unresolved"
     assert not template["literal_item_witnesses"]
@@ -502,6 +503,7 @@ def test_class_collection_literal_member_source_anchors(tmp_path):
 
 
 @pytest.mark.parametrize("change", [
+    ("supplied or []", "unknown or []"),
     ("self.agent = Agent()", "self.agent = Agent()\n        self.tools.append(read)"),
     ("self.agent = Agent()", "self.agent = Agent()\n        alias = self.tools"),
     ("self.agent = Agent()", "self.agent = Agent()\n        escape(self)"),
@@ -514,3 +516,12 @@ def test_class_collection_template_boundaries(tmp_path, change):
     source = CLASS_COLLECTION.replace(*change)
     report = build_pydantic_program_report(make_index(tmp_path, {"app.py": source}))
     assert not report["class_collection_templates"]
+
+
+def test_plain_class_collection_does_not_claim_dispatch(tmp_path):
+    source = CLASS_COLLECTION.replace("Builder(Generic[T])", "Builder")
+    report = build_pydantic_program_report(make_index(tmp_path, {"app.py": source}))
+    template = report["class_collection_templates"][0]
+    assert template["class_dispatch_unresolved"]
+    assert not template["class_has_explicit_dispatch_boundary"]
+    assert template["caller_collection_membership"] == "unresolved"

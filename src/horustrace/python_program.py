@@ -812,7 +812,7 @@ class ClassCollectionTemplate:
     receiver_attribute: str
     member: str
     literal_items: tuple[tuple[SourceSpan, Symbol], ...]
-    class_dispatch_unresolved: bool
+    class_has_explicit_dispatch_boundary: bool
 
 
 def class_collection_templates(
@@ -834,13 +834,16 @@ def class_collection_templates(
     }
 
     def attr(node: ast.AST, owner: str) -> str | None:
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
-            if node.value.id == owner:
-                return node.attr
+        if (
+            isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+            and node.value.id == owner
+        ):
+            return node.attr
         return None
 
+    paths = {path for path, _, _ in sites}
     for module, unit in sorted(index.modules.items()):
-        if unit.unsafe:
+        if unit.unsafe or unit.path not in paths:
             continue
         for cls in unit.tree.body:
             if not isinstance(cls, ast.ClassDef):
@@ -946,6 +949,8 @@ def class_collection_templates(
                                 kind = ""
                                 break
                             items.append((_span(unit.path, item), symbol))
+                    else:
+                        kind = ""
                     if kind and value is not None:
                         # No arbitrary reads, mutation or aliases of the
                         # collection in this initializer, except loop iteration.

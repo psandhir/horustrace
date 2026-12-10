@@ -417,7 +417,8 @@ def build_pydantic_program_report(
                     {"item_site": _key(site), "definition_site": _key(symbol.span)}
                     for site, symbol in template.literal_items
                 ],
-                "class_dispatch_unresolved": template.class_dispatch_unresolved,
+                "class_dispatch_unresolved": True,
+                "class_has_explicit_dispatch_boundary": template.class_has_explicit_dispatch_boundary,
                 "source_context": classify_source_context(Path(template.registration.path)),
                 "identity_kind": "initializer_source_template",
                 "resolution": "partial",
