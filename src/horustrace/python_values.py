@@ -58,6 +58,7 @@ class _Frame:
     context: tuple[SourceSpan, ...]
     mutation_safe_names: frozenset[str] = frozenset()
     owned_lists: set[str] = field(default_factory=set)
+    finite_inputs: frozenset[str] = frozenset()
 
 
 def _fresh_list_candidates(function: ast.FunctionDef) -> frozenset[str]:
@@ -100,6 +101,39 @@ def _fresh_list_candidates(function: ast.FunctionDef) -> frozenset[str]:
             and (node in call.args or isinstance(parent, ast.keyword) and parent.value is node)
         ):
             continue
+        candidates.discard(node.id)
+    return frozenset(candidates)
+
+
+def _read_only_collection_inputs(
+    function: ast.FunctionDef, candidates: set[str], owned: frozenset[str],
+) -> frozenset[str]:
+    """Permit only direct iteration or copying into a proven fresh list.
+
+    Do not follow aliases, escaping parameters, rebinding, or arbitrary
+    container values. The enclosing function scope must already be supported.
+    """
+    parents = {
+        id(child): node
+        for node in ast.walk(function) for child in ast.iter_child_nodes(node)
+    }
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Name) or node.id not in candidates:
+            continue
+        parent = parents.get(id(node))
+        if isinstance(node.ctx, ast.Load):
+            if isinstance(parent, ast.For) and parent.iter is node:
+                continue
+            if (
+                isinstance(parent, ast.Call) and len(parent.args) == 1
+                and parent.args[0] is node and not parent.keywords
+                and isinstance(parent.func, ast.Attribute)
+                and parent.func.attr == "extend"
+                and isinstance(parent.func.value, ast.Name)
+                and parent.func.value.id in owned
+                and isinstance(parents.get(id(parent)), ast.Expr)
+            ):
+                continue
         candidates.discard(node.id)
     return frozenset(candidates)
 
@@ -288,10 +322,21 @@ class PythonValueResolver:
         local_names.update(values)
         # Restrict globals to declarations preceding the definition. Later
         # rebinding and runtime initialization need stronger lifecycle analysis.
+        owned = _fresh_list_candidates(function)
+        # Only explicit caller literals with flat source values qualify. Do
+        # not infer ownership of module lists, mutable defaults, or objects
+        # returned by an opaque call. This is a read-only parameter boundary.
+        finite = {
+            name for name, arg in bound.items()
+            if arg.origin == "caller" and isinstance(arg.expression, (ast.List, ast.Tuple))
+            and isinstance(values[name], Collection)
+            and all(isinstance(item, (Literal, Reference)) for item in values[name].items)
+        }
         callee = _Frame(
             symbol.module, symbol.span.line, values, local_names,
             (*frame.stack, key), (*frame.context, site),
-            mutation_safe_names=_fresh_list_candidates(function),
+            mutation_safe_names=owned,
+            finite_inputs=_read_only_collection_inputs(function, finite, owned),
         )
         body = function.body[1:] if ast.get_docstring(function) is not None else function.body
         result = self._block(body, callee)
@@ -322,7 +367,11 @@ class PythonValueResolver:
             elif isinstance(statement, ast.For):
                 if (
                     not isinstance(statement.target, ast.Name)
-                    or not isinstance(statement.iter, (ast.List, ast.Tuple))
+                    or not (
+                        isinstance(statement.iter, (ast.List, ast.Tuple))
+                        or (isinstance(statement.iter, ast.Name)
+                            and statement.iter.id in frame.finite_inputs)
+                    )
                     or statement.orelse
                     or any(isinstance(node, (ast.Break, ast.Continue, ast.Return))
                            for node in ast.walk(statement))
@@ -367,7 +416,10 @@ class PythonValueResolver:
         if name not in frame.owned_lists or not isinstance(collection, Collection):
             return Unknown("list_ownership_unresolved")
         argument = call.args[0]
-        if target.attr == "extend" and not isinstance(argument, (ast.List, ast.Tuple)):
+        if target.attr == "extend" and not (
+            isinstance(argument, (ast.List, ast.Tuple))
+            or (isinstance(argument, ast.Name) and argument.id in frame.finite_inputs)
+        ):
             return Unknown("extend_collection_unresolved")
         value = self._expr(argument, frame)
         if isinstance(value, Unknown):

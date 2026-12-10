@@ -385,3 +385,70 @@ alias = a
     assert {b.metadata["collection_position"] for b in wrappers} == {0, 1}
     assert len({b.target_id for b in wrappers}) == 1
     graph.validate()
+
+
+@pytest.mark.parametrize("copy_body", [
+    "for f in supplied:\n        tools.append(f)",
+    "tools.extend(supplied)",
+])
+def test_finite_caller_collection_into_owned_list(tmp_path, copy_body):
+    index = make_index(tmp_path, {
+        "factory.py": (
+            "from pydantic_ai import Agent\n"
+            "def build(supplied):\n    tools = []\n    " + copy_body
+            + "\n    return Agent(tools=tools)\n"
+        ),
+        "app.py": """from factory import build
+def read():
+    pass
+def write():
+    pass
+a = build([read])
+b = build((read, write))
+alias = b
+""",
+    })
+    graph = build_pydantic_program_candidate(index)
+    agents = {
+        alias: a.entity_id for a in graph.entities if a.kind is SemanticEntityKind.AGENT
+        for alias in a.metadata["aliases"]
+    }
+    tools = {t.entity_id: t.name for t in graph.entities if t.kind is SemanticEntityKind.TOOL}
+    assert {
+        name: {tools[b.target_id] for b in graph.bindings if b.source_id == agent}
+        for name, agent in agents.items()
+    } == {"app.a": {"read"}, "app.b": {"read", "write"}, "app.alias": {"read", "write"}}
+    assert len(graph.bindings) == 3
+
+
+@pytest.mark.parametrize(("prefix", "argument", "body"), [
+    ("", "[read]", "supplied.append(read)\n    tools.extend(supplied)"),
+    ("", "[read]", "alias = supplied\n    tools.extend(supplied)"),
+    ("", "[read]", "supplied = []\n    tools.extend(supplied)"),
+    ("", "[read]", "for supplied in supplied:\n        tools.append(supplied)"),
+    ("shared = [read]\n", "shared", "tools.extend(supplied)"),
+    ("", "[[read]]", "tools.extend(supplied)"),
+    ("", "[unknown]", "tools.extend(supplied)"),
+])
+def test_finite_caller_collection_boundaries(tmp_path, prefix, argument, body):
+    source = (
+        "from pydantic_ai import Agent\ndef read():\n    pass\n"
+        + prefix + "def build(supplied):\n    tools = []\n    " + body
+        + "\n    return Agent(tools=tools)\na = build(" + argument + ")\n"
+    )
+    index = make_index(tmp_path, {"app.py": source})
+    assert isinstance(PythonValueResolver(index).assignment("app", "a"), Unknown)
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_finite_caller_collection_budget_and_default_boundary(tmp_path):
+    index = make_index(tmp_path, {"app.py": """def f(supplied=(1, 2)):
+    result = []
+    result.extend(supplied)
+    return result
+a = f((1, 2, 3))
+b = f()
+"""})
+    resolver = PythonValueResolver(index, max_collection=2)
+    assert isinstance(resolver.assignment("app", "a"), Unknown)
+    assert resolver.assignment("app", "b") == Unknown("extend_collection_unresolved")
