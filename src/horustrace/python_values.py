@@ -6,7 +6,7 @@ invocation-time reachability, mutable global state, or deployed authority.
 from __future__ import annotations
 
 import ast
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from horustrace.python_program import (
     PythonSourceIndex,
@@ -56,16 +56,61 @@ class _Frame:
     local_names: set[str]
     stack: tuple[tuple[str, str], ...]
     context: tuple[SourceSpan, ...]
+    mutation_safe_names: frozenset[str] = frozenset()
+    owned_lists: set[str] = field(default_factory=set)
+
+
+def _fresh_list_candidates(function: ast.FunctionDef) -> frozenset[str]:
+    """Conservative syntactic ownership for mutations of fresh local lists.
+
+    No list alias, parameter mutation, subscript/attribute writes or passing
+    a list to an opaque callee before its terminal use. Only explicit append
+    and extend receiver loads, and direct terminal return arguments, qualify.
+    This is intentionally narrower than general alias/effect analysis.
+    """
+    candidates = {
+        node.targets[0].id for node in ast.walk(function)
+        if isinstance(node, ast.Assign) and len(node.targets) == 1
+        and isinstance(node.targets[0], ast.Name) and isinstance(node.value, ast.List)
+    }
+    parents = {
+        id(child): node
+        for node in ast.walk(function) for child in ast.iter_child_nodes(node)
+    }
+    for node in ast.walk(function):
+        if not isinstance(node, ast.Name) or node.id not in candidates:
+            continue
+        if not isinstance(node.ctx, ast.Load):
+            continue
+        parent = parents.get(id(node))
+        if isinstance(parent, ast.Attribute) and parent.value is node:
+            call = parents.get(id(parent))
+            if (
+                parent.attr in {"append", "extend"} and isinstance(call, ast.Call)
+                and call.func is parent and isinstance(parents.get(id(call)), ast.Expr)
+            ):
+                continue
+        if isinstance(parent, ast.Return) and parent.value is node:
+            continue
+        # Terminal return f(..., tools=owned) may transfer the list.
+        # The bounded evaluator must still resolve the callee and arguments.
+        call = parents.get(id(parent)) if isinstance(parent, ast.keyword) else parent
+        if isinstance(call, ast.Call) and isinstance(parents.get(id(call)), ast.Return):
+            if node in call.args or isinstance(parent, ast.keyword) and parent.value is node:
+                continue
+        candidates.discard(node.id)
+    return frozenset(candidates)
 
 
 class PythonValueResolver:
     """Resolve direct expressions and simple, undecorated synchronous factories.
 
-    Supported bodies contain local assignments, returns, and if statements
-    with literal boolean predicates. Unknown branches stop resolution rather
-    than combine incompatible values. Mutable globals, arbitrary attributes,
-    loops, effects, decorators, and unsupported argument expansions are not
-    established. The result is only a candidate source observation.
+    Supported bodies contain local assignments, returns, literal boolean
+    branches, fresh-list append/extend and bounded literal-collection loops.
+    Unknown branches stop resolution rather than combine incompatible values.
+    Mutable globals, arbitrary attributes, unknown loops, effects, decorators
+    and unsupported argument expansions are not established. The result is
+    only a candidate source observation.
     """
 
     def __init__(
@@ -175,13 +220,27 @@ class PythonValueResolver:
         if symbol.kind == "external_import":
             if any(isinstance(arg, ast.Starred) for arg in node.args):
                 return Unknown("expanded_call_arguments")
-            keys = [item.arg for item in node.keywords]
-            if None in keys or len(set(keys)) != len(keys):
-                return Unknown("expanded_or_duplicate_keywords")
+            keywords: list[tuple[str, Value]] = []
+            keys: set[str] = set()
+            for item in node.keywords:
+                pairs: list[tuple[str, ast.expr]] = []
+                if item.arg is not None:
+                    pairs.append((item.arg, item.value))
+                elif isinstance(item.value, ast.Dict):
+                    for key, value in zip(item.value.keys, item.value.values, strict=True):
+                        if not isinstance(key, ast.Constant) or not isinstance(key.value, str):
+                            return Unknown("expanded_or_duplicate_keywords")
+                        pairs.append((key.value, value))
+                else:
+                    return Unknown("expanded_or_duplicate_keywords")
+                for key, value in pairs:
+                    if key in keys or len(keys) >= self.max_collection:
+                        return Unknown("expanded_or_duplicate_keywords")
+                    keys.add(key)
+                    keywords.append((key, self._expr(value, frame)))
             return ExternalCall(
                 symbol, site, frame.context,
-                tuple(self._expr(arg, frame) for arg in node.args),
-                tuple((item.arg, self._expr(item.value, frame)) for item in node.keywords),
+                tuple(self._expr(arg, frame) for arg in node.args), tuple(keywords),
             )
         function = symbol.node
         if (
@@ -230,6 +289,7 @@ class PythonValueResolver:
         callee = _Frame(
             symbol.module, symbol.span.line, values, local_names,
             (*frame.stack, key), (*frame.context, site),
+            mutation_safe_names=_fresh_list_candidates(function),
         )
         body = function.body[1:] if ast.get_docstring(function) is not None else function.body
         result = self._block(body, callee)
@@ -248,7 +308,38 @@ class PythonValueResolver:
                 value = self._expr(statement.value, frame)
                 if isinstance(value, Unknown):
                     return value
-                frame.locals[statement.targets[0].id] = value
+                name = statement.targets[0].id
+                frame.locals[name] = value
+                frame.owned_lists.discard(name)
+                if isinstance(statement.value, ast.List) and name in frame.mutation_safe_names:
+                    frame.owned_lists.add(name)
+            elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
+                failure = self._mutate_list(statement.value, frame)
+                if failure is not None:
+                    return failure
+            elif isinstance(statement, ast.For):
+                if (
+                    not isinstance(statement.target, ast.Name)
+                    or not isinstance(statement.iter, (ast.List, ast.Tuple))
+                    or statement.orelse
+                    or any(isinstance(node, (ast.Break, ast.Continue, ast.Return))
+                           for node in ast.walk(statement))
+                ):
+                    return Unknown("loop_shape_unresolved")
+                values = self._expr(statement.iter, frame)
+                if not isinstance(values, Collection):
+                    return Unknown("loop_collection_unresolved")
+                for value in values.items:
+                    if not self._tick():
+                        return Unknown("value_budget_exhausted")
+                    if isinstance(value, Unknown):
+                        return Unknown("loop_item_unresolved")
+                    name = statement.target.id
+                    frame.owned_lists.discard(name)
+                    frame.locals[name] = value
+                    result = self._block(statement.body, frame)
+                    if result is not None:
+                        return result
             elif isinstance(statement, ast.If):
                 test = self._expr(statement.test, frame)
                 if not isinstance(test, Literal) or not isinstance(test.value, bool):
@@ -258,4 +349,34 @@ class PythonValueResolver:
                     return result
             else:
                 return Unknown("unsupported_statement")
+        return None
+
+
+    def _mutate_list(self, call: ast.Call, frame: _Frame) -> Unknown | None:
+        target = call.func
+        if not (
+            isinstance(target, ast.Attribute) and isinstance(target.value, ast.Name)
+            and target.attr in {"append", "extend"}
+            and len(call.args) == 1 and not call.keywords
+        ):
+            return Unknown("unsupported_statement")
+        name = target.value.id
+        collection = frame.locals.get(name)
+        if name not in frame.owned_lists or not isinstance(collection, Collection):
+            return Unknown("list_ownership_unresolved")
+        argument = call.args[0]
+        if target.attr == "extend" and not isinstance(argument, (ast.List, ast.Tuple)):
+            return Unknown("extend_collection_unresolved")
+        value = self._expr(argument, frame)
+        if isinstance(value, Unknown):
+            return value
+        if target.attr == "extend":
+            if not isinstance(value, Collection):
+                return Unknown("extend_collection_unresolved")
+            items = value.items
+        else:
+            items = (value,)
+        if len(collection.items) + len(items) > self.max_collection:
+            return Unknown("collection_budget_exhausted")
+        frame.locals[name] = Collection(collection.items + items)
         return None
