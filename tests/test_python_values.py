@@ -201,3 +201,187 @@ def test_missing_tool_argument_not_complete_registration(tmp_path):
     entity = build_pydantic_program_candidate(index).entities[0]
     assert entity.metadata["constructor_tools_status"] == "argument_not_supplied"
     assert entity.metadata["tool_registration"] == "unresolved"
+
+
+def test_fresh_list_mutations_and_literal_loop_across_modules(tmp_path):
+    index = make_index(tmp_path, {
+        "factory.py": """from pydantic_ai import Agent, Tool
+def read():
+    pass
+def write():
+    pass
+def extra():
+    pass
+def build(privileged=False):
+    tools = []
+    for f in [read, extra]:
+        tools.append(f)
+    if privileged:
+        tools.extend([Tool(write, requires_approval=True)])
+    return Agent(**{"tools": tools})
+""",
+        "app.py": "from factory import build\nreader = build()\nwriter = build(True)\n",
+    })
+    # Expansion with a mutable local collection is deliberately a boundary:
+    # ownership cannot follow the intermediate mapping yet.
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_owned_list_append_extend_and_wrapper_source(tmp_path):
+    index = make_index(tmp_path, {
+        "factory.py": """from pydantic_ai import Agent, Tool
+def read():
+    pass
+def write():
+    pass
+def extra():
+    pass
+def build(privileged=False):
+    tools = []
+    for f in [read, extra]:
+        tools.append(f)
+    if privileged:
+        tools.extend([Tool(write, requires_approval=True)])
+    return Agent(tools=tools)
+""",
+        "app.py": "from factory import build\nreader = build()\nwriter = build(True)\n",
+    })
+    result = build_pydantic_program_candidate(index)
+    agents = {a.name: a for a in result.entities if a.kind is SemanticEntityKind.AGENT}
+    tools = {t.entity_id: t.name for t in result.entities if t.kind is SemanticEntityKind.TOOL}
+    assert {
+        name: {tools[b.target_id] for b in result.bindings if b.source_id == agent.entity_id}
+        for name, agent in agents.items()
+    } == {"reader": {"read", "extra"}, "writer": {"read", "extra", "write"}}
+    wrappers = [b for b in result.bindings if "wrapper_site" in b.metadata]
+    assert len(wrappers) == 1
+    assert wrappers[0].metadata["wrapper_options"] == ["requires_approval"]
+    assert wrappers[0].metadata["effective_authority"] == "unresolved"
+
+
+@pytest.mark.parametrize("body", [
+    "tools = []\n    alias = tools\n    tools.append(read)",
+    "tools = []\n    escape(tools)\n    tools.append(read)",
+    "tools = initial\n    tools.append(read)",
+    "tools = []\n    for f in dynamic:\n        tools.append(f)",
+    "tools = []\n    tools.extend(dynamic)",
+    "tools = []\n    if flag:\n        tools.append(read)",
+])
+def test_collection_mutation_boundaries(tmp_path, body):
+    source = (
+        "from pydantic_ai import Agent\ndef read():\n    pass\n"
+        "def build():\n    " + body + "\n    return Agent(tools=tools)\n"
+        "a = build()\n"
+    )
+    index = make_index(tmp_path, {"app.py": source})
+    assert isinstance(PythonValueResolver(index).assignment("app", "a"), Unknown)
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_explicit_literal_mapping_expansion_and_duplicate_boundary(tmp_path):
+    index = make_index(tmp_path, {"app.py": """from pydantic_ai import Agent
+def read():
+    pass
+a = Agent(**{"tools": [read], "name": "a"})
+b = Agent(name="b", **{"name": "other"})
+c = Agent(**{"tools": [read], **unknown})
+"""})
+    result = build_pydantic_program_candidate(index)
+    assert len(result.bindings) == 1
+    assert [e.name for e in result.entities if e.kind is SemanticEntityKind.AGENT] == ["a"]
+    resolver = PythonValueResolver(index)
+    for name in ("b", "c"):
+        assert resolver.assignment("app", name) == Unknown("expanded_or_duplicate_keywords")
+
+
+def test_loop_and_collection_budgets(tmp_path):
+    index = make_index(tmp_path, {"app.py": """def f():
+    result = []
+    for value in [1, 2]:
+        result.extend([value, value])
+    return result
+a = f()
+"""})
+    assert PythonValueResolver(index, max_collection=3).assignment("app", "a") == Unknown(
+        "collection_budget_exhausted"
+    )
+    assert isinstance(PythonValueResolver(index, max_steps=4).assignment("app", "a"), Unknown)
+
+
+@pytest.mark.parametrize("declaration", [
+    "global tools",
+    "if False:\n        global tools",
+])
+def test_fresh_list_global_scope_is_not_owned(tmp_path, declaration):
+    index = make_index(tmp_path, {"app.py": (
+        "from pydantic_ai import Agent\ndef read():\n    pass\n"
+        "tools = []\ndef build():\n    " + declaration
+        + "\n    tools = []\n    tools.append(read)\n    return Agent(tools=tools)\n"
+        "a = build()\n"
+    )})
+    assert PythonValueResolver(index).assignment("app", "a") == Unknown(
+        "unsupported_module_mutation"
+    )
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_nonlocal_collection_factory_is_unresolved(tmp_path):
+    index = make_index(tmp_path, {"app.py": """from pydantic_ai import Agent
+def read():
+    pass
+def outer():
+    tools = []
+    def build():
+        nonlocal tools
+        tools = []
+        tools.append(read)
+        return Agent(tools=tools)
+    return build()
+a = outer()
+"""})
+    assert PythonValueResolver(index).assignment("app", "a") == Unknown(
+        "unsupported_function_scope"
+    )
+    assert not build_pydantic_program_candidate(index).entities
+
+
+def test_distinct_wrapper_source_occurrences_and_alias_deduplication(tmp_path):
+    index = make_index(tmp_path, {"app.py": """from pydantic_ai import Agent, Tool
+def read():
+    pass
+a = Agent(tools=[Tool(read, requires_approval=True),
+                 Tool(read, requires_approval=False)])
+alias = a
+"""})
+    graph = build_pydantic_program_candidate(index)
+    wrappers = [b for b in graph.bindings if "wrapper_site" in b.metadata]
+    assert len(wrappers) == 2
+    assert len({b.binding_id for b in wrappers}) == 2
+    assert len({b.metadata["wrapper_site"] for b in wrappers}) == 2
+    assert {b.metadata["collection_position"] for b in wrappers} == {0, 1}
+    assert len({b.target_id for b in wrappers}) == 1
+    assert all(b.metadata["effective_authority"] == "unresolved" for b in wrappers)
+    graph.validate()
+    assert graph.as_dict() == build_pydantic_program_candidate(index).as_dict()
+
+
+def test_repeated_wrapper_site_preserves_collection_positions(tmp_path):
+    index = make_index(tmp_path, {"app.py": """from pydantic_ai import Agent, Tool
+def read():
+    pass
+def build():
+    tools = []
+    for flag in [True, False]:
+        tools.append(Tool(read, requires_approval=flag))
+    return Agent(tools=tools)
+a = build()
+alias = a
+"""})
+    graph = build_pydantic_program_candidate(index)
+    wrappers = [b for b in graph.bindings if "wrapper_site" in b.metadata]
+    assert len(wrappers) == 2
+    assert len({b.binding_id for b in wrappers}) == 2
+    assert len({b.metadata["wrapper_site"] for b in wrappers}) == 1
+    assert {b.metadata["collection_position"] for b in wrappers} == {0, 1}
+    assert len({b.target_id for b in wrappers}) == 1
+    graph.validate()

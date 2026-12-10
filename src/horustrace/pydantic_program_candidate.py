@@ -147,6 +147,16 @@ def build_pydantic_program_candidate(
                 continue
             unresolved = 0
             for position, tool in enumerate(tools.items):
+                wrapper = None
+                # The wrapper's source callable is distinct from its SDK
+                # validity, prepare/approval behavior, and runtime identity.
+                if (
+                    isinstance(tool, ExternalCall)
+                    and (tool.target.module, tool.target.name) == ("pydantic_ai", "Tool")
+                    and len(tool.positional) == 1 and "function" not in dict(tool.keywords)
+                ):
+                    wrapper = tool
+                    tool = tool.positional[0]
                 if not isinstance(tool, Reference) or tool.symbol.kind != "function":
                     unresolved += 1
                     reason = tool.reason if isinstance(tool, Unknown) else "unsupported_tool_item"
@@ -167,18 +177,39 @@ def build_pydantic_program_candidate(
                     metadata={"candidate_only": True},
                 ))
                 # Use a registration observation, not AGENT_CAN_CALL.
-                basis = "constructor_tools_argument_candidate"
+                basis = (
+                    "constructor_tool_wrapper_candidate" if wrapper is not None
+                    else "constructor_tools_argument_candidate"
+                )
+                wrapper_key = None
+                if wrapper is not None:
+                    wrapper_key = "|".join(
+                        _key(span) for span in (*wrapper.context, wrapper.site)
+                    ) + f"|position:{position}"
                 binding_id = stable_binding_id(
                     source_id=entity_id, target_id=tool_id,
                     kind=SemanticBindingKind.CONTAINS, basis=basis,
+                    source_key=wrapper_key,
                 )
                 bindings[binding_id] = SemanticBinding(
                     binding_id, entity_id, tool_id, SemanticBindingKind.CONTAINS,
                     basis, SemanticResolution.PARTIAL, location=_loc(value.site),
-                    provenance=[EvidenceFact(
-                        entity_id, basis, "observed", _loc(value.site),
-                    )],
-                    metadata={"effective_authority": "unresolved"},
+                    provenance=[
+                        EvidenceFact(entity_id, basis, "observed", _loc(value.site)),
+                        *([EvidenceFact(
+                            entity_id, "external Tool wrapper source", "observed", _loc(wrapper.site),
+                        )] if wrapper is not None else []),
+                    ],
+                    metadata={
+                        "effective_authority": "unresolved",
+                        **({
+                            "wrapper_site": _key(wrapper.site),
+                            "wrapper_context": [_key(span) for span in wrapper.context],
+                            "collection_position": position,
+                            "wrapper_options": sorted(key for key, _ in wrapper.keywords),
+                            "wrapper_compatibility": "unresolved",
+                        } if wrapper is not None else {}),
+                    },
                 )
             agent.metadata["constructor_tools_status"] = (
                 "partial" if unresolved else "source_collection_enumerated"
