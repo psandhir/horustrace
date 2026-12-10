@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from horustrace.models import EvidenceFact, SourceLocation
-from horustrace.pydantic_sdk_contracts import constructor_shape
+from horustrace.pydantic_sdk_contracts import constructor_shape, registration_contract
 from horustrace.python_program import (
     PythonSourceIndex,
     SourceSpan,
@@ -292,6 +292,7 @@ def build_pydantic_program_report(
                 _key(use.callable_definition.span) if use.callable_definition else None
             ),
             "tool_decorator_sites": _callable_decorator_sites(use.callable_definition),
+            "sdk_registration_contract": registration_contract(use, dependency_evidence),
             "conditions": [_key(span) for span in use.conditions],
             "resolution": "partial" if use.callable_definition else "unresolved",
             "boundary": use.boundary,
