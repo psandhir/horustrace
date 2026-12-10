@@ -798,6 +798,216 @@ def _class_receiver_uses(
 
 
 @dataclass(frozen=True, slots=True)
+class ClassCollectionTemplate:
+    """Lexical parameter/collection/registration chain, not an owner proof."""
+
+    allocation: DirectCallSite
+    initializer: SourceSpan
+    collection: SourceSpan
+    loop: SourceSpan
+    registration: SourceSpan
+    parameter: SourceSpan | None
+    source_kind: str
+    collection_attribute: str
+    receiver_attribute: str
+    member: str
+    literal_items: tuple[tuple[SourceSpan, Symbol], ...]
+    class_has_explicit_dispatch_boundary: bool
+
+
+def class_collection_templates(
+    index: PythonSourceIndex, allocations: Iterable[DirectCallSite],
+    *, members: frozenset[str], max_collection: int = 64,
+) -> Iterator[ClassCollectionTemplate]:
+    """Find explicit initializer-to-loop source chains in the existing index.
+
+    A template may describe an inherited class, but never implies resolved
+    dispatch, configured instance identity, or membership of a caller's list.
+    Only a single direct initializer assignment and a direct one-call loop
+    participate. Do not merge these with scoped registration/accuracy counts.
+    """
+    if max_collection < 1:
+        raise ValueError("collection budget must be positive")
+    sites = {
+        (site.site.path, site.site.line, site.site.column): site
+        for site in allocations if len(site.lexical_scope) == 2
+    }
+
+    def attr(node: ast.AST, owner: str) -> str | None:
+        if (
+            isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+            and node.value.id == owner
+        ):
+            return node.attr
+        return None
+
+    paths = {path for path, _, _ in sites}
+    for module, unit in sorted(index.modules.items()):
+        if unit.path not in paths:
+            continue
+        for cls in unit.tree.body:
+            if not isinstance(cls, ast.ClassDef):
+                continue
+            if unit.writes[cls.name] != 1:
+                continue
+            class_scopes = [
+                child for child in unit.scope.get_children()
+                if child.get_type() == "class" and child.get_name() == cls.name
+                and child.get_lineno() == cls.lineno
+            ]
+            inits = [
+                node for node in cls.body
+                if isinstance(node, ast.FunctionDef) and node.name == "__init__"
+            ]
+            class_writes = _Writes()
+            for statement in cls.body:
+                class_writes.visit(statement)
+            if len(inits) != 1 or len(class_scopes) != 1 or class_writes.names["__init__"] != 1:
+                continue
+            init = inits[0]
+            owner = _receiver_parameter(init)
+            if owner is None:
+                continue
+            scopes = [
+                child for child in class_scopes[0].get_children()
+                if child.get_type() == "function" and child.get_name() == init.name
+                and child.get_lineno() == init.lineno
+            ]
+            if len(scopes) != 1:
+                continue
+            scope = scopes[0]
+            params = {
+                arg.arg: arg for arg in (*init.args.posonlyargs, *init.args.args,
+                                        *init.args.kwonlyargs) if arg.arg != owner
+            }
+            local_writes = _Writes()
+            for statement in init.body:
+                local_writes.visit(statement)
+            # Attribute writes or explicit mutation/escape can invalidate the
+            # syntactic source chain. Inheritance remains a separate boundary.
+            writes = Counter(
+                node.attr for node in ast.walk(cls)
+                if isinstance(node, ast.Attribute) and isinstance(node.ctx, (ast.Store, ast.Del))
+            )
+            if any(isinstance(node, (ast.Global, ast.Nonlocal)) for node in ast.walk(init)):
+                continue
+            parents = {
+                id(child): node for node in ast.walk(init)
+                for child in ast.iter_child_nodes(node)
+            }
+            if any(
+                isinstance(node, ast.Name) and node.id == owner and isinstance(node.ctx, ast.Load)
+                and not (isinstance(parents.get(id(node)), ast.Attribute)
+                         and parents[id(node)].value is node)
+                for node in ast.walk(init)
+            ):
+                continue
+            collections: dict[str, tuple[ast.expr, ast.arg | None, str,
+                                         tuple[tuple[SourceSpan, Symbol], ...]]] = {}
+            owners: dict[str, DirectCallSite] = {}
+            for statement in init.body:
+                if isinstance(statement, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+                    break
+                target = None
+                value = None
+                if isinstance(statement, ast.Assign) and len(statement.targets) == 1:
+                    target, value = statement.targets[0], statement.value
+                elif isinstance(statement, ast.AnnAssign):
+                    target, value = statement.target, statement.value
+                name = attr(target, owner) if target is not None else None
+                if name is not None and writes[name] == 1 and not class_writes.names[name]:
+                    if isinstance(value, ast.Call):
+                        site = sites.get((unit.path, value.lineno, value.col_offset + 1))
+                        if (
+                            site is not None and site.lexical_scope == (cls.name, init.name)
+                            and (not unit.unsafe or site.binding_basis ==
+                                 "lexical_import_only_mutation_unresolved")
+                        ):
+                            owners[name] = site
+                    parameter = None
+                    kind = ""
+                    items: list[tuple[SourceSpan, Symbol]] = []
+                    expression = value
+                    if (
+                        isinstance(value, ast.BoolOp) and isinstance(value.op, ast.Or)
+                        and len(value.values) == 2 and isinstance(value.values[1], ast.List)
+                        and not value.values[1].elts
+                    ):
+                        expression = value.values[0]
+                        kind = "parameter_or_empty_list"
+                    if (
+                        isinstance(expression, ast.Name) and expression.id in params
+                        and not local_writes.names[expression.id]
+                        and scope.lookup(expression.id).is_parameter()
+                    ):
+                        parameter = params[expression.id]
+                        kind = kind or "parameter"
+                    elif (
+                        not unit.unsafe and isinstance(value, (ast.List, ast.Tuple))
+                        and len(value.elts) <= max_collection
+                    ):
+                        kind = "literal_collection"
+                        for item in value.elts:
+                            if not isinstance(item, ast.Name) or not scope.lookup(item.id).is_global():
+                                kind = ""
+                                break
+                            symbol = index.resolve(module, item.id, before=item.lineno).symbol
+                            if symbol is None or symbol.kind != "function":
+                                kind = ""
+                                break
+                            items.append((_span(unit.path, item), symbol))
+                    else:
+                        kind = ""
+                    if kind and value is not None:
+                        # No arbitrary reads, mutation or aliases of the
+                        # collection in this initializer, except loop iteration.
+                        if parameter is not None and any(
+                            isinstance(node, ast.Name) and node.id == parameter.arg
+                            and isinstance(node.ctx, ast.Load) and node is not expression
+                            for node in ast.walk(init)
+                        ):
+                            continue
+                        if any(
+                            isinstance(node, ast.Attribute) and attr(node, owner) == name
+                            and isinstance(node.ctx, ast.Load)
+                            and not (isinstance(parents.get(id(node)), ast.For)
+                                     and parents[id(node)].iter is node)
+                            for node in ast.walk(init)
+                        ):
+                            continue
+                        collections[name] = (value, parameter, kind, tuple(items))
+                if (
+                    not isinstance(statement, ast.For) or statement.orelse
+                    or not isinstance(statement.target, ast.Name) or len(statement.body) != 1
+                    or not isinstance(statement.body[0], ast.Expr)
+                    or not isinstance(statement.body[0].value, ast.Call)
+                ):
+                    continue
+                collection = attr(statement.iter, owner)
+                call = statement.body[0].value
+                if (
+                    collection not in collections or not isinstance(call.func, ast.Attribute)
+                    or call.func.attr not in members or len(call.args) != 1 or call.keywords
+                    or not isinstance(call.args[0], ast.Name)
+                    or call.args[0].id != statement.target.id
+                    or local_writes.names[statement.target.id] != 1
+                    or not scope.lookup(statement.target.id).is_local()
+                ):
+                    continue
+                receiver = attr(call.func.value, owner)
+                if receiver not in owners:
+                    continue
+                expression, parameter, kind, items = collections[collection]
+                yield ClassCollectionTemplate(
+                    owners[receiver], _span(unit.path, init), _span(unit.path, expression),
+                    _span(unit.path, statement), _span(unit.path, call),
+                    _span(unit.path, parameter) if parameter is not None else None,
+                    kind, collection, receiver, call.func.attr, items,
+                    bool(cls.bases or cls.keywords or cls.decorator_list),
+                )
+
+
+@dataclass(frozen=True, slots=True)
 class FactoryInvocation:
     """One source call to a function returning a known allocation occurrence."""
 
