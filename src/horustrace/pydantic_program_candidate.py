@@ -404,6 +404,7 @@ def build_pydantic_program_report(
         "class_collection_templates": [
             {
                 "constructor_site": _key(template.allocation.site),
+                "constructor_binding_basis": template.allocation.binding_basis,
                 "initializer_site": _key(template.initializer),
                 "collection_site": _key(template.collection),
                 "loop_site": _key(template.loop),

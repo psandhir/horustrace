@@ -525,3 +525,21 @@ def test_plain_class_collection_does_not_claim_dispatch(tmp_path):
     assert template["class_dispatch_unresolved"]
     assert not template["class_has_explicit_dispatch_boundary"]
     assert template["caller_collection_membership"] == "unresolved"
+
+
+def test_class_collection_lexical_import_only_boundary(tmp_path):
+    source = CLASS_COLLECTION + "\ndef inspect_object(obj):\n    return vars(obj)\n"
+    report = build_pydantic_program_report(make_index(tmp_path, {"app.py": source}))
+    template = report["class_collection_templates"][0]
+    assert template["constructor_binding_basis"] == "lexical_import_only_mutation_unresolved"
+    assert template["effective_authority"] == "unresolved"
+    assert not template["literal_item_witnesses"]
+    assert not report["semantic_discovery"]["bindings"]
+    literal = source.replace("supplied or []", "[read]")
+    assert not build_pydantic_program_report(
+        make_index(tmp_path, {"app.py": literal})
+    )["class_collection_templates"]
+    unsafe = source + "\nexec(code)\n"
+    assert not build_pydantic_program_report(
+        make_index(tmp_path, {"app.py": unsafe})
+    )["class_collection_templates"]

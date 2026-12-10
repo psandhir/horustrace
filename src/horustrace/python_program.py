@@ -843,7 +843,7 @@ def class_collection_templates(
 
     paths = {path for path, _, _ in sites}
     for module, unit in sorted(index.modules.items()):
-        if unit.unsafe or unit.path not in paths:
+        if unit.path not in paths:
             continue
         for cls in unit.tree.body:
             if not isinstance(cls, ast.ClassDef):
@@ -918,7 +918,11 @@ def class_collection_templates(
                 if name is not None and writes[name] == 1 and not class_writes.names[name]:
                     if isinstance(value, ast.Call):
                         site = sites.get((unit.path, value.lineno, value.col_offset + 1))
-                        if site is not None and site.lexical_scope == (cls.name, init.name):
+                        if (
+                            site is not None and site.lexical_scope == (cls.name, init.name)
+                            and (not unit.unsafe or site.binding_basis ==
+                                 "lexical_import_only_mutation_unresolved")
+                        ):
                             owners[name] = site
                     parameter = None
                     kind = ""
@@ -938,7 +942,10 @@ def class_collection_templates(
                     ):
                         parameter = params[expression.id]
                         kind = kind or "parameter"
-                    elif isinstance(value, (ast.List, ast.Tuple)) and len(value.elts) <= max_collection:
+                    elif (
+                        not unit.unsafe and isinstance(value, (ast.List, ast.Tuple))
+                        and len(value.elts) <= max_collection
+                    ):
                         kind = "literal_collection"
                         for item in value.elts:
                             if not isinstance(item, ast.Name) or not scope.lookup(item.id).is_global():
