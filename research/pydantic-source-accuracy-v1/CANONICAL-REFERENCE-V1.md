@@ -101,7 +101,7 @@ Agent definition counts include shared SDK templates. Variants are separate non-
 - 514/514 edges have present endpoints; zero duplicate record IDs or dangling endpoints. This is graph integrity, not proof of actual callability.
 - All five previously text-only unresolved-boundary records now have direct source anchors; none were promoted to resolved claims. Full line-body and semantic QA remains outstanding.
 - Phoenix V27 count corrected from ten abilities + one extra to eleven abilities + delegate (12 definitions). No extra binding inferred.
-- Collab retains 33 conditional configurations, 12 attempted invalid constructor configurations, and four topology-only configurations. They are not 49 deployed agents.
+- Collab retains 45 incompatible positional-model wrapper attempts (12 also have an incompatible StarCollab keyword) and four topology-only configurations; all 128 related edges are retained as attempted or topology-only evidence, not positive compatible registrations/callability. See the correction checkpoint below.
 - 26 prior strict bounded source reviews, six additional bounded declaration inventories, AWS malformed notebook and Template registration boundaries unchanged.
 - 1,218 remaining operation candidates (768 prioritised; 450 without established root paths), 46 earlier unresolved invocation targets, dynamic catalogues, effective authority, security finding/attack-path completeness and independent review remain open.
 - Other prior adjudication inputs are indexed but not all authority dispositions are normalized into this graph; retain them and do not score absent claims as false negatives.
@@ -151,3 +151,7 @@ python scripts/validate_pydantic_source_reference_v1.py
 This uses only the committed JSON inputs, Python standard library, and Git blob hashes; it does not execute target code or the scanner. The validator is also executed by the dedicated reference-validation research CI job. See the exact-head result before considering any freeze.
 
 **Do not score yet.** The canonical ledger is a candidate for final source QA and freeze, not a certified benchmark. 
+
+## Collab semantic correction — 10 December 2026
+
+Pinned reference correction: `source-collab-wrapper-compatibility-correction-v1.json` (blob `86dbae4897dfac33214515836931ce9955c6f89b`). Rechecked all 49 wrapper example sites against `_types.py:321–352,426–466`. 45 pass MODEL as the existing-agent argument, bypassing SDK creation; 12 of those also sit inside four StarCollab calls with unsupported max_handoffs. The remaining four name-only declarations are topology visualization candidates, not execution roots. All 128 related relationship records are retained, 116 attempted and 12 topology-only. Historical origin and IDs remain, but statuses and added source anchors explicitly supersede compatible allocation/registration interpretations. Linked identity witnesses are qualified. Counts are raw records, not valid runtime objects. Coarse agent/instance/tool obligations are partial; reference completeness and scoring remain false. New structural anchor count 5083; full exact-head validator and remaining semantic review required. Earlier audit counts above describe the prior revision.
