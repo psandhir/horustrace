@@ -181,9 +181,15 @@ def build_pydantic_program_candidate(
                     "constructor_tool_wrapper_candidate" if wrapper is not None
                     else "constructor_tools_argument_candidate"
                 )
+                wrapper_key = None
+                if wrapper is not None:
+                    wrapper_key = "|".join(
+                        _key(span) for span in (*wrapper.context, wrapper.site)
+                    ) + f"|position:{position}"
                 binding_id = stable_binding_id(
                     source_id=entity_id, target_id=tool_id,
                     kind=SemanticBindingKind.CONTAINS, basis=basis,
+                    source_key=wrapper_key,
                 )
                 bindings[binding_id] = SemanticBinding(
                     binding_id, entity_id, tool_id, SemanticBindingKind.CONTAINS,
@@ -198,6 +204,8 @@ def build_pydantic_program_candidate(
                         "effective_authority": "unresolved",
                         **({
                             "wrapper_site": _key(wrapper.site),
+                            "wrapper_context": [_key(span) for span in wrapper.context],
+                            "collection_position": position,
                             "wrapper_options": sorted(key for key, _ in wrapper.keywords),
                             "wrapper_compatibility": "unresolved",
                         } if wrapper is not None else {}),

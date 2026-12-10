@@ -82,10 +82,15 @@ def stable_binding_id(
     target_id: str,
     kind: SemanticBindingKind,
     basis: str,
+    source_key: str | None = None,
 ) -> str:
     payload = (
         f"binding-v1\0{source_id}\0{target_id}\0{kind.value}\0{basis.strip()}"
     )
+    # Keep existing aggregate IDs unchanged unless the caller explicitly
+    # identifies a distinct source occurrence.
+    if source_key is not None:
+        payload += "\0occurrence\0" + source_key
     digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()[:20]
     return f"semantic-v1:binding:{digest}"
 
