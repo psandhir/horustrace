@@ -95,9 +95,11 @@ def _fresh_list_candidates(function: ast.FunctionDef) -> frozenset[str]:
         # Terminal return f(..., tools=owned) may transfer the list.
         # The bounded evaluator must still resolve the callee and arguments.
         call = parents.get(id(parent)) if isinstance(parent, ast.keyword) else parent
-        if isinstance(call, ast.Call) and isinstance(parents.get(id(call)), ast.Return):
-            if node in call.args or isinstance(parent, ast.keyword) and parent.value is node:
-                continue
+        if (
+            isinstance(call, ast.Call) and isinstance(parents.get(id(call)), ast.Return)
+            and (node in call.args or isinstance(parent, ast.keyword) and parent.value is node)
+        ):
+            continue
         candidates.discard(node.id)
     return frozenset(candidates)
 

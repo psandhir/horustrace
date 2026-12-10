@@ -148,14 +148,15 @@ def build_pydantic_program_candidate(
             unresolved = 0
             for position, tool in enumerate(tools.items):
                 wrapper = None
-                if isinstance(tool, ExternalCall) and (
-                    tool.target.module, tool.target.name
-                ) == ("pydantic_ai", "Tool"):
-                    # The wrapper's source callable is distinct from its SDK
-                    # validity, prepare/approval behavior, and runtime identity.
-                    if len(tool.positional) == 1 and "function" not in dict(tool.keywords):
-                        wrapper = tool
-                        tool = tool.positional[0]
+                # The wrapper's source callable is distinct from its SDK
+                # validity, prepare/approval behavior, and runtime identity.
+                if (
+                    isinstance(tool, ExternalCall)
+                    and (tool.target.module, tool.target.name) == ("pydantic_ai", "Tool")
+                    and len(tool.positional) == 1 and "function" not in dict(tool.keywords)
+                ):
+                    wrapper = tool
+                    tool = tool.positional[0]
                 if not isinstance(tool, Reference) or tool.symbol.kind != "function":
                     unresolved += 1
                     reason = tool.reason if isinstance(tool, Unknown) else "unsupported_tool_item"
