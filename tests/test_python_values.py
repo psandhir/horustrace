@@ -320,7 +320,7 @@ def test_fresh_list_global_scope_is_not_owned(tmp_path, declaration):
         "a = build()\n"
     )})
     assert PythonValueResolver(index).assignment("app", "a") == Unknown(
-        "unsupported_function_scope"
+        "unsupported_module_mutation"
     )
     assert not build_pydantic_program_candidate(index).entities
 
