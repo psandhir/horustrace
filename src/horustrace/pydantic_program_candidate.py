@@ -13,6 +13,7 @@ from horustrace.python_program import (
     PythonSourceIndex,
     SourceSpan,
     Symbol,
+    class_collection_templates,
     direct_global_call_sites,
     factory_invocations,
     scoped_receiver_uses,
@@ -399,6 +400,33 @@ def build_pydantic_program_report(
                 "runtime_reachability": "not_verified",
             }
             for call in constructor_calls
+        ],
+        "class_collection_templates": [
+            {
+                "constructor_site": _key(template.allocation.site),
+                "initializer_site": _key(template.initializer),
+                "collection_site": _key(template.collection),
+                "loop_site": _key(template.loop),
+                "registration_site": _key(template.registration),
+                "parameter_site": _key(template.parameter) if template.parameter else None,
+                "collection_source": template.source_kind,
+                "collection_attribute": template.collection_attribute,
+                "receiver_attribute": template.receiver_attribute,
+                "member": template.member,
+                "literal_item_witnesses": [
+                    {"item_site": _key(site), "definition_site": _key(symbol.span)}
+                    for site, symbol in template.literal_items
+                ],
+                "class_dispatch_unresolved": template.class_dispatch_unresolved,
+                "source_context": classify_source_context(Path(template.registration.path)),
+                "identity_kind": "initializer_source_template",
+                "resolution": "partial",
+                "caller_collection_membership": "unresolved",
+                "effective_authority": "unresolved",
+            }
+            for template in class_collection_templates(
+                index, constructor_calls, members=frozenset({"tool", "tool_plain"}),
+            )
         ],
         "scoped_registration_witnesses": registrations,
         "factory_invocation_witnesses": invocations,

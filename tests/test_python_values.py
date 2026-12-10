@@ -452,3 +452,65 @@ b = f()
     resolver = PythonValueResolver(index, max_collection=2)
     assert isinstance(resolver.assignment("app", "a"), Unknown)
     assert resolver.assignment("app", "b") == Unknown("extend_collection_unresolved")
+
+
+CLASS_COLLECTION = """from pydantic_ai import Agent
+from typing import Generic, TypeVar
+T = TypeVar("T")
+def read():
+    pass
+def write():
+    pass
+class Builder(Generic[T]):
+    def __init__(self, supplied=None):
+        self.tools = supplied or []
+        self.agent = Agent()
+        for tool in self.tools:
+            self.agent.tool(tool)
+"""
+
+
+def test_inherited_class_collection_parameter_template(tmp_path):
+    index = make_index(tmp_path, {"app.py": CLASS_COLLECTION})
+    report = build_pydantic_program_report(index)
+    templates = report["class_collection_templates"]
+    assert len(templates) == 1
+    template = templates[0]
+    assert template["collection_source"] == "parameter_or_empty_list"
+    assert template["parameter_site"].startswith("app.py:9:")
+    assert template["collection_site"].startswith("app.py:10:")
+    assert template["registration_site"].startswith("app.py:13:")
+    assert template["class_dispatch_unresolved"]
+    assert template["caller_collection_membership"] == "unresolved"
+    assert template["effective_authority"] == "unresolved"
+    assert not template["literal_item_witnesses"]
+    assert not report["scoped_registration_witnesses"]
+    assert not report["semantic_discovery"]["entities"]
+    assert not report["score_eligible"]
+
+
+def test_class_collection_literal_member_source_anchors(tmp_path):
+    source = CLASS_COLLECTION.replace("supplied or []", "[read, write]")
+    report = build_pydantic_program_report(make_index(tmp_path, {"app.py": source}))
+    template = report["class_collection_templates"][0]
+    assert template["collection_source"] == "literal_collection"
+    assert template["parameter_site"] is None
+    assert [item["definition_site"].split(":")[1] for item in
+            template["literal_item_witnesses"]] == ["4", "6"]
+    assert template["caller_collection_membership"] == "unresolved"
+    assert not report["scoped_registration_witnesses"]
+
+
+@pytest.mark.parametrize("change", [
+    ("self.agent = Agent()", "self.agent = Agent()\n        self.tools.append(read)"),
+    ("self.agent = Agent()", "self.agent = Agent()\n        alias = self.tools"),
+    ("self.agent = Agent()", "self.agent = Agent()\n        escape(self)"),
+    ("self.agent = Agent()", "self.agent = Agent()\n        supplied = []"),
+    ("self.agent = Agent()", "self.agent = Agent()\n        self.tools = []"),
+    ("self.agent.tool(tool)", "self.agent.tool(read)"),
+    ("self.agent.tool(tool)", "tool = read\n            self.agent.tool(tool)"),
+])
+def test_class_collection_template_boundaries(tmp_path, change):
+    source = CLASS_COLLECTION.replace(*change)
+    report = build_pydantic_program_report(make_index(tmp_path, {"app.py": source}))
+    assert not report["class_collection_templates"]
