@@ -1343,11 +1343,9 @@ def _collection_return_arms(
                 return False
             # A complete true arm returns. The false arm continues into an
             # explicit else or the subsequent statements, never a flat union.
-            if selected is not True and not walk(
+            return selected is True or walk(
                 [*stmt.orelse, *tail], (*conditions, (anchor, False)), depth + 1,
-            ):
-                return False
-            return True
+            )
         return False
 
     body = fn.body[1:] if ast.get_docstring(fn) is not None else fn.body
