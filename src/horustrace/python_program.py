@@ -232,6 +232,24 @@ class PythonSourceIndex:
         external = Symbol(module.module, name, "external_import", module.span, module.node)
         return Resolution(external, "external_member_declaration", (module.span,))
 
+    @staticmethod
+    def _lexical_mutation_allowed(unit: SourceUnit) -> bool:
+        """Shared conservative veto for source-only import witnesses."""
+        for node in ast.walk(unit.tree):
+            if isinstance(node, (ast.Global, ast.NamedExpr)):
+                return False
+            if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
+                return False
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                if node.func.id in {"exec", "eval", "globals", "locals", "setattr"}:
+                    return False
+                if node.func.id == "vars" and not (
+                    len(node.args) == 1 and not node.keywords
+                    and isinstance(node.args[0], ast.Name)
+                ):
+                    return False
+        return True
+
     def direct_import_witness(self, module: str, name: str, *, before: int) -> Resolution:
         """Weaker lexical evidence, never usable as an abstract object value.
 
@@ -243,19 +261,8 @@ class PythonSourceIndex:
         unit = self.modules.get(module)
         if unit is None or not unit.unsafe:
             return Resolution(None, "no_lexical_fallback")
-        for node in ast.walk(unit.tree):
-            if isinstance(node, (ast.Global, ast.NamedExpr)):
-                return Resolution(None, "unsafe_lexical_import")
-            if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
-                return Resolution(None, "unsafe_lexical_import")
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                if node.func.id in {"exec", "eval", "globals", "locals", "setattr"}:
-                    return Resolution(None, "unsafe_lexical_import")
-                if node.func.id == "vars" and not (
-                    len(node.args) == 1 and not node.keywords
-                    and isinstance(node.args[0], ast.Name)
-                ):
-                    return Resolution(None, "unsafe_lexical_import")
+        if not self._lexical_mutation_allowed(unit):
+            return Resolution(None, "unsafe_lexical_import")
         symbol = unit.bindings.get(name)
         if symbol is None or symbol.kind != "import" or symbol.span.line >= before:
             return Resolution(None, "no_prior_unique_import")
@@ -304,20 +311,8 @@ class PythonSourceIndex:
         imported = self.modules.get(target)
         if imported is None or not imported.unsafe:
             return Resolution(None, "no_unsafe_local_class")
-        # Match the same narrow mutation exception as direct_import_witness.
-        for part in ast.walk(imported.tree):
-            if isinstance(part, (ast.Global, ast.NamedExpr)):
-                return Resolution(None, "unsafe_lexical_import")
-            if isinstance(part, ast.ImportFrom) and any(a.name == "*" for a in part.names):
-                return Resolution(None, "unsafe_lexical_import")
-            if isinstance(part, ast.Call) and isinstance(part.func, ast.Name):
-                if part.func.id in {"exec", "eval", "globals", "locals", "setattr"}:
-                    return Resolution(None, "unsafe_lexical_import")
-                if part.func.id == "vars" and not (
-                    len(part.args) == 1 and not part.keywords
-                    and isinstance(part.args[0], ast.Name)
-                ):
-                    return Resolution(None, "unsafe_lexical_import")
+        if not self._lexical_mutation_allowed(imported):
+            return Resolution(None, "unsafe_lexical_import")
         cls = imported.bindings.get(alias.name)
         if cls is None or cls.kind != "class":
             return Resolution(None, "no_unique_class_declaration")
@@ -1378,6 +1373,7 @@ def class_collection_callers(
     call_list = list(calls)
     by_expression = {id(c.expression): c for c in call_list if c.expression is not None}
     units = {unit.path: unit for unit in index.modules.values()}
+    parent_cache: dict[str, dict[int, ast.AST]] = {}
     for caller in call_list:
         if caller.target.kind != "class" or caller.expression is None:
             continue
@@ -1388,9 +1384,12 @@ def class_collection_callers(
         if unit.unsafe:
             continue
         # Recover the existing compiler scope using exact AST ancestry.
-        parents = {
-            id(child): node for node in ast.walk(unit.tree) for child in ast.iter_child_nodes(node)
-        }
+        if unit.path not in parent_cache:
+            parent_cache[unit.path] = {
+                id(child): node for node in ast.walk(unit.tree)
+                for child in ast.iter_child_nodes(node)
+            }
+        parents = parent_cache[unit.path]
         ancestors = []
         current = caller.expression
         while id(current) in parents:
