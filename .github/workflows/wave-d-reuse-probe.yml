@@ -1,0 +1,94 @@
+name: Wave D reuse synthetic capability probe
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wave-d-reuse-probe.yml"
+      - "research/wave-d-reuse/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [astroid, pyright, scalpel, baseline]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install selected research backend
+        env:
+          BACKEND: ${{ matrix.backend }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence wheels
+          python -m venv research-env
+          case "$BACKEND" in
+            astroid)
+              echo 'astroid==4.4.1 --hash=sha256:0f15267ff8cc4b99161b46e610303f600d2b0525dc1ff06e9d0f1d725b38f4e8' > evidence/requirements.txt
+              research-env/bin/python -m pip download --only-binary=:all: --require-hashes --no-deps -r evidence/requirements.txt -d wheels
+              research-env/bin/python -m pip install --no-index --find-links wheels --require-hashes --no-deps -r evidence/requirements.txt
+              ;;
+            scalpel)
+              echo 'python-scalpel==1.0b0 --hash=sha256:485b3a3cc1d5fc3c72ebefdaccad4d8b9c10887e4749eabdec69312cf0c590ed' > evidence/requirements.txt
+              research-env/bin/python -m pip download --only-binary=:all: --require-hashes --no-deps -r evidence/requirements.txt -d wheels
+              # Top-level wheel verified. Transitive wheels only, captured for review;
+              # this is not a fully prelocked dependency set or adoption approval.
+              research-env/bin/python -m pip download --only-binary=:all: --find-links wheels python-scalpel==1.0b0 -d wheels
+              research-env/bin/python -m pip install --no-index --find-links wheels python-scalpel==1.0b0
+              ;;
+            pyright)
+              npm install --ignore-scripts --save-exact --prefix "$RUNNER_TEMP/reuse-node" pyright@1.1.413
+              cp "$RUNNER_TEMP/reuse-node/package-lock.json" evidence/
+              "$RUNNER_TEMP/reuse-node/node_modules/.bin/pyright" --version > evidence/pyright-version.txt
+              ;;
+            baseline) ;;
+          esac
+          find wheels -type f -print0 | sort -z | xargs -0 -r sha256sum > evidence/wheels.sha256
+          research-env/bin/python -m pip freeze --all > evidence/pip-freeze.txt
+          git rev-parse HEAD > evidence/checkout.txt
+      - name: Probe synthetic fixtures in separate bounded processes
+        env:
+          BACKEND: ${{ matrix.backend }}
+          PYTHONSAFEPATH: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/src"
+          export PATH="$RUNNER_TEMP/reuse-node/node_modules/.bin:$PATH"
+          for fixture in alias shadow factory tuple_return wrapper caller_collection owned_list escaped_list dynamic_registry closure lookalike invalid_signature; do
+            # No target checkout, target dependency, or target execution.
+            # Record cold process wall time and peak RSS separately from probe time.
+            /usr/bin/time -f '%e %M' -o "evidence/$fixture.time" \
+              timeout --kill-after=2s 40s research-env/bin/python \
+              research/wave-d-reuse/probe.py --backend "$BACKEND" --fixture "$fixture" \
+              > "evidence/$fixture.json" 2> "evidence/$fixture.stderr" || echo "$?" > "evidence/$fixture.exit"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = []
+          for path in sorted(Path("evidence").glob("*.json")):
+              if path.name == "package-lock.json":
+                  continue
+              try:
+                  rows.append(json.loads(path.read_text()))
+              except (ValueError, OSError):
+                  rows.append({"fixture": path.stem, "status": "no_result"})
+          print(json.dumps(rows, indent=2))
+          if len(rows) != 12 or any(row["status"] != "observed" for row in rows):
+              raise SystemExit("incomplete observations; inspect artifact")
+          PY
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        if: always()
+        with:
+          name: reuse-${{ matrix.backend }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
