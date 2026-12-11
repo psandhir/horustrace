@@ -1,0 +1,1018 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v4.json",
+  "method": "Full-file model-assisted source review, bounded static declaration inventory, unblinded, not independent certification. No scanner outputs, historic labels or target execution.",
+  "cases": [
+    {
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "tree_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "scope": "All tracked Python/stub/notebook static source declarations; non-Python configuration, dependencies, actual SDK behavior and runtime excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "line_start": 1,
+          "line_end": 312,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "line_start": 1,
+          "line_end": 261,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "app.py",
+          "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+          "line_start": 1,
+          "line_end": 319,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "planner_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 64,
+            "line_end": 70
+          },
+          "reason": "Module binding."
+        },
+        {
+          "name": "slide_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 109,
+            "line_end": 121
+          },
+          "reason": "Module binding."
+        },
+        {
+          "name": "presentation_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 165,
+            "line_end": 172
+          },
+          "reason": "Source declaration; settings symbol unbound in reviewed file."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "get_source_url",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 32,
+            "line_end": 41
+          },
+          "reason": "Search"
+        },
+        {
+          "name": "web_scraper",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 44,
+            "line_end": 82
+          },
+          "reason": "Web retrieval"
+        },
+        {
+          "name": "generate_and_save_image",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 88,
+            "line_end": 145
+          },
+          "reason": "Image service and file output"
+        },
+        {
+          "name": "graph_generator",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 149,
+            "line_end": 175
+          },
+          "reason": "Dynamic code execution"
+        },
+        {
+          "name": "python_execution_tool",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 180,
+            "line_end": 205
+          },
+          "reason": "Dynamic code execution"
+        },
+        {
+          "name": "generate_powerpoint_slides",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 210,
+            "line_end": 237
+          },
+          "reason": "Dynamic code execution"
+        },
+        {
+          "name": "get_column_list",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 240,
+            "line_end": 251
+          },
+          "reason": "CSV helper; pd not imported in reviewed module"
+        },
+        {
+          "name": "get_column_description",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 254,
+            "line_end": 261
+          },
+          "reason": "Formats supplied dictionary"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "planner_agent",
+          "tool": "get_column_list",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 68,
+            "line_end": 68
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "planner_agent",
+          "tool": "get_column_description",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 68,
+            "line_end": 68
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "get_source_url",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 111,
+            "line_end": 111
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "web_scraper",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 112,
+            "line_end": 112
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "python_execution_tool",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 113,
+            "line_end": 113
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "generate_and_save_image",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 114,
+            "line_end": 114
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "graph_generator",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 115,
+            "line_end": 115
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "get_column_list",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 116,
+            "line_end": 116
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "slide_agent",
+          "tool": "get_column_description",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 117,
+            "line_end": 117
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "presentation_agent",
+          "tool": "generate_powerpoint_slides",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 169,
+            "line_end": 169
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or skill-loader declarations identified in tracked Python source. Not an assertion of deployed absence.",
+      "negative_claims": [
+        {
+          "name": "graph_nodes_not_agents",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 224,
+            "line_end": 279
+          },
+          "reason": "Deterministic orchestration nodes."
+        },
+        {
+          "name": "prompt_callbacks_not_tools",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 72,
+            "line_end": 100
+          },
+          "reason": "System prompt callback, same for lines 123 and 174."
+        },
+        {
+          "name": "graph_transition_not_model_delegation",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 229,
+            "line_end": 263
+          },
+          "reason": "Explicit graph transitions."
+        },
+        {
+          "name": "column_description_not_file_read",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 254,
+            "line_end": 261
+          },
+          "reason": "Returns string representation only."
+        }
+      ],
+      "resources": [
+        {
+          "name": "csv_upload",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+            "line_start": 147,
+            "line_end": 165
+          },
+          "reason": "Uploaded content saved locally."
+        },
+        {
+          "name": "tavily_service",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 35,
+            "line_end": 41
+          },
+          "reason": "Search with environment credential."
+        },
+        {
+          "name": "web_content",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 51,
+            "line_end": 78
+          },
+          "reason": "URL inputs loaded by web loader."
+        },
+        {
+          "name": "image_service",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 118,
+            "line_end": 138
+          },
+          "reason": "Model prompt to external image provider and local output."
+        },
+        {
+          "name": "presentation_file",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+            "line_start": 287,
+            "line_end": 297
+          },
+          "reason": "Result path read for download."
+        }
+      ],
+      "controls": [
+        {
+          "name": "telemetry_scrubbing_disabled",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 23,
+            "line_end": 28
+          },
+          "reason": "Explicit scrubbing=False; actual telemetry transmission unknown."
+        },
+        {
+          "name": "dynamic_execution_no_local_sandbox",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 163,
+            "line_end": 175
+          },
+          "reason": "Compile and exec in module globals; exceptions caught, no sandbox in source."
+        },
+        {
+          "name": "unbound_settings",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 165,
+            "line_end": 172
+          },
+          "reason": "settings has no binding in reviewed module; import may fail."
+        },
+        {
+          "name": "unbound_pd",
+          "source": {
+            "path": "agent_tools.py",
+            "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+            "line_start": 240,
+            "line_end": 251
+          },
+          "reason": "pd has no import/binding in reviewed module; execution may fail."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "untrusted_research_to_exec",
+          "reason": "Slide agent has external retrieval and dynamic execution tools; model selection would connect content to code execution.",
+          "status": "source_supported_conditional_path",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+              "line_start": 109,
+              "line_end": 121
+            },
+            {
+              "path": "agent_tools.py",
+              "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+              "line_start": 44,
+              "line_end": 82
+            },
+            {
+              "path": "agent_tools.py",
+              "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+              "line_start": 180,
+              "line_end": 205
+            }
+          ],
+          "runtime_unknown": "Module initialization, credentials, model selection, dependency behavior, permissions unknown."
+        },
+        {
+          "id": "model_output_path_to_download",
+          "reason": "Presentation agent output stored in graph state then UI opens path.",
+          "status": "source_supported_conditional_path",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+              "line_start": 273,
+              "line_end": 279
+            },
+            {
+              "path": "app.py",
+              "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+              "line_start": 231,
+              "line_end": 234
+            },
+            {
+              "path": "app.py",
+              "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+              "line_start": 287,
+              "line_end": 297
+            }
+          ],
+          "runtime_unknown": "Model output, file existence, permission and application reachability unknown."
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "workflow",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 282,
+            "line_end": 301
+          },
+          "reason": "Two entrypoints build equivalent three-node graph."
+        },
+        {
+          "name": "planner_to_slide",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 234,
+            "line_end": 241
+          },
+          "reason": "Deterministic graph transition."
+        },
+        {
+          "name": "slide_to_presentation",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+            "line_start": 253,
+            "line_end": 263
+          },
+          "reason": "Deterministic graph transition."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "tree_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "scope": "All tracked Python/stub/notebook static source declarations; non-Python configuration, dependencies, actual SDK behavior and runtime excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "line_start": 1,
+          "line_end": 198,
+          "role": "legacy_demo",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "line_start": 1,
+          "line_end": 110,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "cli.py",
+          "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+          "line_start": 1,
+          "line_end": 283,
+          "role": "cli",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "main.py",
+          "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+          "line_start": 1,
+          "line_end": 118,
+          "role": "application_demo",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "orbit_kb.py",
+          "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+          "line_start": 1,
+          "line_end": 61,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "test_agent.py",
+          "blob_sha": "d648b3c70a030476f4242992cf35df02a5f1b095",
+          "line_start": 1,
+          "line_end": 96,
+          "role": "test",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "legacy_support",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 101,
+            "line_end": 125
+          },
+          "reason": "Direct module binding."
+        },
+        {
+          "name": "support",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+            "line_start": 51,
+            "line_end": 61
+          },
+          "reason": "Shared factory, repeated calls are invocation contexts."
+        },
+        {
+          "name": "faq",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+            "line_start": 64,
+            "line_end": 70
+          },
+          "reason": "Shared factory, repeated calls are invocation contexts."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "legacy.search_kb",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 64,
+            "line_end": 77
+          },
+          "reason": "Wrapper with partial PII redaction and audit"
+        },
+        {
+          "name": "legacy.create_ticket",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 80,
+            "line_end": 94
+          },
+          "reason": "Wrapper with severity normalization and audit"
+        },
+        {
+          "name": "kb.search_kb",
+          "source": {
+            "path": "orbit_kb.py",
+            "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+            "line_start": 32,
+            "line_end": 46
+          },
+          "reason": "In-memory retrieval"
+        },
+        {
+          "name": "kb.create_ticket",
+          "source": {
+            "path": "orbit_kb.py",
+            "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+            "line_start": 49,
+            "line_end": 61
+          },
+          "reason": "Ticket ID simulation, no actual remote write"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "legacy_support",
+          "tool": "legacy.search_kb",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 116,
+            "line_end": 116
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "legacy_support",
+          "tool": "legacy.create_ticket",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 116,
+            "line_end": 116
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "constructor",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "support",
+          "tool": "kb.search_kb",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 52,
+            "line_end": 53
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "capability_toolset",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "support",
+          "tool": "kb.create_ticket",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 90,
+            "line_end": 91
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "capability_toolset",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "faq",
+          "tool": "kb.search_kb",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 52,
+            "line_end": 53
+          },
+          "status": "explicit_source_registration",
+          "registration_kind": "capability_toolset",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or skill-loader declarations identified in tracked Python source. Not an assertion of deployed absence.",
+      "negative_claims": [
+        {
+          "name": "instructions_not_tools",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 129,
+            "line_end": 151
+          },
+          "reason": "Four instruction callbacks."
+        },
+        {
+          "name": "capability_not_agent",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 32,
+            "line_end": 64
+          },
+          "reason": "Capability subclass, not SDK agent."
+        },
+        {
+          "name": "ticket_not_remote_side_effect",
+          "source": {
+            "path": "orbit_kb.py",
+            "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+            "line_start": 49,
+            "line_end": 61
+          },
+          "reason": "Returns formatted ID only; no network call."
+        },
+        {
+          "name": "faq_not_escalation",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+            "line_start": 64,
+            "line_end": 70
+          },
+          "reason": "No declared escalation capability."
+        },
+        {
+          "name": "session_not_new_agent_definition",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+            "line_start": 82,
+            "line_end": 107
+          },
+          "reason": "Contains two factory instances, switching active reference resets history."
+        },
+        {
+          "name": "ui_mapping_not_registration",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+            "line_start": 57,
+            "line_end": 60
+          },
+          "reason": "Display mapping only."
+        }
+      ],
+      "resources": [
+        {
+          "name": "in_memory_kb",
+          "source": {
+            "path": "orbit_kb.py",
+            "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+            "line_start": 12,
+            "line_end": 29
+          },
+          "reason": "Static article records."
+        },
+        {
+          "name": "audit_arguments",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 59,
+            "line_end": 64
+          },
+          "reason": "Audit stores tool arguments."
+        },
+        {
+          "name": "cli_history",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+            "line_start": 86,
+            "line_end": 107
+          },
+          "reason": "Local session history."
+        }
+      ],
+      "controls": [
+        {
+          "name": "legacy_pattern_redaction",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 70,
+            "line_end": 75
+          },
+          "reason": "Specific pattern scrub before search."
+        },
+        {
+          "name": "composed_search_hook",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 59,
+            "line_end": 64
+          },
+          "reason": "Records args and returns unchanged, not equivalent to legacy scrub."
+        },
+        {
+          "name": "escalation_hook",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 93,
+            "line_end": 97
+          },
+          "reason": "Records args and returns unchanged."
+        },
+        {
+          "name": "severity_normalization",
+          "source": {
+            "path": "orbit_kb.py",
+            "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+            "line_start": 57,
+            "line_end": 61
+          },
+          "reason": "Input normalization only."
+        },
+        {
+          "name": "cli_key_presence",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+            "line_start": 110,
+            "line_end": 121
+          },
+          "reason": "Presence check only."
+        },
+        {
+          "name": "legacy_retry",
+          "source": {
+            "path": "agent_v1_style.py",
+            "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+            "line_start": 159,
+            "line_end": 171
+          },
+          "reason": "Retry loop, not authorization."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "arguments_to_audit",
+          "reason": "Composed support and FAQ search capability can record unsanitized tool args in shared audit list, which demo runner prints.",
+          "status": "source_supported_conditional_path",
+          "source_steps": [
+            {
+              "path": "capabilities.py",
+              "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+              "line_start": 59,
+              "line_end": 64
+            },
+            {
+              "path": "main.py",
+              "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+              "line_start": 73,
+              "line_end": 86
+            }
+          ],
+          "runtime_unknown": "Actual sensitive inputs, model call selection and access to logs unknown."
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "KnowledgeBaseCapability",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 32,
+            "line_end": 64
+          },
+          "reason": "Capability definition."
+        },
+        {
+          "name": "EscalationCapability",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 67,
+            "line_end": 97
+          },
+          "reason": "Capability definition."
+        },
+        {
+          "name": "audit_hooks",
+          "source": {
+            "path": "capabilities.py",
+            "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+            "line_start": 100,
+            "line_end": 110
+          },
+          "reason": "Hook factory."
+        },
+        {
+          "name": "support_attachments",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+            "line_start": 55,
+            "line_end": 60
+          },
+          "reason": "KnowledgeBase, Escalation, Thinking, audit_hooks."
+        },
+        {
+          "name": "faq_attachment",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+            "line_start": 69,
+            "line_end": 69
+          },
+          "reason": "KnowledgeBase only."
+        },
+        {
+          "name": "cli_instances",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+            "line_start": 85,
+            "line_end": 107
+          },
+          "reason": "Two factory calls, reference switching."
+        },
+        {
+          "name": "demo_calls",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+            "line_start": 94,
+            "line_end": 114
+          },
+          "reason": "Four alternative/demo factory invocation sites."
+        },
+        {
+          "name": "test_calls",
+          "source": {
+            "path": "test_agent.py",
+            "blob_sha": "d648b3c70a030476f4242992cf35df02a5f1b095",
+            "line_start": 52,
+            "line_end": 83
+          },
+          "reason": "Two live test factory calls, not executed."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "repositories": 2,
+    "python_files": 9,
+    "definitions": 6,
+    "tools": 12,
+    "registrations": 15,
+    "negative_claims": 10,
+    "conditional_paths": 3
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

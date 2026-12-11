@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "revision": "milestone5-phoenix-authority-1",
+  "base_reference_commit": "f99bf17bc8728d53e7c8f829b56598e15996d191",
+  "case_id": "rw-151",
+  "repository": "harshalmore31/phoenix-os",
+  "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+  "method": "Fresh read of pinned source bodies; source-only, model-assisted, non-independent. Existing canonical roots reused. No candidate-row closure inferred because V28 per-row archive not available.",
+  "claims": [
+    {
+      "key": "registry_attachment",
+      "status": "source_conditional",
+      "root_name": "build_agent",
+      "component_names": [
+        "build_agent"
+      ],
+      "reason": "Registry-listed abilities are attached only if present in discovered registry. Missing module or environment dependency can remove a declared tool; extra_tools appended separately.",
+      "runtime_unknown": "Actual registry contents, configuration and installed SDK remain unknown.",
+      "source": [
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 41
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 98
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 94
+        }
+      ]
+    },
+    {
+      "key": "brain_pre_hook",
+      "status": "source_conditional",
+      "root_name": "brain",
+      "component_names": [
+        "brain",
+        "build_agent"
+      ],
+      "reason": "Brain startup and model replacement pass a hook runner. The ability wrapper denies invocation if PRE_TOOL hook returns allow=false; POST_TOOL runs after the effect. Hook existence and verdict are conditional.",
+      "runtime_unknown": "Installed hooks, actual execution and external grants unknown.",
+      "source": [
+        {
+          "path": "phoenix/core/engine.py",
+          "blob_sha": "dacad68db4aecb3870cd506ccd263ba6af9fe816",
+          "cell": null,
+          "line_start": 174,
+          "line_end": 188
+        },
+        {
+          "path": "phoenix/core/engine.py",
+          "blob_sha": "dacad68db4aecb3870cd506ccd263ba6af9fe816",
+          "cell": null,
+          "line_start": 215,
+          "line_end": 225
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "cell": null,
+          "line_start": 69,
+          "line_end": 77
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 125,
+          "line_end": 167
+        }
+      ]
+    },
+    {
+      "key": "delegate_context_boundary",
+      "status": "source_supported",
+      "root_name": "delegate",
+      "component_names": [
+        "brain",
+        "delegate",
+        "build_agent"
+      ],
+      "reason": "Delegate rejects unknown registry names and brain self-delegation, then constructs another agent without explicitly passing hook runner, PhoenixContext or extra tools. Factory defaults are None. This does not inherit brain PRE_TOOL enforcement; individual tool-local approval remains separate.",
+      "runtime_unknown": "Actual selected agent and tool invocation unknown.",
+      "source": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 242,
+          "line_end": 274
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 77
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 109,
+          "line_end": 141
+        }
+      ]
+    },
+    {
+      "key": "delegate_context_required",
+      "status": "source_conditional",
+      "root_name": "delegate",
+      "component_names": [
+        "delegate",
+        "build_agent"
+      ],
+      "reason": "For delegated ability wrappers marked needs_context, absence of PhoenixContext raises before executing the ability; wrapper returns an error. Non-context abilities follow a separate invocation branch.",
+      "runtime_unknown": "Whether a specific registry entry needs context must be separately established.",
+      "source": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 267,
+          "line_end": 274
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 77
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 104,
+          "line_end": 123
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 140,
+          "line_end": 152
+        }
+      ]
+    },
+    {
+      "key": "approval_backend_modes",
+      "status": "source_conditional",
+      "root_name": "build_agent",
+      "component_names": [
+        "build_agent"
+      ],
+      "reason": "Tool-local approval is not necessarily an interactive per-call human gate. Default CLI backend accepts empty input and can cache all for a tool; AutoApprovalBackend supports automatic approval modes. Wrapper itself implements hooks, not blanket approval.",
+      "runtime_unknown": "Configured backend and actual human decisions unknown.",
+      "source": [
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 38
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 80
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 125,
+          "line_end": 141
+        }
+      ]
+    },
+    {
+      "key": "notes_category_boundary",
+      "status": "source_conditional",
+      "root_name": "notes",
+      "component_names": [
+        "brain",
+        "notes"
+      ],
+      "reason": "The notes dispatcher requires memory context. List/search filter to note category and weaken checks category; update and delete retrieve a supplied ID without an equivalent explicit note-category check before deletion. A cross-category effect is conditional on store semantics and supplied ID.",
+      "runtime_unknown": "Store ID scoping, authorization, gate outcomes and actual access unknown.",
+      "source": [
+        {
+          "path": "phoenix/abilities/notes.py",
+          "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+          "cell": null,
+          "line_start": 71,
+          "line_end": 94
+        },
+        {
+          "path": "phoenix/abilities/notes.py",
+          "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+          "cell": null,
+          "line_start": 130,
+          "line_end": 160
+        },
+        {
+          "path": "phoenix/abilities/notes.py",
+          "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+          "cell": null,
+          "line_start": 174,
+          "line_end": 220
+        }
+      ]
+    },
+    {
+      "key": "document_read_ocr_egress",
+      "status": "source_conditional",
+      "root_name": "read_document",
+      "component_names": [
+        "read_document"
+      ],
+      "reason": "Document path is expanded/resolved and validated for existence, file type and size, without a workspace containment check in this function. Image/OCR branch can upload file bytes to Mistral before OCR, conditional on dependency/key and invocation.",
+      "runtime_unknown": "Filesystem permissions, applicable hooks, provider grants and actual upload unknown.",
+      "source": [
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 101
+        },
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 159,
+          "line_end": 190
+        }
+      ]
+    },
+    {
+      "key": "file_read_output_control",
+      "status": "source_conditional",
+      "root_name": "read_file",
+      "component_names": [
+        "read_file"
+      ],
+      "reason": "Read path is expanded/absolutized, checked for existence and directory, opened before output truncation and secret-redaction. Redaction is a result transformation, not filesystem authorization or proof of complete secret removal.",
+      "runtime_unknown": "Applicable hooks and actual filesystem permissions unknown.",
+      "source": [
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 94
+        }
+      ]
+    },
+    {
+      "key": "write_file_local_gate",
+      "status": "source_conditional",
+      "root_name": "write_file",
+      "component_names": [
+        "write_file"
+      ],
+      "reason": "Write uses realpath protected-prefix check, size cap, overwrite flag and tool-local approval before creating parents and writing. This is not an OS sandbox or universal user approval guarantee.",
+      "runtime_unknown": "Actual backend mode, hook verdict, process permissions and path state unknown.",
+      "source": [
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 106,
+          "line_end": 148
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 63
+        }
+      ]
+    },
+    {
+      "key": "search_replace_control_difference",
+      "status": "source_conditional",
+      "root_name": "search_replace",
+      "component_names": [
+        "search_replace",
+        "write_file"
+      ],
+      "reason": "Search_replace reads existing file and then requests approval before editing; its reviewed body does not apply write_file's protected-prefix, size or overwrite checks. Those controls cannot be propagated from another tool.",
+      "runtime_unknown": "Actual backend mode, hooks, process permissions and file state unknown.",
+      "source": [
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 106,
+          "line_end": 138
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 185,
+          "line_end": 208
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 210,
+          "line_end": 238
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 63
+        }
+      ]
+    },
+    {
+      "key": "shell_conditional_authority",
+      "status": "source_conditional",
+      "root_name": "bash",
+      "component_names": [
+        "bash",
+        "bash_bg"
+      ],
+      "reason": "Both shell abilities apply deny patterns and conditionally call the approval backend when the safe classifier fails. Workdir is supplied or defaults; foreground path can promote to background. The bash_bg definition is not a fixed checked-in YAML owner binding.",
+      "runtime_unknown": "Actual command selection, classifier verdict, configured backend, process privileges and background manager effects unknown.",
+      "source": [
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 327,
+          "line_end": 356
+        },
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 359,
+          "line_end": 400
+        },
+        {
+          "path": "phoenix/core/interceptor.py",
+          "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 63
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No deployed effective authority, exploitation or complete full-body scope certified.",
+    "Source claims supplement existing V27/V28 witnesses; not additive agent/tool counts.",
+    "No operation queue decrement without row IDs."
+  ]
+}

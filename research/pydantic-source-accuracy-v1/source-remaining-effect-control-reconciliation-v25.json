@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "revision": "v25",
+  "prior_commit": "b6cd9cae38bfda4ba715326ad7d5a4833a3dea5d",
+  "source_inventory_run": 47866271705,
+  "method": "Exact join of retained candidates to original source AST, source-reviewed control contracts, import and constructor provenance, duplicate decorator and command-base distinction, conservative lexical call graph. Operation classification and conditional source paths are not executable reachability or effective authority.",
+  "input_counts": {
+    "effect": 2722,
+    "control_or_credential": 352,
+    "registration_compatibility": 8
+  },
+  "totals": {
+    "rows": 3082,
+    "operation_kind_adjudicated": 1027,
+    "explicit_unknown_operation": 2055,
+    "conditional_tool_or_registry_path_candidates": 226,
+    "rows_with_source_reviewed_control_contract": 63
+  },
+  "cases": [
+    {
+      "case_id": "rw-151",
+      "rows": 590,
+      "operation_kind_adjudicated": 159,
+      "explicit_unknown_operation": 431,
+      "conditional_source_path_candidates": 46,
+      "source_reviewed_control_contract_rows": 16
+    },
+    {
+      "case_id": "rw-154",
+      "rows": 551,
+      "operation_kind_adjudicated": 192,
+      "explicit_unknown_operation": 359,
+      "conditional_source_path_candidates": 90,
+      "source_reviewed_control_contract_rows": 6
+    },
+    {
+      "case_id": "rw-155",
+      "rows": 626,
+      "operation_kind_adjudicated": 213,
+      "explicit_unknown_operation": 413,
+      "conditional_source_path_candidates": 49,
+      "source_reviewed_control_contract_rows": 3
+    },
+    {
+      "case_id": "rw-167",
+      "rows": 15,
+      "operation_kind_adjudicated": 13,
+      "explicit_unknown_operation": 2,
+      "conditional_source_path_candidates": 0,
+      "source_reviewed_control_contract_rows": 2
+    },
+    {
+      "case_id": "rw-174",
+      "rows": 73,
+      "operation_kind_adjudicated": 49,
+      "explicit_unknown_operation": 24,
+      "conditional_source_path_candidates": 19,
+      "source_reviewed_control_contract_rows": 7
+    },
+    {
+      "case_id": "rw-176",
+      "rows": 44,
+      "operation_kind_adjudicated": 35,
+      "explicit_unknown_operation": 9,
+      "conditional_source_path_candidates": 0,
+      "source_reviewed_control_contract_rows": 0
+    },
+    {
+      "case_id": "rw-177",
+      "rows": 3,
+      "operation_kind_adjudicated": 3,
+      "explicit_unknown_operation": 0,
+      "conditional_source_path_candidates": 0,
+      "source_reviewed_control_contract_rows": 0
+    },
+    {
+      "case_id": "rw-178",
+      "rows": 1180,
+      "operation_kind_adjudicated": 363,
+      "explicit_unknown_operation": 817,
+      "conditional_source_path_candidates": 22,
+      "source_reviewed_control_contract_rows": 29
+    }
+  ],
+  "archive": {
+    "name": "pydantic-source-adjudication-v25.zip",
+    "sha256": "a2f55b700deb55a252680e446d6c5fba34216b758ee1ac34d6a5aba9687caa4f",
+    "publication": "Session archive; full row ledger and replay script in downloadable artifact, not committed to public repository."
+  },
+  "limitations": [
+    "2,055 operation targets explicitly unknown after this pass, including 8 incompatible/unresolved registration declarations. No blanket negatives.",
+    "All 226 source paths conditional; registry, export and example roots not necessarily attached to any deployed agent. Lexical resolution is provisional; runtime override, import resolution and guards may change paths.",
+    "Earlier 46 explicitly unknown V23 targets and two malformed files remain. 26/34 strict bounded source scopes unchanged. No precision/recall certified.",
+    "Source-only research; no scanner changes, target execution or gate relaxation."
+  ],
+  "source_reference_complete": false,
+  "strict_full_body_bounded_scopes": 26,
+  "certified_precision": null,
+  "certified_recall": null
+}

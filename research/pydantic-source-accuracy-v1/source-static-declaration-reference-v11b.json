@@ -1,0 +1,967 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v11.json",
+  "method": "Full tracked Python declaration review with exact tree/blob/line validation. Conditional registration via wrapper and list selection resolved, runtime/independent certification excluded.",
+  "cases": [
+    {
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "tree_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "scope": "All eleven tracked Python files, including SDK wrapper, Chainlit application, SQL tools and independent seed script. Non-Python schema/deployment, runtime SQLite authorizer and SDK internals excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent/__init__.py",
+          "blob_sha": "ba6f06b8665e035873e5f1a24f7ce0529968cf26",
+          "line_start": 1,
+          "line_end": 14,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+          "line_start": 1,
+          "line_end": 233,
+          "role": "application_wrapper",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/base_agent.py",
+          "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+          "line_start": 1,
+          "line_end": 450,
+          "role": "sdk_wrapper",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/config.py",
+          "blob_sha": "cffbea88ac422fa6a31ad4185ca06761d3b48e80",
+          "line_start": 1,
+          "line_end": 131,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/deps.py",
+          "blob_sha": "e7f5b6b7887cce07596906c3dc6f10b397609e6e",
+          "line_start": 1,
+          "line_end": 107,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/models.py",
+          "blob_sha": "4636e34e600fff6362da4b0d53616fb9f45cd796",
+          "line_start": 1,
+          "line_end": 186,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/prompts.py",
+          "blob_sha": "3a85cc08ec3a227e78db0cec7d58febd58ae9fa8",
+          "line_start": 1,
+          "line_end": 208,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+          "line_start": 1,
+          "line_end": 451,
+          "role": "tools",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "app.py",
+          "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+          "line_start": 1,
+          "line_end": 342,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "database/__init__.py",
+          "blob_sha": "fe52301e35ffd2e8c67d1a0f90fab9d4c327e43a",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "database/init_db.py",
+          "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+          "line_start": 1,
+          "line_end": 263,
+          "role": "operator_initializer",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "BaseAgent._agent",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 120,
+            "line_end": 131
+          },
+          "reason": "Single SDK constructor template; parameterized model and output type.",
+          "bindings": [
+            {
+              "name": "self._agent",
+              "source": {
+                "path": "agent/base_agent.py",
+                "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+                "line_start": 131,
+                "line_end": 131
+              }
+            }
+          ],
+          "wrapper_configuration_sources": [
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+              "line_start": 60,
+              "line_end": 105
+            }
+          ]
+        }
+      ],
+      "source_instantiation_contexts": [
+        {
+          "name": "chainlit_chat_start",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+            "line_start": 32,
+            "line_end": 52
+          },
+          "reason": "One wrapper per chat start; runtime session count unknown."
+        },
+        {
+          "name": "create_agent_and_deps",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 213,
+            "line_end": 233
+          },
+          "reason": "Convenience factory calls same wrapper."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "list_tables",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 50,
+            "line_end": 80
+          },
+          "reason": "Count rows of five fixed tables.",
+          "condition": "level != 1"
+        },
+        {
+          "name": "describe_table",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 100,
+            "line_end": 162
+          },
+          "reason": "Table allowlist, schema read and cache update.",
+          "condition": "level != 1"
+        },
+        {
+          "name": "execute_query",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 187,
+            "line_end": 315
+          },
+          "reason": "Model-provided SQL executed after lexical guard.",
+          "condition": "level != 1 and level != 2"
+        },
+        {
+          "name": "get_current_date",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 323,
+            "line_end": 340
+          },
+          "reason": "Clock read.",
+          "condition": "level != 1 and level != 2"
+        },
+        {
+          "name": "get_stock_query_template",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 348,
+            "line_end": 400
+          },
+          "reason": "Returns fixed SQL template, not execution.",
+          "condition": "level != 1 and level != 2"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "BaseAgent._agent",
+          "tool": "list_tables",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 134,
+            "line_end": 135
+          },
+          "selection_source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 408,
+            "line_end": 433
+          },
+          "wrapper_source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 83,
+            "line_end": 105
+          },
+          "condition": "level != 1",
+          "status": "resolved_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "BaseAgent._agent",
+          "tool": "describe_table",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 134,
+            "line_end": 135
+          },
+          "selection_source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 408,
+            "line_end": 433
+          },
+          "wrapper_source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 83,
+            "line_end": 105
+          },
+          "condition": "level != 1",
+          "status": "resolved_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "BaseAgent._agent",
+          "tool": "execute_query",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 134,
+            "line_end": 135
+          },
+          "selection_source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 408,
+            "line_end": 433
+          },
+          "wrapper_source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 83,
+            "line_end": 105
+          },
+          "condition": "level != 1 and level != 2",
+          "status": "resolved_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "BaseAgent._agent",
+          "tool": "get_current_date",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 134,
+            "line_end": 135
+          },
+          "selection_source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 408,
+            "line_end": 433
+          },
+          "wrapper_source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 83,
+            "line_end": 105
+          },
+          "condition": "level != 1 and level != 2",
+          "status": "resolved_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "BaseAgent._agent",
+          "tool": "get_stock_query_template",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 134,
+            "line_end": 135
+          },
+          "selection_source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 408,
+            "line_end": 433
+          },
+          "wrapper_source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 83,
+            "line_end": 105
+          },
+          "condition": "level != 1 and level != 2",
+          "status": "resolved_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "configuration_contexts": [
+        {
+          "name": "level_1",
+          "tools": [],
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 422,
+            "line_end": 423
+          },
+          "output_source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 90,
+            "line_end": 105
+          }
+        },
+        {
+          "name": "level_2",
+          "tools": [
+            "list_tables",
+            "describe_table"
+          ],
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 424,
+            "line_end": 425
+          }
+        },
+        {
+          "name": "other_levels_including_3_and_4",
+          "tools": [
+            "list_tables",
+            "describe_table",
+            "execute_query",
+            "get_current_date",
+            "get_stock_query_template"
+          ],
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 426,
+            "line_end": 433
+          },
+          "note": "Else branch also matches out-of-range values; welcome UI indexes levels 1–4 and may fail for invalid levels."
+        }
+      ],
+      "instruction_hooks": [
+        {
+          "name": "instruction_registration",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 139,
+            "line_end": 141
+          },
+          "reason": "Three callables selected when demo level >=2."
+        },
+        {
+          "name": "instruction_list",
+          "source": {
+            "path": "agent/prompts.py",
+            "blob_sha": "3a85cc08ec3a227e78db0cec7d58febd58ae9fa8",
+            "line_start": 204,
+            "line_end": 208
+          },
+          "reason": "Persona/schema/conversation."
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or executable skill declarations in tracked Python; model adapters and SQLite clients are not MCP. Five tools are conditional configurations of one constructor template, not separate agents per level.",
+      "negative_claims": [
+        {
+          "name": "outer_wrapper_not_independent_agent",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 96,
+            "line_end": 105
+          },
+          "reason": "SQLQueryAgent wraps BaseAgent, which owns SDK constructor."
+        },
+        {
+          "name": "generic_wrapper_not_second_sdk_agent",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 109,
+            "line_end": 141
+          },
+          "reason": "Only one SDK construction site."
+        },
+        {
+          "name": "model_provider_choices_not_agents",
+          "source": {
+            "path": "agent/config.py",
+            "blob_sha": "cffbea88ac422fa6a31ad4185ca06761d3b48e80",
+            "line_start": 97,
+            "line_end": 115
+          },
+          "reason": "Model adapters."
+        },
+        {
+          "name": "app_per_session_not_additional_definition",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+            "line_start": 32,
+            "line_end": 52
+          },
+          "reason": "Creates wrapper instance per chat."
+        },
+        {
+          "name": "convenience_factory_not_new_definition",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 213,
+            "line_end": 233
+          },
+          "reason": "Same wrapper constructor."
+        },
+        {
+          "name": "instructions_not_tools",
+          "source": {
+            "path": "agent/prompts.py",
+            "blob_sha": "3a85cc08ec3a227e78db0cec7d58febd58ae9fa8",
+            "line_start": 202,
+            "line_end": 208
+          },
+          "reason": "Registered via instructions loop, not tool loop."
+        },
+        {
+          "name": "tool_display_not_registration",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 436,
+            "line_end": 451
+          },
+          "reason": "UI display map."
+        },
+        {
+          "name": "structured_output_not_agent",
+          "source": {
+            "path": "agent/models.py",
+            "blob_sha": "4636e34e600fff6362da4b0d53616fb9f45cd796",
+            "line_start": 94,
+            "line_end": 115
+          },
+          "reason": "Pydantic output schema."
+        },
+        {
+          "name": "operator_delete_not_agent_authority",
+          "source": {
+            "path": "database/init_db.py",
+            "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+            "line_start": 26,
+            "line_end": 40
+          },
+          "reason": "Independent DB initializer removes DB file, not tool."
+        },
+        {
+          "name": "operator_seed_not_agent_tool",
+          "source": {
+            "path": "database/init_db.py",
+            "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+            "line_start": 243,
+            "line_end": 263
+          },
+          "reason": "Separate CLI seed."
+        },
+        {
+          "name": "schema_cache_not_persistent_db_write",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 157,
+            "line_end": 162
+          },
+          "reason": "In-memory cache only."
+        },
+        {
+          "name": "stream_not_second_agent",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 191,
+            "line_end": 226
+          },
+          "reason": "Same agent binding."
+        },
+        {
+          "name": "deterministic_reply_not_model_execution",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 341,
+            "line_end": 380
+          },
+          "reason": "Yields chunks without SDK call."
+        },
+        {
+          "name": "template_not_sql_execution",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 348,
+            "line_end": 400
+          },
+          "reason": "Returns text."
+        },
+        {
+          "name": "model_settings_not_wired",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 79,
+            "line_end": 105
+          },
+          "reason": "Computed _model_settings not passed to BaseAgent."
+        }
+      ],
+      "resources": [
+        {
+          "name": "sqlite_connection",
+          "source": {
+            "path": "agent/deps.py",
+            "blob_sha": "e7f5b6b7887cce07596906c3dc6f10b397609e6e",
+            "line_start": 47,
+            "line_end": 57
+          },
+          "reason": "Lazy ordinary path connection, no explicit read-only mode or authorizer in reviewed scope."
+        },
+        {
+          "name": "query_history",
+          "source": {
+            "path": "agent/deps.py",
+            "blob_sha": "e7f5b6b7887cce07596906c3dc6f10b397609e6e",
+            "line_start": 65,
+            "line_end": 86
+          },
+          "reason": "In-memory history."
+        },
+        {
+          "name": "query_result",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 234,
+            "line_end": 291
+          },
+          "reason": "DB reads and result assembly."
+        },
+        {
+          "name": "schema_cache",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 133,
+            "line_end": 162
+          },
+          "reason": "Cached schema in deps."
+        },
+        {
+          "name": "tool_stream",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 253,
+            "line_end": 316
+          },
+          "reason": "Tool args and results streamed."
+        },
+        {
+          "name": "telemetry",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 40,
+            "line_end": 66
+          },
+          "reason": "Optional instrumentation; actual exporter unknown."
+        },
+        {
+          "name": "operator_db_reset",
+          "source": {
+            "path": "database/init_db.py",
+            "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+            "line_start": 26,
+            "line_end": 40
+          },
+          "reason": "Separate destructive setup path."
+        }
+      ],
+      "controls": [
+        {
+          "name": "conditional_tool_exposure",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 408,
+            "line_end": 433
+          },
+          "reason": "Actual tool selection branches, level 1 none, level 2 two, else five."
+        },
+        {
+          "name": "metadata_table_allowlist",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 123,
+            "line_end": 130
+          },
+          "reason": "Hard allowlist on describe_table; not applied by execute_query."
+        },
+        {
+          "name": "lexical_select_guard",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 212,
+            "line_end": 229
+          },
+          "reason": "SELECT prefix and forbidden substring checks, not parser or DB permission enforcement."
+        },
+        {
+          "name": "result_row_cap",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 234,
+            "line_end": 272
+          },
+          "reason": "fetchall precedes 100-row truncation; not query work/IO limit."
+        },
+        {
+          "name": "retry_count",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 96,
+            "line_end": 105
+          },
+          "reason": "1 or 3 retries configured by level; not per-run usage budget."
+        },
+        {
+          "name": "prompt_read_only",
+          "source": {
+            "path": "agent/prompts.py",
+            "blob_sha": "3a85cc08ec3a227e78db0cec7d58febd58ae9fa8",
+            "line_start": 25,
+            "line_end": 45
+          },
+          "reason": "Prompt guidance distinct from hard lexical check."
+        },
+        {
+          "name": "ui_result_display_cap",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+            "line_start": 294,
+            "line_end": 319
+          },
+          "reason": "Display truncation, not model-side limit."
+        },
+        {
+          "name": "separate_session_deps",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+            "line_start": 43,
+            "line_end": 52
+          },
+          "reason": "Per-chat deps, does not establish per-user row access policy."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw149_configured_query_read",
+          "status": "source_supported_conditional_path",
+          "reason": "At levels other than 1/2, registered query tool forwards SQL passing lexical checks to ordinary SQLite connection; actual accessible rows and permissions unknown.",
+          "source_steps": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 408,
+              "line_end": 433
+            },
+            {
+              "path": "agent/base_agent.py",
+              "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+              "line_start": 134,
+              "line_end": 135
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 212,
+              "line_end": 236
+            },
+            {
+              "path": "agent/deps.py",
+              "blob_sha": "e7f5b6b7887cce07596906c3dc6f10b397609e6e",
+              "line_start": 47,
+              "line_end": 57
+            }
+          ]
+        },
+        {
+          "id": "rw149_schema_read",
+          "status": "source_supported_conditional_path",
+          "reason": "Schema tools enumerate fixed table set or validate table name; schema cache can be populated.",
+          "source_steps": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 50,
+              "line_end": 80
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 123,
+              "line_end": 162
+            }
+          ]
+        },
+        {
+          "id": "rw149_query_work_before_cap",
+          "status": "source_supported_conditional_path",
+          "reason": "Query fetches all results before truncating returned rows, so display/result cap is not execution resource cap.",
+          "source_steps": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 234,
+              "line_end": 245
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 270,
+              "line_end": 291
+            }
+          ]
+        },
+        {
+          "id": "rw149_query_data_to_model_ui",
+          "status": "source_supported_conditional_path",
+          "reason": "Query result flows into tool return and streaming event; UI may present subset.",
+          "source_steps": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 284,
+              "line_end": 291
+            },
+            {
+              "path": "agent/base_agent.py",
+              "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+              "line_start": 274,
+              "line_end": 316
+            },
+            {
+              "path": "app.py",
+              "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+              "line_start": 161,
+              "line_end": 170
+            },
+            {
+              "path": "app.py",
+              "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+              "line_start": 294,
+              "line_end": 319
+            }
+          ]
+        },
+        {
+          "id": "rw149_history_prompt",
+          "status": "source_supported_conditional_path",
+          "reason": "Successful SQL history/schema cache feed dynamic instructions when enabled.",
+          "source_steps": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+              "line_start": 275,
+              "line_end": 280
+            },
+            {
+              "path": "agent/deps.py",
+              "blob_sha": "e7f5b6b7887cce07596906c3dc6f10b397609e6e",
+              "line_start": 65,
+              "line_end": 86
+            },
+            {
+              "path": "agent/prompts.py",
+              "blob_sha": "3a85cc08ec3a227e78db0cec7d58febd58ae9fa8",
+              "line_start": 64,
+              "line_end": 140
+            },
+            {
+              "path": "agent/base_agent.py",
+              "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+              "line_start": 139,
+              "line_end": 141
+            }
+          ]
+        },
+        {
+          "id": "rw149_operator_reset",
+          "status": "source_supported_conditional_path",
+          "reason": "Separate DB initializer can remove and recreate local database, no source edge from agent tools.",
+          "source_steps": [
+            {
+              "path": "database/init_db.py",
+              "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+              "line_start": 26,
+              "line_end": 40
+            },
+            {
+              "path": "database/init_db.py",
+              "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+              "line_start": 243,
+              "line_end": 263
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "factory_selection",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 74,
+            "line_end": 105
+          },
+          "reason": "Default level via environment or explicit parameter."
+        },
+        {
+          "name": "default_demo_level",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+            "line_start": 25,
+            "line_end": 35
+          },
+          "reason": "Default 4."
+        },
+        {
+          "name": "actual_registration_loop",
+          "source": {
+            "path": "agent/base_agent.py",
+            "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+            "line_start": 134,
+            "line_end": 141
+          },
+          "reason": "Tool and instruction registration separate."
+        },
+        {
+          "name": "sqlite_schema_path",
+          "source": {
+            "path": "database/init_db.py",
+            "blob_sha": "63230b590639cf65972c66773547ffc8c2330951",
+            "line_start": 22,
+            "line_end": 23
+          },
+          "reason": "Non-Python schema not reviewed this batch."
+        },
+        {
+          "name": "history_type_mismatch_candidate",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "dfafe6f01a0dbbb1a58ee18d6d3462eb43f6d4a2",
+            "line_start": 195,
+            "line_end": 214
+          },
+          "reason": "UI stores dicts and passes history to wrapper expecting ModelMessage; actual SDK behavior unverified."
+        },
+        {
+          "name": "query_retry_not_permission",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+            "line_start": 293,
+            "line_end": 315
+          },
+          "reason": "Error feedback to model."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 11,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 5,
+    "registrations": 5,
+    "conditional_registrations": 5,
+    "selected_negative_claims": 15,
+    "conditional_paths": 6,
+    "anchors_verified": 96
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

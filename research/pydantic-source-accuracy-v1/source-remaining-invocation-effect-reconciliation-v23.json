@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "revision": "v23",
+  "prior_commit": "57857cba59be56b831a090f5e466f7ab395e7df7",
+  "prior_v21_archive_sha256": "40fed5f4f5c41e93192f7ac51250125a1f748a45c152f2fbaf82c9e34933c3de",
+  "source_inventory_run": 47866271705,
+  "method": "Exact tuple join of V21 candidate rows with original pinned source AST; targeted body/receiver/owner review. All delta anchors matched source artifact blob identities. Conditional source claims are not runtime assertions. Original candidates retained.",
+  "counts": {
+    "delta_rows": 503,
+    "invocation_rows_dispositioned": 194,
+    "effect_rows_dispositioned": 309,
+    "unreviewed_effect_candidates": 2722,
+    "explicit_unknown_targets_in_delta": 46,
+    "strict_full_body_bounded_scopes": 26,
+    "semantic_adjudication_complete": false,
+    "certified_precision": null,
+    "certified_recall": null
+  },
+  "cases": [
+    {
+      "case_id": "rw-151",
+      "invocation_rows": 56,
+      "effect_rows": 0,
+      "dispositions": {
+        "conditional_evaluation_agent_run": 2,
+        "attribute_read_not_direct_invocation": 49,
+        "dynamic_attribute_lookup_target_unresolved": 1,
+        "bounded_attribute_selection": 1,
+        "dynamic_plugin_discovery": 1,
+        "conditional_configuration_write": 1,
+        "conditional_application_engine_invocation": 1
+      }
+    },
+    {
+      "case_id": "rw-154",
+      "invocation_rows": 27,
+      "effect_rows": 0,
+      "dispositions": {
+        "graph_orchestration_declaration": 3,
+        "conditional_source_receiver_invocation": 15,
+        "attribute_read_not_direct_invocation": 6,
+        "dynamic_object_attribute_write": 1,
+        "iterator_not_agent_invocation": 2
+      }
+    },
+    {
+      "case_id": "rw-155",
+      "invocation_rows": 40,
+      "effect_rows": 0,
+      "dispositions": {
+        "attribute_read_not_direct_invocation": 9,
+        "dynamic_attribute_lookup_target_unresolved": 11,
+        "conditional_delegation_invocation": 5,
+        "thread_callback_dispatch": 15
+      }
+    },
+    {
+      "case_id": "rw-167",
+      "invocation_rows": 0,
+      "effect_rows": 272,
+      "dispositions": {
+        "conditional_local_mapping_read_not_external_io": 253,
+        "local_string_transformation": 12,
+        "legacy_receiver_invocation_unresolved": 2,
+        "application_ingress_route_declaration": 3,
+        "operator_server_start": 1,
+        "request_wrapper_construction": 1
+      }
+    },
+    {
+      "case_id": "rw-174",
+      "invocation_rows": 33,
+      "effect_rows": 0,
+      "dispositions": {
+        "collab_topology_configuration": 11,
+        "invalid_example_collab_constructor": 4,
+        "attribute_read_not_direct_invocation": 14,
+        "generic_base_class_reference": 4
+      }
+    },
+    {
+      "case_id": "rw-176",
+      "invocation_rows": 0,
+      "effect_rows": 0
+    },
+    {
+      "case_id": "rw-177",
+      "invocation_rows": 0,
+      "effect_rows": 37,
+      "dispositions": {
+        "operator_workflow_start": 1,
+        "conditional_prompt_file_read": 1,
+        "conditional_agent_model_run": 1,
+        "operator_cli_effect_not_direct_agent_binding": 9,
+        "local_string_transformation": 2,
+        "local_contextvar_read": 2,
+        "conditional_registered_tool_file_read": 3,
+        "operator_csv_read": 1,
+        "conditional_registered_tool_file_write": 10,
+        "local_csv_record_lookup": 7
+      }
+    },
+    {
+      "case_id": "rw-178",
+      "invocation_rows": 38,
+      "effect_rows": 0,
+      "dispositions": {
+        "attribute_read_not_direct_invocation": 23,
+        "dynamic_attribute_lookup_target_unresolved": 13,
+        "dynamic_command_import": 1,
+        "dynamic_command_discovery": 1
+      }
+    }
+  ],
+  "evidence_archive": {
+    "filename": "pydantic-source-adjudication-v23.zip",
+    "sha256": "c7c848a3623eeeb800578cfb2d37fff9f694be2be0b6813f7d699cb9d48376b3",
+    "publication": "Full row delta and replay script produced in session; not uploaded to GitHub. This file is summary and integrity reference."
+  },
+  "limitations": [
+    "46 delta targets remain explicitly unknown, including reflection, thread callbacks, plugin/command imports, object attribute writes and legacy receiver invocations. Do not interpret dispositioned as resolved effective authority.",
+    "Unreviewed effect population excludes the delta rows but some delta rows still have runtime/ownership/authority unknowns. 352 control/credential semantics, 22 other, eight registration compatibility rows, two genuinely malformed files remain separate prior gaps.",
+    "AST-derived source assignments are conditional on execution and scope; no independent oracle or all-source semantic completion.",
+    "No scanner production or gate changes."
+  ]
+}

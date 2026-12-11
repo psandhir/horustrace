@@ -1,0 +1,4596 @@
+{
+  "schema_version": 1,
+  "manifest_ref": "research/pydantic-source-accuracy-v1/cohort.json; coarse repository-wide review queue; unknown role scopes to be partitioned by source role before scoring",
+  "expected_scopes": [
+    {
+      "scope_id": "rw-147:agent:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:agent_instance:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:workflow:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:tool:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:mcp_client:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:mcp_server:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:skill:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:identity:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:resource:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:destination:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:control:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:typed_edge:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:effective_authority:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:finding:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-147:attack_path:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:agent:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:agent_instance:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:workflow:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:tool:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:mcp_client:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:mcp_server:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:skill:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:identity:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:resource:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:destination:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:control:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:typed_edge:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:effective_authority:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:finding:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-148:attack_path:unknown",
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "commit_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:agent:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:agent_instance:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:workflow:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:tool:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:mcp_client:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:mcp_server:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:skill:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:identity:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:resource:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:destination:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:control:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:typed_edge:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:effective_authority:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:finding:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-149:attack_path:unknown",
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "commit_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:agent:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:agent_instance:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:workflow:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:tool:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:mcp_client:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:mcp_server:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:skill:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:identity:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:resource:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:destination:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:control:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:typed_edge:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:effective_authority:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:finding:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-150:attack_path:unknown",
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "commit_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:agent:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:agent_instance:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:workflow:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:tool:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:mcp_client:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:mcp_server:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:skill:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:identity:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:resource:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:destination:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:control:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:typed_edge:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:effective_authority:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:finding:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-151:attack_path:unknown",
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "commit_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:agent:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:agent_instance:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:workflow:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:mcp_client:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:mcp_server:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:skill:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:identity:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:resource:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:destination:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:control:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:effective_authority:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:finding:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-152:attack_path:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:agent:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:agent_instance:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:workflow:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:tool:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:mcp_client:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:mcp_server:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:skill:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:identity:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:resource:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:destination:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:control:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:typed_edge:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:effective_authority:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:finding:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-153:attack_path:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:agent:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:agent_instance:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:workflow:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:tool:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:mcp_client:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:mcp_server:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:skill:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:identity:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:resource:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:destination:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:control:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:typed_edge:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:effective_authority:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:finding:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-154:attack_path:unknown",
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "commit_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:agent:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:agent_instance:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:workflow:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:tool:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:mcp_client:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:mcp_server:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:skill:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:identity:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:resource:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:destination:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:control:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:typed_edge:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:effective_authority:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:finding:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-155:attack_path:unknown",
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "commit_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:agent:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:agent_instance:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:workflow:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:mcp_client:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:mcp_server:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:skill:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:identity:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:resource:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:destination:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:control:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:effective_authority:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:finding:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-156:attack_path:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:agent:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:agent_instance:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:workflow:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:tool:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:mcp_client:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:mcp_server:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:skill:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:identity:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:resource:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:destination:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:control:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:typed_edge:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:effective_authority:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:finding:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-157:attack_path:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:agent:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:agent_instance:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:workflow:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:mcp_client:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:mcp_server:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:skill:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:identity:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:resource:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:destination:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:control:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:effective_authority:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:finding:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-158:attack_path:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:agent:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:agent_instance:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:workflow:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:tool:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:mcp_client:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:mcp_server:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:skill:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:identity:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:resource:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:destination:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:control:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:typed_edge:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:effective_authority:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:finding:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-159:attack_path:unknown",
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "commit_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:agent:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:agent_instance:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:workflow:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:tool:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:mcp_client:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:mcp_server:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:skill:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:identity:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:resource:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:destination:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:control:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:typed_edge:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:effective_authority:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:finding:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-160:attack_path:unknown",
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "commit_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:agent:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:agent_instance:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:workflow:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:tool:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:mcp_client:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:mcp_server:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:skill:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:identity:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:resource:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:destination:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:control:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:typed_edge:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:effective_authority:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:finding:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-161:attack_path:unknown",
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "commit_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:agent:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:agent_instance:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:workflow:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:tool:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:mcp_client:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:mcp_server:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:skill:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:identity:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:resource:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:destination:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:control:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:typed_edge:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:effective_authority:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:finding:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-162:attack_path:unknown",
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "commit_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:agent:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:agent_instance:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:workflow:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:tool:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:mcp_client:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:mcp_server:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:skill:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:identity:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:resource:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:destination:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:control:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:typed_edge:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:effective_authority:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:finding:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-163:attack_path:unknown",
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "commit_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:agent:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:agent_instance:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:workflow:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:tool:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:mcp_client:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:mcp_server:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:skill:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:identity:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:resource:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:destination:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:control:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:typed_edge:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:effective_authority:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:finding:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-164:attack_path:unknown",
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "commit_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:agent:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:agent_instance:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:workflow:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:tool:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:mcp_client:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:mcp_server:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:skill:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:identity:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:resource:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:destination:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:control:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:typed_edge:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:effective_authority:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:finding:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-165:attack_path:unknown",
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "commit_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:agent:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:agent_instance:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:workflow:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:tool:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:mcp_client:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:mcp_server:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:skill:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:identity:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:resource:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:destination:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:control:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:typed_edge:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:effective_authority:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:finding:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-166:attack_path:unknown",
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "commit_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:agent:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:agent_instance:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:workflow:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:tool:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:mcp_client:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:mcp_server:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:skill:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:identity:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:resource:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:destination:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:control:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:typed_edge:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:effective_authority:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:finding:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-167:attack_path:unknown",
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "commit_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:agent:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:agent_instance:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:workflow:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:tool:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:mcp_client:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:mcp_server:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:skill:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:identity:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:resource:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:destination:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:control:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:typed_edge:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:effective_authority:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:finding:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-168:attack_path:unknown",
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "commit_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:agent:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:agent_instance:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:workflow:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:tool:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:mcp_client:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:mcp_server:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:skill:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:identity:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:resource:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:destination:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:control:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:typed_edge:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:effective_authority:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:finding:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-169:attack_path:unknown",
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "commit_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:agent:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:agent_instance:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:workflow:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:tool:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:mcp_client:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:mcp_server:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:skill:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:identity:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:resource:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:destination:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:control:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:typed_edge:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:effective_authority:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:finding:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-170:attack_path:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:agent:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:agent_instance:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:workflow:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:tool:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:mcp_client:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:mcp_server:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:skill:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:identity:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:resource:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:destination:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:control:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:typed_edge:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:effective_authority:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:finding:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-171:attack_path:unknown",
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "commit_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:agent:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:agent_instance:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:workflow:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:tool:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:mcp_client:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:mcp_server:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:skill:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:identity:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:resource:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:destination:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:control:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:typed_edge:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:effective_authority:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:finding:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-172:attack_path:unknown",
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "commit_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:agent:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:agent_instance:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:workflow:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:tool:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:mcp_client:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:mcp_server:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:skill:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:identity:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:resource:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:destination:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:control:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:typed_edge:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:effective_authority:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:finding:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-173:attack_path:unknown",
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "commit_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:agent:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:agent_instance:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:workflow:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:tool:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:mcp_client:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:mcp_server:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:skill:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:identity:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:resource:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:destination:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:control:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:typed_edge:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:effective_authority:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:finding:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-174:attack_path:unknown",
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "commit_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:agent:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:agent_instance:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:workflow:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:tool:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:mcp_client:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:mcp_server:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:skill:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:identity:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:resource:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:destination:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:control:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:effective_authority:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:finding:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-175:attack_path:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:agent:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:agent_instance:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:workflow:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:tool:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:mcp_client:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:mcp_server:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:skill:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:identity:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:resource:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:destination:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:control:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:typed_edge:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:effective_authority:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:finding:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-176:attack_path:unknown",
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "commit_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:agent:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:agent_instance:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:workflow:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:tool:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:mcp_client:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:mcp_server:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:skill:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:identity:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:resource:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:destination:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:control:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:typed_edge:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:effective_authority:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:finding:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-177:attack_path:unknown",
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "commit_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:agent:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:agent_instance:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:workflow:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:tool:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:mcp_client:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:mcp_server:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:skill:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:identity:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:resource:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:destination:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:control:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:typed_edge:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:effective_authority:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:finding:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-178:attack_path:unknown",
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "commit_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:agent:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:agent_instance:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:workflow:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:tool:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:mcp_client:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:mcp_server:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:skill:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:identity:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:resource:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:destination:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:control:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:typed_edge:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:effective_authority:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:finding:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-179:attack_path:unknown",
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "commit_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:agent:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "agent",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:agent_instance:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "agent_instance",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:workflow:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "workflow",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:tool:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "tool",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:mcp_client:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "mcp_client",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:mcp_server:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "mcp_server",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:skill:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "skill",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:identity:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "identity",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:resource:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "resource",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:destination:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "destination",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:control:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "control",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:typed_edge:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "typed_edge",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:effective_authority:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "effective_authority",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:finding:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "finding",
+      "source_role": "unknown"
+    },
+    {
+      "scope_id": "rw-180:attack_path:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "framework": "pydantic-ai",
+      "construct": "attack_path",
+      "source_role": "unknown"
+    }
+  ]
+}

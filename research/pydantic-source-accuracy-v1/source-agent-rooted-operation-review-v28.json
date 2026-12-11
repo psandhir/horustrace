@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "revision": "v28",
+  "prior_commit": "1903d3e6534bc7ee49251a3d79623894798b8633",
+  "method": "Prioritize existing conditional agent/tool/provider root paths in retained V26 unknown-operation rows; inspect source bodies and receiver provenance, preserve conditional attachment and effective authority as distinct unresolved dimensions.",
+  "input_archive_sha256": "b08571abee597d5b8793b477a049cd56b2b39dca06d3c6924f9d9737c08f327c",
+  "output_archive": {
+    "filename": "pydantic-source-adjudication-v28.zip",
+    "sha256": "6ae0e25376a1453f7290899578df8cdc219f5a2c2b3bc16a3ad7d61289529fea",
+    "storage": "downloadable conversation artifact; full per-row ledger and replay script, not committed binary"
+  },
+  "totals": {
+    "prior_unknown": 1350,
+    "rooted_reviewed": 134,
+    "newly_classified": 132,
+    "remaining_rooted_unknown": 2,
+    "retained_other_candidates": 1216,
+    "total_remaining_unknown": 1218
+  },
+  "cases": [
+    {
+      "case_id": "rw-151",
+      "prior_unknown": 275,
+      "rooted_reviewed": 24,
+      "newly_classified": 24,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 251
+    },
+    {
+      "case_id": "rw-154",
+      "prior_unknown": 268,
+      "rooted_reviewed": 76,
+      "newly_classified": 76,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 192
+    },
+    {
+      "case_id": "rw-155",
+      "prior_unknown": 242,
+      "rooted_reviewed": 30,
+      "newly_classified": 30,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 212
+    },
+    {
+      "case_id": "rw-167",
+      "prior_unknown": 2,
+      "rooted_reviewed": 0,
+      "newly_classified": 0,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 2
+    },
+    {
+      "case_id": "rw-174",
+      "prior_unknown": 18,
+      "rooted_reviewed": 0,
+      "newly_classified": 0,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 18
+    },
+    {
+      "case_id": "rw-176",
+      "prior_unknown": 9,
+      "rooted_reviewed": 0,
+      "newly_classified": 0,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 9
+    },
+    {
+      "case_id": "rw-177",
+      "prior_unknown": 0,
+      "rooted_reviewed": 0,
+      "newly_classified": 0,
+      "remaining_rooted_unknown": 0,
+      "retained_other_candidates": 0
+    },
+    {
+      "case_id": "rw-178",
+      "prior_unknown": 536,
+      "rooted_reviewed": 4,
+      "newly_classified": 2,
+      "remaining_rooted_unknown": 2,
+      "retained_other_candidates": 532
+    }
+  ],
+  "remaining_queue": {
+    "agent_support_review": 221,
+    "notebook_provider_or_other_framework_review": 89,
+    "agent_support_or_example_review": 20,
+    "dynamic_dispatch_or_support_review": 428,
+    "unresolved_declared_registration": 8,
+    "no_established_root_path_retained": 450
+  },
+  "security_source_witnesses": [
+    {
+      "case_id": "rw-151",
+      "kind": "persistent_memory_read_delete",
+      "path": "phoenix/abilities/notes.py",
+      "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+      "read_sites": [
+        177,
+        203,
+        216
+      ],
+      "delete_sites": [
+        189,
+        194,
+        219
+      ],
+      "interpretation": "Conditional persistent store reads and deletion; actual grants and gates remain separate."
+    },
+    {
+      "case_id": "rw-151",
+      "kind": "external_file_upload",
+      "path": "phoenix/abilities/read_document.py",
+      "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+      "line": 174,
+      "interpretation": "OCR path transmits file bytes to Mistral conditional on OCR selection, dependency and key."
+    },
+    {
+      "case_id": "rw-154",
+      "kind": "conditional_delegation",
+      "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+      "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+      "cell": 17,
+      "lines": [
+        11,
+        34
+      ],
+      "interpretation": "Named supervisor tool invokes existing agent; not another constructor."
+    },
+    {
+      "case_id": "rw-154",
+      "kind": "provider_cache_delete",
+      "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/tool/cache.py",
+      "blob_sha": "345762515bc23d63928d2991cd74180940ec1ec0",
+      "line": 113,
+      "interpretation": "Conditional cache removal; provider attachment and grants not proven."
+    },
+    {
+      "case_id": "rw-155",
+      "kind": "monitor_file_reads",
+      "path": "src/shotgun/agents/autopilot/stage_monitor.py",
+      "blob_sha": "f4e69af106bf9d259d634d8c2e4c700727964b58",
+      "lines": [
+        101,
+        109,
+        117,
+        135
+      ],
+      "interpretation": "Local reads with tool-specific path constraints, not blanket confinement."
+    },
+    {
+      "case_id": "rw-155",
+      "kind": "scoped_file_writes",
+      "path": "src/shotgun/agents/tools/file_management.py",
+      "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+      "lines": [
+        311,
+        316
+      ],
+      "interpretation": "Conditional writes after agent-scoped validation."
+    },
+    {
+      "case_id": "rw-178",
+      "kind": "command_registry_lookup",
+      "path": "src/ai/agent.py",
+      "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+      "line": 135,
+      "interpretation": "Alias and command resolution, not execution; later action policy and permission gate."
+    },
+    {
+      "case_id": "rw-178",
+      "kind": "group_info_compatibility_unknown",
+      "path": "src/ai/agent.py",
+      "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+      "line": 178,
+      "interpretation": "Expected wrapper method absent in inspected BotClient source; downstream two mapping lookups unresolved. No claim that tool succeeds."
+    }
+  ],
+  "limits": [
+    "Existing conditional source ownership is not proof of attachment or runtime reachability.",
+    "47 other-framework cloud response lookups kept distinct from Pydantic bindings.",
+    "450 candidates without established root paths are not certified unreachable.",
+    "Previous 46 invocation-target unknowns, malformed source, dynamic catalogues and effective authority remain open.",
+    "26/34 prior strict full-body count unchanged; V27 bounded fixed-declaration readiness is a different scope.",
+    "No historical scanner labels, target execution, independent certification, full reference completeness or certified accuracy."
+  ]
+}
