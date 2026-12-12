@@ -42,6 +42,10 @@ def stage_data(case, temp, data, ref):
         except UnicodeDecodeError:
             exclusions.append({"reason": "non_utf8_tracked_path"})
             continue
+        if any(path == prefix or path.startswith(prefix + "/")
+               for prefix in ("pydantic_ai", "src/pydantic_ai",
+                              "pydantic_ai.py", "src/pydantic_ai.py")):
+            exclusions.append({"path": path, "reason": "tracked_sdk_name_collision"})
         name = PurePosixPath(path).name
         if name not in DEPENDENCY_NAMES and not (
             name.startswith("requirements") and name.endswith(".txt")
