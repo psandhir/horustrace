@@ -255,7 +255,7 @@ def pyright_backend(index, queries, declarations):
                     index.root, declarations, path, start["line"] + 1,
                 )
                 if anchor is not None:
-                    line = source_text(path).splitlines()[start["line"]]
+                    line = source_text(path).split("\n")[start["line"]]
                     raw = line.encode("utf-16-le")
                     token_start = start["character"] * 2
                     token = raw[token_start:token_start + len(
