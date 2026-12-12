@@ -1,0 +1,16 @@
+ARG NODE_BASE
+ARG PYTHON_BASE
+FROM ${NODE_BASE} AS node
+FROM ${PYTHON_BASE}
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+COPY package.json package-lock.json /opt/reuse-node/
+COPY requirements.txt /opt/requirements.txt
+RUN python -m pip download --only-binary=:all: --require-hashes --no-deps -r /opt/requirements.txt -d /wheels \
+    && python -m pip install --no-index --find-links /wheels --require-hashes --no-deps -r /opt/requirements.txt \
+    && cd /opt/reuse-node \
+    && node /usr/local/lib/node_modules/npm/bin/npm-cli.js ci --ignore-scripts --omit=optional --no-audit --no-fund
+COPY scanner-src/ /opt/scanner-src/
+COPY research-src/ /opt/research/
+ENV PYTHONPATH=/opt/scanner-src:/opt/research PYTHONSAFEPATH=1 PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
+WORKDIR /tmp
