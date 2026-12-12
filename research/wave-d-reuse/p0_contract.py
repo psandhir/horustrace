@@ -26,6 +26,8 @@ class Query:
     path: str
     line: int
     column: int
+    end_line: int
+    end_column: int
     lsp_line: int
     lsp_character: int
     spelling: str
@@ -44,6 +46,10 @@ class Observation:
 
 def key(path, line, column):
     return f"{path}:{line}:{column}"
+
+
+def call_key(path, node):
+    return f"{key(path, node.lineno, node.col_offset + 1)}:{node.end_lineno}:{node.end_col_offset + 1}"
 
 
 def source_text(path: Path) -> str:
@@ -77,9 +83,9 @@ def query_population(index):
             prefix = lines[row - 1].encode("utf-8")[:byte].decode("utf-8")
             character = len(prefix.encode("utf-16-le")) // 2
             queries.append(Query(
-                key(unit.path, node.lineno, node.col_offset + 1),
+                call_key(unit.path, node),
                 module, unit.path, node.lineno, node.col_offset + 1,
-                row - 1, character, spelling,
+                node.end_lineno, node.end_col_offset + 1, row - 1, character, spelling,
             ))
     # Deterministic, reference-independent sampling when a budget is exceeded.
     # No denominator is silently reduced; unqueried sites are reported.
@@ -104,7 +110,8 @@ def normalize_declaration(root, declarations, path, line, name=None):
 def observation(query, backend, anchors=(), symbols=(), reason=""):
     anchors = tuple(sorted(set(anchors)))
     symbols = tuple(sorted(set(symbols)))
-    status = ("multiple_local_declarations" if len(anchors) > 1 else
+    status = ("mixed_declaration_evidence" if anchors and symbols else
+              "multiple_local_declarations" if len(anchors) > 1 else
               "local_declaration" if anchors else
               "symbol_only" if symbols else "unresolved")
     return asdict(Observation(query.id, backend, status, anchors, symbols, reason))
@@ -122,7 +129,7 @@ def combine(query, rows):
     symbols = {s for r in rows for s in r["symbols"]}
     # Qualified names are retained as separate evidence in raw rows. Never
     # promote a union of name strings or a single backend's type to ownership.
-    if sets and len(sets[0]) == 1 and len(sets) >= 2:
+    if sets and len(sets[0]) == 1 and len(sets) >= 2 and not symbols:
         return observation(query, "hybrid", sets[0], reason="local_anchor_agreement")
     if sets:
         return observation(query, "hybrid", reason="unconfirmed_local_declaration")
