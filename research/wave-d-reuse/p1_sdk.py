@@ -87,8 +87,9 @@ def install_projection(root: Path, index, dependency: dict, sdk_dir: Path) -> di
 
 def witnesses(ref):
     result = []
-    for group in ("nodes", "edges", "claims"):
-        for record in ref.get(group, []):
+    # V1 uses relationships, not edges. Fail closed on a missing population.
+    for group in ("nodes", "relationships", "claims"):
+        for record in ref[group]:
             kind = record["kind"]
             if kind not in {"agent_definition", "local_tool", "local_tool_binding",
                             "agent_identity_witness", "negative_claim"}:
