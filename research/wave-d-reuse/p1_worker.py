@@ -16,29 +16,10 @@ from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
 from p0_backends import astroid_backend, baseline, make_index, pyright_backend
 from p0_contract import Query, call_key, query_population, source_text
 from p0_run import config
-from p1_sdk import install_projection
+from p1_sdk import install_projection, witnesses
 
 MAX_TARGET_QUERIES = 2000
 SDK_NAMES = {"Agent", "tool", "tool_plain", "Tool", "FunctionToolset", "add_tool"}
-
-
-def witnesses(ref):
-    result = []
-    for group in ("nodes", "edges", "claims"):
-        for record in ref.get(group, []):
-            kind = record["kind"]
-            if kind not in {"agent_definition", "local_tool", "local_tool_binding",
-                            "agent_identity_witness", "negative_claim"}:
-                continue
-            anchors = []
-            for eid in record["evidence_ids"]:
-                row = ref["source_evidence"][eid]
-                anchors.append({"path": row["path"], "line": row["line_start"],
-                                "cell": row.get("cell")})
-            result.append({"id": record["id"], "kind": kind, "status": record.get("status"),
-                           "attributes": record.get("attributes", {}),
-                           "from": record.get("from"), "to": record.get("to"), "anchors": anchors})
-    return result
 
 
 def select(index, ref):
