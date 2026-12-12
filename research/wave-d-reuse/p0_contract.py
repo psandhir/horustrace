@@ -61,7 +61,7 @@ def query_population(index):
     queries = []
     declarations = {}
     for module, unit in sorted(index.modules.items()):
-        lines = source_text(index.root / unit.path).splitlines()
+        lines = source_text(index.root / unit.path).split("\n")
         for node in ast.walk(unit.tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 kind = "class" if isinstance(node, ast.ClassDef) else "function"
