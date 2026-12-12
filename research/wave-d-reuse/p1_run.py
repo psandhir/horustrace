@@ -13,8 +13,7 @@ from pathlib import Path, PurePosixPath
 from urllib.request import urlopen
 
 from p0_run import BACKENDS, PILOT, REFERENCE, REF_DIR, dump, git, sha256, stage
-from p1_sdk import PINS, SDK_PATH, git_blob
-from p1_worker import witnesses
+from p1_sdk import PINS, SDK_PATH, git_blob, witnesses
 
 DEPENDENCY_NAMES = {"pyproject.toml", "uv.lock", "poetry.lock", "Pipfile",
                     "Pipfile.lock", "setup.py", "setup.cfg", "pdm.lock"}
@@ -147,7 +146,8 @@ def comparison(reports, ref):
         )
         if a == p and a.startswith("sdk_") and a not in {"sdk_version_or_projection_unresolved"}:
             verdict = "sdk_anchor_agreement"
-        elif a.startswith("sdk_") or p.startswith("sdk_"):
+        elif any(k.startswith("sdk_") and k != "sdk_version_or_projection_unresolved"
+                 for k in (a, p)):
             verdict = "unconfirmed_or_conflicting_sdk_evidence"
         else:
             verdict = "no_sdk_anchor_agreement"
