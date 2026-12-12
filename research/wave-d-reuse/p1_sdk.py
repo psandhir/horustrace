@@ -83,3 +83,23 @@ def install_projection(root: Path, index, dependency: dict, sdk_dir: Path) -> di
     (target / "__init__.py").write_text(source, encoding="utf-8")
     return {"status": "projected", "selected_version": selected,
             "projection_path": "pydantic_ai/__init__.py", **provenance}
+
+
+def witnesses(ref):
+    result = []
+    for group in ("nodes", "edges", "claims"):
+        for record in ref.get(group, []):
+            kind = record["kind"]
+            if kind not in {"agent_definition", "local_tool", "local_tool_binding",
+                            "agent_identity_witness", "negative_claim"}:
+                continue
+            anchors = []
+            for eid in record["evidence_ids"]:
+                row = ref["source_evidence"][eid]
+                anchors.append({"path": row["path"], "line": row["line_start"],
+                                "cell": row.get("cell")})
+            result.append({"id": record["id"], "kind": kind, "status": record.get("status"),
+                           "attributes": record.get("attributes", {}),
+                           "from": record.get("from"), "to": record.get("to"), "anchors": anchors})
+    return result
+
