@@ -1,6 +1,7 @@
 """P1 hard-negative controls; fixture sources are only parsed, never imported."""
 from __future__ import annotations
 
+import ast
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,7 +26,9 @@ class P1Controls(unittest.TestCase):
         with patch.dict(PINS, {VERSION: PIN}):
             source, meta = projection(FIXTURE, VERSION)
             self.assertIn("**kw: Any", source)
-            self.assertIn("func: Any=None, /, *", source)
+            tool = ast.parse(source).body[1].body[1]
+            self.assertEqual([a.arg for a in tool.args.posonlyargs], ["self", "func"])
+            self.assertEqual([a.arg for a in tool.args.kwonlyargs], ["name"])
             self.assertEqual(meta["methods"]["tool"]["upstream_line"], 3)
             with self.assertRaises(ValueError):
                 projection(FIXTURE + b"\n", VERSION)
