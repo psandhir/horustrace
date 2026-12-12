@@ -169,6 +169,8 @@ def reference_matches(ref, queries, rows):
             if witness.get("cell") is None and witness["path"].endswith(".py"):
                 matches.update(by_line[(witness["path"], witness["line_start"])])
         records.append({
+            "reference_identity_roles": node.get("attributes", {}).get("identity_witness_roles", []),
+            "reference_status": node.get("status"),
             "reference_id": node["id"], "sampled_call_site_ids": sorted(matches),
             "observations": [query_rows[i] for i in sorted(matches)],
         })
@@ -200,7 +202,21 @@ def compare(reports, ref):
                 any(bool(row["anchors"]) for row in x["observations"]) for x in matches
             ),
         }
-    return {"qualification": "Sampled source-call declarations and raw type/symbol evidence only; "
+    pairwise = {}
+    from itertools import combinations
+    for left, right in combinations(BACKENDS, 2):
+        counts = Counter()
+        for q in queries:
+            a = {json.dumps(x, sort_keys=True) for x in by_backend[left][q.id]["anchors"]}
+            b = {json.dumps(x, sort_keys=True) for x in by_backend[right][q.id]["anchors"]}
+            label = ("exact_single_anchor_agreement" if a == b and len(a) == 1 else
+                     "equal_multiple_anchors" if a == b and a else
+                     "different_nonempty_anchors" if a and b else
+                     "left_only_local_evidence" if a else
+                     "right_only_local_evidence" if b else "neither_local_evidence")
+            counts[label] += 1
+        pairwise[left + "_vs_" + right] = dict(counts)
+    return {"pairwise": pairwise, "qualification": "Sampled source-call declarations and raw type/symbol evidence only; "
             "reference start-line overlap is not correctness, identity, or registration. "
             "External dependencies absent; no precision/recall or speedup claims.",
             "population": first["population"], "backends": summary,
@@ -262,7 +278,7 @@ def main():
         result = compare(reports, ref)
         dump(output / "comparison.json", result)
         summary = {"case": args.case, "population": result["population"],
-                   "backends": result["backends"], "status": status}
+                   "backends": result["backends"], "pairwise": result["pairwise"], "status": status}
         print(json.dumps(summary, sort_keys=True, indent=2))
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as handle:
