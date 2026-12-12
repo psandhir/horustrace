@@ -5,7 +5,6 @@ Never import target code, install target dependencies, or emit graph edges.
 """
 from __future__ import annotations
 
-import ast
 import itertools
 import json
 import subprocess
@@ -15,13 +14,14 @@ from urllib.parse import unquote, urlparse
 
 from horustrace.python_program import PythonSourceIndex, direct_global_call_sites
 from horustrace.python_values import PythonValueResolver
-from p0_contract import key, normalize_declaration, observation, source_text
+from p0_contract import call_key, key, normalize_declaration, observation, source_text
 
 
 def baseline(index, queries, declarations):
     calls = defaultdict(list)
     for call in direct_global_call_sites(index):
-        calls[key(call.site.path, call.site.line, call.site.column)].append(call)
+        if call.expression is not None:
+            calls[call_key(call.site.path, call.expression)].append(call)
     resolver = PythonValueResolver(index)
     results = []
     for query in queries:
@@ -101,7 +101,7 @@ def astroid_backend(index, queries, declarations):
         for name, module in modules.items():
             unit = index.modules[name]
             for call in module.nodes_of_class(astroid.nodes.Call):
-                call_nodes[key(unit.path, call.lineno, call.col_offset + 1)].append(call)
+                call_nodes[call_key(unit.path, call)].append(call)
         results = []
         for query in queries:
             calls = call_nodes[query.id]
@@ -118,6 +118,7 @@ def astroid_backend(index, queries, declarations):
                 for value in inferred:
                     if not isinstance(value, (astroid.nodes.ClassDef, astroid.nodes.FunctionDef,
                                               astroid.nodes.AsyncFunctionDef)):
+                        symbols.append("unsupported_inferred_kind:" + type(value).__name__)
                         continue
                     anchor = normalize_declaration(
                         index.root, declarations, getattr(value.root(), "file", None),
@@ -278,7 +279,16 @@ def pyright_backend(index, queries, declarations):
                 f"nonlocal_or_non_declaration_locations:{unresolved_locations};"
                 f"hover:{hover_text}",
             ))
-        return results, {"opened_files": len(opened), "protocol": "LSP definition+hover"}
+        diagnostic = subprocess.run(
+            ["/usr/local/bin/node", "/opt/reuse-node/node_modules/pyright/index.js",
+             "--project", str(index.root / "pyrightconfig.json"), "--outputjson"],
+            cwd="/tmp", capture_output=True, text=True, timeout=90, check=False,
+        )
+        if diagnostic.returncode not in (0, 1):
+            raise RuntimeError(f"Pyright diagnostic exit {diagnostic.returncode}")
+        report = json.loads(diagnostic.stdout)
+        return results, {"opened_files": len(opened), "protocol": "LSP definition+hover",
+                         "diagnostic_report": report}
     finally:
         server.close()
 
