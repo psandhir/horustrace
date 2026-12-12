@@ -57,7 +57,7 @@ def source_text(path: Path) -> str:
         return handle.read()
 
 
-def query_population(index):
+def query_population(index, *, limit=MAX_QUERIES):
     queries = []
     declarations = {}
     for module, unit in sorted(index.modules.items()):
@@ -91,7 +91,7 @@ def query_population(index):
     # No denominator is silently reduced; unqueried sites are reported.
     unique = {q.id: q for q in queries}
     selected = sorted(unique.values(), key=lambda q: hashlib.sha256(q.id.encode()).digest())
-    selected = sorted(selected[:MAX_QUERIES], key=lambda q: (q.path, q.line, q.column))
+    selected = sorted(selected if limit is None else selected[:limit], key=lambda q: (q.path, q.line, q.column))
     return selected, declarations, len(unique)
 
 
