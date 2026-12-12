@@ -14,7 +14,7 @@ from pathlib import Path
 from horustrace.pydantic_program_candidate import build_pydantic_program_report
 from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
 from p0_backends import astroid_backend, baseline, make_index, pyright_backend
-from p0_contract import query_population
+from p0_contract import Query, call_key, query_population, source_text
 from p0_run import config
 from p1_sdk import install_projection
 
@@ -67,18 +67,29 @@ def select(index, ref):
             rationale[q.id] = why
     if len(selected) > MAX_TARGET_QUERIES:
         raise ValueError("targeted population exceeds cap; split explicitly, do not sample")
-    # Bare decorators are not calls. Report their exact coordinates and leave
-    # them outside the common analyzer query population, not silent misses.
+    # Bare decorator member expressions are a distinct query population.
     bare = []
-    for _, unit in index.modules.items():
+    for module, unit in index.modules.items():
+        lines = source_text(index.root / unit.path).split("\n")
         for n in ast.walk(unit.tree):
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
                 for d in n.decorator_list:
                     if isinstance(d, ast.Attribute) and d.attr in {"tool", "tool_plain"}:
-                        bare.append({"path": unit.path, "line": d.lineno,
-                                     "column": d.col_offset + 1, "reason": "bare_decorator_not_call"})
+                        if isinstance(n, ast.ClassDef):
+                            continue
+                        prefix = lines[d.end_lineno - 1].encode("utf-8")[
+                            :d.end_col_offset-len(d.attr.encode("utf-8"))].decode("utf-8")
+                        query = Query(call_key(unit.path, d), module, unit.path, d.lineno,
+                                      d.col_offset+1, d.end_lineno, d.end_col_offset+1,
+                                      d.end_lineno-1, len(prefix.encode("utf-16-le"))//2, d.attr)
+                        selected.append(query)
+                        rationale[query.id] = ["bare_registration_decorator"]
+                        bare.append(query.id)
+    if len(selected) > MAX_TARGET_QUERIES:
+        raise ValueError("combined targeted population exceeds cap; split explicitly")
+    selected.sort(key=lambda q: (q.path, q.line, q.column, q.end_line, q.end_column))
     return selected, declarations, {"all_call_sites": total, "targeted": len(selected),
-                                    "not_targeted": total-len(selected),
+                                    "not_targeted": total-len(selected)+len(bare),
                                     "selection": rationale, "bare_decorators": bare,
                                     "index_diagnostics": index.diagnostics}
 
@@ -141,8 +152,10 @@ def main():
             config(root)
             index = make_index(root)
             _, declarations, _ = query_population(index, limit=0)
-            backend = astroid_backend if args.backend == "astroid" else pyright_backend
-            rows, detail = backend(index, queries, declarations)
+            if args.backend == "astroid":
+                rows, detail = astroid_backend(index, queries, declarations, include_decorators=True)
+            else:
+                rows, detail = pyright_backend(index, queries, declarations)
             # Temporary paths in backend diagnostics must not become identity.
             # Preserve diagnostics, normalize only this known overlay prefix.
             encoded = json.dumps({"rows": rows, "detail": detail}, sort_keys=True)
