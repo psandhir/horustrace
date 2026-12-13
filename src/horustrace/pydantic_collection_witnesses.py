@@ -32,6 +32,40 @@ def _anchor(call: DirectCallSite) -> str:
     return f"{site.path}:{site.line}:{site.column}"
 
 
+# Unique assignment + exactly one use is a conservative source
+# witness. No alias, mutation, captured load or escape is accepted.
+def _prior_value(expr: ast.expr, before: ast.stmt, *, table, scope, module_tree, writes, scope_nodes):
+    if not isinstance(expr, ast.Name):
+        return expr, None
+    try:
+        symbol = table.lookup(expr.id)
+    except KeyError:
+        return None, None
+    if (scope is not module_tree and not symbol.is_local()) or symbol.is_parameter():
+        return None, None
+    if writes.names[expr.id] != 1 or any(
+        isinstance(n, ast.Nonlocal) and expr.id in n.names for n in scope_nodes
+    ):
+        return None, None
+    loads = [n for n in scope_nodes if isinstance(n, ast.Name)
+             and isinstance(n.ctx, ast.Load) and n.id == expr.id]
+    if len(loads) != 1 or loads[0] is not expr:
+        return None, None
+    for stmt in scope.body:
+        if stmt is before:
+            break
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
+            target = stmt.targets[0]
+        elif isinstance(stmt, ast.AnnAssign):
+            target = stmt.target
+        else:
+            continue
+        if isinstance(target, ast.Name) and target.id == expr.id and stmt.value is not None:
+            return stmt.value, stmt
+    return None, None
+
+
+
 def constructor_collection_witnesses(index: PythonSourceIndex) -> list[dict[str, Any]]:
     """Extract explicit composition without resolving runtime collection values.
 
@@ -84,38 +118,6 @@ def constructor_collection_witnesses(index: PythonSourceIndex) -> list[dict[str,
         for stmt in scope.body:
             writes.visit(stmt)
         scope_nodes = list(ast.walk(scope))
-        # Unique assignment + exactly one use is a conservative source
-        # witness. No alias, mutation, captured load or escape is accepted.
-        def prior_value(expr: ast.expr, before: ast.stmt):
-            if not isinstance(expr, ast.Name):
-                return expr, None
-            try:
-                symbol = table.lookup(expr.id)
-            except KeyError:
-                return None, None
-            if (scope is not unit.tree and not symbol.is_local()) or symbol.is_parameter():
-                return None, None
-            if writes.names[expr.id] != 1 or any(
-                isinstance(n, ast.Nonlocal) and expr.id in n.names for n in scope_nodes
-            ):
-                return None, None
-            loads = [n for n in scope_nodes if isinstance(n, ast.Name)
-                     and isinstance(n.ctx, ast.Load) and n.id == expr.id]
-            if len(loads) != 1 or loads[0] is not expr:
-                return None, None
-            for stmt in scope.body:
-                if stmt is before:
-                    break
-                if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
-                    target = stmt.targets[0]
-                elif isinstance(stmt, ast.AnnAssign):
-                    target = stmt.target
-                else:
-                    continue
-                if isinstance(target, ast.Name) and target.id == expr.id and stmt.value is not None:
-                    return stmt.value, stmt
-            return None, None
-
         keywords = [kw for kw in node.keywords if kw.arg in _FIELDS]
         ambiguous = any(kw.arg is None for kw in node.keywords) or len(
             {kw.arg for kw in keywords}) != len(keywords)
@@ -125,14 +127,18 @@ def constructor_collection_witnesses(index: PythonSourceIndex) -> list[dict[str,
                 "source_context": classify_source_context(Path(path)),
                 "field": kw.arg, "argument_site": _key(path, kw.value),
             }
-            collection, assignment = prior_value(kw.value, statement)
+            collection, assignment = _prior_value(kw.value, statement, table=table, scope=scope,
+                                                  module_tree=unit.tree, writes=writes,
+                                                  scope_nodes=scope_nodes)
             if ambiguous or not isinstance(collection, (ast.List, ast.Tuple)):
                 rows.append({**common, "status": "collection_unresolved",
                              "collection_site": None, "items": []})
                 continue
             items = []
             for position, element in enumerate(collection.elts):
-                value, _ = prior_value(element, assignment or statement)
+                value, _ = _prior_value(element, assignment or statement, table=table,
+                                        scope=scope, module_tree=unit.tree, writes=writes,
+                                        scope_nodes=scope_nodes)
                 item = {"position": position, "item_site": _key(path, element),
                         "status": "item_unresolved"}
                 matching = by_node.get(id(value), [])
