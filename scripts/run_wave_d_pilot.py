@@ -523,6 +523,17 @@ def main() -> int:
                     source_site_definition_matches=sites["matched_definition_count"],
                     source_site_context_counts=sites["source_occurrence_context_counts"],
                     source_site_basis_counts=sites["source_occurrence_basis_counts"],
+                    class_collection_templates=len(candidate["class_collection_templates"]),
+                    class_collection_callers=len(candidate["class_collection_caller_witnesses"]),
+                    class_collection_alternatives=sum(
+                        len(item["alternatives"])
+                        for item in candidate["class_collection_caller_witnesses"]
+                    ),
+                    class_collection_item_occurrences=sum(
+                        len(arm["items"])
+                        for item in candidate["class_collection_caller_witnesses"]
+                        for arm in item["alternatives"]
+                    ),
                     scoped_registration_witnesses=len(candidate["scoped_registration_witnesses"]),
                     registration_unique_edge_candidates=len(
                         registration["mutually_unique_edge_candidates"]

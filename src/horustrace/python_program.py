@@ -232,6 +232,24 @@ class PythonSourceIndex:
         external = Symbol(module.module, name, "external_import", module.span, module.node)
         return Resolution(external, "external_member_declaration", (module.span,))
 
+    @staticmethod
+    def _lexical_mutation_allowed(unit: SourceUnit) -> bool:
+        """Shared conservative veto for source-only import witnesses."""
+        for node in ast.walk(unit.tree):
+            if isinstance(node, (ast.Global, ast.NamedExpr)):
+                return False
+            if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
+                return False
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                if node.func.id in {"exec", "eval", "globals", "locals", "setattr"}:
+                    return False
+                if node.func.id == "vars" and not (
+                    len(node.args) == 1 and not node.keywords
+                    and isinstance(node.args[0], ast.Name)
+                ):
+                    return False
+        return True
+
     def direct_import_witness(self, module: str, name: str, *, before: int) -> Resolution:
         """Weaker lexical evidence, never usable as an abstract object value.
 
@@ -243,19 +261,8 @@ class PythonSourceIndex:
         unit = self.modules.get(module)
         if unit is None or not unit.unsafe:
             return Resolution(None, "no_lexical_fallback")
-        for node in ast.walk(unit.tree):
-            if isinstance(node, (ast.Global, ast.NamedExpr)):
-                return Resolution(None, "unsafe_lexical_import")
-            if isinstance(node, ast.ImportFrom) and any(a.name == "*" for a in node.names):
-                return Resolution(None, "unsafe_lexical_import")
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-                if node.func.id in {"exec", "eval", "globals", "locals", "setattr"}:
-                    return Resolution(None, "unsafe_lexical_import")
-                if node.func.id == "vars" and not (
-                    len(node.args) == 1 and not node.keywords
-                    and isinstance(node.args[0], ast.Name)
-                ):
-                    return Resolution(None, "unsafe_lexical_import")
+        if not self._lexical_mutation_allowed(unit):
+            return Resolution(None, "unsafe_lexical_import")
         symbol = unit.bindings.get(name)
         if symbol is None or symbol.kind != "import" or symbol.span.line >= before:
             return Resolution(None, "no_prior_unique_import")
@@ -274,6 +281,42 @@ class PythonSourceIndex:
         alias = next(a for a in node.names if (a.asname or a.name) == name)
         imported = Symbol(node.module, alias.name, "external_import", symbol.span, node)
         return Resolution(imported, "lexical_import_only_mutation_unresolved", (symbol.span,))
+
+    def direct_local_class_witness(self, module: str, name: str, *, before: int) -> Resolution:
+        """Retain a unique directly imported local class as lexical evidence.
+
+        A vars-only target module veto may be bypassed only for this source
+        declaration witness, never for ordinary value/dispatch resolution.
+        """
+        unit = self.modules.get(module)
+        if unit is None or unit.unsafe:
+            return Resolution(None, "unsafe_caller")
+        binding = unit.bindings.get(name)
+        if binding is None or binding.span.line >= before or not isinstance(
+            binding.node, ast.ImportFrom,
+        ):
+            return Resolution(None, "no_prior_direct_class_import")
+        node = binding.node
+        alias = next((a for a in node.names if (a.asname or a.name) == name), None)
+        if alias is None:
+            return Resolution(None, "no_import_alias")
+        target = node.module or ""
+        if node.level:
+            parts = unit.package.split(".") if unit.package else []
+            if len(parts) < node.level:
+                return Resolution(None, "invalid_relative_import")
+            target = ".".join([
+                *parts[:len(parts) - node.level + 1], *([target] if target else []),
+            ])
+        imported = self.modules.get(target)
+        if imported is None or not imported.unsafe:
+            return Resolution(None, "no_unsafe_local_class")
+        if not self._lexical_mutation_allowed(imported):
+            return Resolution(None, "unsafe_lexical_import")
+        cls = imported.bindings.get(alias.name)
+        if cls is None or cls.kind != "class":
+            return Resolution(None, "no_unique_class_declaration")
+        return Resolution(cls, "lexical_local_class_dispatch_unresolved", (binding.span, cls.span))
 
     def _resolve(
         self, module: str, name: str, before: int | None,
@@ -343,6 +386,7 @@ class BoundArgument:
 
 def bind_call_arguments(
     function: ast.FunctionDef | ast.AsyncFunctionDef, call: ast.Call,
+    *, skip_receiver: bool = False,
 ) -> dict[str, BoundArgument] | None:
     """Bind explicit arguments and defaults without evaluating either.
 
@@ -353,6 +397,12 @@ def bind_call_arguments(
     if args.vararg or args.kwarg or any(isinstance(item, ast.Starred) for item in call.args):
         return None
     positional = [item.arg for item in (*args.posonlyargs, *args.args)]
+    positional_only_count = len(args.posonlyargs)
+    if skip_receiver:
+        if not positional or len(args.defaults) >= len(positional):
+            return None
+        positional = positional[1:]
+        positional_only_count = max(0, positional_only_count - 1)
     keyword_only = [item.arg for item in args.kwonlyargs]
     if len(call.args) > len(positional):
         return None
@@ -360,7 +410,7 @@ def bind_call_arguments(
         name: BoundArgument(value, "caller")
         for name, value in zip(positional, call.args, strict=False)
     }
-    allowed = set(positional[len(args.posonlyargs):] + keyword_only)
+    allowed = set(positional[positional_only_count:] + keyword_only)
     for item in call.keywords:
         if item.arg is None or item.arg not in allowed or item.arg in bound:
             return None
@@ -438,6 +488,11 @@ def _direct_calls(
                             module, receiver.id, before=node.lineno,
                         )
                         basis = "lexical_import_only_mutation_unresolved"
+                        if result.symbol is None and member is None:
+                            result = index.direct_local_class_witness(
+                                module, receiver.id, before=node.lineno,
+                            )
+                            basis = "lexical_local_class_dispatch_unresolved"
                     target = result.symbol
                     if target is not None and member is not None:
                         target = index.external_module_member(target, member).symbol
@@ -813,6 +868,9 @@ class ClassCollectionTemplate:
     member: str
     literal_items: tuple[tuple[SourceSpan, Symbol], ...]
     class_has_explicit_dispatch_boundary: bool
+    class_symbol: Symbol
+    initializer_node: ast.FunctionDef = field(compare=False, repr=False)
+    parameter_name: str | None = None
 
 
 def class_collection_templates(
@@ -848,7 +906,7 @@ def class_collection_templates(
         for cls in unit.tree.body:
             if not isinstance(cls, ast.ClassDef):
                 continue
-            if unit.writes[cls.name] != 1:
+            if unit.writes[cls.name] != 1 or cls.name not in unit.bindings:
                 continue
             class_scopes = [
                 child for child in unit.scope.get_children()
@@ -1004,6 +1062,7 @@ def class_collection_templates(
                     _span(unit.path, parameter) if parameter is not None else None,
                     kind, collection, receiver, call.func.attr, items,
                     bool(cls.bases or cls.keywords or cls.decorator_list),
+                    unit.bindings[cls.name], init, parameter.arg if parameter is not None else None,
                 )
 
 
@@ -1162,3 +1221,264 @@ def factory_invocations(
                 item[0].path, item[0].line, item[0].column,
             ))),
         )
+
+
+@dataclass(frozen=True, slots=True)
+class CollectionReturnAlternative:
+    """Separate source return arm, not a union of callable capabilities."""
+
+    site: SourceSpan
+    items: tuple[tuple[SourceSpan, Symbol], ...]
+    conditions: tuple[tuple[SourceSpan, bool], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class ClassCollectionCaller:
+    template: ClassCollectionTemplate
+    caller: DirectCallSite
+    argument: SourceSpan | None
+    producer: DirectCallSite | None
+    alternatives: tuple[CollectionReturnAlternative, ...]
+    status: str
+
+
+def _literal_callable_items(
+    index: PythonSourceIndex, unit: SourceUnit, scope: symtable.SymbolTable,
+    node: ast.expr, *, max_collection: int,
+) -> tuple[tuple[SourceSpan, Symbol], ...] | None:
+    if not isinstance(node, (ast.List, ast.Tuple)) or len(node.elts) > max_collection:
+        return None
+    items = []
+    for item in node.elts:
+        if not isinstance(item, ast.Name):
+            return None
+        try:
+            entry = scope.lookup(item.id)
+        except KeyError:
+            return None
+        if scope.get_type() != "module" and not entry.is_global():
+            return None
+        symbol = index.resolve(unit.module, item.id, before=item.lineno).symbol
+        if symbol is None or symbol.kind != "function":
+            return None
+        items.append((_span(unit.path, item), symbol))
+    return tuple(items)
+
+
+def _collection_return_arms(
+    index: PythonSourceIndex, producer: DirectCallSite, *,
+    max_collection: int, max_arms: int,
+) -> tuple[CollectionReturnAlternative, ...] | None:
+    """Only side-effect-free explicit if/return collection producers.
+
+    Unknown parameter values keep both source predicates, not a claim of
+    feasible invocation. Reject any other statements or incomplete returns.
+    """
+    symbol = producer.target
+    fn = symbol.node
+    if (
+        symbol.kind != "function" or not isinstance(fn, ast.FunctionDef)
+        or fn.decorator_list or producer.expression is None
+        or producer.binding_basis != "resolved_source_declaration"
+    ):
+        return None
+    bound = bind_call_arguments(fn, producer.expression)
+    if bound is None:
+        return None
+    unit = index.modules[symbol.module]
+    scopes = [
+        child for child in unit.scope.get_children()
+        if child.get_type() == "function" and child.get_name() == fn.name
+        and child.get_lineno() == fn.lineno
+    ]
+    if len(scopes) != 1:
+        return None
+    scope = scopes[0]
+    alternatives: list[CollectionReturnAlternative] = []
+    steps = 0
+
+    def walk(
+        body: list[ast.stmt], conditions: tuple[tuple[SourceSpan, bool], ...], depth: int,
+    ) -> bool:
+        nonlocal steps
+        if depth > 8:
+            return False
+        for i, stmt in enumerate(body):
+            steps += 1
+            if steps > 128 or len(alternatives) >= max_arms:
+                return False
+            if isinstance(stmt, ast.Return) and stmt.value is not None:
+                if i != len(body) - 1:
+                    return False
+                items = _literal_callable_items(
+                    index, unit, scope, stmt.value, max_collection=max_collection,
+                )
+                if items is None:
+                    return False
+                alternatives.append(CollectionReturnAlternative(
+                    _span(unit.path, stmt), items, conditions,
+                ))
+                return True
+            if not isinstance(stmt, ast.If):
+                return False
+            test = stmt.test
+            if not (
+                isinstance(test, ast.Compare) and isinstance(test.left, ast.Name)
+                and test.left.id in bound and len(test.ops) == 1
+                and isinstance(test.ops[0], (ast.Eq, ast.NotEq))
+                and len(test.comparators) == 1
+                and isinstance(test.comparators[0], ast.Constant)
+                and type(test.comparators[0].value) in {int, bool, str, type(None)}
+            ):
+                return False
+            arg = bound[test.left.id].expression
+            selected = None
+            if isinstance(arg, ast.Constant) and type(arg.value) in {int, bool, str, type(None)}:
+                selected = arg.value == test.comparators[0].value
+                if isinstance(test.ops[0], ast.NotEq):
+                    selected = not selected
+            anchor = _span(unit.path, test)
+            tail = body[i + 1:]
+            if selected is not False and not walk(stmt.body, (*conditions, (anchor, True)), depth + 1):
+                return False
+            # A complete true arm returns. The false arm continues into an
+            # explicit else or the subsequent statements, never a flat union.
+            return selected is True or walk(
+                [*stmt.orelse, *tail], (*conditions, (anchor, False)), depth + 1,
+            )
+        return False
+
+    body = fn.body[1:] if ast.get_docstring(fn) is not None else fn.body
+    return tuple(alternatives) if walk(body, (), 0) else None
+
+
+def class_collection_callers(
+    index: PythonSourceIndex, templates: Iterable[ClassCollectionTemplate],
+    calls: Iterable[DirectCallSite], *, max_collection: int = 64, max_arms: int = 16,
+) -> Iterator[ClassCollectionCaller]:
+    """Bind explicit class calls to collection templates and source return arms.
+
+    A direct class declaration/import witness and signature do not establish
+    actual dispatch. Local forwarding is restricted to a unique prior direct
+    assignment with no intervening loads of the collection. No class instance,
+    tool authority or runtime reachability is created.
+    """
+    by_class: dict[tuple[str, str], list[ClassCollectionTemplate]] = {}
+    for template in templates:
+        by_class.setdefault((template.class_symbol.module, template.class_symbol.name), []).append(
+            template,
+        )
+    call_list = list(calls)
+    by_expression = {id(c.expression): c for c in call_list if c.expression is not None}
+    units = {unit.path: unit for unit in index.modules.values()}
+    parent_cache: dict[str, dict[int, ast.AST]] = {}
+    for caller in call_list:
+        if caller.target.kind != "class" or caller.expression is None:
+            continue
+        matches = by_class.get((caller.target.module, caller.target.name), [])
+        if not matches:
+            continue
+        unit = units[caller.site.path]
+        if unit.unsafe:
+            continue
+        # Recover the existing compiler scope using exact AST ancestry.
+        if unit.path not in parent_cache:
+            parent_cache[unit.path] = {
+                id(child): node for node in ast.walk(unit.tree)
+                for child in ast.iter_child_nodes(node)
+            }
+        parents = parent_cache[unit.path]
+        ancestors = []
+        current = caller.expression
+        while id(current) in parents:
+            current = parents[id(current)]
+            ancestors.append(current)
+        scopes = [node for node in reversed(ancestors) if isinstance(
+            node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef),
+        )]
+        table = unit.scope
+        for node in scopes:
+            children = [
+                child for child in table.get_children()
+                if child.get_name() == node.name and child.get_lineno() == node.lineno
+                and child.get_type() == ("class" if isinstance(node, ast.ClassDef) else "function")
+            ]
+            if len(children) != 1:
+                break
+            table = children[0]
+        else:
+            block = scopes[-1].body if scopes else unit.tree.body
+            statement = parents.get(id(caller.expression))
+            if not (
+                statement in block and isinstance(statement, (ast.Assign, ast.AnnAssign, ast.Expr, ast.Return))
+                and statement.value is caller.expression
+            ):
+                continue
+            for template in matches:
+                bound = bind_call_arguments(
+                    template.initializer_node, caller.expression, skip_receiver=True,
+                )
+                if bound is None:
+                    continue
+                if template.source_kind == "literal_collection":
+                    yield ClassCollectionCaller(template, caller, None, None, (
+                        CollectionReturnAlternative(template.collection, template.literal_items, ()),
+                    ), "literal_template_membership_candidate")
+                    continue
+                parameter = template.parameter_name
+                if parameter is None or parameter not in bound:
+                    continue
+                arg = bound[parameter]
+                expression = arg.expression
+                argument = _span(unit.path, expression) if arg.origin == "caller" else template.parameter
+                if isinstance(expression, ast.Constant) and expression.value is None:
+                    if template.source_kind == "parameter_or_empty_list":
+                        yield ClassCollectionCaller(template, caller, argument, None, (
+                            CollectionReturnAlternative(template.collection, (), ()),
+                        ), "empty_fallback_candidate")
+                    continue
+                if arg.origin != "caller":
+                    continue
+                if isinstance(expression, ast.Name) and table.get_type() == "function":
+                    entry = table.lookup(expression.id)
+                    if entry.is_local() and not entry.is_parameter():
+                        writes = _Writes()
+                        for stmt in block:
+                            writes.visit(stmt)
+                        prior = block[:block.index(statement)]
+                        assignments = [
+                            stmt for stmt in prior if isinstance(stmt, ast.Assign)
+                            and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name)
+                            and stmt.targets[0].id == expression.id
+                        ]
+                        if len(assignments) == 1 and writes.names[expression.id] == 1:
+                            assigned = assignments[0]
+                            interval = prior[prior.index(assigned) + 1:] + [statement]
+                            if not any(
+                                isinstance(node, ast.Name) and node.id == expression.id
+                                and isinstance(node.ctx, ast.Load) and node is not expression
+                                for stmt in interval for node in ast.walk(stmt)
+                            ) and not any(
+                                isinstance(node, ast.Nonlocal) and expression.id in node.names
+                                for stmt in block for node in ast.walk(stmt)
+                            ):
+                                expression = assigned.value
+                items = _literal_callable_items(
+                    index, unit, table, expression, max_collection=max_collection,
+                )
+                producer = by_expression.get(id(expression))
+                if items is not None:
+                    alternatives = (CollectionReturnAlternative(_span(unit.path, expression), items, ()),)
+                    status = "explicit_collection_membership_candidate"
+                elif producer is not None:
+                    alternatives = _collection_return_arms(
+                        index, producer, max_collection=max_collection, max_arms=max_arms,
+                    )
+                    status = "conditional_return_membership_candidate"
+                else:
+                    alternatives = None
+                    status = "collection_membership_unresolved"
+                yield ClassCollectionCaller(
+                    template, caller, argument, producer,
+                    alternatives or (), status if alternatives else "collection_membership_unresolved",
+                )
