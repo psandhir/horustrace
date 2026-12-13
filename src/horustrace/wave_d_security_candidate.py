@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from horustrace.models import EvidenceFact, SourceLocation
+from horustrace.pydantic_collection_witnesses import constructor_collection_witnesses
 from horustrace.python_program import PythonSourceIndex, direct_global_call_sites
 from horustrace.semantic_discovery import (
     SemanticBinding,
@@ -242,6 +243,68 @@ def build_wave_d_candidate(
                 reason = "typed_source_relationship_candidate"
             diagnostics.append({"kind": kind.value, "native_binding_id": edge.binding_id,
                                 "disposition": reason})
+    # B16 constructor composition: use exact source occurrences, never a
+    # source-name join. A local owner not materialized by B15 stays unresolved.
+    collection_rows = constructor_collection_witnesses(index)
+    owner_contexts = defaultdict(list)
+    for (owner_site, _context), candidates in by_owner.items():
+        owner_contexts[owner_site].extend(candidates)
+    for row in collection_rows:
+        owners = owner_contexts.get(row["owner_site"], [])
+        if not owners:
+            diagnostics.append({"kind": "constructor_collection", "owner_site": row["owner_site"],
+                                "field": row["field"], "disposition": "canonical_owner_unresolved"})
+        for item in row["items"]:
+            for owner in owners:
+                disposition = "collection_item_unresolved"
+                target = None
+                kind = SemanticBindingKind.CONTAINS
+                if item["status"] == "mcp_client_configuration_candidate":
+                    loc = _location(item["constructor_site"])
+                    ident = stable_entity_id(framework="pydantic-ai", kind=_CLIENT,
+                                             name="MCPClient", source_key=_site(loc), line=loc.line)
+                    target = entities.get(ident) or SemanticEntity(
+                        ident, item["client_kind"], _CLIENT, "pydantic-ai", location=loc,
+                        provenance=[EvidenceFact(ident, "source MCP client configuration",
+                                                 "observed", loc)],
+                        metadata={"candidate_only": True,
+                                  "source_context": classify_source_context(loc.path)},
+                    )
+                    kind = SemanticBindingKind.AGENT_BINDS_CLIENT
+                elif item["status"] == "wrapped_callable_candidate":
+                    target = tool_at(_location(item["callable_site"]), exact_column=True)
+                if target is not None:
+                    loc = _location(item["constructor_site"])
+                    if any(b.source_id == owner.entity_id and b.target_id == target.entity_id
+                           and b.kind == kind for b in bindings.values()):
+                        disposition = "existing_relationship_retained"
+                    else:
+                        # A context-dependent local expression is still only a
+                        # source composition candidate, never availability.
+                        add_edge(owner, target, kind, "constructor_collection_source_candidate", loc,
+                                 f"{row['argument_site']}|{item['position']}|{item['constructor_site']}",
+                                 {"field": row["field"], "collection_site": row["collection_site"],
+                                  "item_site": item["item_site"], "source_context": row["source_context"],
+                                  "constructor_import_site": item["constructor_import_site"],
+                                  "wrapper_options": item.get("wrapper_options", []),
+                                  "registration_availability": "unresolved"})
+                        disposition = "typed_constructor_collection_candidate"
+                diagnostics.append({"kind": "constructor_collection_item",
+                                    "owner_site": row["owner_site"], "field": row["field"],
+                                    "item_site": item["item_site"], "disposition": disposition})
+        # Hash the entire bounded evidence population, even missing owner
+        # rows, so diagnostics can be reviewed against the staged source.
+        anchors = [row["owner_site"], row["owner_import_site"], row["argument_site"]]
+        if row["collection_site"]:
+            anchors.append(row["collection_site"])
+        for item in row["items"]:
+            anchors.extend(item[key] for key in (
+                "item_site", "constructor_site", "constructor_import_site", "callable_site"
+            ) if key in item)
+        if any(_location(anchor).path.as_posix() not in units for anchor in anchors):
+            raise ValueError("constructor collection evidence outside approved source")
+        provenance(*(_location(anchor) for anchor in anchors))
+
     # No native agent identity is added. B17/B18 remain quarantined until
     # separate context-qualified availability, effect/control and path proofs.
     added = [b for b in bindings.values() if b.binding_id not in
@@ -258,8 +321,13 @@ def build_wave_d_candidate(
         "semantic_discovery": result.as_dict(),
         "source_sha256": dict(sorted(digests.items())),
         "diagnostics": diagnostics,
+        "constructor_collection_witnesses": collection_rows,
         "summary": {"added_entities": len(entities) - len(original_ids),
                     "added_bindings": dict(sorted(Counter(b.kind.value for b in added).items())),
+                    "constructor_collection_rows": len(collection_rows),
+                    "constructor_collection_items": dict(sorted(Counter(
+                        item["status"] for row in collection_rows for item in row["items"]
+                    ).items())),
                     "dispositions": dict(sorted(Counter(d["disposition"] for d in diagnostics).items()))},
         "score_eligible": False, "production_projection": False,
         "authority_claims": 0, "findings_claims": 0, "attack_path_claims": 0,

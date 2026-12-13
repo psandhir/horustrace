@@ -16,3 +16,24 @@ Parent #682 / #694 / #700. Start after #716 candidate acceptance (main 98ba55e0b
 ## First vertical slice in this PR
 
 Candidate-only extension of the existing IR (prior view retained for comparison). Exact existing agent allocation and single caller context join for factory registration witnesses; do not materialize class-dispatch-uncertain objects. Reuse source-native local stdio/FastMCP producer, reconcile its line-only endpoints against unique exact indexed constructor/callable anchors and canonical owner aliases. Reject ambiguous same-line clients, missing source or upstream endpoints; typed agent-client, client-server, server-exposure edges preserve original native source evidence as partial candidates. No AGENT_CAN_CALL, effective authority, finding or attack-path claim. Original candidate agent IDs and existing evidence unchanged. Host checks source hashes against staged manifest, repeats compare entire candidate document. This is not B16 completion, B17/B18 security implementation or B19 score. No gate relaxation. Remaining B14b gaps and broader typed source linkage must be reviewed before any security promotion.
+
+
+## Parallel B16 slice — constructor-supplied tools and MCP clients
+
+Build independently against #717 main while #718 validates; reconcile the
+two branches before merge. Reuse exact SDK call witnesses and the existing
+SemanticDiscovery candidate bridge. Pinned source review: rw-158 agent.py
+local MCPServerStdio followed by Agent(mcp_servers=[mcp_server]); rw-155
+router/router.py literal Tool(delegate, prepare=...) collection and
+Agent(tools=delegation_tools, toolsets=mcp_servers or None); rw-174
+pydantic_collab/_types.py forwards a toolsets parameter, not a static catalogue.
+Recognize explicit source composition, direct or unique prior single-use
+local collection/client assignments, and exact unshadowed global callable
+definitions. Dynamic and escaped values abstain. Source-only client config
+is not a provider connection; wrapper callable is not a delegation target
+or an available tool. Attach typed partial edges only to canonical existing
+owner contexts, deduplicate existing relations and preserve control option
+names without evaluating them. Missing owners remain diagnostic; every
+retained source anchor must be staged and hashed. P1/P2 existing full
+candidate repeat and source provenance gates apply. No AGENT_CAN_CALL,
+authority, findings, attack paths, runtime or accuracy promotion.
