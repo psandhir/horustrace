@@ -193,6 +193,7 @@ def comparison(reports, ref):
             "existing_context_annotations": contexts,
             "summary": {
                 "sdk_status": sdk["status"], "sdk_version": sdk.get("selected_version"),
+                "sdk_contract_basis": sdk.get("contract_basis"),
                 "targeted_queries": len(queries),
                 "baseline_import_witnesses": sum(r["baseline_import_witness"] for r in combined.values()),
                 "astroid_evidence": dict(Counter(r["astroid"] for r in combined.values())),
@@ -205,7 +206,7 @@ def comparison(reports, ref):
                 "new_registration_claims": 0},
             "qualification": "Reference-start-line overlap and exact projection anchors, not "
             "agent identity, valid call, registration or effective authority. "
-            "Projected signatures erase types/default values and preserve **kwargs; "
+            "Projected signatures erase types/default values and preserve **kwargs where present; "
             "no type-compatibility or accuracy score."}
 
 
