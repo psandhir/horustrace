@@ -308,7 +308,7 @@ def comparable(report):
         for k in ("source_constructor_sites", "scoped_registration_witnesses",
                   "variant_registration_witnesses", "factory_invocation_witnesses",
                   "class_collection_templates", "class_collection_caller_witnesses",
-                  "wrapper_bindings", "lifecycle_bindings"):
+                  "wrapper_bindings", "lifecycle_bindings", "wave_d_candidate"):
             result[k] = report["backend_detail"][k]
         if "script_project_associations" in report["backend_detail"]:
             result["script_project_associations"] = report["backend_detail"]["script_project_associations"]
@@ -384,6 +384,16 @@ def main():
         if len(reports) != len(BACKENDS):
             raise SystemExit("incomplete backend observations; inspect evidence")
         result = comparison(reports, ref)
+        candidate = reports["baseline"]["backend_detail"]["wave_d_candidate"]
+        staged = {row["path"]: row["sha256"] for row in manifest["files"]}
+        if len(staged) != len(manifest["files"]) or any(
+                staged.get(path) != digest for path, digest in candidate["source_sha256"].items()):
+            raise ValueError("Wave D candidate source provenance mismatch")
+        if (candidate["score_eligible"] or candidate["production_projection"]
+                or any(candidate[k] for k in ("authority_claims", "findings_claims", "attack_path_claims"))):
+            raise ValueError("Wave D candidate crossed security promotion boundary")
+        result["wave_d_candidate"] = candidate
+        result["summary"]["wave_d_candidate"] = candidate["summary"]
         wrappers = annotate_wrapper_bindings(reports, manifest)
         result["wrapper_context_evidence"] = wrappers
         lifecycle = annotate_lifecycle_bindings(reports, manifest)
