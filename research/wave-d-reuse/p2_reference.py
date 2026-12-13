@@ -30,8 +30,8 @@ def validate_population(cohort, reference):
     ids = [s["scope_id"] for s in scopes]
     if len(ids) != 510 or len(set(ids)) != 510:
         raise ValueError("unexpected or duplicate scope accountability rows")
-    if {s["case_id"] for s in scopes} != CASE_IDS:
-        raise ValueError("incomplete scope population")
+    if Counter(s["case_id"] for s in scopes) != {cid: 15 for cid in CASE_IDS}:
+        raise ValueError("incomplete per-case scope population")
     # This workflow is deliberately diagnostic against this specific unfrozen
     # reference. A later scoring workflow needs an explicit reviewed contract.
     if reference["reference_complete"] is not False or reference["metrics"]["score_eligible"] is not False:
@@ -78,7 +78,8 @@ def audit_case(ref, manifest, source: Path, scopes):
                 errors.append({"reason": "staged_git_blob_mismatch", "path": path})
             try:
                 with tokenize.open(source / path) as handle:
-                    lines = len(handle.read().split("\n"))
+                    text = handle.read()
+                    lines = text.count("\n") + int(bool(text) and not text.endswith("\n"))
             except (OSError, SyntaxError, UnicodeError):
                 lines = None
             cache[path] = blob, lines
@@ -102,6 +103,8 @@ def audit_case(ref, manifest, source: Path, scopes):
     record_rows = []
     for r in records:
         anchors = []
+        if not r["evidence_ids"]:
+            errors.append({"reason": "record_without_evidence", "id": r["id"]})
         for eid in r["evidence_ids"]:
             if type(eid) is not int or eid not in dispositions:
                 errors.append({"reason": "invalid_evidence_index", "id": r["id"], "index": eid})
