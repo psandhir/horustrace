@@ -9,7 +9,9 @@ from p0_backends import make_index, pyright_diagnostics
 from p0_run import config
 from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
                     projection, projection_pins)
-from p1_run import audit_dependency_inputs
+from p1_run import audit_dependency_inputs, compare_scoped_views
+from p1_worker import scoped_view_plan, run_scoped_views
+from p0_contract import query_population
 from p2_reference import CASE_IDS, audit_case, validate_population
 
 
@@ -31,6 +33,75 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_scoped_views_are_isolated_and_agreement_is_not_ownership(self):
+        from horustrace.pydantic_sdk_contracts import _CONTRACTS
+        from p1_sdk import SDK_PATH
+
+        versions = ("fixture-a", "fixture-b")
+        raw = {
+            v: ("class Agent:\n    def __init__(self, model=None, *, " + keyword
+                + "=None): ...\n    def tool(self, func=None, /): ...\n"
+                  "    def tool_plain(self, func=None, /): ...\n").encode()
+            for v, keyword in zip(versions, ("alpha", "beta"), strict=True)
+        }
+        contracts = {
+            v: {"version": v, "source_commit": "fixture-" + v, "blob_sha": git_blob(raw[v]),
+                "path": SDK_PATH, "constructor_signature": [2, 2],
+                "tool_signature": [3, 3], "tool_plain_signature": [4, 4]}
+            for v in versions
+        }
+        pins = {v: (c["source_commit"], c["blob_sha"], SDK_PATH, (2, 3, 4))
+                for v, c in contracts.items()}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+                RESEARCH_PINS, pins), patch.dict(_CONTRACTS, contracts):
+            root = Path(directory) / "source"
+            sdk = Path(directory) / "sdk"
+            root.mkdir()
+            sdk.mkdir()
+            for v in versions:
+                (sdk / (v + ".txt")).write_bytes(raw[v])
+            for scope in ("a", "b", "outside"):
+                (root / scope).mkdir()
+                (root / scope / "app.py").write_text(
+                    "from pydantic_ai import Agent\na = Agent()\n", encoding="utf-8")
+            index = make_index(root)
+            queries, _, _ = query_population(index, limit=None)
+            project = {
+                "scopes": [{"scope": scope, "lock_pair_contract": contracts[v]}
+                           for scope, v in zip(("a", "b"), versions, strict=True)],
+                "source_associations": [
+                    {"source_path": scope + "/app.py", "scope_candidate": scope}
+                    for scope in ("a", "b")],
+            }
+            shapes = {"constructors": [
+                {"site": {"path": scope + "/app.py", "line": 2, "column": 5},
+                 "scope": scope, "version": v, "contract": contracts[v]}
+                for scope, v in zip(("a", "b"), versions, strict=True)]}
+            plan = scoped_view_plan(index, queries, project, shapes, {"boundaries": ["unresolved"]})
+            self.assertEqual([v["scope"] for v in plan["views"]], ["a", "b"])
+            self.assertEqual([[f["path"] for f in v["source"]] for v in plan["views"]],
+                             [["a/app.py"], ["b/app.py"]])
+            reports = {"baseline": {"queries": [q.__dict__ for q in queries], "backend_detail": {
+                "scoped_view_plan": plan, "cohort_diagnostics": {"project_dependency_evidence": project}}}}
+            for backend in ("astroid", "pyright"):
+                observations = run_scoped_views(backend, index, queries, plan, sdk)
+                reports[backend] = {"backend_detail": {"scoped_view_plan": plan,
+                                                       "scoped_view_observations": observations}}
+                self.assertNotEqual(observations[0]["sdk_projection"]["projection_sha256"],
+                                    observations[1]["sdk_projection"]["projection_sha256"])
+            manifest = {"files": [f for v in plan["views"] for f in v["source"]]}
+            result = compare_scoped_views(reports, manifest)
+            self.assertEqual(len(result["observations"]), 2)
+            self.assertTrue(all(r["disposition"] == "scoped_sdk_class_anchor_agreement"
+                                for r in result["observations"]))
+            self.assertTrue(all(r["ownership"] == "unresolved" for r in result["observations"]))
+            self.assertEqual(result["new_registration_claims"], 0)
+            self.assertFalse(result["score_eligible"])
+            with self.assertRaisesRegex(ValueError, "source provenance"):
+                compare_scoped_views(reports, {"files": []})
+            self.assertFalse((root / "pydantic_ai").exists())
+
+
     def test_dependency_raw_hash_audit_preserves_decode_boundary(self):
         manifest = {"dependencies": [
             {"path": "requirements.txt", "sha256": "a" * 64},

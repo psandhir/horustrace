@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import json
 import resource
 import shutil
@@ -16,7 +17,7 @@ from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
 from p0_backends import astroid_backend, baseline, make_index, pyright_backend
 from p0_contract import Query, call_key, query_population, source_text
 from p0_run import config
-from p1_sdk import git_blob, install_projection, projection_pins, witnesses
+from p1_sdk import git_blob, install_projection, install_scoped_projection, projection_pins, witnesses
 
 MAX_TARGET_QUERIES = 2000
 SDK_NAMES = {"Agent", "tool", "tool_plain", "Tool", "FunctionToolset", "add_tool"}
@@ -169,6 +170,102 @@ def audit_sdk_contract_sources(sdk_dir):
     return verified
 
 
+MAX_SCOPED_VIEWS = 4
+
+
+def scoped_view_plan(index, queries, project, shapes, global_dependency):
+    """Exact existing query sites only; never infer a new ownership witness."""
+    by_site = defaultdict(list)
+    for q in queries:
+        by_site[(q.path, q.line, q.column)].append(q)
+    scopes = {row["scope"]: row for row in project["scopes"]}
+    associations = {row["source_path"]: row["scope_candidate"]
+                    for row in project["source_associations"]}
+    requested, dispositions = defaultdict(list), []
+    for row in shapes["constructors"]:
+        site = row["site"]
+        matches = by_site[(site["path"], site["line"], site["column"])]
+        scope = row["scope"]
+        record = {"site": site, "scope": scope, "version": row["version"],
+                  "query_id": matches[0].id if len(matches) == 1 else None}
+        if not row["version"]:
+            status = "source_contract_unqualified"
+        elif len(matches) != 1:
+            status = "missing_or_ambiguous_common_query"
+        elif (global_dependency.get("contract") == row["contract"]
+              and not global_dependency["boundaries"]):
+            status = "already_has_repository_contract"
+        else:
+            status = "scoped_view_requested"
+            requested[scope].append(matches[0].id)
+        dispositions.append({**record, "status": status})
+    if len(requested) > MAX_SCOPED_VIEWS:
+        for record in dispositions:
+            if record["status"] == "scoped_view_requested":
+                record["status"] = "scoped_view_budget_exceeded"
+        requested.clear()
+    views = []
+    for scope, ids in sorted(requested.items()):
+        source = []
+        for unit in sorted(index.modules.values(), key=lambda item: item.path):
+            if associations.get(unit.path) == scope:
+                raw = (index.root / unit.path).read_bytes()
+                source.append({"path": unit.path, "module": unit.module,
+                               "sha256": hashlib.sha256(raw).hexdigest()})
+        views.append({"scope": scope, "contract": scopes[scope]["lock_pair_contract"],
+                      "query_ids": sorted(set(ids)), "source": source})
+    return {"views": views, "constructor_dispositions": dispositions,
+            "registration_scope": "deferred_no_import_closure_or_owner_join",
+            "score_eligible": False}
+
+
+def run_scoped_views(backend, original, queries, plan, sdk_dir):
+    """Separate temporary view per project; preserve repository path coordinates."""
+    by_id = {q.id: q for q in queries}
+    output = []
+    for view in plan["views"]:
+        selected = [by_id[qid] for qid in view["query_ids"]]
+        with tempfile.TemporaryDirectory(prefix="p2-scoped-overlay-") as directory:
+            root = Path(directory) / "source"
+            root.mkdir()
+            for item in view["source"]:
+                path = Path(item["path"])
+                raw = (original.root / path).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != item["sha256"]:
+                    raise ValueError("scoped source changed after planning")
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(raw)
+            index = make_index(root)
+            actual = {unit.path: unit.module for unit in index.modules.values()}
+            expected = {item["path"]: item["module"] for item in view["source"]}
+            if actual != expected:
+                raise ValueError("scoped overlay changed module identities")
+            sdk = install_scoped_projection(root, index, view["contract"], sdk_dir)
+            config(root)
+            index = make_index(root)
+            _, declarations, _ = query_population(index, limit=0)
+            if backend == "astroid":
+                rows, detail = astroid_backend(index, selected, declarations, include_decorators=True)
+                metadata = {"module_build_errors": detail["module_build_errors"],
+                            "loaded_modules": detail["loaded_modules"]}
+            elif backend == "pyright":
+                rows, detail = pyright_backend(index, selected, declarations, targeted_diagnostics=True)
+                metadata = {"diagnostic_scope": detail["diagnostic_scope"]}
+            else:
+                raise ValueError("unsupported scoped backend")
+            encoded = json.dumps({"rows": rows, "metadata": metadata}, sort_keys=True)
+            decoded = json.loads(encoded.replace(root.as_posix(), "/approved-scoped-overlay"))
+            rows = decoded["rows"]
+            if [r["query_id"] for r in rows] != view["query_ids"]:
+                raise ValueError("scoped query population mismatch")
+            for row in rows:
+                row["sdk_evidence_kind"] = evidence_kind(row, sdk)
+            output.append({"scope": view["scope"], "sdk_projection": sdk,
+                           "observations": rows, "backend_detail": decoded["metadata"]})
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=("baseline", "astroid", "pyright"), required=True)
@@ -186,6 +283,13 @@ def main():
         dep.update(selection="unresolved", declared_lock_version_candidate=None, contract=None)
     original = make_index(args.root.resolve())
     queries, declarations, population = select(original, ref)
+    if args.cohort_diagnostics:
+        from horustrace.pydantic_project_scope import project_dependency_evidence, scoped_sdk_shape_evidence
+
+        project = project_dependency_evidence(
+            meta, paths, [Path(unit.path) for unit in original.modules.values()], exclusions=exclusions)
+        shapes = scoped_sdk_shape_evidence(original, project)
+        plan = scoped_view_plan(original, queries, project, shapes, dep)
     # The baseline must operate on the original target only. Adding an SDK
     # stub to that index would incorrectly turn external imports into locals.
     if args.backend == "baseline":
@@ -203,13 +307,9 @@ def main():
                 correspond, correspond_constructor_sites,
                 correspond_factory_variants, correspond_registration_witnesses,
             )
-            from horustrace.pydantic_project_scope import project_dependency_evidence, scoped_sdk_shape_evidence
-
-            project = project_dependency_evidence(
-                meta, paths, [Path(unit.path) for unit in original.modules.values()], exclusions=exclusions)
             detail["cohort_diagnostics"] = {
                 "project_dependency_evidence": project,
-                "scoped_sdk_shape_evidence": scoped_sdk_shape_evidence(original, project),
+                "scoped_sdk_shape_evidence": shapes,
                 "entities": correspond(ref, report["semantic_discovery"]["entities"],
                                        original.root, candidate=True),
                 "constructor_sites": correspond_constructor_sites(
@@ -253,6 +353,11 @@ def main():
             rows, detail = decoded["rows"], decoded["detail"]
             for row in rows:
                 row["sdk_evidence_kind"] = evidence_kind(row, sdk)
+    if args.cohort_diagnostics:
+        detail["scoped_view_plan"] = plan
+        if args.backend != "baseline":
+            detail["scoped_view_observations"] = run_scoped_views(
+                args.backend, original, queries, plan, args.data / "sdk")
     if [r["query_id"] for r in rows] != [q.id for q in queries]:
         raise ValueError("query population mismatch")
     peak = Path("/sys/fs/cgroup/memory.peak")
