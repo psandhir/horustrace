@@ -163,7 +163,8 @@ def main():
             if args.backend == "astroid":
                 rows, detail = astroid_backend(index, queries, declarations, include_decorators=True)
             else:
-                rows, detail = pyright_backend(index, queries, declarations)
+                rows, detail = pyright_backend(index, queries, declarations,
+                                               targeted_diagnostics=args.cohort_diagnostics)
             # Temporary paths in backend diagnostics must not become identity.
             # Preserve diagnostics, normalize only this known overlay prefix.
             encoded = json.dumps({"rows": rows, "detail": detail}, sort_keys=True)
