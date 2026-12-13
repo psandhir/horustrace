@@ -59,7 +59,7 @@ def baseline(index, queries, declarations):
     return results, {"abstract_value_samples": values, "abstract_value_cap": 128}
 
 
-def astroid_backend(index, queries, declarations):
+def astroid_backend(index, queries, declarations, *, include_decorators=False):
     import astroid
     from astroid.builder import AstroidBuilder
     from astroid.exceptions import AstroidImportError
@@ -102,6 +102,13 @@ def astroid_backend(index, queries, declarations):
             unit = index.modules[name]
             for call in module.nodes_of_class(astroid.nodes.Call):
                 call_nodes[call_key(unit.path, call)].append(call)
+            if include_decorators:
+                for node in module.nodes_of_class((astroid.nodes.FunctionDef,
+                                                   astroid.nodes.AsyncFunctionDef)):
+                    if node.decorators is not None:
+                        for expr in node.decorators.nodes:
+                            if isinstance(expr, astroid.nodes.Attribute):
+                                call_nodes[call_key(unit.path, expr)].append(expr)
         results = []
         for query in queries:
             calls = call_nodes[query.id]
@@ -110,12 +117,17 @@ def astroid_backend(index, queries, declarations):
                 continue
             anchors, symbols = [], []
             try:
-                inferred = list(itertools.islice(calls[0].func.infer(), 33))
+                expr = calls[0].func if isinstance(calls[0], astroid.nodes.Call) else calls[0]
+                inferred = list(itertools.islice(expr.infer(), 33))
                 if len(inferred) > 32 or any(v is astroid.Uninferable for v in inferred):
                     results.append(observation(query, "astroid",
                                                reason="inference_unknown_or_budget"))
                     continue
                 for value in inferred:
+                    if include_decorators and isinstance(value, astroid.bases.BoundMethod):
+                        value = value._proxied
+                        if isinstance(value, astroid.bases.UnboundMethod):
+                            value = value._proxied
                     if not isinstance(value, (astroid.nodes.ClassDef, astroid.nodes.FunctionDef,
                                               astroid.nodes.AsyncFunctionDef)):
                         symbols.append("unsupported_inferred_kind:" + type(value).__name__)

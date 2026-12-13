@@ -1,0 +1,272 @@
+"""Run targeted SDK and registration evidence comparison, not an accuracy study."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import tempfile
+import time
+import uuid
+from collections import Counter, defaultdict
+from pathlib import Path, PurePosixPath
+from urllib.request import urlopen
+
+from p0_run import BACKENDS, PILOT, REFERENCE, REF_DIR, dump, git, sha256, stage
+from p1_sdk import PINS, SDK_PATH, git_blob, witnesses
+
+DEPENDENCY_NAMES = {"pyproject.toml", "uv.lock", "poetry.lock", "Pipfile",
+                    "Pipfile.lock", "setup.py", "setup.cfg", "pdm.lock"}
+
+
+def stage_data(case, temp, data, ref):
+    data.mkdir()
+    deps = data / "dependencies"
+    deps.mkdir()
+    sdk = data / "sdk"
+    sdk.mkdir()
+    dump(data / "reference.json", ref)
+    env = {**os.environ, "HOME": str(temp / "git-home"), "GIT_CONFIG_NOSYSTEM": "1",
+           "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_TERMINAL_PROMPT": "0"}
+    objects = temp / "objects"
+    exclusions, manifest = [], []
+    size_total = 0
+    for record in git(objects, "ls-tree", "-r", "-l", "-z", case["sha"],
+                      env=env).split(b"\0"):
+        if not record:
+            continue
+        header, rawpath = record.split(b"\t", 1)
+        mode, kind, blob, size = header.decode("ascii").split()
+        try:
+            path = rawpath.decode("utf-8")
+        except UnicodeDecodeError:
+            exclusions.append({"reason": "non_utf8_tracked_path"})
+            continue
+        if any(path == prefix or path.startswith(prefix + "/")
+               for prefix in ("pydantic_ai", "src/pydantic_ai",
+                              "pydantic_ai.py", "src/pydantic_ai.py")):
+            exclusions.append({"path": path, "reason": "tracked_sdk_name_collision"})
+        name = PurePosixPath(path).name
+        if name not in DEPENDENCY_NAMES and not (
+            name.startswith("requirements") and name.endswith(".txt")
+        ):
+            continue
+        if mode not in {"100644", "100755"} or kind != "blob":
+            exclusions.append({"path": path, "reason": "non_regular_dependency"})
+            continue
+        if int(size) > 2_000_000:
+            exclusions.append({"path": path, "reason": "dependency_file_budget"})
+            continue
+        p = PurePosixPath(path)
+        if p.is_absolute() or any(x in {"..", ".", ".git"} for x in path.split("/")):
+            raise ValueError("unsafe dependency path")
+        size_total += int(size)
+        if size_total > 16_000_000 or len(manifest) >= 500:
+            raise ValueError("dependency staging budget")
+        raw = git(objects, "cat-file", "blob", blob, env=env)
+        if len(raw) != int(size) or git_blob(raw) != blob:
+            raise ValueError("dependency blob mismatch")
+        out = deps.joinpath(*p.parts)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(raw)
+        manifest.append({"path": path, "blob": blob, "sha256": sha256(raw)})
+    dump(data / "dependency_exclusions.json", exclusions)
+    sdk_manifest = []
+    # Trusted upstream URLs are immutable pins; never fetch arbitrary target
+    # dependencies or follow target requirements. Verify Git blob bytes.
+    for version, (commit, blob, _) in sorted(PINS.items()):
+        url = f"https://raw.githubusercontent.com/pydantic/pydantic-ai/{commit}/{SDK_PATH}"
+        with urlopen(url, timeout=60) as response:
+            raw = response.read(2_000_001)
+        if len(raw) > 2_000_000 or git_blob(raw) != blob:
+            raise ValueError("upstream SDK blob mismatch")
+        (sdk / (version + ".txt")).write_bytes(raw)
+        sdk_manifest.append({"version": version, "commit": commit, "blob": blob,
+                             "sha256": sha256(raw)})
+    return {"dependencies": manifest, "dependency_exclusions": exclusions, "sdk": sdk_manifest}
+
+
+def run(image, source, data, backend, out, attempt):
+    name = "reuse-p1-" + uuid.uuid4().hex[:16]
+    argv = ["docker", "run", "--rm", "--name", name, "--network", "none",
+            "--read-only", "--user", "65534:65534", "--cap-drop", "ALL",
+            "--security-opt", "no-new-privileges:true", "--memory", "2g",
+            "--memory-swap", "2g", "--cpus", "2", "--pids-limit", "128",
+            "--tmpfs", "/tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777",
+            "--mount", f"type=bind,src={source.resolve()},dst=/input,readonly",
+            "--mount", f"type=bind,src={data.resolve()},dst=/study-data,readonly",
+            "--workdir", "/tmp", image, "python", "/opt/research/p1_worker.py",
+            "--root", "/input", "--data", "/study-data", "--backend", backend]
+    label = f"{backend}-{attempt}"
+    start = time.monotonic()
+    try:
+        p = subprocess.run(argv, capture_output=True, timeout=360, check=False)
+        (out / (label + ".stderr")).write_bytes(p.stderr)
+        (out / (label + ".json")).write_bytes(p.stdout)
+        if p.returncode:
+            return None, {"status": "error", "returncode": p.returncode,
+                          "wall_seconds": time.monotonic() - start}
+        report = json.loads(p.stdout)
+        if report["backend"] != backend or report["score_eligible"] is not False:
+            raise ValueError("unexpected backend output")
+        return report, {"status": "success", "wall_seconds": time.monotonic() - start,
+                        "output_sha256": sha256(p.stdout),
+                        "memory_peak_bytes": report["memory_peak_bytes"],
+                        "rss_kib": report["rss_kib"]}
+    except subprocess.TimeoutExpired as exc:
+        (out / (label + ".stderr")).write_bytes(exc.stderr or b"")
+        (out / (label + ".partial")).write_bytes(exc.stdout or b"")
+        return None, {"status": "timeout", "wall_seconds": time.monotonic() - start}
+    finally:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True,
+                       timeout=30, check=False)
+
+
+def comparison(reports, ref):
+    baseline = reports["baseline"]
+    queries = baseline["queries"]
+    for report in reports.values():
+        if report["queries"] != queries or report["population"] != baseline["population"]:
+            raise ValueError("different query populations")
+        if report["dependency_evidence"] != baseline["dependency_evidence"]:
+            raise ValueError("different dependency evidence")
+        if [r["query_id"] for r in report["observations"]] != [q["id"] for q in queries]:
+            raise ValueError("invalid query IDs")
+    by = {b: {r["query_id"]: r for r in report["observations"]}
+          for b, report in reports.items()}
+    sdk = reports["astroid"]["sdk_projection"]
+    if sdk != reports["pyright"]["sdk_projection"]:
+        raise ValueError("different SDK projection")
+    combined = {}
+    sites = defaultdict(list)
+    for q in queries:
+        qid = q["id"]
+        rows = {b: by[b][qid] for b in BACKENDS}
+        a, p = (rows[b]["sdk_evidence_kind"] for b in ("astroid", "pyright"))
+        baseline_import = (
+            rows["baseline"]["status"] == "symbol_only"
+            and rows["baseline"]["symbols"] == ["pydantic_ai.Agent"]
+            and rows["baseline"]["reason"] == "resolved_source_declaration"
+        )
+        if a == p and a.startswith("sdk_") and a not in {"sdk_version_or_projection_unresolved"}:
+            verdict = "sdk_anchor_agreement"
+        elif any(k.startswith("sdk_") and k != "sdk_version_or_projection_unresolved"
+                 for k in (a, p)):
+            verdict = "unconfirmed_or_conflicting_sdk_evidence"
+        else:
+            verdict = "no_sdk_anchor_agreement"
+        # Even agreement does not imply a valid call or a particular receiver.
+        combined[qid] = {"query_id": qid, "baseline_import_witness": baseline_import,
+                         "astroid": a, "pyright": p, "disposition": verdict,
+                         "ownership": "unresolved_by_external_backends"}
+        for line in range(q["line"], q["end_line"] + 1):
+            sites[(q["path"], line)].append(qid)
+    by_start = defaultdict(list)
+    for q in queries:
+        by_start[f"{q['path']}:{q['line']}:{q['column']}"].append(q["id"])
+    baseline_detail = baseline["backend_detail"]
+    contexts = []
+    for kind in ("scoped_registration_witnesses", "variant_registration_witnesses"):
+        for row in baseline_detail[kind]:
+            # The retained contextual resolver supplies owners, call contexts,
+            # conditions and tool definition coordinates; backends only annotate.
+            reg = row.get("registration_site")
+            owner = row.get("owner_site")
+            contexts.append({"kind": kind, "existing_context": row,
+                             "registration_queries": [combined[i] for i in by_start[reg]],
+                             "owner_queries": [combined[i] for i in by_start[owner]],
+                             "new_registration_claim": False})
+    aligned = []
+    for r in witnesses(ref):
+        ids = set()
+        for a in r["anchors"]:
+            if a["cell"] is None:
+                ids.update(sites[(a["path"], a["line"])])
+        aligned.append({"reference": r, "query_ids": sorted(ids),
+                        "observations": [combined[i] for i in sorted(ids)]})
+    return {"score_eligible": False, "sdk_projection": sdk,
+            "population": baseline["population"],
+            "query_evidence": list(combined.values()), "reference_correspondence": aligned,
+            "existing_context_annotations": contexts,
+            "summary": {
+                "sdk_status": sdk["status"], "sdk_version": sdk.get("selected_version"),
+                "targeted_queries": len(queries),
+                "baseline_import_witnesses": sum(r["baseline_import_witness"] for r in combined.values()),
+                "astroid_evidence": dict(Counter(r["astroid"] for r in combined.values())),
+                "pyright_evidence": dict(Counter(r["pyright"] for r in combined.values())),
+                "hybrid_disposition": dict(Counter(r["disposition"] for r in combined.values())),
+                "reference_records": dict(Counter(r["reference"]["kind"] for r in aligned)),
+                "reference_records_with_query_overlap": dict(Counter(
+                    r["reference"]["kind"] for r in aligned if r["query_ids"])),
+                "existing_context_rows": dict(Counter(r["kind"] for r in contexts)),
+                "new_registration_claims": 0},
+            "qualification": "Reference-start-line overlap and exact projection anchors, not "
+            "agent identity, valid call, registration or effective authority. "
+            "Projected signatures erase types/default values and preserve **kwargs; "
+            "no type-compatibility or accuracy score."}
+
+
+def comparable(report):
+    result = {k: report[k] for k in ("queries", "observations", "population",
+                                     "sdk_projection", "dependency_evidence")}
+    if report["backend"] == "baseline":
+        for k in ("source_constructor_sites", "scoped_registration_witnesses",
+                  "variant_registration_witnesses", "factory_invocation_witnesses",
+                  "class_collection_templates"):
+            result[k] = report["backend_detail"][k]
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=sorted(PILOT), required=True)
+    parser.add_argument("--reference", type=Path, required=True)
+    parser.add_argument("--image", required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    if git(args.reference, "rev-parse", "HEAD").decode().strip() != REFERENCE:
+        raise ValueError("reference pin mismatch")
+    cohort_file = args.reference / REF_DIR / "cohort.json"
+    ref_file = args.reference / REF_DIR / "pydantic-source-reference-v1.json"
+    cohort = json.loads(cohort_file.read_bytes())
+    refdoc = json.loads(ref_file.read_bytes())
+    case = next(c for c in cohort["cases"] if c["case_id"] == args.case)
+    ref = next(r for r in refdoc["cases"] if r["case_id"] == args.case)
+    if (case["repo"], case["sha"]) != (ref["repository"], ref["source_sha"]):
+        raise ValueError("target/reference pin mismatch")
+    with tempfile.TemporaryDirectory(prefix="reuse-p1-") as directory:
+        temp = Path(directory)
+        source = temp / "source"
+        source.mkdir()
+        data = temp / "data"
+        manifest = stage(case, temp, source)
+        manifest.update(stage_data(case, temp, data, ref))
+        manifest.update(reference_sha=REFERENCE, reference_digest=sha256(ref_file.read_bytes()),
+                        cohort_digest=sha256(cohort_file.read_bytes()),
+                        reference_status=refdoc["status"], score_eligible=False,
+                        image_id=subprocess.check_output(["docker", "image", "inspect",
+                            "--format", "{{.Id}}", args.image], text=True).strip())
+        dump(out / "manifest.json", manifest)
+        reports, status = {}, {}
+        for backend in BACKENDS:
+            first, m1 = run(args.image, source, data, backend, out, 1)
+            second, m2 = run(args.image, source, data, backend, out, 2)
+            status[backend] = {"measurements": [m1, m2], "repeat_agreement": (
+                first is not None and second is not None and comparable(first) == comparable(second))}
+            if first is not None and second is not None:
+                reports[backend] = first
+        dump(out / "status.json", status)
+        if len(reports) != len(BACKENDS):
+            raise SystemExit("incomplete backend observations; inspect evidence")
+        result = comparison(reports, ref)
+        dump(out / "comparison.json", result)
+        print(json.dumps({"case": args.case, "summary": result["summary"], "status": status},
+                         indent=2, sort_keys=True))
+        if not all(s["repeat_agreement"] for s in status.values()):
+            raise SystemExit("semantic repeat disagreement")
+
+
+if __name__ == "__main__":
+    main()
