@@ -13,6 +13,7 @@ from horustrace.python_program import (
     PythonSourceIndex,
     SourceSpan,
     Symbol,
+    class_collection_callers,
     class_collection_templates,
     direct_global_call_sites,
     factory_invocations,
@@ -379,6 +380,45 @@ def build_pydantic_program_report(
                 "condition_status": status,
                 "effective_authority": "unresolved",
             })
+    templates = list(class_collection_templates(
+        index, constructor_calls, members=frozenset({"tool", "tool_plain"}),
+    ))
+    class_callers = [
+        {
+            "caller_site": _key(item.caller.site),
+            "caller_binding_basis": item.caller.binding_basis,
+            "class_definition_site": _key(item.template.class_symbol.span),
+            "initializer_site": _key(item.template.initializer),
+            "constructor_site": _key(item.template.allocation.site),
+            "constructor_binding_basis": item.template.allocation.binding_basis,
+            "registration_site": _key(item.template.registration),
+            "collection_site": _key(item.template.collection),
+            "argument_site": _key(item.argument) if item.argument else None,
+            "producer_site": _key(item.producer.site) if item.producer else None,
+            "producer_definition_site": _key(item.producer.target.span) if item.producer else None,
+            "membership_status": item.status,
+            "alternatives": [
+                {
+                    "return_site": _key(arm.site),
+                    "conditions": [
+                        {"predicate_site": _key(site), "polarity": polarity}
+                        for site, polarity in arm.conditions
+                    ],
+                    "items": [
+                        {"item_site": _key(site), "definition_site": _key(symbol.span),
+                         "name": symbol.name, "decorator_sites": _callable_decorator_sites(symbol)}
+                        for site, symbol in arm.items
+                    ],
+                }
+                for arm in item.alternatives
+            ],
+            "source_context": classify_source_context(Path(item.caller.site.path)),
+            "class_dispatch_unresolved": True,
+            "runtime_reachability": "not_verified",
+            "effective_authority": "unresolved",
+        }
+        for item in class_collection_callers(index, templates, calls)
+    ]
     return {
         "scope": "bounded_module_assignment_candidates_not_complete_inventory",
         "score_eligible": False,
@@ -426,10 +466,9 @@ def build_pydantic_program_report(
                 "caller_collection_membership": "unresolved",
                 "effective_authority": "unresolved",
             }
-            for template in class_collection_templates(
-                index, constructor_calls, members=frozenset({"tool", "tool_plain"}),
-            )
+            for template in templates
         ],
+        "class_collection_caller_witnesses": class_callers,
         "scoped_registration_witnesses": registrations,
         "factory_invocation_witnesses": invocations,
         "variant_registration_witnesses": variant_registrations,
