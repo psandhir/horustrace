@@ -221,16 +221,24 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
             if len(raw) > _MAX_FILE_BYTES:
                 raise ValueError("dependency_file_budget_exhausted")
             digest = hashlib.sha256(raw).hexdigest()
+            # The pinned corpus contains BOM-qualified UTF-16 LE requirements.
+            # Keep TOML/lock decoding strict UTF-8; never guess an encoding.
+            # Exclude the overlapping UTF-32 LE BOM before decoding.
+            utf16le = (requirements and raw.startswith(b"\xff\xfe")
+                       and not raw.startswith(b"\xff\xfe\x00\x00"))
+            encoding = "utf16le_bom" if utf16le else "utf8"
             raw_record = {
                 "path": rel.as_posix(), "sha256": digest, "bytes": len(raw),
-                "decode_status": "utf8_decoded",
+                "decode_status": encoding + "_decoded",
             }
             raw_file_evidence.append(raw_record)
             try:
-                data = raw.decode("utf-8")
+                # Decode the complete byte sequence so exception offsets remain
+                # raw-file coordinates; remove exactly the leading BOM.
+                data = raw.decode("utf-16-le")[1:] if utf16le else raw.decode("utf-8")
             except UnicodeDecodeError as exc:
                 raw_record.update(
-                    decode_status="utf8_decode_failed",
+                    decode_status=encoding + "_decode_failed",
                     error_start=exc.start, error_end=exc.end,
                     error_reason=exc.reason,
                 )
