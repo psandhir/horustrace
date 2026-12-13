@@ -250,6 +250,56 @@ def comparison(reports, ref):
             "no type-compatibility or accuracy score."}
 
 
+def compare_scoped_views(reports, manifest):
+    """Cross-backend exact scope/query/projection agreement, never owner evidence."""
+    baseline = reports["baseline"]
+    plan = baseline["backend_detail"]["scoped_view_plan"]
+    if plan["score_eligible"]:
+        raise ValueError("scoped plan is not score eligible")
+    staged = {row["path"]: row["sha256"] for row in manifest["files"]}
+    context = baseline["backend_detail"]["cohort_diagnostics"]["project_dependency_evidence"]
+    associations = {row["source_path"]: row["scope_candidate"]
+                    for row in context["source_associations"]}
+    by_backend = {}
+    for backend in ("astroid", "pyright"):
+        detail = reports[backend]["backend_detail"]
+        if detail["scoped_view_plan"] != plan:
+            raise ValueError("different scoped view plans")
+        rows = detail["scoped_view_observations"]
+        if [row["scope"] for row in rows] != [view["scope"] for view in plan["views"]]:
+            raise ValueError("different scoped view population")
+        by_backend[backend] = rows
+    evidence = []
+    queries = {row["id"]: row for row in baseline["queries"]}
+    for view, a, p in zip(plan["views"], by_backend["astroid"], by_backend["pyright"], strict=True):
+        scope = view["scope"]
+        files = {row["path"]: row["sha256"] for row in view["source"]}
+        if len(files) != len(view["source"]) or any(
+                staged.get(path) != digest or associations.get(path) != scope
+                for path, digest in files.items()):
+            raise ValueError("scoped view source provenance mismatch")
+        if any(queries[qid]["path"] not in files for qid in view["query_ids"]):
+            raise ValueError("scoped query outside source view")
+        sdk = a["sdk_projection"]
+        contract = view["contract"]
+        if (sdk != p["sdk_projection"] or sdk["selected_version"] != contract["version"]
+                or sdk["commit"] != contract["source_commit"] or sdk["blob"] != contract["blob_sha"]
+                or sdk["contract_basis"] != "reviewed_scoped_source_contract_only"):
+            raise ValueError("scoped projection provenance mismatch")
+        if any([row["query_id"] for row in worker["observations"]] != view["query_ids"]
+               for worker in (a, p)):
+            raise ValueError("scoped query population mismatch")
+        for ar, pr in zip(a["observations"], p["observations"], strict=True):
+            ak, pk = ar["sdk_evidence_kind"], pr["sdk_evidence_kind"]
+            evidence.append({"scope": scope, "version": contract["version"], "query_id": ar["query_id"],
+                             "astroid": ak, "pyright": pk, "disposition": (
+                                 "scoped_sdk_class_anchor_agreement"
+                                 if ak == pk == "sdk_agent_class" else "unconfirmed_scoped_sdk_evidence"),
+                             "ownership": "unresolved", "new_registration_claim": False})
+    return {"views": plan["views"], "constructor_dispositions": plan["constructor_dispositions"],
+            "observations": evidence, "score_eligible": False, "new_registration_claims": 0}
+
+
 def comparable(report):
     result = {k: report[k] for k in ("queries", "observations", "population",
                                      "sdk_projection", "dependency_evidence")}
@@ -261,6 +311,10 @@ def comparable(report):
     if "cohort_diagnostics" in report["backend_detail"]:
         result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
         result["sdk_source_contract_audit"] = report["backend_detail"]["sdk_source_contract_audit"]
+    if "scoped_view_plan" in report["backend_detail"]:
+        result["scoped_view_plan"] = report["backend_detail"]["scoped_view_plan"]
+        if "scoped_view_observations" in report["backend_detail"]:
+            result["scoped_view_observations"] = report["backend_detail"]["scoped_view_observations"]
     if "diagnostic_scope" in report["backend_detail"]:
         result["diagnostic_scope"] = report["backend_detail"]["diagnostic_scope"]
     return result
@@ -329,6 +383,14 @@ def main():
         if cohort_mode:
             context = reports["baseline"]["backend_detail"]["cohort_diagnostics"]
             result["cohort_diagnostics"] = context
+            scoped_views = compare_scoped_views(reports, manifest)
+            result["scoped_external_analysis"] = scoped_views
+            result["summary"]["scoped_external_analysis"] = {
+                "views": len(scoped_views["views"]),
+                "constructor_dispositions": dict(Counter(
+                    row["status"] for row in scoped_views["constructor_dispositions"])),
+                "observations": dict(Counter(row["disposition"] for row in scoped_views["observations"])),
+            }
             scoped = context["scoped_sdk_shape_evidence"]
             if scoped["score_eligible"] or scoped["new_registration_claims"]:
                 raise ValueError("scoped SDK diagnostic must not promote claims")

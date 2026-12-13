@@ -144,6 +144,33 @@ def install_projection(root: Path, index, dependency: dict, sdk_dir: Path, *,
             "projection_path": "pydantic_ai/__init__.py", "contract_basis": basis, **provenance}
 
 
+def install_scoped_projection(root: Path, index, contract: dict, sdk_dir: Path) -> dict:
+    """Exact reviewed contract in a disposable scope; never fake root selection."""
+    version = contract["version"]
+    from horustrace.pydantic_sdk_contracts import _CONTRACTS
+
+    if contract != _CONTRACTS.get(version):
+        raise ValueError("scoped SDK contract not reviewed")
+    commit, blob, path, starts = projection_pins(expand=True)[version]
+    if (contract["source_commit"], contract["blob_sha"], contract["path"],
+            tuple(contract[key][0] for key in (
+                "constructor_signature", "tool_signature", "tool_plain_signature"))) != (
+            commit, blob, path, starts):
+        raise ValueError("scoped SDK contract differs from pin")
+    if any("pydantic_ai" in name.split(".") for name in (*index.modules, *index.blocked)):
+        raise ValueError("scoped SDK collision")
+    if any("pydantic_ai" in item.parts or item.name == "pydantic_ai.py"
+           for item in (p.relative_to(root) for p in root.rglob("*"))):
+        raise ValueError("scoped SDK collision")
+    source, provenance = projection((sdk_dir / (version + ".txt")).read_bytes(), version, expand=True)
+    target = root / "pydantic_ai"
+    target.mkdir()
+    (target / "__init__.py").write_text(source, encoding="utf-8")
+    return {"status": "projected", "selected_version": version,
+            "projection_path": "pydantic_ai/__init__.py",
+            "contract_basis": "reviewed_scoped_source_contract_only", **provenance}
+
+
 def witnesses(ref):
     result = []
     # V1 uses relationships, not edges. Fail closed on a missing population.
