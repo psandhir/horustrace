@@ -139,7 +139,15 @@ def audit_dependency_inputs(manifest, dependency):
     if (len({row["path"] for row in staged}) != len(staged)
             or len(observed) != len(raw) or observed != supported):
         raise ValueError("dependency parser raw-byte provenance mismatch")
-    failed = [row["path"] for row in raw if row["decode_status"] == "utf8_decode_failed"]
+    valid_statuses = {"utf8_decoded", "utf8_decode_failed",
+                      "utf16le_bom_decoded", "utf16le_bom_decode_failed"}
+    for row in raw:
+        status = row["decode_status"]
+        name = PurePosixPath(row["path"]).name
+        if status not in valid_statuses or (status.startswith("utf16le_") and not (
+                name.startswith("requirements") and name.endswith(".txt"))):
+            raise ValueError("unexpected dependency decode status")
+    failed = [row["path"] for row in raw if row["decode_status"].endswith("_decode_failed")]
     if any(dependency["diagnostics"].get(path) != "UnicodeDecodeError" for path in failed):
         raise ValueError("dependency decode diagnostic mismatch")
     if failed and (dependency["selection"] != "unresolved"
@@ -149,7 +157,10 @@ def audit_dependency_inputs(manifest, dependency):
     return {
         "staged_files": len(staged), "supported_raw_hashes_verified": len(supported),
         "unsupported_staged_files": len(staged) - len(supported),
-        "utf8_decode_failures": len(failed),
+        "utf8_decode_failures": sum(row["decode_status"] == "utf8_decode_failed" for row in raw),
+        "utf16le_bom_decoded": sum(row["decode_status"] == "utf16le_bom_decoded" for row in raw),
+        "utf16le_bom_decode_failures": sum(
+            row["decode_status"] == "utf16le_bom_decode_failed" for row in raw),
         "dependency_boundaries": sorted(dependency["boundaries"]),
     }
 

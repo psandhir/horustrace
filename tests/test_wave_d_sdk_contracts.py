@@ -305,3 +305,58 @@ def test_failed_dependency_decode_retains_exact_raw_provenance(tmp_path):
     assert evidence["contract"] is None
     assert evidence["declared_lock_version_candidate"] is None
     assert evidence["installed_version"] == "not_verified"
+
+
+def test_bom_utf16le_requirements_retain_raw_hash_and_line_anchors(tmp_path):
+    import hashlib
+
+    raw = b"\xff\xfe" + (
+        "# manifest\r\npydantic-ai==0.3.2\r\npydantic-ai-slim==0.3.2\r\n"
+    ).encode("utf-16-le")
+    path = Path("requirements.txt")
+    (tmp_path / path).write_bytes(raw)
+    evidence = sdk_dependency_evidence(tmp_path, [path])
+    assert evidence["raw_file_evidence"] == [{
+        "path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
+        "bytes": len(raw), "decode_status": "utf16le_bom_decoded",
+    }]
+    assert [(row["distribution"], row["exact_unconditional_version"], row["line"])
+            for row in evidence["declarations"]] == [
+        ("pydantic-ai", "0.3.2", 2), ("pydantic-ai-slim", "0.3.2", 3),
+    ]
+    assert not evidence["diagnostics"]
+    assert evidence["contract"] is None
+    assert evidence["declared_lock_version_candidate"] is None
+    assert evidence["installed_version"] == "not_verified"
+    assert "no_matching_unconditional_root_declaration_and_lock" in evidence["boundaries"]
+
+
+def test_utf16le_requirements_do_not_override_root_lock_or_accept_bad_encodings(tmp_path):
+    files = manifests(tmp_path)
+    path = Path("requirements.txt")
+    text = "pydantic-ai==1.70.0\n"
+    (tmp_path / path).write_bytes(b"\xff\xfe" + text.encode("utf-16-le"))
+    evidence = sdk_dependency_evidence(tmp_path, [*files, path])
+    assert "alternate_requirements_scope_unresolved" in evidence["boundaries"]
+    assert evidence["contract"] is None
+    for raw, expected in (
+        (b"\xff\xfe" + text.encode("utf-16-le") + b"\x01", "utf16le_bom_decode_failed"),
+        (b"\xfe\xff" + text.encode("utf-16-be"), "utf8_decode_failed"),
+        (b"\xff\xfe\x00\x00" + text.encode("utf-32-le"), "utf8_decode_failed"),
+    ):
+        (tmp_path / path).write_bytes(raw)
+        evidence = sdk_dependency_evidence(tmp_path, [*files, path])
+        record = next(row for row in evidence["raw_file_evidence"] if row["path"] == str(path))
+        assert record["decode_status"] == expected
+        assert 0 <= record["error_start"] < record["error_end"] <= len(raw)
+        assert evidence["contract"] is None
+        assert evidence["declared_lock_version_candidate"] is None
+    (tmp_path / path).write_bytes(text.encode("utf-16-le"))
+    evidence = sdk_dependency_evidence(tmp_path, [*files, path])
+    assert evidence["contract"] is None
+    assert "dependency_parse_or_budget_boundary" in evidence["boundaries"]
+    project = tmp_path / "pyproject.toml"
+    project.write_bytes(b"\xff\xfe" + project.read_text().encode("utf-16-le"))
+    evidence = sdk_dependency_evidence(tmp_path, files)
+    assert evidence["diagnostics"]["pyproject.toml"] == "UnicodeDecodeError"
+    assert evidence["contract"] is None

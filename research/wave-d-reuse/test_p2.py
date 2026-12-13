@@ -57,6 +57,25 @@ class P2Controls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "decode failure must remain unqualified"):
             audit_dependency_inputs(manifest, {**dependency, "contract": {"version": "1.70.0"}})
 
+    def test_bom_decode_audit_rejects_unexpected_status_or_qualification(self):
+        raw = {"path": "requirements.txt", "sha256": "a" * 64,
+               "decode_status": "utf16le_bom_decoded"}
+        manifest = {"dependencies": [{"path": raw["path"], "sha256": raw["sha256"]}]}
+        dependency = {"raw_file_evidence": [raw], "diagnostics": {},
+                      "selection": "unresolved", "contract": None,
+                      "declared_lock_version_candidate": None, "boundaries": []}
+        result = audit_dependency_inputs(manifest, dependency)
+        self.assertEqual(result["utf16le_bom_decoded"], 1)
+        self.assertEqual(result["utf8_decode_failures"], 0)
+        with self.assertRaisesRegex(ValueError, "unexpected dependency decode status"):
+            audit_dependency_inputs(manifest, {**dependency, "raw_file_evidence": [
+                {**raw, "decode_status": "guess_decoded"}]})
+        with self.assertRaisesRegex(ValueError, "decode failure must remain unqualified"):
+            audit_dependency_inputs(manifest, {**dependency,
+                "raw_file_evidence": [{**raw, "decode_status": "utf16le_bom_decode_failed"}],
+                "diagnostics": {"requirements.txt": "UnicodeDecodeError"},
+                "contract": {"version": "0.3.2"}})
+
     def test_expanded_pins_are_opt_in_and_version_exact(self):
         self.assertEqual(len(projection_pins()), 3)
         self.assertEqual(len(projection_pins(expand=True)), 11)
