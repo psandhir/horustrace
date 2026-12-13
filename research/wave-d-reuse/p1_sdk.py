@@ -109,13 +109,22 @@ def install_projection(root: Path, index, dependency: dict, sdk_dir: Path, *,
         # Only the existing strict root declaration/lock selector can enable
         # a research-only signature; never use a version range, guessed
         # installed version, unresolved project scope, or target import.
-        if (not expand or contract is not None
+        if (not expand
                 or dependency.get("selection") != "root_declaration_and_lock_candidate"
                 or dependency.get("boundaries") != []
                 or dependency.get("installed_version") != "not_verified"
                 or dependency.get("runtime_compatibility") != "not_verified"):
             return {"status": "unresolved_version_contract", "selected_version": selected}
-        basis = "research_signature_only_no_production_semantic_contract"
+        if contract is not None:
+            commit, blob, path, starts = pins[selected]
+            if (contract.get("version") != selected or contract.get("source_commit") != commit
+                    or contract.get("blob_sha") != blob or contract.get("path") != path
+                    or tuple(contract.get(k, [None])[0] for k in
+                             ("constructor_signature", "tool_signature", "tool_plain_signature")) != starts):
+                raise ValueError("expanded semantic contract differs from reviewed projection pin")
+            basis = "existing_reviewed_semantic_contract"
+        else:
+            basis = "research_signature_only_no_production_semantic_contract"
     # Never overwrite or shadow a target-local SDK lookalike, even an excluded
     # or unsupported module. Reject a name collision in any staged source root.
     if any(m == "pydantic_ai" or m.startswith("pydantic_ai.")
