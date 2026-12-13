@@ -386,15 +386,19 @@ class BoundArgument:
 
 def bind_call_arguments(
     function: ast.FunctionDef | ast.AsyncFunctionDef, call: ast.Call,
-    *, skip_receiver: bool = False,
+    *, skip_receiver: bool = False, allow_empty_variadic_keywords: bool = False,
 ) -> dict[str, BoundArgument] | None:
     """Bind explicit arguments and defaults without evaluating either.
 
     Expanded arguments, variadics and invalid signatures are unresolved.
-    Default expressions retain their definition context.
+    Default expressions retain their definition context. The opt-in keyword
+    variadic mode accepts only calls that bind every explicit keyword to a
+    named parameter (the variadic mapping is necessarily empty). It never
+    accepts expanded or extra keywords and does not change default callers.
     """
     args = function.args
-    if args.vararg or args.kwarg or any(isinstance(item, ast.Starred) for item in call.args):
+    if (args.vararg or (args.kwarg and not allow_empty_variadic_keywords)
+            or any(isinstance(item, ast.Starred) for item in call.args)):
         return None
     positional = [item.arg for item in (*args.posonlyargs, *args.args)]
     positional_only_count = len(args.posonlyargs)

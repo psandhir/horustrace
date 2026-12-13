@@ -14,7 +14,7 @@ from urllib.request import urlopen
 
 from p0_run import BACKENDS, PILOT, REFERENCE, REF_DIR, dump, git, sha256, stage
 from p1_sdk import git_blob, projection_pins, witnesses
-from b14_context import annotate_wrapper_bindings
+from b14_context import annotate_lifecycle_bindings, annotate_wrapper_bindings
 
 DEPENDENCY_NAMES = {"pyproject.toml", "uv.lock", "poetry.lock", "Pipfile",
                     "Pipfile.lock", "setup.py", "setup.cfg", "pdm.lock"}
@@ -308,7 +308,7 @@ def comparable(report):
         for k in ("source_constructor_sites", "scoped_registration_witnesses",
                   "variant_registration_witnesses", "factory_invocation_witnesses",
                   "class_collection_templates", "class_collection_caller_witnesses",
-                  "wrapper_bindings"):
+                  "wrapper_bindings", "lifecycle_bindings"):
             result[k] = report["backend_detail"][k]
     if "cohort_diagnostics" in report["backend_detail"]:
         result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
@@ -384,6 +384,16 @@ def main():
         result = comparison(reports, ref)
         wrappers = annotate_wrapper_bindings(reports, manifest)
         result["wrapper_context_evidence"] = wrappers
+        lifecycle = annotate_lifecycle_bindings(reports, manifest)
+        result["lifecycle_context_evidence"] = lifecycle
+        result["summary"]["lifecycle_context_evidence"] = {
+            "rows": len(lifecycle["rows"]),
+            "kinds": dict(Counter(r["source_binding"]["lifecycle_kind"] for r in lifecycle["rows"])),
+            "branches": dict(Counter(r["source_binding"]["branch_disposition"] for r in lifecycle["rows"])),
+            "argument_shapes": dict(Counter(r["source_binding"]["argument_shape"] for r in lifecycle["rows"])),
+            "declarations": dict(Counter(r["disposition"] for r in lifecycle["rows"])),
+            "new_registration_claims": 0,
+        }
         result["summary"]["wrapper_context_evidence"] = {
             "callers": len(wrappers["rows"]),
             "dispositions": dict(Counter(row["disposition"] for row in wrappers["rows"])),

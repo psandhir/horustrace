@@ -5,6 +5,7 @@ binder. No new owner resolver, graph, registration claim or runtime execution.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 from collections import defaultdict
 from dataclasses import asdict
@@ -94,6 +95,11 @@ def _single_anchor(row, backend):
 
 
 def annotate_wrapper_bindings(reports, manifest):
+    return _annotate_bindings(reports, manifest, row_key="wrapper_bindings",
+                              include_collection_contexts=True)
+
+
+def _annotate_bindings(reports, manifest, *, row_key, include_collection_contexts):
     """Attach exact declaration facts to the retained source-context rows.
 
     Same lexical project candidate is necessary, not sufficient, for an
@@ -121,7 +127,7 @@ def annotate_wrapper_bindings(reports, manifest):
     for row in detail["class_collection_caller_witnesses"]:
         contexts[row["caller_site"]].append(row)
     result = []
-    for row in detail["wrapper_bindings"]:
+    for row in detail[row_key]:
         qid = row["query_id"]
         source, target = row["query_span"]["path"], row["declaration"]["path"]
         if (set(row["source_sha256"]) != {source, target}
@@ -153,7 +159,8 @@ def annotate_wrapper_bindings(reports, manifest):
         init = row["initializer"]
         init_site = f"{target}:{init['line']}:{init['column']}"
         existing = [c for c in contexts[start] if
-                    c["class_definition_site"] == target_site and c["initializer_site"] == init_site]
+                    c["class_definition_site"] == target_site and c["initializer_site"] == init_site
+                    ] if include_collection_contexts else []
         result.append({"source_binding": row, "scope_candidate": scope,
                        "declaration_scope_candidate": other_scope,
                        "backend_evidence": raw, "normalized_anchors": anchors,
@@ -162,3 +169,164 @@ def annotate_wrapper_bindings(reports, manifest):
                        "runtime_reachability": "not_verified",
                        "effective_authority": "unresolved", "new_registration_claim": False})
     return {"rows": result, "score_eligible": False, "new_registration_claims": 0}
+
+
+def lifecycle_bindings(index):
+    """Guarded wrapper allocation and direct-return factory source candidates.
+
+    Match existing exact SDK constructor call sites only. No new symbol
+    resolution, type checking, runtime dispatch, or registry membership proof.
+    A branch disposition is conditional on entering the stated implementation
+    with the explicitly bound argument, not evidence the caller executes.
+    """
+    from pathlib import Path
+    from horustrace.python_program import bind_call_arguments, direct_global_call_sites
+    from horustrace.source_context import classify_source_context
+
+    calls = list(direct_global_call_sites(index))
+    templates = defaultdict(list)
+    units = {unit.path: unit for unit in index.modules.values()}
+    parents = {
+        path: {id(child): node for node in ast.walk(unit.tree)
+               for child in ast.iter_child_nodes(node)}
+        for path, unit in units.items()
+    }
+
+    def add(symbol, allocation, implementation, kind, guard=None, parameter=None):
+        templates[(symbol.module, symbol.name, symbol.span)].append(
+            (allocation, implementation, kind, guard, parameter))
+
+    for allocation in calls:
+        if (allocation.expression is None or allocation.target.kind != "external_import"
+                or (allocation.target.module, allocation.target.name) != ("pydantic_ai", "Agent")):
+            continue
+        path = allocation.site.path
+        unit = units[path]
+        if unit.unsafe:
+            continue
+        scope = allocation.lexical_scope
+        node = allocation.expression
+        parent = parents[path].get(id(node))
+        if len(scope) == 1:
+            symbol = unit.bindings.get(scope[0])
+            if symbol is None or symbol.kind != "function":
+                continue
+            fn = symbol.node
+            if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)) or fn.decorator_list:
+                continue
+            # Direct return, or terminal try containing only the direct return.
+            # Handlers and all preceding effects remain unresolved.
+            if not isinstance(parent, ast.Return) or parent.value is not node:
+                continue
+            if parent in fn.body:
+                add(symbol, allocation, fn, "direct_return_factory")
+            else:
+                block = parents[path].get(id(parent))
+                if (isinstance(block, ast.Try) and block in fn.body
+                        and block.body == [parent] and not block.finalbody and not block.orelse):
+                    add(symbol, allocation, fn, "try_return_factory")
+        elif len(scope) == 2 and scope[1] == "__init__":
+            symbol = unit.bindings.get(scope[0])
+            if symbol is None or symbol.kind != "class":
+                continue
+            cls = symbol.node
+            implementations = [n for n in cls.body if isinstance(n, ast.FunctionDef)
+                               and n.name == "__init__" and not n.decorator_list]
+            if len(implementations) != 1:
+                continue
+            fn = implementations[0]
+            # Other declarations must be exact typing.overload witnesses,
+            # not guessed implementations or arbitrary decorators.
+            others = [n for n in cls.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+                      and n.name == "__init__" and n is not fn]
+            def overload_only(n):
+                if len(n.decorator_list) != 1 or not isinstance(n.decorator_list[0], ast.Name):
+                    return False
+                decorator = n.decorator_list[0]
+                resolved = index.resolve(symbol.module, decorator.id, before=n.lineno).symbol
+                return (resolved is not None and resolved.kind == "external_import"
+                        and resolved.module in {"typing", "typing_extensions"}
+                        and resolved.name == "overload")
+            if not all(overload_only(n) for n in others):
+                continue
+            if not (isinstance(parent, ast.Assign) and len(parent.targets) == 1
+                    and isinstance(parent.targets[0], ast.Name) and parent.value is node):
+                continue
+            guard = parents[path].get(id(parent))
+            body = fn.body[1:] if ast.get_docstring(fn) is not None else fn.body
+            # No preceding statements can rebind the tested parameter.
+            if not (body and guard is body[0] and isinstance(guard, ast.If)
+                    and guard.body == [parent] and not guard.orelse):
+                continue
+            test = guard.test
+            if not (isinstance(test, ast.Compare) and isinstance(test.left, ast.Name)
+                    and len(test.ops) == 1 and isinstance(test.ops[0], ast.Is)
+                    and len(test.comparators) == 1 and isinstance(test.comparators[0], ast.Constant)
+                    and test.comparators[0].value is None and parent.targets[0].id == test.left.id):
+                continue
+            names = [a.arg for a in (*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs)]
+            if not names or test.left.id not in names[1:]:
+                continue
+            add(symbol, allocation, fn, "none_guarded_wrapper", guard, test.left.id)
+
+    digests = {}
+    rows = []
+    for caller in calls:
+        if caller.expression is None:
+            continue
+        matches = templates.get((caller.target.module, caller.target.name, caller.target.span), [])
+        for allocation, fn, kind, guard, parameter in matches:
+            path, target = caller.site.path, caller.target.span.path
+            bound = bind_call_arguments(
+                fn, caller.expression, skip_receiver=kind == "none_guarded_wrapper",
+                allow_empty_variadic_keywords=True)
+            branch = "not_applicable" if guard is None else "guard_argument_unresolved"
+            literal_kind = None
+            if guard is not None and bound is not None and parameter in bound:
+                expression = bound[parameter].expression
+                if isinstance(expression, ast.Constant):
+                    literal_kind = type(expression.value).__name__
+                    branch = ("none_guard_selected" if expression.value is None
+                              else "non_none_literal_excludes_guarded_allocation")
+            for file in (path, target):
+                if file not in digests:
+                    digests[file] = hashlib.sha256((index.root / file).read_bytes()).hexdigest()
+            awaited = isinstance(parents[path].get(id(caller.expression)), ast.Await)
+            rows.append({
+                "query_id": call_key(path, caller.expression),
+                "query_span": span(path, caller.expression),
+                "module": units[path].module,
+                "lexical_scope": list(caller.lexical_scope),
+                "declaration": {**asdict(caller.target.span), "kind": caller.target.kind,
+                                "name": caller.target.name},
+                "declaration_module": caller.target.module,
+                "initializer": span(target, fn),
+                "allocation_span": span(target, allocation.expression),
+                "allocation_binding_basis": allocation.binding_basis,
+                "lifecycle_kind": kind,
+                "guard_span": span(target, guard.test) if guard is not None else None,
+                "guard_parameter": parameter, "guard_literal_kind": literal_kind,
+                "branch_disposition": branch,
+                "caller_awaited": awaited,
+                "async_implementation": isinstance(fn, ast.AsyncFunctionDef),
+                "source_context": classify_source_context(Path(path)),
+                "declaration_context": classify_source_context(Path(target)),
+                "source_sha256": {file: digests[file] for file in sorted({path, target})},
+                "binding_basis": caller.binding_basis,
+                "argument_shape": "unresolved" if bound is None else "explicit_shape_supported",
+                "arguments": [] if bound is None else [
+                    {"parameter": name, "origin": arg.origin,
+                     "span": span(path if arg.origin == "caller" else target, arg.expression)}
+                    for name, arg in sorted(bound.items())],
+                "dispatch": "unresolved", "ownership": "unresolved",
+                "callable_membership": "unresolved", "runtime_reachability": "not_verified",
+                "effective_authority": "unresolved", "new_registration_claim": False,
+            })
+    return sorted(rows, key=lambda r: (r["query_id"], r["allocation_span"]["line"],
+                                       r["allocation_span"]["column"]))
+
+
+def annotate_lifecycle_bindings(reports, manifest):
+    """Reuse the B14a exact declaration/scope join; no allocation promotion."""
+    return _annotate_bindings(reports, manifest, row_key="lifecycle_bindings",
+                              include_collection_contexts=False)

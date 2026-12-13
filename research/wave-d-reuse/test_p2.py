@@ -12,7 +12,8 @@ from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
 from p1_run import audit_dependency_inputs, compare_scoped_views
 from p1_worker import scoped_view_plan, run_scoped_views
 from p0_contract import query_population
-from b14_context import wrapper_bindings, annotate_wrapper_bindings
+from b14_context import (annotate_lifecycle_bindings, lifecycle_bindings,
+                         wrapper_bindings, annotate_wrapper_bindings)
 from p2_reference import CASE_IDS, audit_case, validate_population
 
 
@@ -34,6 +35,82 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_lifecycle_guard_and_factory_return_boundaries(self):
+        source = """from typing import overload
+from pydantic_ai import Agent
+class Wrapper:
+    @overload
+    def __init__(self, model: str): ...
+    def __init__(self, agent=None, model=None, **extra):
+        if agent is None:
+            agent = Agent(model)
+        self.agent = agent
+def factory(model):
+    try:
+        return Agent(model)
+    except ImportError:
+        raise
+def wrong_guard(agent):
+    return agent
+class Mutating:
+    def __init__(self, agent=None):
+        agent = None
+        if agent is None:
+            agent = Agent()
+        self.agent = agent
+def cases(dynamic):
+    a = Wrapper('literal')
+    b = Wrapper(model='example')
+    c = Wrapper(dynamic)
+    d = Wrapper(unknown=1)
+    e = Wrapper(*dynamic)
+    f = factory('example')
+    g = Mutating()
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "app.py").write_text(source, encoding="utf-8")
+            index = make_index(root)
+            rows = lifecycle_bindings(index)
+            self.assertEqual(len(rows), 6)
+            by_line = {row["query_span"]["line"]: row for row in rows}
+            first = next(i for i, line in enumerate(source.splitlines(), 1)
+                         if "a = Wrapper" in line)
+            self.assertEqual(by_line[first]["branch_disposition"],
+                             "non_none_literal_excludes_guarded_allocation")
+            self.assertEqual(by_line[first]["guard_literal_kind"], "str")
+            self.assertEqual(by_line[first + 1]["branch_disposition"], "none_guard_selected")
+            self.assertEqual(by_line[first + 2]["branch_disposition"], "guard_argument_unresolved")
+            self.assertEqual(by_line[first + 3]["argument_shape"], "unresolved")
+            self.assertEqual(by_line[first + 4]["argument_shape"], "unresolved")
+            self.assertEqual(by_line[first + 5]["lifecycle_kind"], "try_return_factory")
+            self.assertEqual(by_line[first + 5]["callable_membership"], "unresolved")
+            self.assertTrue(all(r["ownership"] == "unresolved" and
+                                not r["new_registration_claim"] for r in rows))
+            queries, _, _ = query_population(index, limit=None)
+            ids = {r["query_id"] for r in rows}
+            reports = {"baseline": {"queries": [q.__dict__ for q in queries if q.id in ids],
+                       "backend_detail": {"lifecycle_bindings": rows,
+                                          "class_collection_caller_witnesses": []}}}
+            for backend in ("astroid", "pyright"):
+                reports[backend] = {"observations": [
+                    {"query_id": r["query_id"], "backend": backend,
+                     "status": "local_declaration", "symbols": [],
+                     "anchors": [r["declaration"]],
+                     "reason": ("inferred_callee_not_runtime_dispatch" if backend == "astroid"
+                                else "nonlocal_or_non_declaration_locations:0;hover:")}
+                    for r in rows]}
+            manifest = {"files": [{"path": "app.py", "sha256": rows[0]["source_sha256"]["app.py"]}]}
+            result = annotate_lifecycle_bindings(reports, manifest)
+            self.assertEqual(len(result["rows"]), 6)
+            self.assertTrue(all(r["disposition"] == "project_scope_unresolved" and
+                                r["ownership"] == "unresolved" for r in result["rows"]))
+            self.assertFalse(result["score_eligible"])
+            self.assertEqual(result["new_registration_claims"], 0)
+            with self.assertRaisesRegex(ValueError, "source provenance"):
+                annotate_lifecycle_bindings(reports, {"files": []})
+
+
     def test_wrapper_binding_contexts_preserve_distinct_callers_and_abstentions(self):
         source = """from pydantic_ai import Agent
 class Wrapper:
