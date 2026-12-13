@@ -6,6 +6,7 @@ on:
       - "research/wave-d-reuse/p2_*.py"
       - "research/wave-d-reuse/test_p2.py"
       - "research/wave-d-reuse/p1_*.py"
+      - "research/wave-d-reuse/b14_context.py"
       - "research/wave-d-reuse/p0_*.py"
       - "scripts/run_wave_d_pilot.py"
       - "src/horustrace/pydantic_sdk_contracts.py"
@@ -43,6 +44,8 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           git -C candidate rev-parse HEAD > evidence/checkout.txt
+          # The host orchestrator must remain importable without scanner dependencies.
+          python candidate/research/wave-d-reuse/p1_run.py --help > /dev/null
           # Exact base digests retained in the independently verified rw-176
           # artifact from run 49076796504; avoid cross-case mutable tags.
           python_base=python@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
@@ -62,7 +65,7 @@ jobs:
           cp candidate/research/wave-d-reuse/requirements-p1.txt "$ctx/requirements.txt"
           cp -r candidate/src "$ctx/scanner-src"
           mkdir -p "$ctx/research-src"
-          cp candidate/research/wave-d-reuse/{p0_contract.py,p0_backends.py,p0_worker.py,p0_run.py,test_p0.py,p1_sdk.py,p1_worker.py,p1_run.py,test_p1.py,p2_reference.py,test_p2.py} "$ctx/research-src/"
+          cp candidate/research/wave-d-reuse/{p0_contract.py,p0_backends.py,p0_worker.py,p0_run.py,test_p0.py,p1_sdk.py,p1_worker.py,p1_run.py,b14_context.py,test_p1.py,p2_reference.py,test_p2.py} "$ctx/research-src/"
           cp candidate/scripts/run_wave_d_pilot.py "$ctx/research-src/"
           docker build --build-arg "PYTHON_BASE=$python_base" --build-arg "NODE_BASE=$node_base" -t reuse-p2:study -f "$ctx/Dockerfile.p0" "$ctx"
           docker image inspect --format '{{.Id}}' reuse-p2:study > evidence/image-id.txt

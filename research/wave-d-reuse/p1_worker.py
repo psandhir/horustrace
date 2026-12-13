@@ -17,13 +17,14 @@ from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
 from p0_backends import astroid_backend, baseline, make_index, pyright_backend
 from p0_contract import Query, call_key, query_population, source_text
 from p0_run import config
+from b14_context import wrapper_bindings
 from p1_sdk import git_blob, install_projection, install_scoped_projection, projection_pins, witnesses
 
 MAX_TARGET_QUERIES = 2000
 SDK_NAMES = {"Agent", "tool", "tool_plain", "Tool", "FunctionToolset", "add_tool"}
 
 
-def select(index, ref):
+def select(index, ref, *, wrapper_query_ids=()):
     queries, declarations, total = query_population(index, limit=None)
     reference = witnesses(ref)
     sites = {(a["path"], a["line"]) for r in reference for a in r["anchors"]
@@ -44,6 +45,8 @@ def select(index, ref):
             why.append("reference_start_line_in_call_span")
         if q.spelling in SDK_NAMES or q.spelling in aliases[q.path]:
             why.append("lexical_sdk_candidate_or_lookalike")
+        if q.id in wrapper_query_ids:
+            why.append("existing_wrapper_template_direct_caller")
         if why:
             selected.append(q)
             rationale[q.id] = why
@@ -282,7 +285,9 @@ def main():
         dep["boundaries"].append("excluded_tracked_dependency_inputs")
         dep.update(selection="unresolved", declared_lock_version_candidate=None, contract=None)
     original = make_index(args.root.resolve())
-    queries, declarations, population = select(original, ref)
+    bindings = wrapper_bindings(original)
+    queries, declarations, population = select(
+        original, ref, wrapper_query_ids={row["query_id"] for row in bindings})
     if args.cohort_diagnostics:
         from horustrace.pydantic_project_scope import project_dependency_evidence, scoped_sdk_shape_evidence
 
@@ -297,8 +302,9 @@ def main():
         report = build_pydantic_program_report(original, dependency_evidence=dep)
         for key in ("source_constructor_sites", "scoped_registration_witnesses",
                     "variant_registration_witnesses", "class_collection_templates",
-                    "factory_invocation_witnesses"):
+                    "factory_invocation_witnesses", "class_collection_caller_witnesses"):
             detail[key] = report[key]
+        detail["wrapper_bindings"] = bindings
         if args.cohort_diagnostics:
             detail["sdk_source_contract_audit"] = audit_sdk_contract_sources(args.data / "sdk")
             # Reuse the reviewed pilot correspondence functions; do not build

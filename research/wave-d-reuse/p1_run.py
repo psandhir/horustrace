@@ -14,6 +14,7 @@ from urllib.request import urlopen
 
 from p0_run import BACKENDS, PILOT, REFERENCE, REF_DIR, dump, git, sha256, stage
 from p1_sdk import git_blob, projection_pins, witnesses
+from b14_context import annotate_wrapper_bindings
 
 DEPENDENCY_NAMES = {"pyproject.toml", "uv.lock", "poetry.lock", "Pipfile",
                     "Pipfile.lock", "setup.py", "setup.cfg", "pdm.lock"}
@@ -306,7 +307,8 @@ def comparable(report):
     if report["backend"] == "baseline":
         for k in ("source_constructor_sites", "scoped_registration_witnesses",
                   "variant_registration_witnesses", "factory_invocation_witnesses",
-                  "class_collection_templates"):
+                  "class_collection_templates", "class_collection_caller_witnesses",
+                  "wrapper_bindings"):
             result[k] = report["backend_detail"][k]
     if "cohort_diagnostics" in report["backend_detail"]:
         result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
@@ -380,6 +382,17 @@ def main():
         if len(reports) != len(BACKENDS):
             raise SystemExit("incomplete backend observations; inspect evidence")
         result = comparison(reports, ref)
+        wrappers = annotate_wrapper_bindings(reports, manifest)
+        result["wrapper_context_evidence"] = wrappers
+        result["summary"]["wrapper_context_evidence"] = {
+            "callers": len(wrappers["rows"]),
+            "dispositions": dict(Counter(row["disposition"] for row in wrappers["rows"])),
+            "argument_shapes": dict(Counter(
+                row["source_binding"]["argument_shape"] for row in wrappers["rows"])),
+            "existing_collection_contexts": sum(
+                len(row["existing_collection_contexts"]) for row in wrappers["rows"]),
+            "new_registration_claims": 0,
+        }
         if cohort_mode:
             context = reports["baseline"]["backend_detail"]["cohort_diagnostics"]
             result["cohort_diagnostics"] = context

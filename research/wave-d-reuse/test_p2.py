@@ -12,6 +12,7 @@ from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
 from p1_run import audit_dependency_inputs, compare_scoped_views
 from p1_worker import scoped_view_plan, run_scoped_views
 from p0_contract import query_population
+from b14_context import wrapper_bindings, annotate_wrapper_bindings
 from p2_reference import CASE_IDS, audit_case, validate_population
 
 
@@ -33,6 +34,79 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_wrapper_binding_contexts_preserve_distinct_callers_and_abstentions(self):
+        source = """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, tools=None):
+        self.tools = tools or []
+        self.agent = Agent()
+        for tool in self.tools:
+            self.agent.tool(tool)
+def first(): pass
+def second(): pass
+def a():
+    return Wrapper([first])
+def b():
+    return Wrapper(tools=[second])
+def invalid():
+    return Wrapper([], [])
+def expanded(args):
+    return Wrapper(*args)
+def default():
+    return Wrapper()
+def shadow(Wrapper):
+    return Wrapper([])
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "app.py").write_text(source, encoding="utf-8")
+            index = make_index(root)
+            bindings = wrapper_bindings(index)
+            self.assertEqual(len(bindings), 5)
+            by_scope = {row["lexical_scope"][0]: row for row in bindings}
+            self.assertNotEqual(by_scope["a"]["arguments"], by_scope["b"]["arguments"])
+            self.assertEqual(by_scope["invalid"]["argument_shape"], "unresolved")
+            self.assertEqual(by_scope["expanded"]["argument_shape"], "unresolved")
+            self.assertEqual(by_scope["default"]["arguments"][0]["origin"], "definition")
+            self.assertNotIn("shadow", by_scope)
+            queries, _, _ = query_population(index, limit=None)
+            qids = {row["query_id"] for row in bindings}
+            queries = [q.__dict__ for q in queries if q.id in qids]
+            project = {"source_associations": [{"source_path": "app.py", "scope_candidate": "."}]}
+            reports = {"baseline": {"queries": queries, "backend_detail": {
+                "wrapper_bindings": bindings, "class_collection_caller_witnesses": [],
+                "cohort_diagnostics": {"project_dependency_evidence": project}}}}
+            for backend in ("astroid", "pyright"):
+                reports[backend] = {"observations": [
+                    {"query_id": row["query_id"], "backend": backend,
+                     "status": "local_declaration", "symbols": [],
+                     "anchors": [dict(row["declaration"])],
+                     "reason": ("inferred_callee_not_runtime_dispatch" if backend == "astroid"
+                                else "nonlocal_or_non_declaration_locations:0;hover:")}
+                    for row in bindings]}
+            manifest = {"files": [{"path": "app.py", "sha256": bindings[0]["source_sha256"]["app.py"]}]}
+            result = annotate_wrapper_bindings(reports, manifest)
+            self.assertEqual(len(result["rows"]), 5)
+            self.assertTrue(all(r["disposition"] == "same_scope_exact_declaration_agreement"
+                                and r["dispatch"] == r["ownership"] == "unresolved"
+                                for r in result["rows"]))
+            self.assertFalse(result["score_eligible"])
+            self.assertEqual(result["new_registration_claims"], 0)
+            # Additional Pyright locations cannot be hidden by a matching anchor.
+            reports["pyright"]["observations"][0]["reason"] = "nonlocal_or_non_declaration_locations:1;hover:"
+            self.assertEqual(annotate_wrapper_bindings(reports, manifest)["rows"][0]["disposition"],
+                             "unconfirmed_declaration")
+            reports["pyright"]["observations"][0]["reason"] = "nonlocal_or_non_declaration_locations:0;hover:"
+            reports["pyright"]["observations"][0]["anchors"][0]["line"] += 1
+            self.assertEqual(annotate_wrapper_bindings(reports, manifest)["rows"][0]["disposition"],
+                             "conflicting_declaration")
+            project["source_associations"] = []
+            self.assertTrue(all(r["disposition"] == "project_scope_unresolved"
+                                for r in annotate_wrapper_bindings(reports, manifest)["rows"]))
+            with self.assertRaisesRegex(ValueError, "source provenance"):
+                annotate_wrapper_bindings(reports, {"files": []})
+
+
     def test_scoped_views_are_isolated_and_agreement_is_not_ownership(self):
         from horustrace.pydantic_sdk_contracts import _CONTRACTS
         from p1_sdk import SDK_PATH
