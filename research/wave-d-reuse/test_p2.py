@@ -70,6 +70,11 @@ class P2Controls(unittest.TestCase):
             audit = audit_case(ref, manifest, root, [])
             self.assertFalse(audit["errors"])
             self.assertFalse(audit["score_eligible"])
+            del ref["construct_status"]
+            bounded = audit_case(ref, manifest, root, [])
+            self.assertIsNone(bounded["construct_status"])
+            self.assertEqual(bounded["construct_status_boundary"], "not_recorded_in_bounded_reference")
+            self.assertFalse(bounded["score_eligible"])
             self.assertEqual(audit["anchor_occurrence_dispositions"], {
                 "blob_and_line_bounds_verified": 2, "outside_python_file_scope": 1,
                 "python_file_not_staged": 1,
