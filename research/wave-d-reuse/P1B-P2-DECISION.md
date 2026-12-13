@@ -97,3 +97,14 @@ The three exact pinned requirements representations previously returned as norma
 | rw-179 | bfaf6216847024a6adf20da227807a2634ed8566 | 3852 | 9723c578792358d8163cb7601809dbe6ee31985d9ce7710d0b9a35d008eccded | 0.2.9 |
 
 Support only explicit UTF-16 LE BOM in requirements*.txt; reject UTF-32 overlap, do not guess BOM-less encodings or accept UTF-16 TOML/lock files. Strict decode, raw offsets and original bytes/digests remain authoritative. PEP 508 parsing and source-to-lock selection are unchanged; recovered requirements declarations do not constitute a qualified contract, installed version or graph claim. P2 separates successful BOM decoding from both failure modes. Expected 3 recovered manifests, no automatic new qualified versions, no score eligibility change; confirm on actual latest-head full cohort run. This is a dependent follow-up to #707, not permission to merge before #707 acceptance.
+
+## Expand source contracts to SDK 2.0.0 and 2.7.0
+
+Following #708 and #709, the exact tag-resolved Agent sources have been individually reviewed. Both use an explicit constructor with model as the sole optional positional argument, _AgentFunctionToolset(tools, ...) and direct toolsets/capability-derived toolsets; tool and tool_plain use _function_toolset.add_function with takes_ctx True/False respectively. Their explicit keyword sets match the previously reviewed 2.5.x shape, but this conclusion is from each independent source review, not semver inference. Capability contribution, dynamic toolsets, prepare/approval, tool reachability and runtime registration remain unresolved.
+
+| Version | Immutable source commit | Agent source blob | Implementation starts | Registration calls |
+|---|---|---|---|---|
+| 2.0.0 | e19e18065a13be0490483ad3c5601d232af8185b | 39b13a070860b00254739d51db84dfd00673fe2c | 322/2064/2200 | 467/2152/2287 |
+| 2.7.0 | e6ff64409f74124de581068be644a3dbf8999e7d | 4287998186d856b773a0084b3c57b303453666f1 | 323/2100/2236 | 469/2188/2323 |
+
+Path for both: pydantic_ai_slim/pydantic_ai/agent/__init__.py. Expand the isolated full-cohort source audit to 13 exact versions and require exact equality of the audited version set with the pinned population. Keep original P1 three-version comparison unchanged. Scope candidates rw-150 and rw-161 can now indicate the corresponding reviewed contract is present, but the repository-wide selector, scoped projection, canonical owner joins and graph claims remain unchanged. No new runtime or accuracy claim. Full exact-head gates and cohort review required before acceptance; #700 remains open.

@@ -78,7 +78,7 @@ class P2Controls(unittest.TestCase):
 
     def test_expanded_pins_are_opt_in_and_version_exact(self):
         self.assertEqual(len(projection_pins()), 3)
-        self.assertEqual(len(projection_pins(expand=True)), 11)
+        self.assertEqual(len(projection_pins(expand=True)), 13)
         self.assertFalse(set(PINS) & set(RESEARCH_PINS))
         raw = b"""class Agent:
     def __init__(self, model=None, *, result_type=str): ...
