@@ -39,7 +39,7 @@ def test_independent_nested_project_candidates_do_not_pool_versions(tmp_path):
     result = project_dependency_evidence(tmp_path, paths, sources)
     scopes = {row["scope"]: row for row in result["scopes"]}
     assert scopes["backend"]["strict_scope_candidate"] == "2.7.0"
-    assert not scopes["backend"]["lock_pair_has_reviewed_sdk_contract"]
+    assert scopes["backend"]["lock_pair_has_reviewed_sdk_contract"]
     assert scopes["worker"]["strict_scope_candidate"] == "1.70.0"
     assert scopes["worker"]["lock_pair_has_reviewed_sdk_contract"]
     assert all(row["path"].startswith("backend/") for row in scopes["backend"]["raw_file_evidence"])
@@ -83,7 +83,7 @@ def test_requirements_pin_comparison_does_not_promote_lock_pair(tmp_path):
     assert row["requirements_comparison"] == "explicit_sdk_pins_match_lock_candidate"
     assert row["lock_pair_candidate"] == "2.0.0"
     assert row["strict_scope_candidate"] is None
-    assert not row["lock_pair_has_reviewed_sdk_contract"]
+    assert row["lock_pair_has_reviewed_sdk_contract"]
     for text in (
         "pydantic-ai==2.0.0\n",
         "pydantic-ai==2.0.0\npydantic-ai-slim==2.7.0\n",

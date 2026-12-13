@@ -330,7 +330,9 @@ def main():
             context = reports["baseline"]["backend_detail"]["cohort_diagnostics"]
             result["cohort_diagnostics"] = context
             sdk_audit = reports["baseline"]["backend_detail"]["sdk_source_contract_audit"]
-            if len(sdk_audit) != 11 or len({row["version"] for row in sdk_audit}) != 11:
+            expected_versions = set(projection_pins(expand=True))
+            if (len(sdk_audit) != len(expected_versions)
+                    or {row["version"] for row in sdk_audit} != expected_versions):
                 raise ValueError("incomplete SDK source contract audit")
             result["sdk_source_contract_audit"] = sdk_audit
             result["summary"]["reviewed_sdk_source_contracts"] = len(sdk_audit)
