@@ -16,7 +16,7 @@ from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
 from p0_backends import astroid_backend, baseline, make_index, pyright_backend
 from p0_contract import Query, call_key, query_population, source_text
 from p0_run import config
-from p1_sdk import install_projection, witnesses
+from p1_sdk import git_blob, install_projection, projection_pins, witnesses
 
 MAX_TARGET_QUERIES = 2000
 SDK_NAMES = {"Agent", "tool", "tool_plain", "Tool", "FunctionToolset", "add_tool"}
@@ -97,6 +97,78 @@ def evidence_kind(row, sdk):
     return allowed.get((anchor["name"], anchor["line"]), "unrecognized_projection_anchor")
 
 
+def audit_sdk_contract_sources(sdk_dir):
+    """Check narrow contracts against pinned inert SDK source, not target imports."""
+    from horustrace.pydantic_sdk_contracts import (
+        _CONTRACTS, _CONSTRUCTOR_KEYWORDS, _TOOL_KEYWORDS,
+    )
+    verified = []
+    for version, (commit, blob, path, starts) in sorted(projection_pins(expand=True).items()):
+        contract = _CONTRACTS[version]
+        raw = (sdk_dir / (version + ".txt")).read_bytes()
+        if (git_blob(raw) != blob or contract["source_commit"] != commit
+                or contract["blob_sha"] != blob or contract["path"] != path):
+            raise ValueError("semantic contract source mismatch: " + version)
+        tree = ast.parse(raw, filename=path)
+        classes = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "Agent"]
+        if len(classes) != 1:
+            raise ValueError("ambiguous Agent source")
+        cls = classes[0]
+        methods = {}
+        for name, prefix, line in zip(
+                ("__init__", "tool", "tool_plain"),
+                ("constructor", "tool", "tool_plain"), starts, strict=True):
+            signature = contract[prefix + "_signature"]
+            candidates = [n for n in cls.body if isinstance(n, ast.FunctionDef)
+                          and n.name == name and n.lineno == line]
+            if len(candidates) != 1 or signature[0] != line:
+                raise ValueError("signature anchor mismatch: " + version + "/" + name)
+            node = candidates[0]
+            args = node.args
+            expected = _CONSTRUCTOR_KEYWORDS[version] if name == "__init__" else _TOOL_KEYWORDS[version]
+            actual = {a.arg for a in (*args.args, *args.kwonlyargs) if a.arg != "self"}
+            if actual != expected:
+                raise ValueError(f"SDK keyword contract mismatch {version}/{name}: "
+                                 f"missing={sorted(actual - expected)} extra={sorted(expected - actual)}")
+            if args.vararg is not None or any(d is None for d in args.kw_defaults):
+                raise ValueError("unexpected required or variadic argument")
+            if name == "__init__":
+                if ([a.arg for a in args.args] != ["self", "model"]
+                        or args.posonlyargs or len(args.defaults) != 1):
+                    raise ValueError("constructor positional shape mismatch")
+                body_range = contract["constructor_deprecation_and_registration"]
+                matches = [n for n in ast.walk(node) if isinstance(n, ast.Call)
+                           and ((isinstance(n.func, ast.Name) and n.func.id == "_AgentFunctionToolset")
+                                or (isinstance(n.func, ast.Attribute) and n.func.attr == "_register_tool"))
+                           and body_range[0] <= n.lineno <= n.end_lineno <= body_range[1]]
+            else:
+                if ([a.arg for a in args.posonlyargs] != ["self", "func"]
+                        or args.args or args.kwarg is not None or len(args.defaults) != 1):
+                    raise ValueError("registration positional shape mismatch")
+                body_range = contract[name + "_registration"]
+                matches = []
+                for n in ast.walk(node):
+                    if (not isinstance(n, ast.Call) or not isinstance(n.func, ast.Attribute)
+                            or not body_range[0] <= n.lineno <= n.end_lineno <= body_range[1]):
+                        continue
+                    if n.func.attr == "_register_function" and len(n.args) >= 2:
+                        context = n.args[1]
+                    elif n.func.attr == "add_function":
+                        context = next((kw.value for kw in n.keywords if kw.arg == "takes_ctx"), None)
+                    else:
+                        continue
+                    if not isinstance(context, ast.Constant) or context.value is not (name == "tool"):
+                        raise ValueError("registration context mismatch: " + version + "/" + name)
+                    matches.append(n)
+            if not matches:
+                raise ValueError("registration body anchor absent: " + version + "/" + name)
+            methods[name] = {"signature_line": line, "keywords": sorted(actual),
+                             "registration_call_lines": sorted(n.lineno for n in matches)}
+        verified.append({"version": version, "source_commit": commit, "blob_sha": blob,
+                         "methods": methods, "authority": "unresolved"})
+    return verified
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=("baseline", "astroid", "pyright"), required=True)
@@ -124,6 +196,7 @@ def main():
                     "factory_invocation_witnesses"):
             detail[key] = report[key]
         if args.cohort_diagnostics:
+            detail["sdk_source_contract_audit"] = audit_sdk_contract_sources(args.data / "sdk")
             # Reuse the reviewed pilot correspondence functions; do not build
             # another ownership resolver or canonical graph.
             from run_wave_d_pilot import (
