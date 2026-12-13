@@ -60,11 +60,19 @@ def shadow_callee(Wrapper):
             (root / "wrapper.py").write_text(wrapper, encoding="utf-8")
             (root / "examples").mkdir()
             (root / "examples/01_demo.py").write_text(source, encoding="utf-8")
-            (root / "examples/02_relative.py").write_text(
-                "from .wrapper import Wrapper\\nx = Wrapper('model')\\n", encoding="utf-8")
-            (root / "examples/03_rebind.py").write_text(
-                "from wrapper import Wrapper\\nWrapper = object\\nx = Wrapper('model')\\n",
-                encoding="utf-8")
+            relative_source = """from .wrapper import Wrapper
+x = Wrapper('model')
+"""
+            rebind_source = """from wrapper import Wrapper
+Wrapper = object
+x = Wrapper('model')
+"""
+            # These are semantic negative controls, not syntax-error controls.
+            # Verify both are valid Python before writing them to the source tree.
+            ast.parse(relative_source)
+            ast.parse(rebind_source)
+            (root / "examples/02_relative.py").write_text(relative_source, encoding="utf-8")
+            (root / "examples/03_rebind.py").write_text(rebind_source, encoding="utf-8")
             (root / "runtime").mkdir()
             (root / "runtime/01_invalid.py").write_text(source, encoding="utf-8")
             original = make_index(root)
