@@ -220,6 +220,7 @@ def comparable(report):
             result[k] = report["backend_detail"][k]
     if "cohort_diagnostics" in report["backend_detail"]:
         result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
+        result["sdk_source_contract_audit"] = report["backend_detail"]["sdk_source_contract_audit"]
     if "diagnostic_scope" in report["backend_detail"]:
         result["diagnostic_scope"] = report["backend_detail"]["diagnostic_scope"]
     return result
@@ -288,6 +289,11 @@ def main():
         if cohort_mode:
             context = reports["baseline"]["backend_detail"]["cohort_diagnostics"]
             result["cohort_diagnostics"] = context
+            sdk_audit = reports["baseline"]["backend_detail"]["sdk_source_contract_audit"]
+            if len(sdk_audit) != 11 or len({row["version"] for row in sdk_audit}) != 11:
+                raise ValueError("incomplete SDK source contract audit")
+            result["sdk_source_contract_audit"] = sdk_audit
+            result["summary"]["reviewed_sdk_source_contracts"] = len(sdk_audit)
             result["summary"]["case_partition"] = manifest["case_partition"]
             result["summary"]["reference_anchor_audit"] = audit["anchor_occurrence_dispositions"]
             result["summary"]["reference_scope_eligible"] = 0
