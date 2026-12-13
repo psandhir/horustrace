@@ -329,6 +329,19 @@ def main():
         if cohort_mode:
             context = reports["baseline"]["backend_detail"]["cohort_diagnostics"]
             result["cohort_diagnostics"] = context
+            scoped = context["scoped_sdk_shape_evidence"]
+            if scoped["score_eligible"] or scoped["new_registration_claims"]:
+                raise ValueError("scoped SDK diagnostic must not promote claims")
+            if any(row["new_registration_claim"] or row["authority"] != "unresolved"
+                   for row in scoped["registrations"]):
+                raise ValueError("scoped registration diagnostic promotion")
+            result["summary"]["scoped_sdk_shape_candidates"] = {
+                "constructors": dict(Counter(row["status"] for row in scoped["constructors"])),
+                "constructor_shapes": dict(Counter(row["constructor_shape"] for row in scoped["constructors"])),
+                "registrations": dict(Counter(row["status"] for row in scoped["registrations"])),
+                "registration_shapes": dict(Counter(
+                    row["contract"]["argument_shape"] for row in scoped["registrations"] if row["contract"])),
+            }
             sdk_audit = reports["baseline"]["backend_detail"]["sdk_source_contract_audit"]
             expected_versions = set(projection_pins(expand=True))
             if (len(sdk_audit) != len(expected_versions)
