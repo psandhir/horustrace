@@ -13,13 +13,13 @@ from pathlib import Path, PurePosixPath
 from urllib.request import urlopen
 
 from p0_run import BACKENDS, PILOT, REFERENCE, REF_DIR, dump, git, sha256, stage
-from p1_sdk import PINS, SDK_PATH, git_blob, witnesses
+from p1_sdk import git_blob, projection_pins, witnesses
 
 DEPENDENCY_NAMES = {"pyproject.toml", "uv.lock", "poetry.lock", "Pipfile",
                     "Pipfile.lock", "setup.py", "setup.cfg", "pdm.lock"}
 
 
-def stage_data(case, temp, data, ref):
+def stage_data(case, temp, data, ref, *, expand_sdk_shapes=False):
     data.mkdir()
     deps = data / "dependencies"
     deps.mkdir()
@@ -74,15 +74,16 @@ def stage_data(case, temp, data, ref):
     sdk_manifest = []
     # Trusted upstream URLs are immutable pins; never fetch arbitrary target
     # dependencies or follow target requirements. Verify Git blob bytes.
-    for version, (commit, blob, _) in sorted(PINS.items()):
-        url = f"https://raw.githubusercontent.com/pydantic/pydantic-ai/{commit}/{SDK_PATH}"
+    for version, (commit, blob, sdk_path, _) in sorted(
+            projection_pins(expand=expand_sdk_shapes).items()):
+        url = f"https://raw.githubusercontent.com/pydantic/pydantic-ai/{commit}/{sdk_path}"
         with urlopen(url, timeout=60) as response:
             raw = response.read(2_000_001)
         if len(raw) > 2_000_000 or git_blob(raw) != blob:
             raise ValueError("upstream SDK blob mismatch")
         (sdk / (version + ".txt")).write_bytes(raw)
         sdk_manifest.append({"version": version, "commit": commit, "blob": blob,
-                             "sha256": sha256(raw)})
+                             "sha256": sha256(raw), "path": sdk_path})
     return {"dependencies": manifest, "dependency_exclusions": exclusions, "sdk": sdk_manifest}
 
 
@@ -192,6 +193,7 @@ def comparison(reports, ref):
             "existing_context_annotations": contexts,
             "summary": {
                 "sdk_status": sdk["status"], "sdk_version": sdk.get("selected_version"),
+                "sdk_contract_basis": sdk.get("contract_basis"),
                 "targeted_queries": len(queries),
                 "baseline_import_witnesses": sum(r["baseline_import_witness"] for r in combined.values()),
                 "astroid_evidence": dict(Counter(r["astroid"] for r in combined.values())),
@@ -204,7 +206,7 @@ def comparison(reports, ref):
                 "new_registration_claims": 0},
             "qualification": "Reference-start-line overlap and exact projection anchors, not "
             "agent identity, valid call, registration or effective authority. "
-            "Projected signatures erase types/default values and preserve **kwargs; "
+            "Projected signatures erase types/default values and preserve **kwargs where present; "
             "no type-compatibility or accuracy score."}
 
 
@@ -258,7 +260,7 @@ def main():
         source.mkdir()
         data = temp / "data"
         manifest = stage(case, temp, source)
-        manifest.update(stage_data(case, temp, data, ref))
+        manifest.update(stage_data(case, temp, data, ref, expand_sdk_shapes=cohort_mode))
         manifest.update(reference_sha=REFERENCE, reference_digest=sha256(ref_file.read_bytes()),
                         cohort_digest=sha256(cohort_file.read_bytes()),
                         reference_status=refdoc["status"], score_eligible=False,

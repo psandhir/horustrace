@@ -1,11 +1,14 @@
 """P2 readiness controls; a green audit must never become a score."""
+import ast
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from p0_backends import pyright_diagnostics
+from p0_backends import make_index, pyright_diagnostics
 from p0_run import config
-from p1_sdk import git_blob
+from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
+                    projection, projection_pins)
 from p2_reference import CASE_IDS, audit_case, validate_population
 
 
@@ -27,6 +30,69 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_expanded_pins_are_opt_in_and_version_exact(self):
+        self.assertEqual(len(projection_pins()), 3)
+        self.assertEqual(len(projection_pins(expand=True)), 11)
+        self.assertFalse(set(PINS) & set(RESEARCH_PINS))
+        raw = b"""class Agent:
+    def __init__(self, model=None, *, result_type=str): ...
+    def tool(self, func=None, /, *, retries=None): ...
+    def tool_plain(self, func=None, /, *, retries=None): ...
+"""
+        version = "fixture-research"
+        pin = ("fixture-commit", git_blob(raw), "pydantic_ai_slim/pydantic_ai/agent.py",
+               (2, 3, 4))
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+                RESEARCH_PINS, {version: pin}):
+            root = Path(directory)
+            source, data = root / "source", root / "data"
+            source.mkdir()
+            data.mkdir()
+            (data / (version + ".txt")).write_bytes(raw)
+            dep = {"declared_lock_version_candidate": version, "boundaries": [],
+                   "contract": None, "selection": "root_declaration_and_lock_candidate",
+                   "installed_version": "not_verified",
+                   "runtime_compatibility": "not_verified"}
+            index = make_index(source)
+            self.assertEqual(install_projection(source, index, dep, data)["status"],
+                             "unresolved_version_contract")
+            for changed in (
+                {"selection": "unresolved"}, {"boundaries": ["unknown"]},
+                {"installed_version": version}, {"contract": {"unreviewed": True}},
+                {"declared_lock_version_candidate": version + ".1"},
+            ):
+                self.assertEqual(install_projection(source, index, {**dep, **changed},
+                                                    data, expand=True)["status"],
+                                 "unresolved_version_contract")
+            self.assertFalse((source / "pydantic_ai").exists())
+            result = install_projection(source, index, dep, data, expand=True)
+            self.assertEqual(result["status"], "projected")
+            self.assertEqual(result["contract_basis"],
+                             "research_signature_only_no_production_semantic_contract")
+            self.assertEqual(result["upstream_path"], pin[2])
+            self.assertIsNone(dep["contract"])
+            stub = ast.parse((source / result["projection_path"]).read_text())
+            self.assertEqual([a.arg for a in stub.body[1].body[0].args.kwonlyargs],
+                             ["result_type"])
+            self.assertEqual(install_projection(source, make_index(source), dep,
+                                                data, expand=True)["status"],
+                             "local_sdk_collision")
+            with self.assertRaises(ValueError):
+                projection(raw + b"\n", version, expand=True)
+
+    def test_projection_rejects_overload_anchor(self):
+        raw = b"""class Agent:
+    def __init__(self): ...
+    @overload
+    def tool(self, func): ...
+    def tool_plain(self, func): ...
+"""
+        with patch.dict(RESEARCH_PINS, {"fixture-overload": (
+                "fixture-commit", git_blob(raw), "agent.py", (2, 4, 5))}):
+            with self.assertRaisesRegex(ValueError, "implementation signature"):
+                projection(raw, "fixture-overload", expand=True)
+
+
     def test_targeted_diagnostic_scope_and_dependency_resolution(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
