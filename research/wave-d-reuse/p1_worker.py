@@ -352,6 +352,10 @@ def main():
         report = build_pydantic_program_report(
             original, dependency_evidence=dep, include_wave_d_candidate=True)
         detail["wave_d_candidate"] = report["wave_d_candidate"]
+        from horustrace.wave_d_authority_candidate import assess_candidate_authority
+
+        detail["wave_d_candidate"]["authority_assessment"] = assess_candidate_authority(
+            detail["wave_d_candidate"])
         for key in ("source_constructor_sites", "scoped_registration_witnesses",
                     "variant_registration_witnesses", "class_collection_templates",
                     "factory_invocation_witnesses", "class_collection_caller_witnesses"):
