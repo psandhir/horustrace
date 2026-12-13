@@ -156,7 +156,8 @@ def main():
             root = Path(directory) / "source"
             shutil.copytree(args.root, root)
             index = make_index(root)
-            sdk = install_projection(root, index, dep, args.data / "sdk")
+            sdk = install_projection(root, index, dep, args.data / "sdk",
+                                     expand=args.cohort_diagnostics)
             config(root)
             index = make_index(root)
             _, declarations, _ = query_population(index, limit=0)
