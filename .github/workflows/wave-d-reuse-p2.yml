@@ -9,6 +9,8 @@ on:
       - "research/wave-d-reuse/p0_*.py"
       - "scripts/run_wave_d_pilot.py"
       - "src/horustrace/pydantic_sdk_contracts.py"
+      - "src/horustrace/pydantic_project_scope.py"
+      - "tests/test_wave_d_project_scope.py"
       - "tests/test_wave_d_sdk_contracts.py"
   workflow_dispatch:
 permissions:
