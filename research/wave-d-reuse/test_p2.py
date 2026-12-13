@@ -58,13 +58,26 @@ class P2Controls(unittest.TestCase):
                              "unresolved_version_contract")
             for changed in (
                 {"selection": "unresolved"}, {"boundaries": ["unknown"]},
-                {"installed_version": version}, {"contract": {"unreviewed": True}},
+                {"installed_version": version},
                 {"declared_lock_version_candidate": version + ".1"},
             ):
                 self.assertEqual(install_projection(source, index, {**dep, **changed},
                                                     data, expand=True)["status"],
                                  "unresolved_version_contract")
             self.assertFalse((source / "pydantic_ai").exists())
+            contract = {"version": version, "source_commit": pin[0], "blob_sha": pin[1],
+                        "path": pin[2], "constructor_signature": [2, 2],
+                        "tool_signature": [3, 3], "tool_plain_signature": [4, 4]}
+            for malformed in ({"unreviewed": True}, {**contract, "blob_sha": "0"*40},
+                              {**contract, "tool_signature": [4, 4]}):
+                with self.assertRaisesRegex(ValueError, "differs from reviewed projection pin"):
+                    install_projection(source, index, {**dep, "contract": malformed},
+                                       data, expand=True)
+            semantic = install_projection(source, index, {**dep, "contract": contract},
+                                          data, expand=True)
+            self.assertEqual(semantic["contract_basis"], "existing_reviewed_semantic_contract")
+            (source / semantic["projection_path"]).unlink()
+            (source / "pydantic_ai").rmdir()
             result = install_projection(source, index, dep, data, expand=True)
             self.assertEqual(result["status"], "projected")
             self.assertEqual(result["contract_basis"],

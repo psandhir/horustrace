@@ -186,3 +186,99 @@ def test_stacked_bare_decorator_retains_callable_uncertainty():
     assert registration_contract(use, dependency)["callable_semantics"] == (
         "source_callable_declaration_only"
     )
+
+
+
+def test_expanded_version_constructor_and_registration_matrix(tmp_path):
+    import ast
+    from types import SimpleNamespace
+
+    from horustrace.pydantic_sdk_contracts import constructor_shape, registration_contract
+
+    # Independent expected API boundaries: legacy result_type, later output_type,
+    # controls introduced in later releases, and removed 2.x constructor keys.
+    matrix = [
+        ("0.0.12", {"result_type", "tools"}, {"output_type", "model_settings", "mcp_servers"},
+         {"retries", "prepare"}, {"requires_approval", "args_validator", "defer_loading"}),
+        ("0.0.18", {"result_type", "model_settings", "end_strategy"}, {"output_type", "mcp_servers"},
+         {"retries", "prepare"}, {"requires_approval", "args_validator"}),
+        ("1.31.0", {"output_type", "toolsets"}, {"result_type", "description", "tool_timeout"},
+         {"requires_approval", "prepare"}, {"timeout", "args_validator", "defer_loading"}),
+        ("1.55.0", {"tool_timeout", "metadata"}, {"description", "capabilities"},
+         {"timeout", "requires_approval"}, {"args_validator", "defer_loading"}),
+        ("1.69.0", {"description", "toolsets"}, {"capabilities", "result_type"},
+         {"args_validator", "requires_approval"}, {"defer_loading", "include_return_schema"}),
+        ("1.77.0", {"capabilities", "output_retries"}, {"result_type", "tool_retries"},
+         {"defer_loading", "args_validator"}, {"include_return_schema"}),
+        ("2.5.0", {"capabilities", "output_type"}, {"output_retries", "builtin_tools", "mcp_servers"},
+         {"include_return_schema", "defer_loading"}, {"unknown_option"}),
+        ("2.5.1", {"capabilities", "output_type"}, {"instrument", "history_processors", "mcp_servers"},
+         {"include_return_schema", "args_validator"}, {"unknown_option"}),
+    ]
+
+    def allocation(expr):
+        return SimpleNamespace(binding_basis="resolved_source_declaration",
+                               expression=ast.parse(expr, mode="eval").body)
+
+    for version, good, bad, good_tool, bad_tool in matrix:
+        files = manifests(tmp_path, spec=f"pydantic-ai=={version}", version=version)
+        dependency = sdk_dependency_evidence(tmp_path, files)
+        contract = dependency["contract"]
+        assert contract["version"] == version
+        assert dependency["installed_version"] == "not_verified"
+        assert dependency["runtime_compatibility"] == "not_verified"
+        for keyword in good:
+            assert constructor_shape(allocation(f"Agent({keyword}=None)"), dependency) == (
+                "explicit_argument_shape_supported"
+            ), (version, keyword)
+        for keyword in bad:
+            assert constructor_shape(allocation(f"Agent({keyword}=None)"), dependency) == (
+                "explicit_argument_shape_incompatible"
+            ), (version, keyword)
+        for expr, expected in [
+            ("Agent(*args)", "expanded_arguments_unresolved"),
+            ("Agent(**kwargs)", "expanded_arguments_unresolved"),
+            ("Agent(model, model=other)", "explicit_argument_shape_incompatible"),
+            ("Agent(model, other)", "explicit_argument_shape_incompatible"),
+        ]:
+            assert constructor_shape(allocation(expr), dependency) == expected
+        if version.startswith("1."):
+            assert constructor_shape(allocation("Agent(mcp_servers=servers)"), dependency) == (
+                "deprecated_keyword_semantics_unresolved"
+            )
+        for member in ("tool", "tool_plain"):
+            def classify(expression, owner="Agent()", form="direct_call", *,
+                         member=member, dependency=dependency):
+                use = SimpleNamespace(
+                    allocation=allocation(owner), member=member,
+                    registration_expression=ast.parse(expression, mode="eval").body,
+                    registration_form=form, callable_definition=None,
+                )
+                result = registration_contract(use, dependency)
+                assert result["authority"] == result["availability"] == "unresolved"
+                assert result["callable_semantics"] == "unresolved"
+                return result
+
+            for keyword in good_tool:
+                result = classify(f"a.{member}(read, {keyword}=True)")
+                assert result["argument_shape"] == "explicit_registration_shape_supported", (version, member, keyword)
+                assert result["takes_context"] == (member == "tool")
+                assert result["source_lines"] == contract[member + "_registration"]
+            for keyword in bad_tool:
+                assert classify(f"a.{member}(read, {keyword}=True)")["argument_shape"] == (
+                    "explicit_registration_shape_incompatible"
+                ), (version, member, keyword)
+            assert classify(f"a.{member}", form="bare_decorator")["argument_shape"] == (
+                "explicit_registration_shape_supported"
+            )
+            assert classify(f"a.{member}(None)")["argument_shape"] == "decorator_factory_not_registration"
+            assert classify(f"a.{member}(read, **kw)")["argument_shape"] == (
+                "expanded_registration_arguments_unresolved"
+            )
+            assert classify(f"a.{member}(read)", owner="Agent(**kw)")["argument_shape"] == (
+                "owner_constructor_shape_unresolved"
+            )
+
+        # Exact supported version does not override contradictory manifests.
+        mismatch = manifests(tmp_path, spec=f"pydantic-ai=={version}", version="9.9.9")
+        assert sdk_dependency_evidence(tmp_path, mismatch)["contract"] is None
