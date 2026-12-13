@@ -232,7 +232,46 @@ class Lsp:
                 self.process.wait()
 
 
-def pyright_backend(index, queries, declarations):
+def pyright_diagnostics(root, query_paths=None):
+    """Run supplementary CLI diagnostics; explicit files override project include.
+
+    The full approved import tree is retained. None means legacy whole-project
+    diagnostics. An empty targeted population must not fall back to the whole tree.
+    """
+    command = ["/usr/local/bin/node",
+               "/opt/reuse-node/node_modules/pyright/index.js",
+               "--project", str(root / "pyrightconfig.json"), "--outputjson"]
+    scope = {"mode": "whole_project" if query_paths is None else "query_files",
+             "requested_files": None if query_paths is None else sorted(set(query_paths)),
+             "timeout_seconds": 90}
+    if query_paths is not None:
+        files = scope["requested_files"]
+        if not files:
+            return None, {**scope, "status": "not_applicable_no_queries"}
+        for name in files:
+            path = root / name
+            if (Path(name).is_absolute() or not path.is_file()
+                    or not path.resolve().is_relative_to(root.resolve())
+                    or path.suffix != ".py"):
+                raise ValueError("diagnostic file outside approved Python scope")
+            # Pyright treats CLI file specs as patterns. Do not broaden scope
+            # for unusual filenames: fail closed rather than glob expansion.
+            if any(char in name for char in "*?[]"):
+                raise ValueError("unsupported diagnostic file pattern characters")
+            command.append(str(path))
+    diagnostic = subprocess.run(command, cwd="/tmp", capture_output=True,
+                                text=True, timeout=90, check=False)
+    if diagnostic.returncode not in (0, 1):
+        raise RuntimeError(f"Pyright diagnostic exit {diagnostic.returncode}")
+    report = json.loads(diagnostic.stdout)
+    if query_paths is not None:
+        analyzed = report["summary"]["filesAnalyzed"]
+        if analyzed != len(scope["requested_files"]):
+            raise ValueError(f"unexpected diagnostic file count: {analyzed}")
+    return report, {**scope, "status": "completed"}
+
+
+def pyright_backend(index, queries, declarations, *, targeted_diagnostics=False):
     server = Lsp(index.root)
     results = []
     opened = set()
@@ -291,18 +330,15 @@ def pyright_backend(index, queries, declarations):
                 f"nonlocal_or_non_declaration_locations:{unresolved_locations};"
                 f"hover:{hover_text}",
             ))
-        diagnostic = subprocess.run(
-            ["/usr/local/bin/node", "/opt/reuse-node/node_modules/pyright/index.js",
-             "--project", str(index.root / "pyrightconfig.json"), "--outputjson"],
-            cwd="/tmp", capture_output=True, text=True, timeout=90, check=False,
-        )
-        if diagnostic.returncode not in (0, 1):
-            raise RuntimeError(f"Pyright diagnostic exit {diagnostic.returncode}")
-        report = json.loads(diagnostic.stdout)
-        return results, {"opened_files": len(opened), "protocol": "LSP definition+hover",
-                         "diagnostic_report": report}
     finally:
         server.close()
+    # Release the language server before running the independent CLI, avoiding
+    # simultaneous whole-index memory pressure.
+    report, scope = pyright_diagnostics(
+        index.root, [q.path for q in queries] if targeted_diagnostics else None,
+    )
+    return results, {"opened_files": len(opened), "protocol": "LSP definition+hover",
+                     "diagnostic_report": report, "diagnostic_scope": scope}
 
 
 def make_index(root: Path):
