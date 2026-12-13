@@ -1,0 +1,209 @@
+"""P2 readiness controls; a green audit must never become a score."""
+import ast
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from p0_backends import make_index, pyright_diagnostics
+from p0_run import config
+from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
+                    projection, projection_pins)
+from p2_reference import CASE_IDS, audit_case, validate_population
+
+
+def population_fixture():
+    cohort = {"cases": [{"case_id": cid, "repo": "owner/" + cid, "sha": "0"*40}
+                        for cid in sorted(CASE_IDS)]}
+    reference = {
+        "cases": [{"case_id": c["case_id"], "repository": c["repo"], "source_sha": c["sha"]}
+                  for c in cohort["cases"]],
+        "scope_accountability": {"rows": [
+            {"scope_id": f"{cid}:{i}", "case_id": cid, "score_eligible": False,
+             "disposition": "partial", "source_role": "unknown"}
+            for cid in sorted(CASE_IDS) for i in range(15)
+        ]},
+        "reference_complete": False, "metrics": {"score_eligible": False},
+        "status": "candidate_not_frozen",
+    }
+    return cohort, reference
+
+
+class P2Controls(unittest.TestCase):
+    def test_expanded_pins_are_opt_in_and_version_exact(self):
+        self.assertEqual(len(projection_pins()), 3)
+        self.assertEqual(len(projection_pins(expand=True)), 11)
+        self.assertFalse(set(PINS) & set(RESEARCH_PINS))
+        raw = b"""class Agent:
+    def __init__(self, model=None, *, result_type=str): ...
+    def tool(self, func=None, /, *, retries=None): ...
+    def tool_plain(self, func=None, /, *, retries=None): ...
+"""
+        version = "fixture-research"
+        pin = ("fixture-commit", git_blob(raw), "pydantic_ai_slim/pydantic_ai/agent.py",
+               (2, 3, 4))
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+                RESEARCH_PINS, {version: pin}):
+            root = Path(directory)
+            source, data = root / "source", root / "data"
+            source.mkdir()
+            data.mkdir()
+            (data / (version + ".txt")).write_bytes(raw)
+            dep = {"declared_lock_version_candidate": version, "boundaries": [],
+                   "contract": None, "selection": "root_declaration_and_lock_candidate",
+                   "installed_version": "not_verified",
+                   "runtime_compatibility": "not_verified"}
+            index = make_index(source)
+            self.assertEqual(install_projection(source, index, dep, data)["status"],
+                             "unresolved_version_contract")
+            for changed in (
+                {"selection": "unresolved"}, {"boundaries": ["unknown"]},
+                {"installed_version": version},
+                {"declared_lock_version_candidate": version + ".1"},
+            ):
+                self.assertEqual(install_projection(source, index, {**dep, **changed},
+                                                    data, expand=True)["status"],
+                                 "unresolved_version_contract")
+            self.assertFalse((source / "pydantic_ai").exists())
+            contract = {"version": version, "source_commit": pin[0], "blob_sha": pin[1],
+                        "path": pin[2], "constructor_signature": [2, 2],
+                        "tool_signature": [3, 3], "tool_plain_signature": [4, 4]}
+            for malformed in ({"unreviewed": True}, {**contract, "blob_sha": "0"*40},
+                              {**contract, "tool_signature": [4, 4]}):
+                with self.assertRaisesRegex(ValueError, "differs from reviewed projection pin"):
+                    install_projection(source, index, {**dep, "contract": malformed},
+                                       data, expand=True)
+            semantic = install_projection(source, index, {**dep, "contract": contract},
+                                          data, expand=True)
+            self.assertEqual(semantic["contract_basis"], "existing_reviewed_semantic_contract")
+            (source / semantic["projection_path"]).unlink()
+            (source / "pydantic_ai").rmdir()
+            result = install_projection(source, index, dep, data, expand=True)
+            self.assertEqual(result["status"], "projected")
+            self.assertEqual(result["contract_basis"],
+                             "research_signature_only_no_production_semantic_contract")
+            self.assertEqual(result["upstream_path"], pin[2])
+            self.assertIsNone(dep["contract"])
+            stub = ast.parse((source / result["projection_path"]).read_text())
+            self.assertEqual([a.arg for a in stub.body[1].body[0].args.kwonlyargs],
+                             ["result_type"])
+            self.assertEqual(install_projection(source, make_index(source), dep,
+                                                data, expand=True)["status"],
+                             "local_sdk_collision")
+            with self.assertRaises(ValueError):
+                projection(raw + b"\n", version, expand=True)
+
+    def test_projection_rejects_overload_anchor(self):
+        raw = b"""class Agent:
+    def __init__(self): ...
+    @overload
+    def tool(self, func): ...
+    def tool_plain(self, func): ...
+"""
+        with patch.dict(RESEARCH_PINS, {"fixture-overload": (
+                "fixture-commit", git_blob(raw), "agent.py", (2, 4, 5))}):
+            with self.assertRaisesRegex(ValueError, "implementation signature"):
+                projection(raw, "fixture-overload", expand=True)
+
+
+    def test_targeted_diagnostic_scope_and_dependency_resolution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "dependency.py").write_text(
+                "def number() -> int:\n    return 1\n", encoding="utf-8")
+            (root / "target.py").write_text(
+                "from dependency import number\n"
+                "value: str = number()\n", encoding="utf-8")
+            (root / "unrelated.py").write_text(
+                "unrelated: int = 'bad'\n", encoding="utf-8")
+            config(root)
+            report, scope = pyright_diagnostics(root, ["target.py", "target.py"])
+            self.assertEqual(scope["mode"], "query_files")
+            self.assertEqual(scope["requested_files"], ["target.py"])
+            self.assertEqual(scope["status"], "completed")
+            self.assertEqual(report["summary"]["filesAnalyzed"], 1)
+            self.assertTrue(report["generalDiagnostics"])
+            self.assertTrue(all(Path(d["file"]).name == "target.py"
+                                for d in report["generalDiagnostics"]))
+            self.assertTrue(any(d.get("rule") == "reportAssignmentType"
+                                for d in report["generalDiagnostics"]))
+            empty, boundary = pyright_diagnostics(root, [])
+            self.assertIsNone(empty)
+            self.assertEqual(boundary["status"], "not_applicable_no_queries")
+            with self.assertRaises(ValueError):
+                pyright_diagnostics(root, ["../outside.py"])
+            (root / "wild*.py").write_text("x = 1\n")
+            with self.assertRaises(ValueError):
+                pyright_diagnostics(root, ["wild*.py"])
+
+
+    def test_full_population_and_no_accidental_scoring(self):
+        cohort, ref = population_fixture()
+        result = validate_population(cohort, ref)
+        self.assertEqual(result["cases"], 34)
+        self.assertEqual(result["coarse_scopes"], 510)
+        self.assertFalse(result["score_eligible"])
+        ref["scope_accountability"]["rows"][0]["score_eligible"] = True
+        with self.assertRaises(ValueError):
+            validate_population(cohort, ref)
+
+    def test_pin_and_duplicate_scope_fail_closed(self):
+        cohort, ref = population_fixture()
+        ref["cases"][0]["source_sha"] = "1"*40
+        with self.assertRaises(ValueError):
+            validate_population(cohort, ref)
+        cohort, ref = population_fixture()
+        ref["scope_accountability"]["rows"][1]["scope_id"] = ref["scope_accountability"]["rows"][0]["scope_id"]
+        with self.assertRaises(ValueError):
+            validate_population(cohort, ref)
+
+    def test_anchor_audit_keeps_exclusions_and_catches_corruption(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw = b"def f():\n    pass\n"
+            (root / "probe.py").write_bytes(raw)
+            blob = git_blob(raw)
+            manifest = {"files": [{"path": "probe.py", "git_blob": blob}]}
+            ref = {
+                "case_id": "rw-147", "review_status": "bounded", "scope": "fixture",
+                "construct_status": {}, "complete": False,
+                "nodes": [{"id": "a", "kind": "agent_definition", "evidence_ids": [0]},
+                          {"id": "b", "kind": "local_tool", "evidence_ids": [1]}],
+                "relationships": [{"id": "rel", "kind": "local_tool_binding",
+                                   "from": "a", "to": "b", "evidence_ids": [0, 2]}],
+                "claims": [],
+                "source_evidence": [
+                    {"path": "probe.py", "blob_sha": blob, "line_start": 1, "line_end": 2},
+                    {"path": "notebook.ipynb", "cell": 0, "blob_sha": "0"*40,
+                     "line_start": 1, "line_end": 2},
+                    {"path": "unstaged.py", "blob_sha": "0"*40, "line_start": 1, "line_end": 2},
+                ],
+            }
+            audit = audit_case(ref, manifest, root, [])
+            self.assertFalse(audit["errors"])
+            self.assertFalse(audit["score_eligible"])
+            del ref["construct_status"]
+            bounded = audit_case(ref, manifest, root, [])
+            self.assertIsNone(bounded["construct_status"])
+            self.assertEqual(bounded["construct_status_boundary"], "not_recorded_in_bounded_reference")
+            self.assertFalse(bounded["score_eligible"])
+            self.assertEqual(audit["anchor_occurrence_dispositions"], {
+                "blob_and_line_bounds_verified": 2, "outside_python_file_scope": 1,
+                "python_file_not_staged": 1,
+            })
+            ref["source_evidence"][0].update(line_start=None, line_end=None)
+            whole = audit_case(ref, manifest, root, [])
+            self.assertFalse(whole["errors"])
+            self.assertEqual(whole["anchor_occurrence_dispositions"][
+                "whole_file_blob_verified_no_line_anchor"], 2)
+            ref["source_evidence"][0]["line_start"] = 1
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
+            ref["source_evidence"][0]["line_end"] = 100
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
+            ref["source_evidence"][0]["line_end"] = 2
+            ref["relationships"][0]["to"] = "absent"
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()
