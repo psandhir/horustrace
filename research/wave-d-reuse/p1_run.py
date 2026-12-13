@@ -86,7 +86,7 @@ def stage_data(case, temp, data, ref):
     return {"dependencies": manifest, "dependency_exclusions": exclusions, "sdk": sdk_manifest}
 
 
-def run(image, source, data, backend, out, attempt):
+def run(image, source, data, backend, out, attempt, *, cohort_diagnostics=False):
     name = "reuse-p1-" + uuid.uuid4().hex[:16]
     argv = ["docker", "run", "--rm", "--name", name, "--network", "none",
             "--read-only", "--user", "65534:65534", "--cap-drop", "ALL",
@@ -97,6 +97,8 @@ def run(image, source, data, backend, out, attempt):
             "--mount", f"type=bind,src={data.resolve()},dst=/study-data,readonly",
             "--workdir", "/tmp", image, "python", "/opt/research/p1_worker.py",
             "--root", "/input", "--data", "/study-data", "--backend", backend]
+    if cohort_diagnostics:
+        argv.append("--cohort-diagnostics")
     label = f"{backend}-{attempt}"
     start = time.monotonic()
     try:
@@ -214,12 +216,17 @@ def comparable(report):
                   "variant_registration_witnesses", "factory_invocation_witnesses",
                   "class_collection_templates"):
             result[k] = report["backend_detail"][k]
+    if "cohort_diagnostics" in report["backend_detail"]:
+        result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
+    if "diagnostic_scope" in report["backend_detail"]:
+        result["diagnostic_scope"] = report["backend_detail"]["diagnostic_scope"]
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=sorted(PILOT), required=True)
+    parser.add_argument("--case", required=True)
+    parser.add_argument("--population", choices=("pilot", "cohort"), default="pilot")
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--image", required=True)
     parser.add_argument("--out", type=Path, required=True)
@@ -232,6 +239,15 @@ def main():
     ref_file = args.reference / REF_DIR / "pydantic-source-reference-v1.json"
     cohort = json.loads(cohort_file.read_bytes())
     refdoc = json.loads(ref_file.read_bytes())
+    cohort_mode = args.population == "cohort"
+    if cohort_mode:
+        from p2_reference import CASE_IDS, validate_population, audit_case
+        population = validate_population(cohort, refdoc)
+        dump(out / "population.json", population)
+        if args.case not in CASE_IDS:
+            raise ValueError("case outside approved cohort")
+    elif args.case not in PILOT:
+        raise ValueError("case outside approved pilot")
     case = next(c for c in cohort["cases"] if c["case_id"] == args.case)
     ref = next(r for r in refdoc["cases"] if r["case_id"] == args.case)
     if (case["repo"], case["sha"]) != (ref["repository"], ref["source_sha"]):
@@ -248,11 +264,17 @@ def main():
                         reference_status=refdoc["status"], score_eligible=False,
                         image_id=subprocess.check_output(["docker", "image", "inspect",
                             "--format", "{{.Id}}", args.image], text=True).strip())
+        manifest["case_partition"] = "pilot" if args.case in PILOT else "known_regression"
         dump(out / "manifest.json", manifest)
+        if cohort_mode:
+            audit = audit_case(ref, manifest, source, refdoc["scope_accountability"]["rows"])
+            dump(out / "reference-audit.json", audit)
+            if audit["errors"]:
+                raise ValueError("reference audit failed; review exact errors")
         reports, status = {}, {}
         for backend in BACKENDS:
-            first, m1 = run(args.image, source, data, backend, out, 1)
-            second, m2 = run(args.image, source, data, backend, out, 2)
+            first, m1 = run(args.image, source, data, backend, out, 1, cohort_diagnostics=cohort_mode)
+            second, m2 = run(args.image, source, data, backend, out, 2, cohort_diagnostics=cohort_mode)
             status[backend] = {"measurements": [m1, m2], "repeat_agreement": (
                 first is not None and second is not None and comparable(first) == comparable(second))}
             if first is not None and second is not None:
@@ -261,6 +283,29 @@ def main():
         if len(reports) != len(BACKENDS):
             raise SystemExit("incomplete backend observations; inspect evidence")
         result = comparison(reports, ref)
+        if cohort_mode:
+            context = reports["baseline"]["backend_detail"]["cohort_diagnostics"]
+            result["cohort_diagnostics"] = context
+            result["summary"]["case_partition"] = manifest["case_partition"]
+            result["summary"]["reference_anchor_audit"] = audit["anchor_occurrence_dispositions"]
+            result["summary"]["reference_scope_eligible"] = 0
+            diagnostic_scope = reports["pyright"]["backend_detail"]["diagnostic_scope"]
+            expected_files = sorted({q["path"] for q in reports["pyright"]["queries"]})
+            if (diagnostic_scope["mode"] != "query_files"
+                    or diagnostic_scope["requested_files"] != expected_files
+                    or diagnostic_scope["status"] != ("completed" if expected_files else "not_applicable_no_queries")):
+                raise ValueError("incomplete or unexpected P2 diagnostic scope")
+            result["summary"]["pyright_diagnostic_scope"] = {
+                "mode": diagnostic_scope["mode"], "status": diagnostic_scope["status"],
+                "requested_files": len(expected_files), "timeout_seconds": diagnostic_scope["timeout_seconds"],
+            }
+            result["summary"]["context_correspondence"] = {
+                "unique_entity_site_candidates": len(context["entities"]["mutually_unique_site_candidates"]),
+                "matched_constructor_definitions": context["constructor_sites"]["matched_definition_count"],
+                "strict_scoped_candidates": len(context["scoped_strict"]["mutually_unique_edge_candidates"]),
+                "reconciled_scoped_candidates": len(context["scoped_decorator_reconciled"]["mutually_unique_edge_candidates"]),
+                "reconciled_variant_candidates": len(context["variants_decorator_reconciled"]["mutually_unique_variant_binding_candidates"]),
+            }
         dump(out / "comparison.json", result)
         print(json.dumps({"case": args.case, "summary": result["summary"], "status": status},
                          indent=2, sort_keys=True))

@@ -102,6 +102,7 @@ def main():
     parser.add_argument("--backend", choices=("baseline", "astroid", "pyright"), required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--cohort-diagnostics", action="store_true")
     args = parser.parse_args()
     ref = json.loads((args.data / "reference.json").read_bytes())
     meta = args.data / "dependencies"
@@ -122,6 +123,32 @@ def main():
                     "variant_registration_witnesses", "class_collection_templates",
                     "factory_invocation_witnesses"):
             detail[key] = report[key]
+        if args.cohort_diagnostics:
+            # Reuse the reviewed pilot correspondence functions; do not build
+            # another ownership resolver or canonical graph.
+            from run_wave_d_pilot import (
+                correspond, correspond_constructor_sites,
+                correspond_factory_variants, correspond_registration_witnesses,
+            )
+            detail["cohort_diagnostics"] = {
+                "entities": correspond(ref, report["semantic_discovery"]["entities"],
+                                       original.root, candidate=True),
+                "constructor_sites": correspond_constructor_sites(
+                    ref, report["source_constructor_sites"]),
+                "scoped_strict": correspond_registration_witnesses(
+                    ref, report["scoped_registration_witnesses"]),
+                "scoped_decorator_reconciled": correspond_registration_witnesses(
+                    ref, report["scoped_registration_witnesses"],
+                    allow_decorator_anchors=True),
+                "variants_strict": correspond_factory_variants(
+                    ref, report["factory_invocation_witnesses"],
+                    report["variant_registration_witnesses"]),
+                "variants_decorator_reconciled": correspond_factory_variants(
+                    ref, report["factory_invocation_witnesses"],
+                    report["variant_registration_witnesses"],
+                    allow_decorator_anchors=True),
+                "score_eligible": False,
+            }
         sdk = {"status": "baseline_external_import_witness",
                "selected_version": dep.get("declared_lock_version_candidate")}
     else:
@@ -136,7 +163,8 @@ def main():
             if args.backend == "astroid":
                 rows, detail = astroid_backend(index, queries, declarations, include_decorators=True)
             else:
-                rows, detail = pyright_backend(index, queries, declarations)
+                rows, detail = pyright_backend(index, queries, declarations,
+                                               targeted_diagnostics=args.cohort_diagnostics)
             # Temporary paths in backend diagnostics must not become identity.
             # Preserve diagnostics, normalize only this known overlay prefix.
             encoded = json.dumps({"rows": rows, "detail": detail}, sort_keys=True)

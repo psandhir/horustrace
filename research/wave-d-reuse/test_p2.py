@@ -1,0 +1,130 @@
+"""P2 readiness controls; a green audit must never become a score."""
+import tempfile
+import unittest
+from pathlib import Path
+
+from p0_backends import pyright_diagnostics
+from p0_run import config
+from p1_sdk import git_blob
+from p2_reference import CASE_IDS, audit_case, validate_population
+
+
+def population_fixture():
+    cohort = {"cases": [{"case_id": cid, "repo": "owner/" + cid, "sha": "0"*40}
+                        for cid in sorted(CASE_IDS)]}
+    reference = {
+        "cases": [{"case_id": c["case_id"], "repository": c["repo"], "source_sha": c["sha"]}
+                  for c in cohort["cases"]],
+        "scope_accountability": {"rows": [
+            {"scope_id": f"{cid}:{i}", "case_id": cid, "score_eligible": False,
+             "disposition": "partial", "source_role": "unknown"}
+            for cid in sorted(CASE_IDS) for i in range(15)
+        ]},
+        "reference_complete": False, "metrics": {"score_eligible": False},
+        "status": "candidate_not_frozen",
+    }
+    return cohort, reference
+
+
+class P2Controls(unittest.TestCase):
+    def test_targeted_diagnostic_scope_and_dependency_resolution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "dependency.py").write_text(
+                "def number() -> int:\n    return 1\n", encoding="utf-8")
+            (root / "target.py").write_text(
+                "from dependency import number\n"
+                "value: str = number()\n", encoding="utf-8")
+            (root / "unrelated.py").write_text(
+                "unrelated: int = 'bad'\n", encoding="utf-8")
+            config(root)
+            report, scope = pyright_diagnostics(root, ["target.py", "target.py"])
+            self.assertEqual(scope["mode"], "query_files")
+            self.assertEqual(scope["requested_files"], ["target.py"])
+            self.assertEqual(scope["status"], "completed")
+            self.assertEqual(report["summary"]["filesAnalyzed"], 1)
+            self.assertTrue(report["generalDiagnostics"])
+            self.assertTrue(all(Path(d["file"]).name == "target.py"
+                                for d in report["generalDiagnostics"]))
+            self.assertTrue(any(d.get("rule") == "reportAssignmentType"
+                                for d in report["generalDiagnostics"]))
+            empty, boundary = pyright_diagnostics(root, [])
+            self.assertIsNone(empty)
+            self.assertEqual(boundary["status"], "not_applicable_no_queries")
+            with self.assertRaises(ValueError):
+                pyright_diagnostics(root, ["../outside.py"])
+            (root / "wild*.py").write_text("x = 1\n")
+            with self.assertRaises(ValueError):
+                pyright_diagnostics(root, ["wild*.py"])
+
+
+    def test_full_population_and_no_accidental_scoring(self):
+        cohort, ref = population_fixture()
+        result = validate_population(cohort, ref)
+        self.assertEqual(result["cases"], 34)
+        self.assertEqual(result["coarse_scopes"], 510)
+        self.assertFalse(result["score_eligible"])
+        ref["scope_accountability"]["rows"][0]["score_eligible"] = True
+        with self.assertRaises(ValueError):
+            validate_population(cohort, ref)
+
+    def test_pin_and_duplicate_scope_fail_closed(self):
+        cohort, ref = population_fixture()
+        ref["cases"][0]["source_sha"] = "1"*40
+        with self.assertRaises(ValueError):
+            validate_population(cohort, ref)
+        cohort, ref = population_fixture()
+        ref["scope_accountability"]["rows"][1]["scope_id"] = ref["scope_accountability"]["rows"][0]["scope_id"]
+        with self.assertRaises(ValueError):
+            validate_population(cohort, ref)
+
+    def test_anchor_audit_keeps_exclusions_and_catches_corruption(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw = b"def f():\n    pass\n"
+            (root / "probe.py").write_bytes(raw)
+            blob = git_blob(raw)
+            manifest = {"files": [{"path": "probe.py", "git_blob": blob}]}
+            ref = {
+                "case_id": "rw-147", "review_status": "bounded", "scope": "fixture",
+                "construct_status": {}, "complete": False,
+                "nodes": [{"id": "a", "kind": "agent_definition", "evidence_ids": [0]},
+                          {"id": "b", "kind": "local_tool", "evidence_ids": [1]}],
+                "relationships": [{"id": "rel", "kind": "local_tool_binding",
+                                   "from": "a", "to": "b", "evidence_ids": [0, 2]}],
+                "claims": [],
+                "source_evidence": [
+                    {"path": "probe.py", "blob_sha": blob, "line_start": 1, "line_end": 2},
+                    {"path": "notebook.ipynb", "cell": 0, "blob_sha": "0"*40,
+                     "line_start": 1, "line_end": 2},
+                    {"path": "unstaged.py", "blob_sha": "0"*40, "line_start": 1, "line_end": 2},
+                ],
+            }
+            audit = audit_case(ref, manifest, root, [])
+            self.assertFalse(audit["errors"])
+            self.assertFalse(audit["score_eligible"])
+            del ref["construct_status"]
+            bounded = audit_case(ref, manifest, root, [])
+            self.assertIsNone(bounded["construct_status"])
+            self.assertEqual(bounded["construct_status_boundary"], "not_recorded_in_bounded_reference")
+            self.assertFalse(bounded["score_eligible"])
+            self.assertEqual(audit["anchor_occurrence_dispositions"], {
+                "blob_and_line_bounds_verified": 2, "outside_python_file_scope": 1,
+                "python_file_not_staged": 1,
+            })
+            ref["source_evidence"][0].update(line_start=None, line_end=None)
+            whole = audit_case(ref, manifest, root, [])
+            self.assertFalse(whole["errors"])
+            self.assertEqual(whole["anchor_occurrence_dispositions"][
+                "whole_file_blob_verified_no_line_anchor"], 2)
+            ref["source_evidence"][0]["line_start"] = 1
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
+            ref["source_evidence"][0]["line_end"] = 100
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
+            ref["source_evidence"][0]["line_end"] = 2
+            ref["relationships"][0]["to"] = "absent"
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()

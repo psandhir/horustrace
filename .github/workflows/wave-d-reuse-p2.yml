@@ -1,0 +1,89 @@
+name: Wave D P2 full pinned Pydantic diagnostic comparison
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wave-d-reuse-p2.yml"
+      - "research/wave-d-reuse/p2_*.py"
+      - "research/wave-d-reuse/test_p2.py"
+      - "research/wave-d-reuse/p1_*.py"
+      - "research/wave-d-reuse/p0_*.py"
+      - "scripts/run_wave_d_pilot.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    name: P2 cohort evidence (${{ matrix.case }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        case: [rw-147, rw-148, rw-149, rw-150, rw-151, rw-152, rw-153, rw-154, rw-155, rw-156, rw-157, rw-158, rw-159, rw-160, rw-161, rw-162, rw-163, rw-164, rw-165, rw-166, rw-167, rw-168, rw-169, rw-170, rw-171, rw-172, rw-173, rw-174, rw-175, rw-176, rw-177, rw-178, rw-179, rw-180]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: c35ac1c93ae12c070355f393bbc4b77879078293
+          path: reference
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Build isolated analyzer image from reviewed research dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C candidate rev-parse HEAD > evidence/checkout.txt
+          # Exact base digests retained in the independently verified rw-176
+          # artifact from run 49076796504; avoid cross-case mutable tags.
+          python_base=python@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+          node_base=node@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+          pull_with_retry() {
+            for attempt in 1 2 3; do
+              if timeout 180s docker pull "$1"; then return 0; fi
+              if [ "$attempt" -eq 3 ]; then return 1; fi
+              sleep "$((attempt * 5))"
+            done
+          }
+          pull_with_retry "$python_base"
+          pull_with_retry "$node_base"
+          printf '%s\n%s\n' "$python_base" "$node_base" > evidence/base-images.txt
+          ctx=$(mktemp -d)
+          cp candidate/research/wave-d-reuse/{Dockerfile.p0,package.json,package-lock.json} "$ctx/"
+          cp candidate/research/wave-d-reuse/requirements-p1.txt "$ctx/requirements.txt"
+          cp -r candidate/src "$ctx/scanner-src"
+          mkdir -p "$ctx/research-src"
+          cp candidate/research/wave-d-reuse/{p0_contract.py,p0_backends.py,p0_worker.py,p0_run.py,test_p0.py,p1_sdk.py,p1_worker.py,p1_run.py,test_p1.py,p2_reference.py,test_p2.py} "$ctx/research-src/"
+          cp candidate/scripts/run_wave_d_pilot.py "$ctx/research-src/"
+          docker build --build-arg "PYTHON_BASE=$python_base" --build-arg "NODE_BASE=$node_base" -t reuse-p2:study -f "$ctx/Dockerfile.p0" "$ctx"
+          docker image inspect --format '{{.Id}}' reuse-p2:study > evidence/image-id.txt
+          sha256sum "$ctx"/{package.json,package-lock.json,requirements.txt,Dockerfile.p0} > evidence/dependency-inputs.sha256
+      - name: Validate contract and adapters with exact local positive and negative controls
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 180s docker run --rm --network none --read-only \
+            --user 65534:65534 --cap-drop ALL --security-opt no-new-privileges:true \
+            --memory 2g --memory-swap 2g --cpus 2 --pids-limit 128 \
+            --tmpfs /tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777 \
+            reuse-p2:study python /opt/research/test_p2.py 2>&1 | tee evidence/controls.log
+      - name: Audit reference and compare SDK/context evidence across full pinned population
+        env:
+          CASE: ${{ matrix.case }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          python candidate/research/wave-d-reuse/p1_run.py --population cohort --case "$CASE" \
+            --reference reference --image reuse-p2:study --out evidence
+      - name: Retain source manifest, raw observations, diagnostics and measurements
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: reuse-p2-${{ matrix.case }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 90
