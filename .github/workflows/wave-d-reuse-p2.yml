@@ -39,10 +39,19 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           git -C candidate rev-parse HEAD > evidence/checkout.txt
-          docker pull python:3.12-bookworm
-          docker pull node:22-bookworm
-          python_base=$(docker image inspect --format '{{index .RepoDigests 0}}' python:3.12-bookworm)
-          node_base=$(docker image inspect --format '{{index .RepoDigests 0}}' node:22-bookworm)
+          # Exact base digests retained in the independently verified rw-176
+          # artifact from run 49076796504; avoid cross-case mutable tags.
+          python_base=python@sha256:d1f53c761efb83cc3c238a8ee02e85384c7482f2b282fcbc817e5a38e3d55cd7
+          node_base=node@sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+          pull_with_retry() {
+            for attempt in 1 2 3; do
+              if timeout 180s docker pull "$1"; then return 0; fi
+              if [ "$attempt" -eq 3 ]; then return 1; fi
+              sleep "$((attempt * 5))"
+            done
+          }
+          pull_with_retry "$python_base"
+          pull_with_retry "$node_base"
           printf '%s\n%s\n' "$python_base" "$node_base" > evidence/base-images.txt
           ctx=$(mktemp -d)
           cp candidate/research/wave-d-reuse/{Dockerfile.p0,package.json,package-lock.json} "$ctx/"
