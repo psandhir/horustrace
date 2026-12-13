@@ -261,6 +261,24 @@ def build_wave_d_candidate(
                 kind = SemanticBindingKind.CONTAINS
                 if item["status"] == "mcp_client_configuration_candidate":
                     loc = _location(item["constructor_site"])
+                    # The existing native MCP producer uses line-level client
+                    # anchors. Preserve its ambiguity boundary across both
+                    # producers until occurrence-level reconciliation is reviewed.
+                    same_line = [
+                        call for call in calls[(loc.path.as_posix(), loc.line)]
+                        if call.target.module == "pydantic_ai.mcp"
+                        and call.target.name in {
+                            "MCPServerStdio", "MCPServerSSE", "MCPServerStreamableHTTP",
+                        }
+                    ]
+                    if len(same_line) != 1:
+                        diagnostics.append({
+                            "kind": "constructor_collection_item",
+                            "owner_site": row["owner_site"], "field": row["field"],
+                            "item_site": item["item_site"],
+                            "disposition": "mcp_client_line_identity_ambiguous",
+                        })
+                        continue
                     ident = stable_entity_id(framework="pydantic-ai", kind=_CLIENT,
                                              name="MCPClient", source_key=_site(loc), line=loc.line)
                     target = entities.get(ident) or SemanticEntity(
