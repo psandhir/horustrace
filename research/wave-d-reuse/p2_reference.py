@@ -88,7 +88,11 @@ def audit_case(ref, manifest, source: Path, scopes):
         if anchor["blob_sha"] != blob:
             dispositions[i] = "reference_blob_mismatch"
             errors.append({"reason": "reference_blob_mismatch", "evidence": i, "path": path})
-        elif not isinstance(start, int) or not isinstance(end, int) or not 1 <= start <= end:
+        elif start is None and end is None:
+            # Canonical reference also retains whole-file skill/resource
+            # evidence. Verify the blob without inventing a line anchor.
+            dispositions[i] = "whole_file_blob_verified_no_line_anchor"
+        elif type(start) is not int or type(end) is not int or not 1 <= start <= end:
             dispositions[i] = "invalid_line_range"
             errors.append({"reason": "invalid_line_range", "evidence": i, "path": path})
         elif lines is None:
