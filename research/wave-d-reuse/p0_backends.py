@@ -79,7 +79,7 @@ def astroid_backend(index, queries, declarations, *, include_decorators=False):
     def restricted_module(modname, *args, **kwargs):
         if modname == "builtins":
             return builtin
-        if modname in modules:
+        if modname in modules and modname not in index.script_modules:
             return modules[modname]
         raise AstroidImportError("module outside approved source scope: {modname}",
                                  modname=modname)
@@ -341,8 +341,8 @@ def pyright_backend(index, queries, declarations, *, targeted_diagnostics=False)
                      "diagnostic_report": report, "diagnostic_scope": scope}
 
 
-def make_index(root: Path):
+def make_index(root: Path, *, script_contexts=False):
     paths = sorted(p.relative_to(root) for p in root.rglob("*.py") if p.is_file())
     return PythonSourceIndex(root, paths, source_roots=(
         (Path("src"),) if any(p.parts[0] == "src" for p in paths) else ()
-    ))
+    ), script_contexts=script_contexts)
