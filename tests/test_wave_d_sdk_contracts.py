@@ -247,7 +247,8 @@ def test_expanded_version_constructor_and_registration_matrix(tmp_path):
                 "deprecated_keyword_semantics_unresolved"
             )
         for member in ("tool", "tool_plain"):
-            def classify(expression, owner="Agent()", form="direct_call"):
+            def classify(expression, owner="Agent()", form="direct_call", *,
+                         member=member, dependency=dependency):
                 use = SimpleNamespace(
                     allocation=allocation(owner), member=member,
                     registration_expression=ast.parse(expression, mode="eval").body,
