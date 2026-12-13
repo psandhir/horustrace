@@ -112,8 +112,11 @@ def _annotate_bindings(reports, manifest, *, row_key, include_collection_context
     if len(staged) != len(manifest["files"]):
         raise ValueError("duplicate staged source path")
     project = detail.get("cohort_diagnostics", {}).get("project_dependency_evidence", {})
-    assoc = {r["source_path"]: r["scope_candidate"]
-             for r in project.get("source_associations", [])}
+    associations = [*project.get("source_associations", []),
+                    *detail.get("script_project_associations", [])]
+    assoc = {r["source_path"]: r["scope_candidate"] for r in associations}
+    if len(assoc) != len(associations):
+        raise ValueError("duplicate project source association")
     queries = {q["id"]: q for q in baseline["queries"]}
     if len(queries) != len(baseline["queries"]):
         raise ValueError("duplicate query ID")
@@ -169,6 +172,44 @@ def _annotate_bindings(reports, manifest, *, row_key, include_collection_context
                        "runtime_reachability": "not_verified",
                        "effective_authority": "unresolved", "new_registration_claim": False})
     return {"rows": result, "score_eligible": False, "new_registration_claims": 0}
+
+
+def _literal_guard_evidence(index, unit, parents, expression, caller, origin):
+    """Literal or unique prior module-constant witness, not type inference.
+
+    Reuse the index resolution only after an exact scope-table check. Keep the
+    constant source span separate from the argument use. No target execution,
+    closure/local evaluation, name-only lookup, or dynamic global proof.
+    """
+    if isinstance(expression, ast.Constant):
+        return expression, None, "literal_argument_or_default"
+    if origin != "caller" or not isinstance(expression, ast.Name) or unit.unsafe:
+        return None, None, "unresolved"
+    enclosing = []
+    node = caller.expression
+    while id(node) in parents:
+        node = parents[id(node)]
+        if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            enclosing.append(node)
+    table = unit.scope
+    for node in reversed(enclosing):
+        kind = "class" if isinstance(node, ast.ClassDef) else "function"
+        matches = [child for child in table.get_children() if child.get_type() == kind
+                   and child.get_name() == node.name and child.get_lineno() == node.lineno]
+        if len(matches) != 1:
+            return None, None, "unresolved"
+        table = matches[0]
+    try:
+        symbol = table.lookup(expression.id)
+    except KeyError:
+        return None, None, "unresolved"
+    if enclosing and not symbol.is_global():
+        return None, None, "unresolved"
+    target = index.resolve(unit.module, expression.id, before=caller.site.line).symbol
+    if (target is None or target.kind != "assignment" or target.module != unit.module
+            or not isinstance(target.node.value, ast.Constant)):
+        return None, None, "unresolved"
+    return target.node.value, span(unit.path, target.node.value), "prior_unique_module_literal"
 
 
 def lifecycle_bindings(index):
@@ -282,12 +323,39 @@ def lifecycle_bindings(index):
                 allow_empty_variadic_keywords=True)
             branch = "not_applicable" if guard is None else "guard_argument_unresolved"
             literal_kind = None
-            if guard is not None and bound is not None and parameter in bound:
-                expression = bound[parameter].expression
-                if isinstance(expression, ast.Constant):
-                    literal_kind = type(expression.value).__name__
-                    branch = ("none_guard_selected" if expression.value is None
-                              else "non_none_literal_excludes_guarded_allocation")
+            guard_evidence = None
+            unmatched = []
+            if guard is not None:
+                positional = [p.arg for p in (*fn.args.posonlyargs, *fn.args.args)][1:]
+                named = set(positional) | {p.arg for p in fn.args.kwonlyargs}
+                unmatched = sorted(k.arg for k in caller.expression.keywords
+                                   if k.arg is not None and k.arg not in named)
+                expression, origin, mapping = None, None, "unresolved"
+                if bound is not None and parameter in bound:
+                    expression = bound[parameter].expression
+                    origin, mapping = bound[parameter].origin, "explicit_shape_bound"
+                elif (parameter in positional and len(caller.expression.args) <= len(positional)
+                      and not any(isinstance(a, ast.Starred) for a in caller.expression.args)
+                      and not any(k.arg is None or k.arg == parameter
+                                  for k in caller.expression.keywords)):
+                    slot = positional.index(parameter)
+                    if slot < len(caller.expression.args):
+                        expression, origin = caller.expression.args[slot], "caller"
+                        mapping = "positional_slot_only_other_arguments_unresolved"
+                if expression is not None:
+                    value, definition, basis = _literal_guard_evidence(
+                        index, units[path], parents[path], expression, caller, origin)
+                    guard_evidence = {
+                        "argument_span": span(path if origin == "caller" else target, expression),
+                        "mapping": mapping, "basis": basis, "literal_definition_span": definition,
+                        "literal_kind": type(value.value).__name__ if value is not None else None,
+                        "non_none": value.value is not None if value is not None else None,
+                    }
+                    if value is not None:
+                        literal_kind = type(value.value).__name__
+                        if bound is not None:
+                            branch = ("none_guard_selected" if value.value is None
+                                      else "non_none_literal_excludes_guarded_allocation")
             for file in (path, target):
                 if file not in digests:
                     digests[file] = hashlib.sha256((index.root / file).read_bytes()).hexdigest()
@@ -306,6 +374,8 @@ def lifecycle_bindings(index):
                 "lifecycle_kind": kind,
                 "guard_span": span(target, guard.test) if guard is not None else None,
                 "guard_parameter": parameter, "guard_literal_kind": literal_kind,
+                "guard_argument_evidence": guard_evidence,
+                "unmapped_explicit_keyword_names": unmatched,
                 "branch_disposition": branch,
                 "caller_awaited": awaited,
                 "async_implementation": isinstance(fn, ast.AsyncFunctionDef),

@@ -10,7 +10,7 @@ from p0_run import config
 from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
                     projection, projection_pins)
 from p1_run import audit_dependency_inputs, compare_scoped_views
-from p1_worker import scoped_view_plan, run_scoped_views
+from p1_worker import scoped_view_plan, run_scoped_views, script_lifecycle_population, select
 from p0_contract import query_population
 from b14_context import (annotate_lifecycle_bindings, lifecycle_bindings,
                          wrapper_bindings, annotate_wrapper_bindings)
@@ -35,6 +35,81 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_numbered_script_context_is_not_importable_and_keeps_guard_witnesses(self):
+        wrapper = """from pydantic_ai import Agent
+class Wrapper:
+    def __init__(self, agent=None, model=None, **extra):
+        if agent is None:
+            agent = Agent(model)
+        self.agent = agent
+"""
+        source = """from wrapper import Wrapper
+MODEL = 'example:model'
+def build():
+    a = Wrapper(MODEL)
+    b = Wrapper(MODEL, unknown=1)
+    c = Wrapper(model=MODEL)
+    d = Wrapper(*args)
+def shadow(MODEL):
+    return Wrapper(MODEL)
+def shadow_callee(Wrapper):
+    return Wrapper(MODEL)
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "wrapper.py").write_text(wrapper, encoding="utf-8")
+            (root / "examples").mkdir()
+            (root / "examples/01_demo.py").write_text(source, encoding="utf-8")
+            relative_source = """from .wrapper import Wrapper
+x = Wrapper('model')
+"""
+            rebind_source = """from wrapper import Wrapper
+Wrapper = object
+x = Wrapper('model')
+"""
+            # These are semantic negative controls, not syntax-error controls.
+            # Verify both are valid Python before writing them to the source tree.
+            ast.parse(relative_source)
+            ast.parse(rebind_source)
+            (root / "examples/02_relative.py").write_text(relative_source, encoding="utf-8")
+            (root / "examples/03_rebind.py").write_text(rebind_source, encoding="utf-8")
+            (root / "runtime").mkdir()
+            (root / "runtime/01_invalid.py").write_text(source, encoding="utf-8")
+            original = make_index(root)
+            self.assertEqual(original.script_modules, set())
+            self.assertEqual(original.diagnostics["examples/01_demo.py"], "unsupported_module_name")
+            expanded = make_index(root, script_contexts=True)
+            self.assertEqual(expanded.script_modules, {
+                "script:examples/01_demo.py", "script:examples/02_relative.py",
+                "script:examples/03_rebind.py"})
+            self.assertEqual(expanded.modules["script:examples/01_demo.py"].package, "")
+            self.assertEqual(expanded.diagnostics["runtime/01_invalid.py"], "unsupported_module_name")
+            ordinary, _, population = select(original, {"nodes": [], "relationships": [], "claims": []})
+            selected, _, meta, rows = script_lifecycle_population(
+                original, expanded, [], ordinary, population)
+            self.assertEqual(len(rows), 5)
+            self.assertEqual(meta["script_contexts"]["targeted"], 5)
+            self.assertEqual(len(selected), len(ordinary) + 5)
+            by_line = {r["query_span"]["line"]: r for r in rows}
+            self.assertEqual(by_line[4]["branch_disposition"],
+                             "non_none_literal_excludes_guarded_allocation")
+            self.assertEqual(by_line[4]["guard_argument_evidence"]["basis"],
+                             "prior_unique_module_literal")
+            self.assertEqual(by_line[4]["guard_argument_evidence"]["literal_definition_span"]["line"], 2)
+            self.assertEqual(by_line[5]["argument_shape"], "unresolved")
+            self.assertEqual(by_line[5]["branch_disposition"], "guard_argument_unresolved")
+            self.assertEqual(by_line[5]["unmapped_explicit_keyword_names"], ["unknown"])
+            self.assertEqual(by_line[5]["guard_argument_evidence"]["mapping"],
+                             "positional_slot_only_other_arguments_unresolved")
+            self.assertTrue(by_line[5]["guard_argument_evidence"]["non_none"])
+            self.assertEqual(by_line[6]["branch_disposition"], "none_guard_selected")
+            self.assertIsNone(by_line[7]["guard_argument_evidence"])
+            self.assertEqual(by_line[9]["guard_argument_evidence"]["basis"], "unresolved")
+            self.assertTrue(all(r["source_context"] == "example" and
+                                r["ownership"] == "unresolved" and
+                                not r["new_registration_claim"] for r in rows))
+
+
     def test_lifecycle_guard_and_factory_return_boundaries(self):
         source = """from typing import overload
 from pydantic_ai import Agent

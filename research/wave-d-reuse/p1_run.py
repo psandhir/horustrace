@@ -310,6 +310,8 @@ def comparable(report):
                   "class_collection_templates", "class_collection_caller_witnesses",
                   "wrapper_bindings", "lifecycle_bindings"):
             result[k] = report["backend_detail"][k]
+        if "script_project_associations" in report["backend_detail"]:
+            result["script_project_associations"] = report["backend_detail"]["script_project_associations"]
     if "cohort_diagnostics" in report["backend_detail"]:
         result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
         result["sdk_source_contract_audit"] = report["backend_detail"]["sdk_source_contract_audit"]
@@ -392,6 +394,11 @@ def main():
             "branches": dict(Counter(r["source_binding"]["branch_disposition"] for r in lifecycle["rows"])),
             "argument_shapes": dict(Counter(r["source_binding"]["argument_shape"] for r in lifecycle["rows"])),
             "declarations": dict(Counter(r["disposition"] for r in lifecycle["rows"])),
+            "script_rows": sum(r["source_binding"]["module"].startswith("script:")
+                               for r in lifecycle["rows"]),
+            "guard_argument_evidence": dict(Counter(
+                r["source_binding"]["guard_argument_evidence"]["mapping"]
+                for r in lifecycle["rows"] if r["source_binding"]["guard_argument_evidence"])),
             "new_registration_claims": 0,
         }
         result["summary"]["wrapper_context_evidence"] = {

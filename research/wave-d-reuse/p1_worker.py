@@ -81,6 +81,46 @@ def select(index, ref, *, wrapper_query_ids=(), lifecycle_query_ids=()):
                                     "index_diagnostics": index.diagnostics}
 
 
+def script_lifecycle_population(original, expanded, lifecycle, queries, population):
+    """Only known guarded-wrapper/factory callers in admitted script contexts.
+
+    Keep the ordinary targeted population and its contextual report intact.
+    Explicitly account for every added query; never promote script allocations.
+    """
+    if (original.root != expanded.root or
+            {m: u.path for m, u in original.modules.items()} != {
+                m: u.path for m, u in expanded.modules.items()
+                if m not in expanded.script_modules}):
+        raise ValueError("script lane changed ordinary module identities")
+    rows = [row for row in lifecycle_bindings(expanded)
+            if row["module"] in expanded.script_modules
+            and row["declaration_module"] not in expanded.script_modules]
+    ids = {row["query_id"] for row in rows}
+    all_queries, declarations, _ = query_population(expanded, limit=None)
+    scripts = [q for q in all_queries if q.module in expanded.script_modules]
+    selected = [q for q in scripts if q.id in ids]
+    if {q.id for q in selected} != ids:
+        raise ValueError("script lifecycle query coverage mismatch")
+    if ids & {q.id for q in queries}:
+        raise ValueError("script and ordinary populations overlap")
+    if len(queries) + len(selected) > MAX_TARGET_QUERIES:
+        raise ValueError("script lifecycle queries exceed combined cap; split explicitly")
+    combined = sorted([*queries, *selected], key=lambda q: (
+        q.path, q.line, q.column, q.end_line, q.end_column))
+    result = {**population, "all_call_sites": population["all_call_sites"] + len(scripts),
+              "targeted": len(combined),
+              "not_targeted": population["not_targeted"] + len(scripts) - len(selected),
+              "selection": {**population["selection"], **{
+                  q.id: ["non_importable_script_lifecycle_caller"] for q in selected}},
+              "script_contexts": {
+                  "admitted_paths": sorted(expanded.modules[m].path for m in expanded.script_modules),
+                  "remaining_index_diagnostics": expanded.diagnostics,
+                  "all_call_sites": len(scripts), "targeted": len(selected),
+                  "not_targeted": len(scripts) - len(selected),
+                  "score_eligible": False}}
+    return combined, declarations, result, [*lifecycle, *rows]
+
+
 def evidence_kind(row, sdk):
     """Only exact projection anchors; never use a name-only type as ownership."""
     if sdk["status"] != "projected":
@@ -292,6 +332,9 @@ def main():
     queries, declarations, population = select(
         original, ref, wrapper_query_ids={row["query_id"] for row in bindings},
         lifecycle_query_ids={row["query_id"] for row in lifecycle})
+    expanded = make_index(args.root.resolve(), script_contexts=True)
+    queries, declarations, population, lifecycle = script_lifecycle_population(
+        original, expanded, lifecycle, queries, population)
     if args.cohort_diagnostics:
         from horustrace.pydantic_project_scope import project_dependency_evidence, scoped_sdk_shape_evidence
 
@@ -299,10 +342,13 @@ def main():
             meta, paths, [Path(unit.path) for unit in original.modules.values()], exclusions=exclusions)
         shapes = scoped_sdk_shape_evidence(original, project)
         plan = scoped_view_plan(original, queries, project, shapes, dep)
+        script_project = project_dependency_evidence(
+            meta, paths, [Path(expanded.modules[m].path) for m in expanded.script_modules],
+            exclusions=exclusions)
     # The baseline must operate on the original target only. Adding an SDK
     # stub to that index would incorrectly turn external imports into locals.
     if args.backend == "baseline":
-        rows, detail = baseline(original, queries, declarations)
+        rows, detail = baseline(expanded, queries, declarations)
         report = build_pydantic_program_report(original, dependency_evidence=dep)
         for key in ("source_constructor_sites", "scoped_registration_witnesses",
                     "variant_registration_witnesses", "class_collection_templates",
@@ -311,6 +357,7 @@ def main():
         detail["wrapper_bindings"] = bindings
         detail["lifecycle_bindings"] = lifecycle
         if args.cohort_diagnostics:
+            detail["script_project_associations"] = script_project["source_associations"]
             detail["sdk_source_contract_audit"] = audit_sdk_contract_sources(args.data / "sdk")
             # Reuse the reviewed pilot correspondence functions; do not build
             # another ownership resolver or canonical graph.
@@ -349,7 +396,7 @@ def main():
             sdk = install_projection(root, index, dep, args.data / "sdk",
                                      expand=args.cohort_diagnostics)
             config(root)
-            index = make_index(root)
+            index = make_index(root, script_contexts=True)
             _, declarations, _ = query_population(index, limit=0)
             if args.backend == "astroid":
                 rows, detail = astroid_backend(index, queries, declarations, include_decorators=True)

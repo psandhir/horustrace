@@ -157,12 +157,15 @@ class PythonSourceIndex:
         source_roots: tuple[Path, ...] = (),
         max_hops: int = 16,
         max_source_bytes: int = 1_000_000,
+        script_contexts: bool = False,
     ) -> None:
         if max_hops < 1 or max_source_bytes < 1:
             raise ValueError("analysis budgets must be positive")
         self.root = root.resolve()
         self.max_hops = max_hops
         self.modules: dict[str, SourceUnit] = {}
+        # Opt-in, path-keyed non-importable execution contexts for research.
+        self.script_modules: set[str] = set()
         self.blocked: set[str] = set()
         self.diagnostics: dict[str, str] = {}
         roots = {self.root}
@@ -187,10 +190,25 @@ class PythonSourceIndex:
             is_package = parts[-1] == "__init__"
             if is_package:
                 parts.pop()
+            script = False
             if not parts or not all(part.isidentifier() for part in parts):
-                self.diagnostics[relative] = "unsupported_module_name"
-                continue
-            module = ".".join(parts)
+                # A non-identifier filename is not an importable module.
+                # Do not invent a package or permit relative imports. Limit
+                # this opt-in to otherwise ordinary, non-runtime source roles.
+                if script_contexts and parts and not is_package and (
+                    all(part.isidentifier() for part in parts[:-1])
+                    and not parts[-1].isidentifier()
+                ):
+                    from horustrace.source_context import classify_source_context
+                    script = classify_source_context(Path(relative)) in {
+                        "example", "tutorial", "test", "application-support", "cli",
+                    }
+                if not script:
+                    self.diagnostics[relative] = "unsupported_module_name"
+                    continue
+            # The slash/colon key is outside Python's import namespace. It
+            # remains stable across source roots, overlays and repetitions.
+            module = "script:" + relative if script else ".".join(parts)
             if module in self.modules or module in self.blocked:
                 self.modules.pop(module, None)
                 self.blocked.add(module)
@@ -207,8 +225,10 @@ class PythonSourceIndex:
                     self.blocked.add(module)
                     self.diagnostics[relative] = "source_budget_exhausted"
                     continue
-                package = module if is_package else module.rpartition(".")[0]
+                package = "" if script else (module if is_package else module.rpartition(".")[0])
                 self.modules[module] = _unit(module, relative, package, source)
+                if script:
+                    self.script_modules.add(module)
             except (OSError, UnicodeError, SyntaxError, ValueError, RecursionError):
                 self.blocked.add(module)
                 self.diagnostics[relative] = "unreadable_or_invalid_source"
@@ -309,7 +329,7 @@ class PythonSourceIndex:
                 *parts[:len(parts) - node.level + 1], *([target] if target else []),
             ])
         imported = self.modules.get(target)
-        if imported is None or not imported.unsafe:
+        if target in self.script_modules or imported is None or not imported.unsafe:
             return Resolution(None, "no_unsafe_local_class")
         if not self._lexical_mutation_allowed(imported):
             return Resolution(None, "unsafe_lexical_import")
@@ -364,6 +384,8 @@ class PythonSourceIndex:
                 return Resolution(None, "invalid_relative_import", (symbol.span,))
             prefix = parts[:len(parts) - node.level + 1]
             target = ".".join([*prefix, *([target] if target else [])])
+        if target in self.script_modules:
+            return Resolution(None, "non_importable_script_context", (symbol.span,))
         if target in self.blocked:
             return Resolution(None, "missing_or_ambiguous_module", (symbol.span,))
         if target in self.modules:
