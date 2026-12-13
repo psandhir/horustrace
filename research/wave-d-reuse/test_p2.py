@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from p0_backends import pyright_diagnostics
+from p0_run import config
 from p1_sdk import git_blob
 from p2_reference import CASE_IDS, audit_case, validate_population
 
@@ -25,6 +27,37 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_targeted_diagnostic_scope_and_dependency_resolution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "dependency.py").write_text(
+                "def number() -> int:\n    return 1\n", encoding="utf-8")
+            (root / "target.py").write_text(
+                "from dependency import number\n"
+                "value: str = number()\n", encoding="utf-8")
+            (root / "unrelated.py").write_text(
+                "unrelated: int = 'bad'\n", encoding="utf-8")
+            config(root)
+            report, scope = pyright_diagnostics(root, ["target.py", "target.py"])
+            self.assertEqual(scope["mode"], "query_files")
+            self.assertEqual(scope["requested_files"], ["target.py"])
+            self.assertEqual(scope["status"], "completed")
+            self.assertEqual(report["summary"]["filesAnalyzed"], 1)
+            self.assertTrue(report["generalDiagnostics"])
+            self.assertTrue(all(Path(d["file"]).name == "target.py"
+                                for d in report["generalDiagnostics"]))
+            self.assertTrue(any(d.get("rule") == "reportAssignmentType"
+                                for d in report["generalDiagnostics"]))
+            empty, boundary = pyright_diagnostics(root, [])
+            self.assertIsNone(empty)
+            self.assertEqual(boundary["status"], "not_applicable_no_queries")
+            with self.assertRaises(ValueError):
+                pyright_diagnostics(root, ["../outside.py"])
+            (root / "wild*.py").write_text("x = 1\n")
+            with self.assertRaises(ValueError):
+                pyright_diagnostics(root, ["wild*.py"])
+
+
     def test_full_population_and_no_accidental_scoring(self):
         cohort, ref = population_fixture()
         result = validate_population(cohort, ref)
