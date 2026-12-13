@@ -1,0 +1,196 @@
+{
+  "run_id": 49144768428,
+  "pr_head": "f85dd0e8e40918998f46a8444d7480463753d0e7",
+  "base": "3e5e2250581514144529c9e923819ae1a7a8c24f",
+  "checkout": "f9815de0c8320f9729438c3dd8a11c76768f081f",
+  "reference_sha": "c35ac1c93ae12c070355f393bbc4b77879078293",
+  "reference_digest": "7d7b01bd5c9faeb466aa27f45ae71bc677802562fc33364c66c21dd6caea2490",
+  "cohort_digest": "3efc0558fe5c1d420a340f824a86a10977b061016524e1928cec6c1f14a7d4bb",
+  "sdk_audit_sha256": "468cbd26bbdbfc93487b57c93dcbaaa36ae652127fc956323a8cbc3376744ab1",
+  "artifacts": [
+    {
+      "case_id": "rw-147",
+      "artifact_id": 16688144026,
+      "sha256": "788c775d5be17637f15b3faf616496f435f45bc2619e20c589dfc51d8e624120"
+    },
+    {
+      "case_id": "rw-148",
+      "artifact_id": 16689605209,
+      "sha256": "c8ac67e1e4fb00ff18abacb279e4383e42326c9d880805a6b81a36c1d26feeb6"
+    },
+    {
+      "case_id": "rw-149",
+      "artifact_id": 16689186024,
+      "sha256": "fcab5e929c1f34b15758b3fe44a4253322d4ec36be8fdb91f7446aecfc1a8fbf"
+    },
+    {
+      "case_id": "rw-150",
+      "artifact_id": 16688737456,
+      "sha256": "09f50ddcb4a7ab204d7c23add0460e1422be679d2dff8795be9a2296a1c01ecd"
+    },
+    {
+      "case_id": "rw-151",
+      "artifact_id": 16688804482,
+      "sha256": "314e54659cc64658682058cd2981c3e56d200f88c204e52d984fb5a7b69ef568"
+    },
+    {
+      "case_id": "rw-152",
+      "artifact_id": 16689008520,
+      "sha256": "e46371be6177af0de89c893fb30e2df8d201b230a91921590c9305b56774a6e5"
+    },
+    {
+      "case_id": "rw-153",
+      "artifact_id": 16688444320,
+      "sha256": "f5f0caf6e34bc4c129f98cf35a85a40f49e7373ac248b57caf9acbec95934465"
+    },
+    {
+      "case_id": "rw-154",
+      "artifact_id": 16689271776,
+      "sha256": "0df5901d9fb7abff16927fbee7c8960f3d9a7dad823cdf1528f9105aba0f12db"
+    },
+    {
+      "case_id": "rw-155",
+      "artifact_id": 16689471161,
+      "sha256": "48347942cf20c7f46717e71b26935ce59c8b2a96a95631ef8e7232baf0f6b49b"
+    },
+    {
+      "case_id": "rw-156",
+      "artifact_id": 16689028197,
+      "sha256": "4d48d5029f96f3ce2ab300783845bf4ec36a77cf36b0aaab0ef7cdb2199c9170"
+    },
+    {
+      "case_id": "rw-157",
+      "artifact_id": 16688824510,
+      "sha256": "6d930052dd4829d436ecba5235187e24643054ee507fdf9c76307735f03f5c28"
+    },
+    {
+      "case_id": "rw-158",
+      "artifact_id": 16689376154,
+      "sha256": "4140419ce1c2b5fb0030cdf44c6a35d39b0fcfcd86931248ae4d250829ceb843"
+    },
+    {
+      "case_id": "rw-159",
+      "artifact_id": 16689113208,
+      "sha256": "33444d3333260e1eb81409dbdce128bcdab7e9aac9c212dbc60b0947f6e0acd0"
+    },
+    {
+      "case_id": "rw-160",
+      "artifact_id": 16688909248,
+      "sha256": "d25aa5b26b1b3a85b6794d47f9557bc9c4d97160b63eb38cd5e703f1977ae022"
+    },
+    {
+      "case_id": "rw-161",
+      "artifact_id": 16689137303,
+      "sha256": "d05b46b48f7aa22cd728a783455bc845aa706b4bc08dbda332ff40ccb20ca70b"
+    },
+    {
+      "case_id": "rw-162",
+      "artifact_id": 16689411320,
+      "sha256": "70df5905802de89175ad032ea13e97362f6639acf5f88047f93c05f4f9062959"
+    },
+    {
+      "case_id": "rw-163",
+      "artifact_id": 16688672956,
+      "sha256": "97656b38950b422357b7915c5ba107084feced15c682650cbc6febc3fdb550ab"
+    },
+    {
+      "case_id": "rw-164",
+      "artifact_id": 16688839810,
+      "sha256": "a61c07a200d8785b21d41b3b7248796b5e097d0c5bd5e09a262b12c612ee9840"
+    },
+    {
+      "case_id": "rw-165",
+      "artifact_id": 16688727773,
+      "sha256": "958104dbd36cd2b9c5eb9e5533b41091f2dd706ef7dab09e08e57c58f1862310"
+    },
+    {
+      "case_id": "rw-166",
+      "artifact_id": 16689810097,
+      "sha256": "95ca7fe33a6506dc14cc5ba4083203233701f314ff73df69ca14308249270f07"
+    },
+    {
+      "case_id": "rw-167",
+      "artifact_id": 16688119328,
+      "sha256": "2619e18ec0fc37d116bf79af1adc77f9363a09b733812f17653106a119401157"
+    },
+    {
+      "case_id": "rw-168",
+      "artifact_id": 16688898737,
+      "sha256": "aa0f7bd421996fd806f912afbb3b0f96825f6366c1833eb58c11f27e1197381b"
+    },
+    {
+      "case_id": "rw-169",
+      "artifact_id": 16688824871,
+      "sha256": "a8a65c2808e064dca47a9798e6b8f704396222ee24fd010bdd33336e101c1257"
+    },
+    {
+      "case_id": "rw-170",
+      "artifact_id": 16689650149,
+      "sha256": "ed23975ae805651283b4f9b3230d511dba08b8d90f9a55b20170d7902236915f"
+    },
+    {
+      "case_id": "rw-171",
+      "artifact_id": 16688553503,
+      "sha256": "54ab1ef1e28d9842db7a84a80af0a1e6ec8798cc6014f0aa5050b0f458cbf19a"
+    },
+    {
+      "case_id": "rw-172",
+      "artifact_id": 16688904199,
+      "sha256": "1c4a767ea34a1f53b8f86d72470abe6ec704236de8fe5dfb2bd92764655e1dc9"
+    },
+    {
+      "case_id": "rw-173",
+      "artifact_id": 16688934025,
+      "sha256": "79737d4a244acdb3f905cf2c9d177ee73c0821f86092ab42250f88a3edfa76ed"
+    },
+    {
+      "case_id": "rw-174",
+      "artifact_id": 16689406806,
+      "sha256": "802473af332a85b2562c41140ff02c2d5422d2f6b188d0753de20086d3fa4a4e"
+    },
+    {
+      "case_id": "rw-175",
+      "artifact_id": 16689306813,
+      "sha256": "37d090bd35b597a754fa13209c302a9d73c1bcea42e41cdfebd1b63f6de24d82"
+    },
+    {
+      "case_id": "rw-176",
+      "artifact_id": 16689860130,
+      "sha256": "04c90de6e1fa98f8c0160865c58bf4600a45d984a959960851028c6d888e6662"
+    },
+    {
+      "case_id": "rw-177",
+      "artifact_id": 16689501452,
+      "sha256": "0256ec56137a34b5ccecdc9329cd39dbc7e65ae90cd81a5c935d8a5965bc200c"
+    },
+    {
+      "case_id": "rw-178",
+      "artifact_id": 16688699708,
+      "sha256": "492989c707e0ff4106c1070023f7613e17cd3b24bb730bb574e634d45b98e79c"
+    },
+    {
+      "case_id": "rw-179",
+      "artifact_id": 16689118495,
+      "sha256": "51874d6e661b2b87acbacc73dfde849a3ad14f85cf2dd09ac233274bfc7f6892"
+    },
+    {
+      "case_id": "rw-180",
+      "artifact_id": 16688989643,
+      "sha256": "e94f441132b4d34240e3969d8415a628e5e10e94d162474aa8ee1012aefe6ae8"
+    }
+  ],
+  "expected": {
+    "queries": 581,
+    "global_projections": 11,
+    "global_agreements": 250,
+    "worker_hashes": 204,
+    "repeat_pairs": 102,
+    "scoped_views": 2,
+    "scoped_observations": 2,
+    "scoped_agreements": 1,
+    "scoped_unconfirmed": 1,
+    "supported_constructor_shapes": 192,
+    "unresolved_constructor_shapes": 41,
+    "supported_registration_shapes": 27
+  }
+}
