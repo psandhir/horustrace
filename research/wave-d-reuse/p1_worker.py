@@ -203,11 +203,13 @@ def main():
                 correspond, correspond_constructor_sites,
                 correspond_factory_variants, correspond_registration_witnesses,
             )
-            from horustrace.pydantic_project_scope import project_dependency_evidence
+            from horustrace.pydantic_project_scope import project_dependency_evidence, scoped_sdk_shape_evidence
 
+            project = project_dependency_evidence(
+                meta, paths, [Path(unit.path) for unit in original.modules.values()], exclusions=exclusions)
             detail["cohort_diagnostics"] = {
-                "project_dependency_evidence": project_dependency_evidence(
-                    meta, paths, [Path(q.path) for q in queries], exclusions=exclusions),
+                "project_dependency_evidence": project,
+                "scoped_sdk_shape_evidence": scoped_sdk_shape_evidence(original, project),
                 "entities": correspond(ref, report["semantic_discovery"]["entities"],
                                        original.root, candidate=True),
                 "constructor_sites": correspond_constructor_sites(

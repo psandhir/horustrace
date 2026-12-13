@@ -2,8 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from horustrace.pydantic_project_scope import project_dependency_evidence
+from horustrace.pydantic_project_scope import project_dependency_evidence, scoped_sdk_shape_evidence
 from horustrace.pydantic_sdk_contracts import sdk_dependency_evidence
+from horustrace.python_program import PythonSourceIndex
 
 
 def project(root, scope, version, *, spec=None):
@@ -124,3 +125,99 @@ def test_invalid_or_unsupported_inputs_keep_pair_unresolved(tmp_path):
     result = project_dependency_evidence(tmp_path, [*paths, req, unsupported], [])
     assert result["scopes"][0]["lock_pair_candidate"] is None
     assert result["scopes"][0]["requirements_comparison"] == "lock_pair_unresolved"
+
+
+def scoped_shapes(root, paths, sources, *, exclusions=None):
+    for path, text in sources.items():
+        target = root / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    source_paths = [Path(path) for path in sources]
+    index = PythonSourceIndex(root, source_paths)
+    project_evidence = project_dependency_evidence(root, paths, source_paths, exclusions=exclusions)
+    return scoped_sdk_shape_evidence(index, project_evidence)
+
+
+def test_scoped_shapes_preserve_distinct_versions_and_existing_receiver_witnesses(tmp_path):
+    paths = project(tmp_path, "backend", "2.7.0") + project(tmp_path, "worker", "0.0.18")
+    code = (
+        "from pydantic_ai import Agent\n"
+        "def read(): return 'ok'\n"
+        "def build():\n"
+        "    agent = Agent(capabilities=[])\n"
+        "    agent.tool_plain(read, requires_approval=True)\n"
+    )
+    result = scoped_shapes(tmp_path, paths, {"backend/app.py": code, "worker/app.py": code})
+    rows = {row["scope"]: row for row in result["constructors"]}
+    assert rows["backend"]["version"] == "2.7.0"
+    assert rows["backend"]["constructor_shape"] == "explicit_argument_shape_supported"
+    assert rows["worker"]["version"] == "0.0.18"
+    assert rows["worker"]["constructor_shape"] == "explicit_argument_shape_incompatible"
+    registrations = {row["scope"]: row for row in result["registrations"]}
+    assert registrations["backend"]["contract"]["argument_shape"] == "explicit_registration_shape_supported"
+    assert registrations["backend"]["contract"]["controls"]["requires_approval"]["literal"] is True
+    assert registrations["worker"]["contract"]["argument_shape"] == "owner_constructor_shape_unresolved"
+    assert all(row["authority"] == "unresolved" for row in registrations.values())
+    assert not result["score_eligible"] and result["new_registration_claims"] == 0
+
+
+def test_matching_requirements_are_candidate_only_and_conflicts_abstain(tmp_path):
+    paths = project(tmp_path, ".", "2.0.0")
+    req = Path("requirements.txt")
+    paths.append(req)
+    sources = {"app.py": "import pydantic_ai as pai\nagent = pai.Agent()\n"}
+    (tmp_path / req).write_text("pydantic-ai==2.0.0\npydantic-ai-slim==2.0.0\n", encoding="utf-8")
+    row = scoped_shapes(tmp_path, paths, sources)["constructors"][0]
+    assert row["status"] == "project_lock_and_matching_explicit_sdk_pins"
+    assert row["version"] == "2.0.0"
+    assert sdk_dependency_evidence(tmp_path, paths)["contract"] is None
+    (tmp_path / req).write_text("pydantic-ai==2.0.0\npydantic-ai-slim==2.7.0\n", encoding="utf-8")
+    row = scoped_shapes(tmp_path, paths, sources)["constructors"][0]
+    assert row["status"] == "requirements_evidence_unresolved"
+    assert row["version"] is None
+
+
+def test_cross_project_reexports_and_callable_witnesses_do_not_join(tmp_path):
+    paths = project(tmp_path, "backend", "2.7.0") + project(tmp_path, "worker", "1.70.0")
+    sources = {
+        "worker/exports.py": "from pydantic_ai import Agent\ndef read(): return 'ok'\n",
+        "backend/indirect.py": "from worker.exports import Agent\nagent = Agent()\n",
+        "backend/direct.py": (
+            "from pydantic_ai import Agent\nfrom worker.exports import read\n"
+            "def build():\n    agent = Agent()\n    agent.tool_plain(read)\n"
+        ),
+    }
+    result = scoped_shapes(tmp_path, paths, sources)
+    rows = {row["site"]["path"]: row for row in result["constructors"]}
+    assert rows["backend/indirect.py"]["status"] == "indirect_or_cross_module_sdk_binding"
+    assert rows["backend/indirect.py"]["version"] is None
+    assert rows["backend/direct.py"]["version"] == "2.7.0"
+    reg = result["registrations"][0]
+    assert reg["status"] == "cross_scope_or_unknown_witness"
+    assert reg["contract"] is None
+
+
+def test_scoped_shape_abstains_on_ambiguous_excluded_and_shadow_inputs(tmp_path):
+    paths = project(tmp_path, ".", "2.0.0") + project(tmp_path, "backend", "2.7.0")
+    sources = {"backend/app.py": "from pydantic_ai import Agent\nagent = Agent()\n"}
+    result = scoped_shapes(tmp_path, paths, sources)
+    assert result["constructors"][0]["status"] == "multiple_ancestor_manifest_scopes"
+    result = scoped_shapes(tmp_path, paths, sources, exclusions=[{"reason": "budget"}])
+    assert result["constructors"][0]["status"] == "excluded_or_unsafe_manifest_inputs"
+    sources["backend/pydantic_ai.py"] = "class Agent: pass\n"
+    result = scoped_shapes(tmp_path, paths, sources)
+    assert all(row["version"] is None for row in result["constructors"])
+    assert all(row["status"] == "local_sdk_name_collision" for row in result["constructors"])
+
+
+def test_unknown_sdk_and_lexical_only_binding_remain_unqualified(tmp_path):
+    paths = project(tmp_path, ".", "9.9.9")
+    sources = {"app.py": "from pydantic_ai import Agent\nagent = Agent()\n"}
+    row = scoped_shapes(tmp_path, paths, sources)["constructors"][0]
+    assert row["status"] == "reviewed_sdk_contract_absent"
+    assert row["version"] is None
+    paths = project(tmp_path, ".", "2.7.0")
+    sources["app.py"] = "from pydantic_ai import Agent\nagent = Agent()\nvars(agent)\n"
+    row = scoped_shapes(tmp_path, paths, sources)["constructors"][0]
+    assert row["status"] == "lexical_import_or_mutation_unresolved"
+    assert row["version"] is None
