@@ -194,6 +194,7 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
     """
     root = root.resolve()
     files: list[dict[str, Any]] = []
+    raw_file_evidence: list[dict[str, Any]] = []
     declarations: list[dict[str, Any]] = []
     locked: list[dict[str, Any]] = []
     blockers: list[str] = []
@@ -219,10 +220,23 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
                 raw = file.read(_MAX_FILE_BYTES + 1)
             if len(raw) > _MAX_FILE_BYTES:
                 raise ValueError("dependency_file_budget_exhausted")
-            data = raw.decode("utf-8")
+            digest = hashlib.sha256(raw).hexdigest()
+            raw_record = {
+                "path": rel.as_posix(), "sha256": digest, "bytes": len(raw),
+                "decode_status": "utf8_decoded",
+            }
+            raw_file_evidence.append(raw_record)
+            try:
+                data = raw.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raw_record.update(
+                    decode_status="utf8_decode_failed",
+                    error_start=exc.start, error_end=exc.end,
+                    error_reason=exc.reason,
+                )
+                raise
             files.append({
-                "path": rel.as_posix(), "scope": scope,
-                "sha256": hashlib.sha256(raw).hexdigest(),
+                "path": rel.as_posix(), "scope": scope, "sha256": digest,
             })
             if requirements:
                 for number, line in enumerate(data.splitlines(), 1):
@@ -328,7 +342,8 @@ def sdk_dependency_evidence(root: Path, approved_paths: list[Path]) -> dict[str,
         blockers.append("no_matching_unconditional_root_declaration_and_lock")
     selected = version if not blockers else None
     return {
-        "files": files, "declarations": declarations, "lock_entries": locked,
+        "files": files, "raw_file_evidence": raw_file_evidence,
+        "declarations": declarations, "lock_entries": locked,
         "diagnostics": diagnostics, "project_scopes": sorted(scopes),
         "boundaries": sorted(set(blockers)),
         "declared_lock_version_candidate": selected,

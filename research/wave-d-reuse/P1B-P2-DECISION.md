@@ -66,3 +66,22 @@ Expanded mode is available only in P2 cohort diagnostics. P1 retains the origina
 This follow-up expands the existing version-qualified contract catalog from three to eleven, rather than building another resolver. Each additional SDK's exact constructor implementation and tool/tool_plain bodies were reviewed at the commits and Git blobs in the preceding table. Legacy 0.0.x has result_type and a small tool API; 1.31/1.55 have different keyword boundaries; 1.69 shares the 1.70 source blob; 1.77 adds capabilities and defer_loading; 2.5.x removes older constructor options. Correct the 1.69/1.70 tool_plain source range to include its complete add_function call. Unsupported keywords, expanded arguments, incompatible positional calls, conflicting dependency metadata and unresolved receiver identity must not become supported shapes. Deprecated mcp_servers remains unresolved only in the reviewed 1.x contracts; it is incompatible with the reviewed legacy/2.x signatures.
 
 Regression fixtures test all eight new exact-version contracts, owner constructor shape, argument expansion, factory-not-registration, tool/tool_plain context distinction and unresolved availability/authority. The full P2 workflow additionally parses all eleven exact SDK blobs as inert source to verify keyword sets, positional/default shape, source pins and registration-call anchors (including literal takes_ctx). Retain those audit results and enforce repeat equality. No SDK import or execution; no proof of actual function effects, runtime acceptance, installed package or effective authority. The original P1 projection population remains unchanged. Dependency selection, candidate ownership and graph projection guards remain unchanged; 23 unresolved dependency cases are not force-qualified. This is a narrow source-contract implementation, not approval to replace the contextual engine. Fresh CI and full cohort evidence are required before acceptance. Reconcile actual contextual registration and variant witnesses with the pinned reference next; keep #700 open.
+
+
+## Dependency qualification gap triage — #706 exact-head P2
+
+Run 49122408998 (head c1a5153e3b1b1132bfb306f3acb435fc3ab5a394) produced 34 per-case archives. Inspection of baseline-1.json and comparison.json shows 11 reviewed SDK projections and 23 unresolved cases. The boundaries overlap; do not add counts to infer case population.
+
+| Dependency boundary | Cases |
+|---|---:|
+| no_matching_unconditional_root_declaration_and_lock | 20 |
+| root_lock_metadata_unresolved | 19 |
+| alternate_requirements_scope_unresolved | 10 |
+| multiple_project_scopes_unresolved | 6 |
+| unsupported_dependency_manager_or_format | 5 |
+| dynamic_or_overridden_project_dependencies | 3 |
+| dependency_parse_or_budget_boundary | 3 |
+
+Three cases report UnicodeDecodeError: rw-156 requirements.txt, rw-166 requirements.txt, rw-179 graphiti-agent/requirements.txt. The path-level connector returned UTF-8 BOM-bearing byte representations for the same reported blob IDs, but those representations did not match the staged SHA256 digests in the original artifacts. Do not infer the underlying encoding or change decoding based on the connector representations. This follow-up records the actual bounded raw-byte digest, byte count and exact UTF-8 failure offsets/reason before decoding, without logging source contents. P2 must reconcile every supported staged manifest hash with parser-observed raw evidence and reject missing, duplicate or mismatched paths/hashes or promotion after a decode failure. Unsupported staged formats remain separately counted. No dependency parser acceptance or SDK qualification rule is relaxed.
+
+Prioritise distinct follow-ups after exact-head evidence: (1) resolve raw-byte decoding discrepancies; (2) independently adjudicate rw-150 (root UV lock with alternative requirements scope) and rw-161 (nested backend declaration/lock) with source-to-project ownership, never global scope merging; (3) review other managers/dynamic/overridden project metadata; (4) preserve declaration-only pins as weaker evidence where no lock exists. No automatic lock synthesis, inferred installed versions, arbitrary dependency execution, graph promotion or accuracy certification. #700 remains open.
