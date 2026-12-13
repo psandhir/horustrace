@@ -79,6 +79,13 @@ class P2Controls(unittest.TestCase):
                 "blob_and_line_bounds_verified": 2, "outside_python_file_scope": 1,
                 "python_file_not_staged": 1,
             })
+            ref["source_evidence"][0].update(line_start=None, line_end=None)
+            whole = audit_case(ref, manifest, root, [])
+            self.assertFalse(whole["errors"])
+            self.assertEqual(whole["anchor_occurrence_dispositions"][
+                "whole_file_blob_verified_no_line_anchor"], 2)
+            ref["source_evidence"][0]["line_start"] = 1
+            self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
             ref["source_evidence"][0]["line_end"] = 100
             self.assertTrue(audit_case(ref, manifest, root, [])["errors"])
             ref["source_evidence"][0]["line_end"] = 2
