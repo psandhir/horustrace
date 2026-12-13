@@ -298,6 +298,7 @@ def _callable_decorator_sites(symbol: Symbol | None) -> list[str]:
 
 def build_pydantic_program_report(
     index: PythonSourceIndex, *, dependency_evidence: dict[str, Any] | None = None,
+    include_wave_d_candidate: bool = False,
 ) -> dict[str, Any]:
     """Candidate evidence plus diagnostic attempts; no accuracy or runtime claim."""
     diagnostics: list[dict[str, Any]] = []
@@ -419,7 +420,7 @@ def build_pydantic_program_report(
         }
         for item in class_collection_callers(index, templates, calls)
     ]
-    return {
+    report = {
         "scope": "bounded_module_assignment_candidates_not_complete_inventory",
         "score_eligible": False,
         "sdk_dependency_evidence": dependency_evidence,
@@ -474,3 +475,8 @@ def build_pydantic_program_report(
         "variant_registration_witnesses": variant_registrations,
         "semantic_discovery": discovery.as_dict(),
     }
+    if include_wave_d_candidate:
+        from horustrace.wave_d_security_candidate import build_wave_d_candidate
+
+        report["wave_d_candidate"] = build_wave_d_candidate(index, discovery, report)
+    return report

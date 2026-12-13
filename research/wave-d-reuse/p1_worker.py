@@ -349,7 +349,9 @@ def main():
     # stub to that index would incorrectly turn external imports into locals.
     if args.backend == "baseline":
         rows, detail = baseline(expanded, queries, declarations)
-        report = build_pydantic_program_report(original, dependency_evidence=dep)
+        report = build_pydantic_program_report(
+            original, dependency_evidence=dep, include_wave_d_candidate=True)
+        detail["wave_d_candidate"] = report["wave_d_candidate"]
         for key in ("source_constructor_sites", "scoped_registration_witnesses",
                     "variant_registration_witnesses", "class_collection_templates",
                     "factory_invocation_witnesses", "class_collection_caller_witnesses"):
