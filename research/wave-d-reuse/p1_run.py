@@ -218,6 +218,8 @@ def comparable(report):
             result[k] = report["backend_detail"][k]
     if "cohort_diagnostics" in report["backend_detail"]:
         result["cohort_diagnostics"] = report["backend_detail"]["cohort_diagnostics"]
+    if "diagnostic_scope" in report["backend_detail"]:
+        result["diagnostic_scope"] = report["backend_detail"]["diagnostic_scope"]
     return result
 
 
@@ -287,6 +289,16 @@ def main():
             result["summary"]["case_partition"] = manifest["case_partition"]
             result["summary"]["reference_anchor_audit"] = audit["anchor_occurrence_dispositions"]
             result["summary"]["reference_scope_eligible"] = 0
+            diagnostic_scope = reports["pyright"]["backend_detail"]["diagnostic_scope"]
+            expected_files = sorted({q["path"] for q in reports["pyright"]["queries"]})
+            if (diagnostic_scope["mode"] != "query_files"
+                    or diagnostic_scope["requested_files"] != expected_files
+                    or diagnostic_scope["status"] != ("completed" if expected_files else "not_applicable_no_queries")):
+                raise ValueError("incomplete or unexpected P2 diagnostic scope")
+            result["summary"]["pyright_diagnostic_scope"] = {
+                "mode": diagnostic_scope["mode"], "status": diagnostic_scope["status"],
+                "requested_files": len(expected_files), "timeout_seconds": diagnostic_scope["timeout_seconds"],
+            }
             result["summary"]["context_correspondence"] = {
                 "unique_entity_site_candidates": len(context["entities"]["mutually_unique_site_candidates"]),
                 "matched_constructor_definitions": context["constructor_sites"]["matched_definition_count"],
