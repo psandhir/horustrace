@@ -9,6 +9,7 @@ from p0_backends import make_index, pyright_diagnostics
 from p0_run import config
 from p1_sdk import (PINS, RESEARCH_PINS, git_blob, install_projection,
                     projection, projection_pins)
+from p1_run import audit_dependency_inputs
 from p2_reference import CASE_IDS, audit_case, validate_population
 
 
@@ -30,6 +31,32 @@ def population_fixture():
 
 
 class P2Controls(unittest.TestCase):
+    def test_dependency_raw_hash_audit_preserves_decode_boundary(self):
+        manifest = {"dependencies": [
+            {"path": "requirements.txt", "sha256": "a" * 64},
+            {"path": "poetry.lock", "sha256": "b" * 64},
+        ]}
+        raw = {"path": "requirements.txt", "sha256": "a" * 64,
+               "decode_status": "utf8_decode_failed"}
+        dependency = {
+            "raw_file_evidence": [raw],
+            "diagnostics": {"requirements.txt": "UnicodeDecodeError"},
+            "selection": "unresolved", "contract": None,
+            "declared_lock_version_candidate": None,
+            "boundaries": ["dependency_parse_or_budget_boundary"],
+        }
+        result = audit_dependency_inputs(manifest, dependency)
+        self.assertEqual(result["supported_raw_hashes_verified"], 1)
+        self.assertEqual(result["unsupported_staged_files"], 1)
+        self.assertEqual(result["utf8_decode_failures"], 1)
+        for rows in ([], [raw, raw], [{**raw, "sha256": "c" * 64}]):
+            with self.assertRaisesRegex(ValueError, "raw-byte provenance mismatch"):
+                audit_dependency_inputs(manifest, {**dependency, "raw_file_evidence": rows})
+        with self.assertRaisesRegex(ValueError, "decode diagnostic mismatch"):
+            audit_dependency_inputs(manifest, {**dependency, "diagnostics": {}})
+        with self.assertRaisesRegex(ValueError, "decode failure must remain unqualified"):
+            audit_dependency_inputs(manifest, {**dependency, "contract": {"version": "1.70.0"}})
+
     def test_expanded_pins_are_opt_in_and_version_exact(self):
         self.assertEqual(len(projection_pins()), 3)
         self.assertEqual(len(projection_pins(expand=True)), 11)

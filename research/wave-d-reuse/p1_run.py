@@ -125,6 +125,35 @@ def run(image, source, data, backend, out, attempt, *, cohort_diagnostics=False)
                        timeout=30, check=False)
 
 
+def audit_dependency_inputs(manifest, dependency):
+    """Match every supported staged manifest to the parser's raw-byte evidence."""
+    staged = manifest["dependencies"]
+    supported = {
+        row["path"]: row["sha256"] for row in staged
+        if PurePosixPath(row["path"]).name in {"pyproject.toml", "uv.lock"}
+        or (PurePosixPath(row["path"]).name.startswith("requirements")
+            and PurePosixPath(row["path"]).name.endswith(".txt"))
+    }
+    raw = dependency["raw_file_evidence"]
+    observed = {row["path"]: row["sha256"] for row in raw}
+    if (len({row["path"] for row in staged}) != len(staged)
+            or len(observed) != len(raw) or observed != supported):
+        raise ValueError("dependency parser raw-byte provenance mismatch")
+    failed = [row["path"] for row in raw if row["decode_status"] == "utf8_decode_failed"]
+    if any(dependency["diagnostics"].get(path) != "UnicodeDecodeError" for path in failed):
+        raise ValueError("dependency decode diagnostic mismatch")
+    if failed and (dependency["selection"] != "unresolved"
+                   or dependency["contract"] is not None
+                   or dependency["declared_lock_version_candidate"] is not None):
+        raise ValueError("decode failure must remain unqualified")
+    return {
+        "staged_files": len(staged), "supported_raw_hashes_verified": len(supported),
+        "unsupported_staged_files": len(staged) - len(supported),
+        "utf8_decode_failures": len(failed),
+        "dependency_boundaries": sorted(dependency["boundaries"]),
+    }
+
+
 def comparison(reports, ref):
     baseline = reports["baseline"]
     queries = baseline["queries"]
@@ -294,6 +323,8 @@ def main():
                 raise ValueError("incomplete SDK source contract audit")
             result["sdk_source_contract_audit"] = sdk_audit
             result["summary"]["reviewed_sdk_source_contracts"] = len(sdk_audit)
+            result["summary"]["dependency_input_audit"] = audit_dependency_inputs(
+                manifest, reports["baseline"]["dependency_evidence"])
             result["summary"]["case_partition"] = manifest["case_partition"]
             result["summary"]["reference_anchor_audit"] = audit["anchor_occurrence_dispositions"]
             result["summary"]["reference_scope_eligible"] = 0

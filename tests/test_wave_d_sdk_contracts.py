@@ -282,3 +282,26 @@ def test_expanded_version_constructor_and_registration_matrix(tmp_path):
         # Exact supported version does not override contradictory manifests.
         mismatch = manifests(tmp_path, spec=f"pydantic-ai=={version}", version="9.9.9")
         assert sdk_dependency_evidence(tmp_path, mismatch)["contract"] is None
+
+
+def test_failed_dependency_decode_retains_exact_raw_provenance(tmp_path):
+    import hashlib
+
+    files = manifests(tmp_path)
+    raw = b"pydantic-ai==1.70.0\n\xff"
+    (tmp_path / "requirements.txt").write_bytes(raw)
+    evidence = sdk_dependency_evidence(tmp_path, [*files, Path("requirements.txt")])
+    record = next(row for row in evidence["raw_file_evidence"]
+                  if row["path"] == "requirements.txt")
+    assert record == {
+        "path": "requirements.txt", "sha256": hashlib.sha256(raw).hexdigest(),
+        "bytes": len(raw), "decode_status": "utf8_decode_failed",
+        "error_start": len(raw) - 1, "error_end": len(raw),
+        "error_reason": "invalid start byte",
+    }
+    assert not any(row["path"] == "requirements.txt" for row in evidence["files"])
+    assert evidence["diagnostics"]["requirements.txt"] == "UnicodeDecodeError"
+    assert "dependency_parse_or_budget_boundary" in evidence["boundaries"]
+    assert evidence["contract"] is None
+    assert evidence["declared_lock_version_candidate"] is None
+    assert evidence["installed_version"] == "not_verified"
