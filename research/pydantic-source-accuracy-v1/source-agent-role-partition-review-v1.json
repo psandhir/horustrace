@@ -1,0 +1,4224 @@
+{
+  "schema_version": 1,
+  "reference_commit": "c35ac1c93ae12c070355f393bbc4b77879078293",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "qualification": "Record-level roles only; not a complete positive/negative universe or scope closure. Source reference is unchanged; all 510 coarse scopes remain score-ineligible. No scanner output used as truth.",
+  "counts": {
+    "components": 141,
+    "definitions": 77,
+    "variants": 64,
+    "existing_identity_witnesses": 149,
+    "mixed_role_components": 1,
+    "role_basis": {
+      "existing_source_identity_witnesses": 136,
+      "source_rechecked_conditional_yaml_configuration_not_constructor": 5
+    }
+  },
+  "rows": [
+    {
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "source_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "component_id": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/0/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-147:agent_identity_witness:rw-147%3Aagent.py%3Afile%3A105%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/0/claims/5",
+          "source_evidence_ids": [
+            19
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "source_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "component_id": "rw-148:agent_definition:agent.py:file:201:pinescript_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/1/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-148:agent_identity_witness:rw-148%3Aagent.py%3Afile%3A201%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/1/claims/39",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-148",
+      "repository": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "source_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "component_id": "rw-148:agent_definition:api_debug.py:file:84:api_debug.main.agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/1/nodes/1",
+      "roles": [
+        "diagnostic"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-148:agent_identity_witness:rw-148%3Aapi_debug.py%3Afile%3A84%3A16",
+          "role": "diagnostic",
+          "identity_kind": "alternative",
+          "reference_pointer": "/cases/1/claims/40",
+          "source_evidence_ids": [
+            71
+          ]
+        },
+        {
+          "id": "rw-148:agent_identity_witness:rw-148%3Aapi_debug.py%3Afile%3A84%3A57",
+          "role": "diagnostic",
+          "identity_kind": "alternative",
+          "reference_pointer": "/cases/1/claims/41",
+          "source_evidence_ids": [
+            72
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "component_id": "rw-149:agent_definition:agent%2Fbase_agent.py:file:120:BaseAgent._agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/2/nodes/0",
+      "roles": [
+        "application_or_support",
+        "test_support_helper"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-149:agent_identity_witness:rw-149%3Aagent%2Fbase_agent.py%3Afile%3A131%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/2/claims/29",
+          "source_evidence_ids": [
+            1
+          ]
+        },
+        {
+          "id": "rw-149:agent_identity_witness:rw-149%3Aagent%2Fagent.py%3Afile%3A230%3Aunspecified",
+          "role": "test_support_helper",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/2/claims/30",
+          "source_evidence_ids": [
+            53
+          ]
+        },
+        {
+          "id": "rw-149:agent_identity_witness:rw-149%3Aapp.py%3Afile%3A43%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/2/claims/31",
+          "source_evidence_ids": [
+            54
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "source_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "component_id": "rw-150:agent_definition:src%2Fagent.py:file:360:agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/3/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-150:agent_identity_witness:rw-150%3Asrc%2Fagent.py%3Afile%3A360%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/3/claims/26",
+          "source_evidence_ids": [
+            57
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:learning%2Fdataset%2Fgenerate.py:file:75:query_generator",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/0",
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Alearning%2Fdataset%2Fgenerate.py%3Afile%3A75%3Aunspecified",
+          "role": "evaluation_or_learning",
+          "identity_kind": "evaluation",
+          "reference_pointer": "/cases/4/claims/10",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:learning%2Fevaluator%2Fjudge.py:file:80:Judge._agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/1",
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Alearning%2Fevaluator%2Fjudge.py%3Afile%3A80%3Aunspecified",
+          "role": "evaluation_or_learning",
+          "identity_kind": "evaluation",
+          "reference_pointer": "/cases/4/claims/11",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:phoenix%2Fambient%2Fnudge.py:file:79:NudgeEngine.decide",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/2",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fambient%2Fnudge.py%3Afile%3A79%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/4/claims/12",
+          "source_evidence_ids": [
+            2
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:phoenix%2Fcore%2Fcritic.py:file:66:critic",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/3",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fcritic.py%3Afile%3A66%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/4/claims/13",
+          "source_evidence_ids": [
+            3
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/4",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fdelegate.py%3Afile%3A267%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/4/claims/14",
+          "source_evidence_ids": [
+            55
+          ]
+        },
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Ffactory.py%3Afile%3A87%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/4/claims/17",
+          "source_evidence_ids": [
+            4
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:237:TopicTracker.topic_analysis",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/5",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fmemory%2Fsession.py%3Afile%3A237%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/4/claims/18",
+          "source_evidence_ids": [
+            5
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:361:TopicTracker.session_summary",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/4/nodes/6",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fmemory%2Fsession.py%3Afile%3A361%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/4/claims/19",
+          "source_evidence_ids": [
+            6
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "component_kind": "agent_variant",
+      "component_status": "configured_conditional",
+      "reference_pointer": "/cases/4/nodes/18",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fengine.py%3Afile%3A181%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/4/claims/15",
+          "source_evidence_ids": [
+            56
+          ]
+        },
+        {
+          "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fengine.py%3Afile%3A217%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "replacement",
+          "reference_pointer": "/cases/4/claims/16",
+          "source_evidence_ids": [
+            57
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "component_kind": "agent_variant",
+      "component_status": "configured_conditional",
+      "reference_pointer": "/cases/4/nodes/19",
+      "roles": [
+        "yaml_configuration"
+      ],
+      "role_basis": "source_rechecked_conditional_yaml_configuration_not_constructor",
+      "witnesses": [],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown",
+      "reviewed_source": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line_start": 62,
+          "line_end": 68
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 43,
+          "line_end": 60
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 77,
+          "line_end": 98
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "line_start": 59,
+          "line_end": 94
+        }
+      ],
+      "qualification": "Named configuration and ability declarations; registry loads configuration by name and builds shared SDK Agent through factory. Actual loaded registry, selected configuration, interception and runtime multiplicity remain unresolved."
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "component_kind": "agent_variant",
+      "component_status": "configured_conditional",
+      "reference_pointer": "/cases/4/nodes/20",
+      "roles": [
+        "yaml_configuration"
+      ],
+      "role_basis": "source_rechecked_conditional_yaml_configuration_not_constructor",
+      "witnesses": [],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown",
+      "reviewed_source": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "line_start": 20,
+          "line_end": 24
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 43,
+          "line_end": 60
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 77,
+          "line_end": 98
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "line_start": 59,
+          "line_end": 94
+        }
+      ],
+      "qualification": "Named configuration and ability declarations; registry loads configuration by name and builds shared SDK Agent through factory. Actual loaded registry, selected configuration, interception and runtime multiplicity remain unresolved."
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "component_kind": "agent_variant",
+      "component_status": "configured_conditional",
+      "reference_pointer": "/cases/4/nodes/21",
+      "roles": [
+        "yaml_configuration"
+      ],
+      "role_basis": "source_rechecked_conditional_yaml_configuration_not_constructor",
+      "witnesses": [],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown",
+      "reviewed_source": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "line_start": 19,
+          "line_end": 23
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 43,
+          "line_end": 60
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 77,
+          "line_end": 98
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "line_start": 59,
+          "line_end": 94
+        }
+      ],
+      "qualification": "Named configuration and ability declarations; registry loads configuration by name and builds shared SDK Agent through factory. Actual loaded registry, selected configuration, interception and runtime multiplicity remain unresolved."
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "component_kind": "agent_variant",
+      "component_status": "configured_conditional",
+      "reference_pointer": "/cases/4/nodes/22",
+      "roles": [
+        "yaml_configuration"
+      ],
+      "role_basis": "source_rechecked_conditional_yaml_configuration_not_constructor",
+      "witnesses": [],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown",
+      "reviewed_source": [
+        {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "line_start": 55,
+          "line_end": 57
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 43,
+          "line_end": 60
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 77,
+          "line_end": 98
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "line_start": 59,
+          "line_end": 94
+        }
+      ],
+      "qualification": "Named configuration and ability declarations; registry loads configuration by name and builds shared SDK Agent through factory. Actual loaded registry, selected configuration, interception and runtime multiplicity remain unresolved."
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "component_id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "component_kind": "agent_variant",
+      "component_status": "configured_conditional",
+      "reference_pointer": "/cases/4/nodes/23",
+      "roles": [
+        "yaml_configuration"
+      ],
+      "role_basis": "source_rechecked_conditional_yaml_configuration_not_constructor",
+      "witnesses": [],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown",
+      "reviewed_source": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line_start": 22,
+          "line_end": 30
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 43,
+          "line_end": 60
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line_start": 77,
+          "line_end": 98
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "line_start": 59,
+          "line_end": 94
+        }
+      ],
+      "qualification": "Named configuration and ability declarations; registry loads configuration by name and builds shared SDK Agent through factory. Actual loaded registry, selected configuration, interception and runtime multiplicity remain unresolved."
+    },
+    {
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "component_id": "rw-152:agent_definition:agent.py:file:64:planner_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/5/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-152:agent_identity_witness:rw-152%3Aagent.py%3Afile%3A64%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/5/claims/9",
+          "source_evidence_ids": [
+            35
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "component_id": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/5/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-152:agent_identity_witness:rw-152%3Aagent.py%3Afile%3A109%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/5/claims/10",
+          "source_evidence_ids": [
+            36
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "component_id": "rw-152:agent_definition:agent.py:file:165:presentation_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/5/nodes/2",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-152:agent_identity_witness:rw-152%3Aagent.py%3Afile%3A165%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/5/claims/11",
+          "source_evidence_ids": [
+            37
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "source_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "component_id": "rw-153:agent_definition:research_agent.py:file:30:research_agent_definition",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/6/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-153:agent_identity_witness:rw-153%3Aresearch_agent.py%3Afile%3A30%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/6/claims/3",
+          "source_evidence_ids": [
+            13
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:15:5:pyai_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/0",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A15%3A5%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/18",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/1",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A20%3A9%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/7/claims/19",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:19:5:weather_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/2",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb%3A19%3A5%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/20",
+          "source_evidence_ids": [
+            2
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:9:29:research_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/3",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb%3A9%3A29%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/21",
+          "source_evidence_ids": [
+            3
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:12:39:writer_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/4",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb%3A12%3A39%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/22",
+          "source_evidence_ids": [
+            4
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/5",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb%3A15%3A38%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/23",
+          "source_evidence_ids": [
+            5
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:4:31:researcher_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/6",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb%3A4%3A31%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/24",
+          "source_evidence_ids": [
+            6
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:8:36:writer_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/7",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb%3A8%3A36%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/25",
+          "source_evidence_ids": [
+            7
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:21:PyAIAgent.__init__",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/8",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb%3A16%3A21%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/7/claims/26",
+          "source_evidence_ids": [
+            8
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F2_llm_gateway.ipynb:36:19:agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/9",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F2_llm_gateway.ipynb%3A36%3A19%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/27",
+          "source_evidence_ids": [
+            9
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:4:25:researcher_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/10",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb%3A4%3A25%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/28",
+          "source_evidence_ids": [
+            10
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:7:10:agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/11",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb%3A7%3A10%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "notebook",
+          "reference_pointer": "/cases/7/claims/29",
+          "source_evidence_ids": [
+            11
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_variant:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:21:10:my_agent",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/39",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A21%3A10%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/7/claims/30",
+          "source_evidence_ids": [
+            39
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "component_id": "rw-154:agent_variant:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:90:telemetry_wrapper_invocation",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/7/nodes/40",
+      "roles": [
+        "notebook"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb%3A16%3A90%3Aunspecified",
+          "role": "notebook",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/7/claims/31",
+          "source_evidence_ids": [
+            40
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:evals%2Fjudges%2Ffile_requests_judge.py:file:238:file_requests_judge",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/0",
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Aevals%2Fjudges%2Ffile_requests_judge.py%3Afile%3A238%3Aunspecified",
+          "role": "evaluation_or_learning",
+          "identity_kind": "evaluation",
+          "reference_pointer": "/cases/8/claims/16",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:evals%2Fjudges%2Frouter_quality_judge.py:file:190:router_quality_judge",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/1",
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Aevals%2Fjudges%2Frouter_quality_judge.py%3Afile%3A190%3Aunspecified",
+          "role": "evaluation_or_learning",
+          "identity_kind": "evaluation",
+          "reference_pointer": "/cases/8/claims/17",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:evals%2Fjudges%2Fweb_search_efficiency_judge.py:file:223:web_search_efficiency_judge",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/2",
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Aevals%2Fjudges%2Fweb_search_efficiency_judge.py%3Afile%3A223%3Aunspecified",
+          "role": "evaluation_or_learning",
+          "identity_kind": "evaluation",
+          "reference_pointer": "/cases/8/claims/18",
+          "source_evidence_ids": [
+            2
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Flightweight_parser.py:file:136:LightweightTasksParser._status_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/3",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fautopilot%2Flightweight_parser.py%3Afile%3A136%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "cached",
+          "reference_pointer": "/cases/8/claims/19",
+          "source_evidence_ids": [
+            3
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Flightweight_parser.py:file:153:LightweightTasksParser._single_stage_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/4",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fautopilot%2Flightweight_parser.py%3Afile%3A153%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "cached",
+          "reference_pointer": "/cases/8/claims/20",
+          "source_evidence_ids": [
+            4
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Fllm_parser.py:file:83:LLMTasksParser._agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/5",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fautopilot%2Fllm_parser.py%3Afile%3A83%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "cached",
+          "reference_pointer": "/cases/8/claims/21",
+          "source_evidence_ids": [
+            5
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Fstage_monitor.py:file:88:StageMonitor._agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/6",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fautopilot%2Fstage_monitor.py%3Afile%3A88%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "cached",
+          "reference_pointer": "/cases/8/claims/22",
+          "source_evidence_ids": [
+            6
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fcommon.py:file:308:create_base_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/7",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fcommon.py%3Afile%3A308%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/8/claims/23",
+          "source_evidence_ids": [
+            7
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Ffile_read.py:file:103:file_read",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/8",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Ffile_read.py%3Afile%3A103%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/8/claims/25",
+          "source_evidence_ids": [
+            8
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fagents%2Frouter%2Frouter.py:file:135:router",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/9",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Frouter%2Frouter.py%3Afile%3A135%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/8/claims/28",
+          "source_evidence_ids": [
+            9
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_definition:src%2Fshotgun%2Fcodebase%2Fcore%2Fnl_query.py:file:40:cypher_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/10",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fcodebase%2Fcore%2Fnl_query.py%3Afile%3A40%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/8/claims/31",
+          "source_evidence_ids": [
+            10
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_variant:src%2Fshotgun%2Fagents%2Fexport.py:file:49:export",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/11",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fexport.py%3Afile%3A49%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/8/claims/24",
+          "source_evidence_ids": [
+            11
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_variant:src%2Fshotgun%2Fagents%2Fplan.py:file:49:plan",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/12",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fplan.py%3Afile%3A49%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/8/claims/26",
+          "source_evidence_ids": [
+            12
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_variant:src%2Fshotgun%2Fagents%2Fresearch.py:file:76:research",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/13",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fresearch.py%3Afile%3A76%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/8/claims/27",
+          "source_evidence_ids": [
+            13
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_variant:src%2Fshotgun%2Fagents%2Fspecify.py:file:49:specify",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/14",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Fspecify.py%3Afile%3A49%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/8/claims/29",
+          "source_evidence_ids": [
+            14
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "component_id": "rw-155:agent_variant:src%2Fshotgun%2Fagents%2Ftasks.py:file:49:tasks",
+      "component_kind": "agent_variant",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/8/nodes/15",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-155:agent_identity_witness:rw-155%3Asrc%2Fshotgun%2Fagents%2Ftasks.py%3Afile%3A49%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/8/claims/30",
+          "source_evidence_ids": [
+            15
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "source_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "component_id": "rw-156:agent_definition:agent%2Fagent.py:file:55:rag_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/9/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-156:agent_identity_witness:rw-156%3Aagent%2Fagent.py%3Afile%3A55%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/9/claims/46",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "source_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "component_id": "rw-156:agent_definition:ingestion%2Fchunker.py:file:226:SemanticChunker._split_long_section.temp_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/9/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-156:agent_identity_witness:rw-156%3Aingestion%2Fchunker.py%3Afile%3A228%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/9/claims/47",
+          "source_evidence_ids": [
+            3
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "source_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "component_id": "rw-157:agent_definition:agent.py:file:8:store_agent_definition",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/10/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-157:agent_identity_witness:rw-157%3Aagent.py%3Afile%3A8%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/10/claims/4",
+          "source_evidence_ids": [
+            14
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "source_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "component_id": "rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/11/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-158:agent_identity_witness:rw-158%3Aagent.py%3Afile%3A76%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/11/claims/31",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "source_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "component_id": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/12/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-159:agent_identity_witness:rw-159%3Acore%2Fagent.py%3Afile%3A18%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "model_placeholder",
+          "reference_pointer": "/cases/12/claims/26",
+          "source_evidence_ids": [
+            62
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-160",
+      "repository": "lladdy/progressive-disclosure-ai-assistant",
+      "source_sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "component_id": "rw-160:agent_definition:agent.py:file:47:ProgressiveDisclosureAgent.agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/13/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-160:agent_identity_witness:rw-160%3Aagent.py%3Afile%3A47%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/13/claims/24",
+          "source_evidence_ids": [
+            55
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "source_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "component_id": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/14/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-161:agent_identity_witness:rw-161%3Abackend%2Fapp%2Fagent%2Fassistant.py%3Afile%3A56%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/14/claims/22",
+          "source_evidence_ids": [
+            43
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "source_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "component_id": "rw-162:agent_definition:agent.py:file:28:risk_management_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/15/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-162:agent_identity_witness:rw-162%3Aagent.py%3Afile%3A28%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/15/claims/5",
+          "source_evidence_ids": [
+            16
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:naive_agent.py:file:33:naive.Agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Anaive_agent.py%3Afile%3A33%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/47",
+          "source_evidence_ids": [
+            130
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:improved_agent.py:file:43:improved.Agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Aimproved_agent.py%3Afile%3A43%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/36",
+          "source_evidence_ids": [
+            119
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/2",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_custom_client.py%3Afile%3A44%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/43",
+          "source_evidence_ids": [
+            126
+          ]
+        },
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_custom_client.py%3Afile%3A178%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "replacement",
+          "reference_pointer": "/cases/16/claims/44",
+          "source_evidence_ids": [
+            127
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/3",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_standard_client.py%3Afile%3A50%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/45",
+          "source_evidence_ids": [
+            128
+          ]
+        },
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_standard_client.py%3Afile%3A211%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "replacement",
+          "reference_pointer": "/cases/16/claims/46",
+          "source_evidence_ids": [
+            129
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/4",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_sse.py%3Afile%3A51%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/39",
+          "source_evidence_ids": [
+            122
+          ]
+        },
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_sse.py%3Afile%3A209%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "replacement",
+          "reference_pointer": "/cases/16/claims/40",
+          "source_evidence_ids": [
+            123
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/5",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_streamable.py%3Afile%3A51%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/41",
+          "source_evidence_ids": [
+            124
+          ]
+        },
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_streamable.py%3Afile%3A209%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "replacement",
+          "reference_pointer": "/cases/16/claims/42",
+          "source_evidence_ids": [
+            125
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "component_id": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/16/nodes/6",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_multi_transport.py%3Afile%3A63%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/16/claims/37",
+          "source_evidence_ids": [
+            120
+          ]
+        },
+        {
+          "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_multi_transport.py%3Afile%3A250%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "replacement",
+          "reference_pointer": "/cases/16/claims/38",
+          "source_evidence_ids": [
+            121
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-164",
+      "repository": "amscotti/local-LLM-with-RAG",
+      "source_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "component_id": "rw-164:agent_definition:core%2Fagent.py:file:77:ResearchAgent.self.agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/17/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-164:agent_identity_witness:rw-164%3Acore%2Fagent.py%3Afile%3A77%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/17/claims/23",
+          "source_evidence_ids": [
+            40
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "source_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "component_id": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/18/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-165:agent_identity_witness:rw-165%3Aramon%2Fagent.py%3Afile%3A40%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/18/claims/27",
+          "source_evidence_ids": [
+            77
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "source_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "component_id": "rw-166:agent_definition:rag_agent.py:file:47:agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/19/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-166:agent_identity_witness:rw-166%3Arag_agent.py%3Afile%3A47%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/19/claims/20",
+          "source_evidence_ids": [
+            38
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "component_id": "rw-167:agent_definition:agent%2Fagent.py:file:68:agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/20/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-167:agent_identity_witness:rw-167%3Aagent%2Fagent.py%3Afile%3A68%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/20/claims/8",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-168",
+      "repository": "hypermemory-ai/openrouter_provider_validator",
+      "source_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "component_id": "rw-168:agent_definition:agent.py:file:148:ProviderTester.self.agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/21/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-168:agent_identity_witness:rw-168%3Aagent.py%3Afile%3A171%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/21/claims/44",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "component_id": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/22/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py%3Afile%3A70%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/22/claims/69",
+          "source_evidence_ids": [
+            134
+          ]
+        },
+        {
+          "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Fsession_factory.py%3Afile%3A33%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/22/claims/70",
+          "source_evidence_ids": [
+            135
+          ]
+        },
+        {
+          "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fentrypoints%2Frun_console.py%3Afile%3A115%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/22/claims/71",
+          "source_evidence_ids": [
+            136
+          ]
+        },
+        {
+          "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fentrypoints%2Frun_textual.py%3Afile%3A30%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/22/claims/72",
+          "source_evidence_ids": [
+            137
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "source_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "component_id": "rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/23/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-170:agent_identity_witness:rw-170%3Ascraping_agent.py%3Afile%3A53%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/23/claims/6",
+          "source_evidence_ids": [
+            17
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "source_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "component_id": "rw-170:agent_variant:scraping_agent.py:file:61:standard",
+      "component_kind": "agent_variant",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/23/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-170:agent_identity_witness:rw-170%3Ascraping_agent.py%3Afile%3A61%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/23/claims/4",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "source_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "component_id": "rw-170:agent_variant:scraping_agent.py:file:62:custom",
+      "component_kind": "agent_variant",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/23/nodes/2",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-170:agent_identity_witness:rw-170%3Ascraping_agent.py%3Afile%3A62%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "caller",
+          "reference_pointer": "/cases/23/claims/5",
+          "source_evidence_ids": [
+            2
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "component_id": "rw-171:agent_definition:agent.py:file:156:clinical_assistant",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/24/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-171:agent_identity_witness:rw-171%3Aagent.py%3Afile%3A156%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/24/claims/14",
+          "source_evidence_ids": [
+            40
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "component_id": "rw-171:agent_definition:agent.py:file:187:generic_assistant",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/24/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-171:agent_identity_witness:rw-171%3Aagent.py%3Afile%3A187%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/24/claims/15",
+          "source_evidence_ids": [
+            41
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "source_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "component_id": "rw-172:agent_definition:agent.py:file:75:rag_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/25/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-172:agent_identity_witness:rw-172%3Aagent.py%3Afile%3A75%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/25/claims/5",
+          "source_evidence_ids": [
+            15
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-173",
+      "repository": "xxLizXxx/AI-AgentTools-1",
+      "source_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "component_id": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/26/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-173:agent_identity_witness:rw-173%3AAgent.py%3Afile%3A79%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/26/claims/6",
+          "source_evidence_ids": [
+            19
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_definition:pydantic_collab%2F_types.py:file:427:CollabAgent.__init__",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/27/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Apydantic_collab%2F_types.py%3Afile%3A427%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "template",
+          "reference_pointer": "/cases/27/claims/7",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F01_simple_chain.py:file:31:Intake",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/17",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F01_simple_chain.py%3Afile%3A31%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/8",
+          "source_evidence_ids": [
+            17,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F01_simple_chain.py:file:39:Analyst",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/18",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F01_simple_chain.py%3Afile%3A39%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/9",
+          "source_evidence_ids": [
+            18,
+            155,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F01_simple_chain.py:file:47:Reporter",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/19",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F01_simple_chain.py%3Afile%3A47%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/10",
+          "source_evidence_ids": [
+            19,
+            156,
+            150,
+            151,
+            152,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F02_bidirectional_chain.py:file:31:Assistant",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/20",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F02_bidirectional_chain.py%3Afile%3A31%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/11",
+          "source_evidence_ids": [
+            20,
+            157,
+            150,
+            151,
+            158,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F02_bidirectional_chain.py:file:42:Expert",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/21",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F02_bidirectional_chain.py%3Afile%3A42%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/12",
+          "source_evidence_ids": [
+            21,
+            159,
+            150,
+            151,
+            158,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F03_parallel_fanout.py:file:32:Coordinator",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/22",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F03_parallel_fanout.py%3Afile%3A32%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/13",
+          "source_evidence_ids": [
+            22,
+            160,
+            150,
+            151,
+            161,
+            153,
+            154,
+            104,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F03_parallel_fanout.py:file:43:Technical",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/23",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F03_parallel_fanout.py%3Afile%3A43%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/14",
+          "source_evidence_ids": [
+            23,
+            163,
+            150,
+            151,
+            161,
+            153,
+            154,
+            104,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F03_parallel_fanout.py:file:51:Creative",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/24",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F03_parallel_fanout.py%3Afile%3A51%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/15",
+          "source_evidence_ids": [
+            24,
+            164,
+            150,
+            151,
+            161,
+            153,
+            154,
+            104,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F04_mesh_network.py:file:32:Strategist",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/25",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F04_mesh_network.py%3Afile%3A32%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/16",
+          "source_evidence_ids": [
+            25,
+            165,
+            150,
+            151,
+            166,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F04_mesh_network.py:file:45:Technologist",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/26",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F04_mesh_network.py%3Afile%3A45%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/17",
+          "source_evidence_ids": [
+            26,
+            167,
+            150,
+            151,
+            166,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F04_mesh_network.py:file:58:Designer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/27",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F04_mesh_network.py%3Afile%3A58%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/18",
+          "source_evidence_ids": [
+            27,
+            168,
+            150,
+            151,
+            166,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F05_hierarchical_escalation.py:file:32:Coordinator",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/28",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F05_hierarchical_escalation.py%3Afile%3A32%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/19",
+          "source_evidence_ids": [
+            28,
+            169,
+            150,
+            151,
+            170,
+            153,
+            154,
+            105,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F05_hierarchical_escalation.py:file:47:L1Support",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/29",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F05_hierarchical_escalation.py%3Afile%3A47%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/20",
+          "source_evidence_ids": [
+            29,
+            171,
+            150,
+            151,
+            170,
+            153,
+            154,
+            105,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F05_hierarchical_escalation.py:file:59:L2Support",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/30",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F05_hierarchical_escalation.py%3Afile%3A59%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/21",
+          "source_evidence_ids": [
+            30,
+            172,
+            150,
+            151,
+            170,
+            153,
+            154,
+            105,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F05_hierarchical_escalation.py:file:71:Escalation",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/31",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F05_hierarchical_escalation.py%3Afile%3A71%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/22",
+          "source_evidence_ids": [
+            31,
+            173,
+            150,
+            151,
+            170,
+            153,
+            154,
+            105,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F06_complex_pipeline.py:file:30:Intake",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/32",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F06_complex_pipeline.py%3Afile%3A30%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/23",
+          "source_evidence_ids": [
+            32,
+            174,
+            150,
+            151,
+            175,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F06_complex_pipeline.py:file:39:Researcher",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/33",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F06_complex_pipeline.py%3Afile%3A39%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/24",
+          "source_evidence_ids": [
+            33,
+            176,
+            150,
+            151,
+            175,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F06_complex_pipeline.py:file:48:Writer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/34",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F06_complex_pipeline.py%3Afile%3A48%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/25",
+          "source_evidence_ids": [
+            34,
+            177,
+            150,
+            151,
+            175,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F06_complex_pipeline.py:file:57:Publisher",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/35",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F06_complex_pipeline.py%3Afile%3A57%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/26",
+          "source_evidence_ids": [
+            35,
+            178,
+            150,
+            151,
+            175,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:55:CodeWriter",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/36",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A55%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/27",
+          "source_evidence_ids": [
+            36,
+            179,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:76:Reviewer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/37",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A76%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/28",
+          "source_evidence_ids": [
+            37,
+            181,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:104:Orchestrator",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/38",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A104%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/29",
+          "source_evidence_ids": [
+            38,
+            182,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:120:Researcher",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/39",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A120%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/30",
+          "source_evidence_ids": [
+            39,
+            183,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:206:CodeWriter",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/40",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A206%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/31",
+          "source_evidence_ids": [
+            40,
+            184,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:217:Reviewer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/41",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A217%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/32",
+          "source_evidence_ids": [
+            41,
+            185,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_dns_query_implementation.py:file:228:Researcher",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/42",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_dns_query_implementation.py%3Afile%3A228%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/33",
+          "source_evidence_ids": [
+            42,
+            186,
+            150,
+            151,
+            180,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_handoff_options.py:file:23:Intake",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/47",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_handoff_options.py%3Afile%3A23%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/34",
+          "source_evidence_ids": [
+            45,
+            187,
+            150,
+            151,
+            188,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_handoff_options.py:file:30:Expert",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/48",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_handoff_options.py%3Afile%3A30%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/35",
+          "source_evidence_ids": [
+            46,
+            189,
+            150,
+            151,
+            188,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F07_handoff_options.py:file:35:Support",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/49",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F07_handoff_options.py%3Afile%3A35%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/36",
+          "source_evidence_ids": [
+            47,
+            190,
+            150,
+            151,
+            188,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F08_mesh_with_tools.py:file:25:Strategist",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/50",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F08_mesh_with_tools.py%3Afile%3A25%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/37",
+          "source_evidence_ids": [
+            48,
+            191,
+            150,
+            151,
+            192,
+            153,
+            154,
+            106,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F08_mesh_with_tools.py:file:30:Technologist",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/51",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F08_mesh_with_tools.py%3Afile%3A30%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/38",
+          "source_evidence_ids": [
+            49,
+            193,
+            150,
+            151,
+            192,
+            153,
+            154,
+            106,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F08_mesh_with_tools.py:file:37:Designer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/52",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F08_mesh_with_tools.py%3Afile%3A37%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/39",
+          "source_evidence_ids": [
+            50,
+            194,
+            150,
+            151,
+            192,
+            153,
+            154,
+            106,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F09_mixed_tools_handoff.py:file:23:Gatherer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/53",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F09_mixed_tools_handoff.py%3Afile%3A23%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/40",
+          "source_evidence_ids": [
+            51,
+            195,
+            150,
+            151,
+            196,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F09_mixed_tools_handoff.py:file:28:Editor",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/54",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F09_mixed_tools_handoff.py%3Afile%3A28%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/41",
+          "source_evidence_ids": [
+            52,
+            197,
+            150,
+            151,
+            196,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F09_mixed_tools_handoff.py:file:34:Publisher",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/55",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F09_mixed_tools_handoff.py%3Afile%3A34%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/42",
+          "source_evidence_ids": [
+            53,
+            198,
+            150,
+            151,
+            196,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F10_handoff_include_history.py:file:24:Lead",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/56",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F10_handoff_include_history.py%3Afile%3A24%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/43",
+          "source_evidence_ids": [
+            54,
+            199,
+            150,
+            151,
+            200,
+            153,
+            154,
+            107,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F10_handoff_include_history.py:file:25:Expert",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument_and_topology_keyword_mismatch",
+      "reference_pointer": "/cases/27/nodes/57",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F10_handoff_include_history.py%3Afile%3A25%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/44",
+          "source_evidence_ids": [
+            55,
+            201,
+            150,
+            151,
+            200,
+            153,
+            154,
+            107,
+            162
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F11_handoff_exclude_history_tool_calls.py:file:33:Front",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/58",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F11_handoff_exclude_history_tool_calls.py%3Afile%3A33%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/45",
+          "source_evidence_ids": [
+            56,
+            202,
+            150,
+            151,
+            203,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F11_handoff_exclude_history_tool_calls.py:file:43:Back",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/59",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F11_handoff_exclude_history_tool_calls.py%3Afile%3A43%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/46",
+          "source_evidence_ids": [
+            57,
+            204,
+            150,
+            151,
+            203,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F12_data_analysis_pipeline.py:file:75:ProjectManager",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/60",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F12_data_analysis_pipeline.py%3Afile%3A75%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/47",
+          "source_evidence_ids": [
+            58,
+            205,
+            150,
+            151,
+            206,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F12_data_analysis_pipeline.py:file:94:DataCollector",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/61",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F12_data_analysis_pipeline.py%3Afile%3A94%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/48",
+          "source_evidence_ids": [
+            59,
+            207,
+            150,
+            151,
+            206,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F12_data_analysis_pipeline.py:file:119:DataCleaner",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/62",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F12_data_analysis_pipeline.py%3Afile%3A119%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/49",
+          "source_evidence_ids": [
+            60,
+            208,
+            150,
+            151,
+            206,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F12_data_analysis_pipeline.py:file:147:StatisticalAnalyzer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/63",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F12_data_analysis_pipeline.py%3Afile%3A147%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/50",
+          "source_evidence_ids": [
+            61,
+            209,
+            150,
+            151,
+            206,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F12_data_analysis_pipeline.py:file:180:Visualizer",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/64",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F12_data_analysis_pipeline.py%3Afile%3A180%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/51",
+          "source_evidence_ids": [
+            62,
+            210,
+            150,
+            151,
+            206,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F12_data_analysis_pipeline.py:file:208:ReportWriter",
+      "component_kind": "agent_variant",
+      "component_status": "attempted_wrapper_non_agent_argument",
+      "reference_pointer": "/cases/27/nodes/65",
+      "roles": [
+        "example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F12_data_analysis_pipeline.py%3Afile%3A208%3Aunspecified",
+          "role": "example",
+          "identity_kind": "wrapper",
+          "reference_pointer": "/cases/27/claims/52",
+          "source_evidence_ids": [
+            63,
+            211,
+            150,
+            151,
+            206,
+            153,
+            154
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F13_create_topology_visualization.py:file:11:Researcher",
+      "component_kind": "agent_variant",
+      "component_status": "topology_only_no_run",
+      "reference_pointer": "/cases/27/nodes/66",
+      "roles": [
+        "topology_example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F13_create_topology_visualization.py%3Afile%3A11%3Aunspecified",
+          "role": "topology_example",
+          "identity_kind": "topology",
+          "reference_pointer": "/cases/27/claims/53",
+          "source_evidence_ids": [
+            64,
+            212,
+            150,
+            151
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F13_create_topology_visualization.py:file:17:Writer",
+      "component_kind": "agent_variant",
+      "component_status": "topology_only_no_run",
+      "reference_pointer": "/cases/27/nodes/67",
+      "roles": [
+        "topology_example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F13_create_topology_visualization.py%3Afile%3A17%3Aunspecified",
+          "role": "topology_example",
+          "identity_kind": "topology",
+          "reference_pointer": "/cases/27/claims/54",
+          "source_evidence_ids": [
+            65,
+            213,
+            150,
+            151
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F13_create_topology_visualization.py:file:23:Editor",
+      "component_kind": "agent_variant",
+      "component_status": "topology_only_no_run",
+      "reference_pointer": "/cases/27/nodes/68",
+      "roles": [
+        "topology_example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F13_create_topology_visualization.py%3Afile%3A23%3Aunspecified",
+          "role": "topology_example",
+          "identity_kind": "topology",
+          "reference_pointer": "/cases/27/claims/55",
+          "source_evidence_ids": [
+            66,
+            214,
+            150,
+            151
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "component_id": "rw-174:agent_variant:examples%2F13_create_topology_visualization.py:file:29:Publisher",
+      "component_kind": "agent_variant",
+      "component_status": "topology_only_no_run",
+      "reference_pointer": "/cases/27/nodes/69",
+      "roles": [
+        "topology_example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-174:agent_identity_witness:rw-174%3Aexamples%2F13_create_topology_visualization.py%3Afile%3A29%3Aunspecified",
+          "role": "topology_example",
+          "identity_kind": "topology",
+          "reference_pointer": "/cases/27/claims/56",
+          "source_evidence_ids": [
+            67,
+            215,
+            150,
+            151
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "component_id": "rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/28/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-175:agent_identity_witness:rw-175%3Aagent_v1_style.py%3Afile%3A101%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/28/claims/15",
+          "source_evidence_ids": [
+            30
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "component_id": "rw-175:agent_definition:main.py:file:51:support",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/28/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-175:agent_identity_witness:rw-175%3Amain.py%3Afile%3A53%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/28/claims/16",
+          "source_evidence_ids": [
+            31
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "component_id": "rw-175:agent_definition:main.py:file:64:faq",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/28/nodes/2",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-175:agent_identity_witness:rw-175%3Amain.py%3Afile%3A66%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/28/claims/17",
+          "source_evidence_ids": [
+            32
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "component_id": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/29/nodes/0",
+      "roles": [
+        "integration_example"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-176:agent_identity_witness:rw-176%3Aai_service.py%3Afile%3A23%3Aunspecified",
+          "role": "integration_example",
+          "identity_kind": "example_integration",
+          "reference_pointer": "/cases/29/claims/8",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "source_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "component_id": "rw-177:agent_definition:agent.py:file:48:module_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/30/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-177:agent_identity_witness:rw-177%3Aagent.py%3Afile%3A48%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/30/claims/13",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "source_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "component_id": "rw-177:agent_definition:agent.py:file:59:create_fresh_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/30/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-177:agent_identity_witness:rw-177%3Aagent.py%3Afile%3A59%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/30/claims/14",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "component_id": "rw-178:agent_definition:src%2Fai%2Fagent.py:file:80:bot_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/31/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-178:agent_identity_witness:rw-178%3Asrc%2Fai%2Fagent.py%3Afile%3A80%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "cached",
+          "reference_pointer": "/cases/31/claims/13",
+          "source_evidence_ids": [
+            0
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "component_id": "rw-178:agent_definition:src%2Fcommands%2Futility%2F_ai_text.py:file:59:text_prompt_agent",
+      "component_kind": "agent_definition",
+      "component_status": "bounded_source_identity_review",
+      "reference_pointer": "/cases/31/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-178:agent_identity_witness:rw-178%3Asrc%2Fcommands%2Futility%2F_ai_text.py%3Afile%3A59%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "per_call",
+          "reference_pointer": "/cases/31/claims/14",
+          "source_evidence_ids": [
+            1
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "component_id": "rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/32/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-179:agent_identity_witness:rw-179%3Aagent.py%3Afile%3A53%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/32/claims/18",
+          "source_evidence_ids": [
+            32
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "component_id": "rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/32/nodes/1",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-179:agent_identity_witness:rw-179%3Agraphiti-agent%2Fagent.py%3Afile%3A34%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/32/claims/19",
+          "source_evidence_ids": [
+            33
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    },
+    {
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "source_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "component_id": "rw-180:agent_definition:ai_agent.py:file:54:reddit_agent",
+      "component_kind": "agent_definition",
+      "component_status": "source_declared_runtime_unverified",
+      "reference_pointer": "/cases/33/nodes/0",
+      "roles": [
+        "application_or_support"
+      ],
+      "role_basis": "existing_source_identity_witnesses",
+      "witnesses": [
+        {
+          "id": "rw-180:agent_identity_witness:rw-180%3Aai_agent.py%3Afile%3A54%3Aunspecified",
+          "role": "application_or_support",
+          "identity_kind": "binding",
+          "reference_pointer": "/cases/33/claims/4",
+          "source_evidence_ids": [
+            17
+          ]
+        }
+      ],
+      "score_eligible": false,
+      "runtime_multiplicity": "unknown"
+    }
+  ]
+}
