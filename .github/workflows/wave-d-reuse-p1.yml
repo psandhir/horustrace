@@ -4,6 +4,7 @@ on:
     paths:
       - ".github/workflows/wave-d-reuse-p1.yml"
       - "research/wave-d-reuse/p1_*.py"
+      - "research/wave-d-reuse/b14_context.py"
       - "research/wave-d-reuse/test_p1.py"
       - "research/wave-d-reuse/requirements-p1.txt"
       - "research/wave-d-reuse/p0_*.py"
@@ -40,6 +41,8 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           git -C candidate rev-parse HEAD > evidence/checkout.txt
+          # The host orchestrator must remain importable without scanner dependencies.
+          python candidate/research/wave-d-reuse/p1_run.py --help > /dev/null
           docker pull python:3.12-bookworm
           docker pull node:22-bookworm
           python_base=$(docker image inspect --format '{{index .RepoDigests 0}}' python:3.12-bookworm)
@@ -50,7 +53,7 @@ jobs:
           cp candidate/research/wave-d-reuse/requirements-p1.txt "$ctx/requirements.txt"
           cp -r candidate/src "$ctx/scanner-src"
           mkdir -p "$ctx/research-src"
-          cp candidate/research/wave-d-reuse/{p0_contract.py,p0_backends.py,p0_worker.py,p0_run.py,test_p0.py,p1_sdk.py,p1_worker.py,p1_run.py,test_p1.py} "$ctx/research-src/"
+          cp candidate/research/wave-d-reuse/{p0_contract.py,p0_backends.py,p0_worker.py,p0_run.py,test_p0.py,p1_sdk.py,p1_worker.py,p1_run.py,b14_context.py,test_p1.py} "$ctx/research-src/"
           docker build --build-arg "PYTHON_BASE=$python_base" --build-arg "NODE_BASE=$node_base" -t reuse-p1:study -f "$ctx/Dockerfile.p0" "$ctx"
           docker image inspect --format '{{.Id}}' reuse-p1:study > evidence/image-id.txt
           sha256sum "$ctx"/{package.json,package-lock.json,requirements.txt,Dockerfile.p0} > evidence/dependency-inputs.sha256

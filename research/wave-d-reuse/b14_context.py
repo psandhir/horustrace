@@ -9,9 +9,6 @@ import hashlib
 from collections import defaultdict
 from dataclasses import asdict
 
-from horustrace.python_program import (
-    bind_call_arguments, class_collection_templates, direct_global_call_sites,
-)
 from p0_contract import call_key
 
 
@@ -26,6 +23,11 @@ def wrapper_bindings(index):
     Retain invalid/expanded argument attempts. The shape of an initializer
     signature is not a proof that Python dispatches to that initializer.
     """
+    # Scanner primitives are worker-only; the host comparison uses stdlib.
+    from horustrace.python_program import (
+        bind_call_arguments, class_collection_templates, direct_global_call_sites,
+    )
+
     calls = list(direct_global_call_sites(index))
     allocations = [c for c in calls if c.target.kind == "external_import"
                    and (c.target.module, c.target.name) == ("pydantic_ai", "Agent")]
