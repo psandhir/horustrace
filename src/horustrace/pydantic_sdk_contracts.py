@@ -75,10 +75,69 @@ _CONTRACT_194 = {
     "tool_plain_signature": [2339, 2359],
     "tool_plain_registration": [2422, 2446],
 }
+# Implementation signatures and registration bodies reviewed at exact upstream
+# commits. These are narrow declaration/argument-shape contracts, not proof of
+# successful runtime registration, tool availability, or effective authority.
+def _contract(version, commit, blob, path, constructor, setup, tool, registration,
+              plain, plain_registration):
+    return {
+        "version": version, "repository": "pydantic/pydantic-ai",
+        "source_commit": commit, "blob_sha": blob, "path": path,
+        "constructor_signature": constructor,
+        "constructor_deprecation_and_registration": setup,
+        "tool_signature": tool, "tool_registration": registration,
+        "tool_plain_signature": plain, "tool_plain_registration": plain_registration,
+    }
+
+
+_LEGACY_PATH = "pydantic_ai_slim/pydantic_ai/agent.py"
+_MODERN_PATH = _CONTRACT_170["path"]
 _CONTRACTS = {
+    "0.0.12": _contract("0.0.12", "98681d7a8ae82a92a28c9bad343adc96ce410ad1",
+        "30199ae4af3827dda8c38ccb92cf4add96b3dcbf", _LEGACY_PATH,
+        [92,106], [133,157], [513,520], [558,571], [585,592], [630,640]),
+    "0.0.18": _contract("0.0.18", "6d210c2dc167c4ff0afa3874e8e13872eacd5ad7",
+        "6966a655213d9ba9c4c00afa90e8e8f5861bca37", _LEGACY_PATH,
+        [120,136], [166,192], [779,786], [824,837], [851,858], [896,906]),
+    "1.31.0": _contract("1.31.0", "ad6e79957a99de859cb793398b73631d4bae980b",
+        "19edb4a6193e3f15e03c78af2f94fd0e442f073c", _MODERN_PATH,
+        [212,236], [290,342], [1037,1053], [1107,1125], [1148,1164], [1216,1234]),
+    "1.55.0": _contract("1.55.0", "282b30ea07cdd60103d53598ff50ff48340fe9a8",
+        "5bf780dfdddf444021ffa6d200ecab8b2ea1edb6", _MODERN_PATH,
+        [236,263], [335,392], [1171,1188], [1244,1263], [1287,1304], [1358,1377]),
+    "1.69.0": {**_CONTRACT_170, "version": "1.69.0",
+        "source_commit": "529c049534d7e7e9fa9715bfbc61c14c549c093e"},
+    "1.77.0": _contract("1.77.0", "a282bcade2c2a75847806bbba9cf511dd0623019",
+        "18c1651dac6844e0df9a554009146d689d70d392", _MODERN_PATH,
+        [280,309], [389,468], [1981,2000], [2064,2085], [2111,2130], [2193,2214]),
+    "2.5.0": _contract("2.5.0", "7ab3bff5e09ae950992a714f00b49c7a8e700054",
+        "5580a769a188610567ced3e07914560c94f8833e", _MODERN_PATH,
+        [322,343], [411,485], [2065,2085], [2152,2174], [2201,2221], [2287,2309]),
+    "2.5.1": _contract("2.5.1", "8fb1144e529cdb10caca121b68c9de687eab77be",
+        "5580a769a188610567ced3e07914560c94f8833e", _MODERN_PATH,
+        [322,343], [411,485], [2065,2085], [2152,2174], [2201,2221], [2287,2309]),
     "1.59.0": _CONTRACT_159, "1.70.0": _CONTRACT_170, "1.94.0": _CONTRACT_194,
 }
+_LEGACY_KEYWORDS = frozenset({
+    "model", "result_type", "system_prompt", "deps_type", "name", "retries",
+    "result_tool_name", "result_tool_description", "result_retries", "tools",
+    "defer_model_check",
+})
+_KEYWORDS_25 = frozenset({
+    "model", "output_type", "instructions", "system_prompt", "deps_type", "name",
+    "description", "model_settings", "retries", "validation_context", "tools",
+    "toolsets", "defer_model_check", "end_strategy", "metadata", "tool_timeout",
+    "max_concurrency", "capabilities",
+})
 _CONSTRUCTOR_KEYWORDS = {
+    "0.0.12": _LEGACY_KEYWORDS,
+    "0.0.18": _LEGACY_KEYWORDS | {"model_settings", "end_strategy"},
+    "1.31.0": _KEYWORDS_170 - {"description", "metadata", "tool_timeout", "max_concurrency"},
+    "1.55.0": _KEYWORDS_170 - {"description"},
+    "1.69.0": _KEYWORDS_170,
+    "1.77.0": _KEYWORDS_170 | {"capabilities"},
+    "2.5.0": _KEYWORDS_25,
+    "2.5.1": _KEYWORDS_25,
     "1.59.0": _KEYWORDS_170 - {"description"},
     "1.70.0": _KEYWORDS_170,
     "1.94.0": _KEYWORDS_170 | {"tool_retries", "capabilities"},
@@ -89,6 +148,14 @@ _TOOL_COMMON = frozenset({
     "requires_approval", "metadata", "timeout",
 })
 _TOOL_KEYWORDS = {
+    "0.0.12": frozenset({"retries", "prepare"}),
+    "0.0.18": frozenset({"retries", "prepare"}),
+    "1.31.0": _TOOL_COMMON - {"timeout"},
+    "1.55.0": _TOOL_COMMON,
+    "1.69.0": _TOOL_COMMON | {"args_validator"},
+    "1.77.0": _TOOL_COMMON | {"args_validator", "defer_loading"},
+    "2.5.0": _TOOL_COMMON | {"args_validator", "defer_loading", "include_return_schema"},
+    "2.5.1": _TOOL_COMMON | {"args_validator", "defer_loading", "include_return_schema"},
     "1.59.0": _TOOL_COMMON,
     "1.70.0": _TOOL_COMMON | {"args_validator"},
     "1.94.0": _TOOL_COMMON | {"args_validator", "defer_loading", "include_return_schema"},
@@ -333,7 +400,7 @@ def constructor_shape(
         return "explicit_argument_shape_incompatible"
     if expression.args and "model" in keys:
         return "explicit_argument_shape_incompatible"
-    if "mcp_servers" in keys:
+    if "mcp_servers" in keys and version.startswith("1."):
         return "deprecated_keyword_semantics_unresolved"
     if any(key not in _CONSTRUCTOR_KEYWORDS[version] for key in keys):
         return "explicit_argument_shape_incompatible"
