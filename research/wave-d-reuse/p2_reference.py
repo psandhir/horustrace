@@ -116,7 +116,9 @@ def audit_case(ref, manifest, source: Path, scopes):
                             "anchors": anchors, "score_eligible": False})
     own_scopes = [s for s in scopes if s["case_id"] == ref["case_id"]]
     return {"case_id": ref["case_id"], "review_status": ref["review_status"],
-            "scope": ref["scope"], "construct_status": ref["construct_status"],
+            "scope": ref["scope"], "construct_status": ref.get("construct_status"),
+            "construct_status_boundary": ("not_recorded_in_bounded_reference"
+                                          if "construct_status" not in ref else None),
             "reference_complete": ref["complete"], "score_eligible": False,
             "records_by_kind": dict(Counter(r["kind"] for r in records)),
             "records": record_rows, "unique_evidence_dispositions": dict(Counter(dispositions.values())),
