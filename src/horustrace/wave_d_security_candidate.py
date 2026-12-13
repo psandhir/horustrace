@@ -16,8 +16,14 @@ from typing import Any
 from horustrace.models import EvidenceFact, SourceLocation
 from horustrace.python_program import PythonSourceIndex, direct_global_call_sites
 from horustrace.semantic_discovery import (
-    SemanticBinding, SemanticBindingKind, SemanticDiscovery, SemanticEntity,
-    SemanticEntityKind, SemanticResolution, stable_binding_id, stable_entity_id,
+    SemanticBinding,
+    SemanticBindingKind,
+    SemanticDiscovery,
+    SemanticEntity,
+    SemanticEntityKind,
+    SemanticResolution,
+    stable_binding_id,
+    stable_entity_id,
 )
 from horustrace.source_context import classify_source_context
 from horustrace.source_native_mcp import inspect_local_pydantic_mcp
