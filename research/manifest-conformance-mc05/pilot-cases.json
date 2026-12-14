@@ -249,6 +249,250 @@
         "rag_agent.py"
       ],
       "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
+    },
+    {
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "source_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "path": "backend/app/agent/assistant.py",
+      "agent": {
+        "name": "agent",
+        "line": 56,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "line": 77
+        },
+        {
+          "name": "offer_profile_download",
+          "line": 93
+        },
+        {
+          "name": "read_document",
+          "line": 149
+        }
+      ],
+      "reviewed_python_paths": [
+        "backend/app/agent/assistant.py"
+      ],
+      "source_notes": "Direct unconditional decorators; conditional offer_booking and hosted WebSearch excluded from selected subset. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "source_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "path": "ramon/agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 40,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "get_jira_task_assignee",
+          "line": 51
+        },
+        {
+          "name": "get_jira_task_status",
+          "line": 64
+        },
+        {
+          "name": "create_jira_ticket",
+          "line": 77
+        },
+        {
+          "name": "open_jira_issue_in_browser",
+          "line": 87
+        },
+        {
+          "name": "load_all_comments_for_jira_issue",
+          "line": 97
+        },
+        {
+          "name": "add_comment_to_jira_issue",
+          "line": 107
+        },
+        {
+          "name": "archive_task",
+          "line": 118
+        },
+        {
+          "name": "get_task_by_id",
+          "line": 128
+        },
+        {
+          "name": "get_tasks",
+          "line": 139
+        },
+        {
+          "name": "update_or_create_task",
+          "line": 166
+        },
+        {
+          "name": "current_date_time",
+          "line": 177
+        },
+        {
+          "name": "generate_task_id",
+          "line": 186
+        }
+      ],
+      "reviewed_python_paths": [
+        "ramon/agent.py"
+      ],
+      "source_notes": "Explicit direct decorators; system_prompt is not counted as an ordinary tool. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "path": "agent/agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 68,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "get_markdown_content",
+          "line": 90
+        },
+        {
+          "name": "analyze_content",
+          "line": 98
+        },
+        {
+          "name": "generate_components",
+          "line": 154
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent/agent.py"
+      ],
+      "source_notes": "Direct decorators on the selected dashboard agent. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "path": "agent.py",
+      "agent": {
+        "name": "clinical_assistant",
+        "line": 156,
+        "anchor": "clinical_assistant = Agent("
+      },
+      "tools": [
+        {
+          "name": "analyze_lab_results",
+          "line": 202
+        },
+        {
+          "name": "query_clinical_pathway",
+          "line": 282
+        },
+        {
+          "name": "verify_drug_safety_and_dosage",
+          "line": 354
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent.py"
+      ],
+      "source_notes": "Selected clinical_assistant only; generic_assistant at line 187 deliberately out of subset. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-172",
+      "repository": "Krishnanand2517/rag-doc-agent",
+      "source_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "path": "agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 75,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "search_knowledge_base",
+          "line": 43
+        },
+        {
+          "name": "list_documents",
+          "line": 70
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent.py"
+      ],
+      "source_notes": "Explicit constructor tools list at line 77; unregistered helpers not counted as bindings. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "path": "agent_v1_style.py",
+      "agent": {
+        "name": "support_agent",
+        "line": 101,
+        "anchor": "support_agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "search_kb",
+          "line": 64
+        },
+        {
+          "name": "create_ticket",
+          "line": 80
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent_v1_style.py"
+      ],
+      "source_notes": "Explicit constructor tools list at line 116; select v1 agent, not other versions or instruction callbacks. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "path": "agent.py",
+      "agent": {
+        "name": "graphiti_agent",
+        "line": 53,
+        "anchor": "graphiti_agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "search_graphiti",
+          "line": 78
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent.py"
+      ],
+      "source_notes": "Explicit direct decorator. Selected source declaration subset, not whole-repository absence claim."
+    },
+    {
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "source_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "path": "ai_agent.py",
+      "agent": {
+        "name": "ai_agent",
+        "line": 54,
+        "anchor": "ai_agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "search_reddit",
+          "line": 160
+        }
+      ],
+      "reviewed_python_paths": [
+        "ai_agent.py"
+      ],
+      "source_notes": "Explicit direct decorator. Selected source declaration subset, not whole-repository absence claim."
     }
   ]
 }
