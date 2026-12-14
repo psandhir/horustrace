@@ -157,3 +157,53 @@ def test_cli_uses_strict_profile_in_both_modes(tmp_path: Path, capsys) -> None:
 def test_malformed_adg_edge_declaration_rejected(tmp_path: Path, entry: str) -> None:
     with pytest.raises(ManifestError):
         _manifest(tmp_path, f"repository_inventory:\n  adg_edges: [{entry}]\n")
+
+
+def test_adg_security_attributes_compare_without_changing_edge_identity(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, _EDGE + """      attributes:
+        basis: source_registration
+        access: [data.read]
+        authority_verified: false
+""")
+    graph = Graph(adg=_adg(tmp_path))
+    graph.adg.edges[0].attributes.update({
+        "basis": "source_registration",
+        "access": ["data.read", "data.write"],
+        "authority_verified": False,
+    })
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert report["checks"][0]["status"] == "matched"
+    assert [c["status"] for c in report["attribute_checks"]] == [
+        "matched", "adg_attribute_mismatch", "matched",
+    ]
+
+
+def test_adg_missing_attribute_is_unresolved(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, _EDGE + "      attributes: {authority_verified: false}\n")
+    report = repository_inventory_report(Graph(adg=_adg(tmp_path)), [intent], tmp_path)
+    assert report["attribute_checks"][0]["status"] == "adg_attribute_unresolved"
+
+
+def test_adg_edge_source_selector_disambiguates_repeated_endpoints(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, _EDGE + "      source: {path: app.py, line: 3}\n")
+    graph = Graph(adg=_adg(tmp_path))
+    graph.adg.edges.append(ADGEdge(
+        "e2", "INVOKES", "a", "t",
+        location={"path": "app.py", "line": 9, "column": 1},
+    ))
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert [c["status"] for c in report["checks"]] == [
+        "matched", "adg_edge_not_declared",
+    ]
+
+
+@pytest.mark.parametrize("attributes", [
+    "{}",
+    "{authority_verified: 'false'}",
+    "{basis: ''}",
+    "{access: [read, read]}",
+    "{unrecognized: true}",
+])
+def test_invalid_adg_attribute_contract(tmp_path: Path, attributes: str) -> None:
+    with pytest.raises(ManifestError):
+        _manifest(tmp_path, _EDGE + f"      attributes: {attributes}\n")
