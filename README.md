@@ -825,6 +825,35 @@ issues. This slice does not implement an approval workflow or certify semantic
 equivalence across revisions. Use the explicit governed mode; legacy diff is
 unchanged.
 
+### Governed GitHub Actions
+
+The composite action accepts `manifest-mode: report` or
+`manifest-mode: enforce` for scan and diff. Blank preserves legacy behavior.
+Unsupported values and nonblank manifest mode in reconciliation fail before
+analysis. For PR governance, use the existing immutable base/head resolution:
+
+```yaml
+- uses: psandhir/horustrace@<reviewed-commit-sha>
+  with:
+    mode: diff
+    manifest-mode: enforce
+    strict: "true"
+    fail-on: high
+    fail-on-policy-violation: "true"
+    fail-on-authority-regression: "true"
+```
+
+For a repository scan, select `mode: scan` and
+`manifest-mode: enforce`; JSON and SARIF scan formats include independent
+conformance. Diff retains the Markdown report and Step Summary even when
+the scanner blocks a change. The action propagates the scanner exit status.
+Configure the job as a required check through an organization ruleset or
+protected branch; pin the action to a trusted commit and protect the workflow
+configuration. Merely adding the action does not prevent a repository owner
+from disabling it. Manifest governance is opt-in until organization rollout.
+An approval mechanism for legitimate manifest changes and central inventory
+aggregation remain separate requirements.
+
 ## Change-aware Git analysis
 
 Compare two committed Git revisions without checking out or executing target code:

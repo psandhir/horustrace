@@ -240,3 +240,81 @@ jobs:
           [[ -f "$REPORT_PATH" ]]
           grep -q '^# HorusTrace Security Delta' "$REPORT_PATH"
 
+
+
+  action-governed:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare isolated governance fixture
+        shell: bash
+        run: |
+          fixture="$RUNNER_TEMP/governed-fixture"
+          mkdir -p "$fixture"
+          git -C "$fixture" init
+          git -C "$fixture" config user.email horustrace@example.test
+          git -C "$fixture" config user.name "HorusTrace Tests"
+          printf 'from pydantic_ai import Agent\nworker = Agent("test")\n' > "$fixture/app.py"
+          git -C "$fixture" add app.py
+          git -C "$fixture" commit -m base
+          git -C "$fixture" rev-parse HEAD >> "$RUNNER_TEMP/governed-base"
+          git -C "$fixture" commit --allow-empty -m head
+          git -C "$fixture" rev-parse HEAD >> "$RUNNER_TEMP/governed-head"
+      - name: Read fixture revisions
+        id: revisions
+        shell: bash
+        run: |
+          echo "base=$(cat "$RUNNER_TEMP/governed-base")" >> "$GITHUB_OUTPUT"
+          echo "head=$(cat "$RUNNER_TEMP/governed-head")" >> "$GITHUB_OUTPUT"
+      - name: Report missing manifest without blocking
+        uses: ./
+        with:
+          mode: scan
+          path: ${{ runner.temp }}/governed-fixture
+          manifest-mode: report
+          fail-on: none
+          format: json
+      - name: Enforce mandatory manifest
+        id: enforcement
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: scan
+          path: ${{ runner.temp }}/governed-fixture
+          manifest-mode: enforce
+          fail-on: none
+      - name: Verify enforcement blocked
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.enforcement.outcome }}
+        run: test "$OUTCOME" = failure
+      - name: Governed immutable diff
+        id: governed_diff
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: diff
+          path: ${{ runner.temp }}/governed-fixture
+          manifest-mode: enforce
+          fail-on: none
+          base-sha: ${{ steps.revisions.outputs.base }}
+          head-sha: ${{ steps.revisions.outputs.head }}
+      - name: Verify governed diff failure and report
+        shell: bash
+        env:
+          OUTCOME: ${{ steps.governed_diff.outcome }}
+          REPORT: ${{ steps.governed_diff.outputs.report-path }}
+          BASE: ${{ steps.governed_diff.outputs.base-sha }}
+          HEAD: ${{ steps.governed_diff.outputs.head-sha }}
+          EXPECTED_BASE: ${{ steps.revisions.outputs.base }}
+          EXPECTED_HEAD: ${{ steps.revisions.outputs.head }}
+        run: |
+          test "$OUTCOME" = failure
+          test "$BASE" = "$EXPECTED_BASE"
+          test "$HEAD" = "$EXPECTED_HEAD"
+          test -f "$REPORT"
+          grep -q 'Manifest governance' "$REPORT"
+          grep -q 'Review required: True' "$REPORT"
