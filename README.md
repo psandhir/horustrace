@@ -648,13 +648,48 @@ leaves that comparison explicitly not declared, rather than certified.
 The clauses supplement, not replace, the existing inventory and Authority
 Contract checks. Legacy scan/diff reject these new clauses pending integration.
 
-A server binding is not an MCP export or proof of an individual runtime call.
-Repository-global identities, unbound components and unresolved MCP references
-are counted separately as not assessed by this slice. Declared-only components
-are not proof of source absence. A clean report is **no detected discrepancies**
-within supported checks, not certification of complete discovery or runtime
-compliance. Full typed ADG, MCP export/call and repository-global reconciliation,
-and native scan/diff/action integration remain follow-up work (#321).
+Optional repository-wide inventory declarations compare source-qualified global
+identities, unbound tools, skills, MCP configurations, provider declarations,
+export declarations and unresolved MCP references independently of any agent.
+For example, at the manifest document root:
+
+```yaml
+repository_inventory:
+  components:
+    - kind: mcp_provider
+      name: server
+      source: {path: server.py, line: 4}
+    - kind: mcp_export_declaration
+      name: lookup
+      source: {path: server.py, line: 8}
+  mcp_links:
+    - kind: provider_export
+      from: {name: server, source: {path: server.py, line: 4}}
+      to: {name: lookup, source: {path: server.py, line: 8}}
+```
+
+Both lists are optional; a present list is compared bidirectionally, including
+an explicit empty list. Names and exact repository-relative source locations
+are required; optional columns further constrain matching. Other component
+kinds are `global_identity`, `unbound_tool`, `unbound_skill`,
+`unbound_mcp_server` and `unresolved_mcp_reference`. This compares inventory
+identity, not every field of a global IAM declaration. Legacy root-level
+`identities` declarations remain separately reported as not assessed here.
+
+MCP link kinds are `provider_export`, `client_provider` and `agent_call`.
+Existing production ADG exposure edges with unique source witnesses can match
+a provider export. Existing local stdio source implementation shadow links
+are candidate-only and require review. An agent-call claim remains unresolved:
+a server binding, allowlist or export does not prove a source-level individual
+agent call, let alone runtime callability. The report explicitly states that
+agent-call evidence is not supported. Unresolved references cannot match cleanly.
+These new declarations require `manifest-check` until native integration.
+
+Declared-only components are not proof of source absence. A clean report is
+**no detected discrepancies** within supported checks, not certification of
+complete discovery or runtime compliance. Positive source-backed MCP call
+reconciliation, remaining typed ADG dimensions and native scan/diff/action
+integration remain follow-up work (#321).
 
 ## Change-aware Git analysis
 

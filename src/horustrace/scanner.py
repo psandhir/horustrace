@@ -2783,6 +2783,11 @@ def _scan(
         elif candidate.name in MANIFEST_FILENAMES:
             declared = scan_manifest(candidate)
             if manifest_observations is None:
+                if declared.manifest_repository_inventory is not None:
+                    raise ManifestError(
+                        f"{candidate}: repository inventory requires manifest-check "
+                        "until native integration is available"
+                    )
                 if any(
                     "manifest_source_selector" in agent.metadata
                     for agent in declared.agents

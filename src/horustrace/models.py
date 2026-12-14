@@ -571,6 +571,8 @@ class Graph:
     suppression_diagnostics: list[dict[str, Any]] = field(default_factory=list)
     configuration_audit: dict[str, Any] = field(default_factory=dict)
     workflow_nodes: list[WorkflowDeclaration] = field(default_factory=list)
+    # Intent-only data on independently parsed manifest graphs, never observations.
+    manifest_repository_inventory: dict[str, Any] | None = None
 
     def all_tools(self) -> list[Tool]:
         tools = list(self.unbound_tools)

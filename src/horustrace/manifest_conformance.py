@@ -16,6 +16,7 @@ from horustrace.effective_authority import (
     _agent_instance_key,
     effective_authority_relationships,
 )
+from horustrace.manifest_repository_inventory import repository_inventory_report
 from horustrace.models import Agent, Graph, SourceLocation
 
 # Explicit v1 inventory fields. Skills are constrained by policy, but there is
@@ -380,6 +381,11 @@ def build_manifest_conformance(
                     result_id=result.result_id, observed_agent=location,
                 )
 
+    repository_report = repository_inventory_report(observed, manifests, root)
+    for check in repository_report["checks"]:
+        if check["status"] != "matched":
+            issue(check["status"], check=check)
+
     return {
         "schema_version": 1,
         "status": "review_required" if issues else "no_detected_discrepancies",
@@ -410,7 +416,10 @@ def build_manifest_conformance(
         "agent_matches": matches,
         "relationship_assessments": relationship_assessments,
         "relationship_scope": "effective_authority_bindings_not_runtime_calls",
-        "repository_scope_not_assessed": {
+        "repository_inventory": repository_report,
+        "repository_scope_not_assessed": {} if (
+            repository_report["component_scope"] == "explicit"
+        ) else {
             "global_identities": len(observed.identities),
             "unbound_tools": len(observed.unbound_tools),
             "unbound_skills": len(observed.unbound_skills),
