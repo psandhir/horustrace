@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from horustrace.manifest_mcp_call_sites import project_mcp_call_sites
 from horustrace.manifest_schema import ADG_ATTRIBUTES
 from horustrace.mcp_source_implementation_shadow import project_bound_source_mcp_implementations
 from horustrace.models import Graph, Identity, SourceLocation
