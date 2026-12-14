@@ -109,7 +109,8 @@ def test_export_is_source_evidence_not_agent_call(tmp_path: Path) -> None:
     report = repository_inventory_report(graph, [intent], tmp_path)
     assert [c["status"] for c in report["checks"]] == ["matched", "mcp_agent_call_unresolved"]
     assert report["observed_mcp_links"][0]["runtime_call_verified"] is False
-    assert report["mcp_agent_call_evidence"] == "not_supported"
+    assert report["mcp_agent_call_evidence"] == "bounded_source_sites_only"
+    assert not report["mcp_agent_call_completeness_verified"]
     assert not report["runtime_call_verified"]
 
 
