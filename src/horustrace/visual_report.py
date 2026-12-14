@@ -914,10 +914,28 @@ def render_visual_report_html(
     root: Path,
     *,
     source_overlay: dict[str, Any] | None = None,
+    manifest_conformance: dict[str, Any] | None = None,
 ) -> str:
     """Render a single-file, offline interactive HorusTrace report."""
     report = build_visual_report(graph, findings, root)
+    if manifest_conformance is not None:
+        if (
+            manifest_conformance.get("coverage_profile") != "strict"
+            or manifest_conformance.get("runtime_effectiveness") != "not_verified"
+            or manifest_conformance.get("source_completeness_certified") is not False
+        ):
+            raise ValueError("manifest conformance must be independent strict static evidence")
+        report["manifest_conformance"] = _relativize(manifest_conformance, root)
     payload = _json_for_html(report)
+    manifest_nav = (
+        '<button data-view="manifest-governance" data-icon="contracts">'
+        'Manifest governance</button>'
+        if manifest_conformance is not None else ""
+    )
+    manifest_section = (
+        '<section id="manifest-governance" class="view"></section>'
+        if manifest_conformance is not None else ""
+    )
     if source_overlay is not None and (
         source_overlay.get("mode") != "opt_in_mcp_source_evidence_not_authority"
         or source_overlay.get("source_only") is not True
@@ -1235,6 +1253,7 @@ html[data-theme="dark"] .supply-node .supply-kind{{fill:#a6b8d0}}
     <button data-view="components" data-icon="resources">Components</button>
     <button data-view="supply" data-icon="attack">Supply chain</button>
     {overlay_nav}
+    {manifest_nav}
     <button data-view="findings" data-icon="findings">Findings</button>
     <button data-view="policy" data-icon="policy">Organisation policy</button>
     <button data-view="owasp" data-icon="owasp">OWASP Top 10</button>
@@ -1254,6 +1273,7 @@ html[data-theme="dark"] .supply-node .supply-kind{{fill:#a6b8d0}}
 <main>
   <section id="dashboard" class="view active"></section><section id="agents" class="view"></section><section id="agent-detail" class="view"></section><section id="components" class="view"></section><section id="supply" class="view"></section>
   {overlay_section}
+  {manifest_section}
   <section id="findings" class="view"></section><section id="policy" class="view"></section><section id="owasp" class="view"></section><section id="attack" class="view"></section><section id="contracts" class="view"></section><section id="evidence" class="view"></section>
   <div class="footer">Static evidence only · Runtime effectiveness is not verified · No report data leaves this file.</div>
 </main>
@@ -2176,7 +2196,40 @@ function renderContracts(mode="all"){{
  '<div class="cards">'+metric("Agents with contract",DATA.summary.agents_with_contract)+metric("Violations",DATA.summary.contract_violations,DATA.summary.contract_violations?"critical":"")+metric("Unresolved checks",DATA.summary.contract_unresolved,DATA.summary.contract_unresolved?"warn":"")+'</div>'+
  '<div class="toolbar"><div class="filter-chips">'+chips+'</div><div class="muted small">'+number(items.length)+' agents in view</div></div>'+
  (rows?'<div class="panel flush table-wrap"><table><thead><tr><th>Agent</th><th>Status</th><th>Violations</th><th>Unresolved</th><th>Relationships evaluated</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">No agents matched this contract filter.</div>');
+ if(DATA.manifest_conformance){{
+  const notice=document.createElement("div");notice.className="panel";
+  notice.textContent="Independent declared manifest contracts are assessed in Manifest governance, not in this observed-graph contract view.";
+  root.prepend(notice);
+ }}
  bindAgentRows(root);root.querySelectorAll("[data-contract-filter]").forEach(btn=>btn.addEventListener("click",()=>renderContracts(btn.dataset.contractFilter)));
+}}
+
+function manifestEvidenceRows(rows){{
+ return rows.length?rows.map(row=>'<details class="panel"><summary><strong>'+esc(row.reason||row.status||row.agent||row.kind||"Evidence")+'</strong> · '+esc(row.agent||row.component||row.field||row.declared?.name||"")+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(row,null,2))+'</pre></details>').join(""):'<div class="empty">No entries in this category.</div>';
+}}
+function renderManifest(){{
+ const m=DATA.manifest_conformance;
+ if(!m)return;
+ const s=m.summary,r=m.repository_inventory||{{}},root=document.getElementById("manifest-governance");
+ const issues=m.issues||[],matches=m.agent_matches||[],checks=r.checks||[],authority=m.authority_results||[];
+ const files=(m.manifest_files||[]).map(x=>'<li><code>'+esc(x)+'</code></li>').join("");
+ const rows=matches.map(a=>'<tr><td>'+esc(a.agent)+'</td><td>'+esc(a.match_basis)+'</td><td>'+loc(a.declared)+'</td><td>'+loc(a.observed)+'</td><td><code>'+esc(a.canonical_agent_id||"unresolved")+'</code></td></tr>').join("");
+ root.innerHTML=pageHead("Declared intent vs independent source","Manifest governance","Strict static conformance. No detected discrepancies is not a certification of source completeness or runtime compliance.",badge(m.status))+
+ '<div class="cards">'+metric("Observed agents",s.observed_agents)+metric("Declared agents",s.declared_agents)+metric("Source-qualified matches",s.source_qualified_agent_matches)+metric("Conformance issues",s.issues,s.issues?"warn":"")+metric("Authority violations",s.authority_violations,s.authority_violations?"critical":"")+metric("Authority unresolved",s.authority_unresolved,s.authority_unresolved?"warn":"")+'</div>'+
+ sectionHead("Evidence scope","Declared manifests are not merged into observed agents, authority or findings.")+
+ '<div class="panel"><div class="kv"><div>Coverage profile</div><div>'+esc(m.coverage_profile)+'</div><div>Runtime effectiveness</div><div>Not verified</div><div>Source completeness</div><div>Not certified</div><div>Components</div><div>'+esc(r.component_scope||"not declared")+'</div><div>MCP links</div><div>'+esc(r.mcp_link_scope||"not declared")+'</div><div>ADG edges</div><div>'+esc(r.adg_edge_scope||"not declared")+'</div><div>MCP call coverage</div><div>'+(r.mcp_agent_call_completeness_verified?"Complete":"Not verified")+'</div></div><h3>Manifest files</h3>'+(files?'<ul>'+files+'</ul>':'<p>No manifest discovered.</p>')+'</div>'+
+ sectionHead("Agent correspondence","Source-qualified matches and provisional name matches are distinguished.")+(rows?'<div class="panel flush table-wrap"><table><thead><tr><th>Agent</th><th>Match basis</th><th>Declaration</th><th>Observation</th><th>Canonical ID</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">No matched agents.</div>')+
+ sectionHead("Conformance issues","All discrepancies and unresolved evidence. Expand a row to inspect the original assessment.")+manifestEvidenceRows(issues)+
+ sectionHead("Repository inventory reconciliation","Component, MCP, ADG and IAM checks, including matched and unresolved rows.")+manifestEvidenceRows(checks)+
+ sectionHead("Relationship and tool policy assessments")+manifestEvidenceRows(m.relationship_assessments||[])+
+ sectionHead("Independent authority contract results")+manifestEvidenceRows(authority);
+ const dashboard=document.getElementById("dashboard");
+ const notice=document.createElement("div");
+ notice.className="panel";
+ notice.innerHTML='<h2>Manifest governance · '+esc(m.status.replaceAll("_"," "))+'</h2><p>'+number(s.issues)+' conformance issues · '+number(s.authority_violations)+' independent authority violations · '+number(s.authority_unresolved)+' unresolved authority assessments.</p><p class="muted">Legacy contract metrics below describe the observed graph only. Review declared intent in the separate manifest view. Runtime effectiveness and source completeness are not verified.</p><button class="back" type="button">Review manifest conformance</button>';
+ notice.querySelector("button").addEventListener("click",()=>showView("manifest-governance"));
+ dashboard.prepend(notice);
+
 }}
 
 function renderEvidence(){{
@@ -2190,7 +2243,7 @@ function renderEvidence(){{
  sectionHead("Diagnostics","Coverage or parsing conditions that may affect completeness.")+(diags.length?diags.map(d=>'<div class="finding" data-sev="medium"><div class="finding-title"><strong>'+esc(d.diagnostic_id||d.code)+'</strong><span class="badge medium">diagnostic</span></div><p>'+esc(d.message)+'</p><div class="muted small">'+loc(d.location)+'</div></div>').join(""):'<div class="empty">No detected coverage diagnostics.</div>');
 }}
 
-renderDashboard();renderAgents();renderComponents();renderSupplyChain();renderFindings();renderPolicy();renderOwasp();renderAttack();renderContracts();renderEvidence();
+renderDashboard();renderAgents();renderComponents();renderSupplyChain();renderFindings();renderPolicy();renderOwasp();renderAttack();renderContracts();renderEvidence();renderManifest();
 {overlay_script}
 </script>
 </body>
