@@ -573,6 +573,7 @@ class Graph:
     workflow_nodes: list[WorkflowDeclaration] = field(default_factory=list)
     # Intent-only data on independently parsed manifest graphs, never observations.
     manifest_repository_inventory: dict[str, Any] | None = None
+    manifest_legacy_identity_fields: list[set[str]] = field(default_factory=list)
 
     def all_tools(self) -> list[Tool]:
         tools = list(self.unbound_tools)
