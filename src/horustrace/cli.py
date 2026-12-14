@@ -493,6 +493,10 @@ def _parser() -> argparse.ArgumentParser:
             "Authority Contract violation or weakens the contract."
         ),
     )
+    diff_parser.add_argument(
+        "--manifest-mode", choices=["report", "enforce"],
+        help="Compare independent manifests and require review of intent or authority changes.",
+    )
     return parser
 
 
@@ -622,7 +626,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "diff":
         try:
             base_ref, head_ref = _parse_revision_range(args.revision_range)
-            report = build_git_diff(args.repo, base_ref, head_ref)
+            report = build_git_diff(
+                args.repo, base_ref, head_ref, manifest_mode=args.manifest_mode,
+            )
         except (
             ValueError,
             GitSnapshotError,
@@ -641,6 +647,20 @@ def main(argv: list[str] | None = None) -> int:
             output = render_diff_markdown(report)
         else:
             output = render_diff_console(report)
+        if args.manifest_mode and args.format != "json":
+            gate = report["manifest_gate"]
+            heading = "## Manifest governance" if args.format == "markdown" else "Manifest governance"
+            output += (
+                f"\n\n{heading}\n"
+                f"Mode: {args.manifest_mode}\n"
+                f"Head conformance issues: {gate['head_issues']}\n"
+                f"Declared intent changes: {gate['intent_changes']}\n"
+                f"Observed authority expansions: {gate['observed_authority_expansions']}\n"
+                f"Analysis incomplete: {gate['analysis_incomplete']}\n"
+                f"Review required: {gate['review_required']}"
+            )
+            for row in report["manifest_intent_delta"]["changes"]:
+                output += f"\n- {row['reason']} ({row['direction']})"
         if args.output:
             args.output.write_text(output + "\n", encoding="utf-8")
         else:
@@ -653,9 +673,23 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         if args.fail_on_authority_regression and report["authority_resolution"]["regressed"]:
             return 1
+        if args.manifest_mode == "enforce":
+            if report["manifest_gate"]["analysis_incomplete"]:
+                return 1
+            if report["manifest_gate"]["review_required"]:
+                return 2
         if args.fail_on_policy_violation and (
             report["authority_policy_delta"]["introduced_violations"]
             or report["authority_policy_delta"]["contract_weakenings"]
+            or (args.manifest_mode and (
+                report["manifest_intent_delta"]["summary"]["weakenings"]
+                or report["manifest_intent_delta"]["summary"]["review_required"]
+                or report["manifest_conformance"]["head"]["summary"]["authority_violations"]
+                or any(
+                    i["reason"] == "legacy_policy_constraints_not_assessed"
+                    for i in report["manifest_conformance"]["head"]["issues"]
+                )
+            ))
         ):
             return 2
         if args.fail_on != "none":
