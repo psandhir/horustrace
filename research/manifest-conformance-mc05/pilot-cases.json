@@ -357,15 +357,21 @@
       "tools": [
         {
           "name": "get_markdown_content",
-          "line": 90
+          "line": 90,
+          "reference_line_start": 89,
+          "reference_start_anchor": "@agent.tool"
         },
         {
           "name": "analyze_content",
-          "line": 98
+          "line": 98,
+          "reference_line_start": 97,
+          "reference_start_anchor": "@agent.tool"
         },
         {
           "name": "generate_components",
-          "line": 154
+          "line": 154,
+          "reference_line_start": 153,
+          "reference_start_anchor": "@agent.tool"
         }
       ],
       "reviewed_python_paths": [
@@ -415,11 +421,15 @@
       "tools": [
         {
           "name": "search_knowledge_base",
-          "line": 43
+          "line": 43,
+          "reference_line_start": 42,
+          "reference_start_anchor": "@Tool"
         },
         {
           "name": "list_documents",
-          "line": 70
+          "line": 70,
+          "reference_line_start": 69,
+          "reference_start_anchor": "@Tool"
         }
       ],
       "reviewed_python_paths": [
@@ -486,7 +496,9 @@
       "tools": [
         {
           "name": "search_reddit",
-          "line": 160
+          "line": 160,
+          "reference_line_start": 159,
+          "reference_start_anchor": "@ai_agent.tool"
         }
       ],
       "reviewed_python_paths": [
