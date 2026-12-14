@@ -12,6 +12,7 @@ from typing import Any
 
 from horustrace.authority_contract import evaluate_relationship
 from horustrace.effective_authority import (
+    EffectiveAuthorityRelationship,
     _agent_instance_key,
     effective_authority_relationships,
 )
@@ -61,6 +62,136 @@ def _selector_matches(agent: Agent, selector: dict, root: Path) -> bool:
     )
 
 
+def _relationship_location(relationship: EffectiveAuthorityRelationship, root: Path) -> dict | None:
+    loc = relationship.location
+    if not loc or not loc.get("path"):
+        return None
+    return _location(
+        SourceLocation(Path(loc["path"]), loc.get("line", 1), loc.get("column", 1)),
+        root,
+    )
+
+
+def _typed_relationships(
+    relationships: list[EffectiveAuthorityRelationship], observed: Graph, root: Path,
+) -> list[dict[str, Any]]:
+    """Project only existing authority evidence; bindings are not runtime calls."""
+    rows = []
+    for rel in relationships:
+        location = _relationship_location(rel, root)
+        row = {
+            "relationship_id": rel.relationship_id,
+            "kind": rel.target_kind,
+            "target": rel.target_name,
+            "observed": location,
+            "resolution": "resolved" if (
+                location is not None and rel.dimensions.get("target") == "resolved"
+            ) else "unresolved",
+        }
+        boundary = rel.semantics.get("delegation_boundary")
+        if rel.target_kind == "skill_catalogue":
+            row["resolution"] = "unresolved"
+        if rel.target_kind != "delegation":
+            rows.append(row)
+        if rel.target_kind == "delegation" or isinstance(boundary, dict):
+            boundary = boundary or {}
+            key = boundary.get("agent_instance_key")
+            targets = [
+                a for a in observed.agents
+                if key and _agent_instance_key(a) == key
+            ]
+            target = targets[0] if len(targets) == 1 else None
+            target_location = _location(target.location, root) if target else None
+            rows.append({
+                **row,
+                "kind": "delegation",
+                "target": boundary.get("target_reference") or "<unresolved-delegation>",
+                "target_source": target_location,
+                "target_canonical_agent_id": (
+                    target.metadata.get("canonical_agent_id") if target else None
+                ),
+                "resolution": "resolved" if (
+                    location is not None and target_location is not None
+                    and boundary.get("resolution") == "unique_agent"
+                ) else "unresolved",
+            })
+    return rows
+
+
+def _target_selector_matches(row: dict, selector: dict) -> bool:
+    location = row.get("target_source") or {}
+    return all(
+        (row.get("target_canonical_agent_id") if key == "canonical_agent_id"
+         else location.get(key)) == value
+        for key, value in selector.items()
+    )
+
+
+def _relationship_checks(
+    declared: Agent, rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Match typed target declarations bidirectionally, without greedy assignment."""
+    claims = declared.metadata.get("manifest_relationships")
+    if claims is None:
+        return []
+    hits = [
+        [
+            i for i, row in enumerate(rows)
+            if row["kind"] == claim["kind"] and row["target"] == claim["target"]
+            and (
+                "source" not in claim or _target_selector_matches(row, claim["source"])
+            )
+        ]
+        for claim in claims
+    ]
+    counts: dict[int, int] = defaultdict(int)
+    for candidates in hits:
+        for index in candidates:
+            counts[index] += 1
+    checks = []
+    for claim, candidates in zip(claims, hits, strict=True):
+        if not candidates:
+            status = "declared_relationship_not_observed"
+        elif len(candidates) != 1 or counts[candidates[0]] != 1:
+            status = "ambiguous_relationship_match"
+        elif rows[candidates[0]]["resolution"] != "resolved":
+            status = "relationship_target_unresolved"
+        else:
+            status = "matched"
+        checks.append({
+            "status": status, "declared": claim,
+            "observed": [rows[i] for i in candidates],
+        })
+    for i, row in enumerate(rows):
+        if not counts[i]:
+            checks.append({
+                "status": "relationship_not_declared", "declared": None,
+                "observed": [row],
+            })
+    return checks
+
+
+def _tool_policy_checks(declared: Agent, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    policy = declared.metadata.get("manifest_tool_policy")
+    if policy is None:
+        return []
+    checks = []
+    for row in rows:
+        if row["kind"] != "tool":
+            continue
+        name = row["target"]
+        if name in policy.get("deny", []):
+            status = "tool_explicitly_denied"
+        elif "allow" in policy and name not in policy["allow"]:
+            status = "tool_not_allowed"
+        elif row["resolution"] != "resolved":
+            status = "tool_policy_target_unresolved"
+        else:
+            status = "not_disallowed"
+        checks.append({"status": status, "observed": row})
+    return checks
+
+
 def build_manifest_conformance(
     observed: Graph, manifests: list[tuple[Path, Graph]], root: Path,
 ) -> dict[str, Any]:
@@ -74,6 +205,7 @@ def build_manifest_conformance(
     issues: list[dict[str, Any]] = []
     matches: list[dict[str, Any]] = []
     contract_results: list[dict[str, Any]] = []
+    relationship_assessments: list[dict[str, Any]] = []
     relationships = effective_authority_relationships(observed)
 
     def issue(reason: str, **details: Any) -> None:
@@ -191,6 +323,31 @@ def build_manifest_conformance(
                     issue("declared_component_not_observed", **details)
                 elif _location(evidence[0].location, root) is None:
                     issue("component_source_unresolved", **details)
+        # Reuse the owner join established by MC02. Do not match by display name.
+        agent_relationships = [
+            r for r in relationships
+            if r.agent_instance_key == owner and r.agent == name
+            and (not r.canonical_agent_id or r.canonical_agent_id == canonical)
+        ]
+        typed_rows = _typed_relationships(agent_relationships, observed, root)
+        relationship_checks = _relationship_checks(d, typed_rows)
+        tool_checks = _tool_policy_checks(d, typed_rows)
+        relationship_assessments.append({
+            "agent": name, "canonical_agent_id": canonical,
+            "observed_agent": location,
+            "relationship_scope": (
+                "explicit" if "manifest_relationships" in d.metadata else "not_declared"
+            ),
+            "tool_policy_scope": (
+                "explicit" if "manifest_tool_policy" in d.metadata else "not_declared"
+            ),
+            "observed_relationships": typed_rows,
+            "relationship_checks": relationship_checks,
+            "tool_policy_checks": tool_checks,
+        })
+        for check in relationship_checks + tool_checks:
+            if check["status"] not in {"matched", "not_disallowed"}:
+                issue(check["status"], agent=name, observed_agent=location, check=check)
         contract = d.policy.authority
         if contract is None:
             issue("authority_contract_missing", agent=name)
@@ -204,16 +361,15 @@ def build_manifest_conformance(
             issue("authority_contract_empty", agent=name)
         # Evaluate only observed relationships. Never copy the declared policy,
         # tool approval, roles or permissions into the source graph.
-        agent_relationships = [
-            r for r in relationships
-            if r.agent_instance_key == owner and r.agent == name
-        ]
+        for r in relationships:
+            if (
+                r.agent_instance_key == owner and r.agent == name
+                and r.canonical_agent_id and r.canonical_agent_id != canonical
+            ):
+                issue("authority_owner_unresolved", agent=name, observed=location)
         if not agent_relationships:
             issue("authority_relationships_not_observed", agent=name)
         for relationship in agent_relationships:
-            if relationship.canonical_agent_id and relationship.canonical_agent_id != canonical:
-                issue("authority_owner_unresolved", agent=name, observed=location)
-                continue
             for result in evaluate_relationship(relationship, contract):
                 contract_results.append({
                     **result.as_dict(), "canonical_agent_id": canonical,
@@ -252,6 +408,15 @@ def build_manifest_conformance(
             ),
         },
         "agent_matches": matches,
+        "relationship_assessments": relationship_assessments,
+        "relationship_scope": "effective_authority_bindings_not_runtime_calls",
+        "repository_scope_not_assessed": {
+            "global_identities": len(observed.identities),
+            "unbound_tools": len(observed.unbound_tools),
+            "unbound_skills": len(observed.unbound_skills),
+            "unbound_mcp_servers": len(observed.unbound_mcp_servers),
+            "unresolved_mcp_references": len(observed.unresolved_mcp_references),
+        },
         "issues": issues,
         "authority_results": contract_results,
     }
