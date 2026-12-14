@@ -1,6 +1,7 @@
 """Revision-local manifest intent delta; never overlay declarations on source."""
 from __future__ import annotations
 
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -66,6 +67,14 @@ def compare_manifest_intent(
         change("manifest_file_removed", path=path)
     for path in sorted(head_files - base_files):
         change("manifest_file_added", path=path)
+    # Catch changes to fields outside the typed comparator as well. A byte
+    # change is a review signal, not proof of semantic policy weakening.
+    for path in sorted(base_files & head_files):
+        before_digest = hashlib.sha256((base_root / path).read_bytes()).hexdigest()
+        after_digest = hashlib.sha256((head_root / path).read_bytes()).hexdigest()
+        if before_digest != after_digest:
+            change("manifest_content_changed", path=path,
+                   before_digest=before_digest, after_digest=after_digest)
 
     left, right = _agents(base), _agents(head)
     for key in sorted(left.keys() | right.keys()):
