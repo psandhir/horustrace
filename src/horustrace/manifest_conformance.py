@@ -195,6 +195,7 @@ def _tool_policy_checks(declared: Agent, rows: list[dict[str, Any]]) -> list[dic
 
 def build_manifest_conformance(
     observed: Graph, manifests: list[tuple[Path, Graph]], root: Path,
+    *, strict: bool = False,
 ) -> dict[str, Any]:
     """Reconcile independently collected source and declaration graphs.
 
@@ -382,12 +383,36 @@ def build_manifest_conformance(
                 )
 
     repository_report = repository_inventory_report(observed, manifests, root)
+    if strict:
+        # Missing declarations must not silently narrow the assessed scope.
+        for _, intent in manifests:
+            for agent in intent.agents:
+                details = {"agent": agent.name, "declared": _location(agent.location, root)}
+                for field, reason in (
+                    ("manifest_source_selector", "agent_source_selector_missing"),
+                    ("manifest_relationships", "agent_relationship_inventory_missing"),
+                    ("manifest_tool_policy", "agent_tool_policy_missing"),
+                ):
+                    if field not in agent.metadata:
+                        issue(reason, **details)
+        for field in ("component_scope", "mcp_link_scope", "adg_edge_scope"):
+            if repository_report[field] != "explicit":
+                issue("repository_inventory_scope_missing", scope=field)
+        if repository_report["legacy_global_identity_declarations_not_assessed"]:
+            issue("legacy_global_identity_contract_not_assessed")
+        if (
+            any(a.mcp_servers for a in observed.agents)
+            or observed.unresolved_mcp_references
+        ):
+            issue("mcp_agent_call_coverage_unresolved")
+
     for check in repository_report["checks"]:
         if check["status"] != "matched":
             issue(check["status"], check=check)
 
     return {
         "schema_version": 1,
+        "coverage_profile": "strict" if strict else "declared_scopes_only",
         "status": "review_required" if issues else "no_detected_discrepancies",
         "runtime_effectiveness": "not_verified",
         "source_completeness_certified": False,
