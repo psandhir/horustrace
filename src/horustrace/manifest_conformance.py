@@ -388,6 +388,22 @@ def build_manifest_conformance(
         for _, intent in manifests:
             for agent in intent.agents:
                 details = {"agent": agent.name, "declared": _location(agent.location, root)}
+                # The independent conformance evaluator must not silently
+                # drop legacy overlay policy constraints in governed scans.
+                legacy_policy = agent.policy
+                unsupported = [
+                    field for field in (
+                        "required_capabilities", "denied_capabilities", "required_skills",
+                        "allowed_skills", "denied_skills", "allowed_resources",
+                        "allowed_destinations", "require_approval_for",
+                        "max_privileged_capabilities",
+                    )
+                    if (getattr(legacy_policy, field) is not None
+                        if field == "max_privileged_capabilities"
+                        else bool(getattr(legacy_policy, field)))
+                ]
+                if unsupported:
+                    issue("legacy_policy_constraints_not_assessed", fields=unsupported, **details)
                 for field, reason in (
                     ("manifest_source_selector", "agent_source_selector_missing"),
                     ("manifest_relationships", "agent_relationship_inventory_missing"),
