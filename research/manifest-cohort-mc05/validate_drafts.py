@@ -11,6 +11,8 @@ import yaml
 from horustrace.manifest_schema import validate
 
 ROOT = Path(__file__).resolve().parent
+DRAFT_FILENAME = "horustrace.manifest.draft.yaml"
+ACTIVE_FILENAMES = {"horustrace.manifest.yaml", "horustrace.manifest.yml"}
 
 
 def fail(field, message):
@@ -42,8 +44,15 @@ def main():
     assert {c["case_id"] for c in cases} == set(refs) == set(pins)
     assert len({(c["repo"], c["sha"]) for c in cases}) == 34
 
+    # Do not allow research data to become active policy of the scanner repo.
+    assert not any(p.name in ACTIVE_FILENAMES for p in ROOT.rglob("*") if p.is_file())
+    assert {p.relative_to(ROOT).as_posix() for p in ROOT.rglob(DRAFT_FILENAME)} == {
+        c["manifest"] for c in cases
+    }
+
     for c in cases:
         cid = c["case_id"]
+        assert c["manifest"] == f"{cid}/{DRAFT_FILENAME}"
         ref = refs[cid]
         doc = yaml.safe_load((ROOT / c["manifest"]).read_text())
         validate(doc, fail)

@@ -10,6 +10,10 @@ All 34 pinned Pydantic cases. Reference commit `3b5584fa1a0ff461e8d1e7010231be57
 - The files use the agreed v1 syntax. Schema validation is distinct from full loader acceptance, strict conformance and source identity closure. The AWS notebook draft deliberately contains zero representable agent declarations; do not treat it as an accepted governed scan.
 - Stage only in isolated, pinned cohort worktrees after reviewing name/selector and closure decisions. Do not run enforcement as a clean positive control; report-only diagnostic replay can identify discrepancies, which must be adjudicated against source, never resolved simply by changing expected data to match the scanner.
 
+## Draft storage and activation boundary
+
+All research manifests are stored as `horustrace.manifest.draft.yaml`, rather than either active manifest filename. They are YAML with the same v1 content and are validated explicitly by the dedicated draft validator. The research collection is not an application and its source selectors refer to 34 different pinned external repositories. Never apply these declarations to the HorusTrace repository itself. Only during an explicit, source-pin-verified cohort study, copy an individually reviewed draft to the target checkout as `horustrace.manifest.yaml`; do not activate it in the research tree. The notebook-only draft is not eligible for deployment.
+
 ## Next acceptance gates
 
 1. Run the schema and reference-accounting validator on the committed draft. 2. Independently review each pinned source declaration, scope and exact name/line, including notebook identity extension, conditional variants and authority. 3. Author and label approved/synthetic intent separately; resolve or explicitly retain unknown scopes. 4. Create dedicated manifest-enabled cohort commits without changing original source, retain hashes and run baseline report/enforce plus seeded source-only and manifest-only mutations. 5. Freeze a separate independently adjudicated reference before computing accuracy or false-acceptance rates.
