@@ -766,6 +766,36 @@ certification of complete discovery or runtime compliance. General MCP
 dispatch coverage and native scan/diff/action integration remain follow-up
 work (#321).
 
+### Governed native scans
+
+Use the normal scan command with an explicit manifest mode:
+
+```bash
+horustrace scan . --manifest-mode report --format json
+horustrace scan . --manifest-mode enforce --format sarif --output results.sarif
+```
+
+Both modes collect source observations once, separately from manifest intent,
+and run the same strict conformance evaluator as `manifest-check`. The
+report is embedded in JSON and SARIF run properties; console output shows
+the status, counts and issue reasons. `report` does not independently
+fail on conformance issues; `enforce` returns exit 2 on any conformance
+issue, including missing manifests, missing scopes and unresolved evidence.
+Existing analysis-incomplete and severity gates still apply. The
+`--fail-on-policy-violation` gate also checks independently evaluated
+manifest authority violations and unassessed legacy policy constraints.
+
+Governed scans require a repository directory and deterministic source evidence;
+LLM enrichment is not supported in this mode. They never overlay manifest
+objects into observed inventory or authority. The ordinary legacy
+`authority_contract` report remains separate; the intended contract checks
+are in `manifest_conformance.authority_results`. Non-authority legacy policy
+constraints not evaluated independently are explicitly reported as unresolved,
+rather than silently dropped. Without `--manifest-mode`, existing scan
+behavior is unchanged during migration. Native diff, GitHub Action and HTML
+report integration remain separate work. Strict MCP completeness limitations
+still apply; neither mode certifies runtime compliance.
+
 ## Change-aware Git analysis
 
 Compare two committed Git revisions without checking out or executing target code:
