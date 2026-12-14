@@ -152,10 +152,14 @@ def _field_checks(expected: dict, actual: dict, *, scope: str) -> list[dict]:
 
 
 def _legacy_iam_checks(graph: Graph, manifests: list[tuple[Path, Graph]], root: Path) -> list[dict]:
-    claims = [identity for _, intent in manifests for identity in intent.identities]
-    counts = Counter(identity.name for identity in claims)
+    claims = [
+        (identity, intent.manifest_legacy_identity_fields[index]
+         if index < len(intent.manifest_legacy_identity_fields) else None)
+        for _, intent in manifests for index, identity in enumerate(intent.identities)
+    ]
+    counts = Counter(identity.name for identity, _ in claims)
     checks = []
-    for claim in claims:
+    for claim, explicit in claims:
         candidates = [identity for identity in graph.identities if identity.name == claim.name]
         detail = {"identity": claim.name, "match_basis": "legacy_unique_name"}
         if not candidates:
@@ -170,10 +174,13 @@ def _legacy_iam_checks(graph: Graph, manifests: list[tuple[Path, Graph]], root: 
             checks.append({"status": "legacy_iam_source_unresolved", **detail})
             continue
         expected = _iam_fields(claim)
-        # Legacy normalization loses presence for empty collections; do not
-        # silently treat an omitted field as an explicit negative grant.
-        expected = {key: value for key, value in expected.items()
-                    if value not in (None, [], "", "generic")}
+        # Parsed manifests retain field presence, including explicit empty sets.
+        # Older programmatic graphs lack that metadata and remain provisional.
+        expected = {
+            key: value for key, value in expected.items()
+            if (key in explicit if explicit is not None
+                else value not in (None, [], "", "generic"))
+        }
         if not expected:
             checks.append({"status": "legacy_iam_contract_empty", **detail})
         for check in _field_checks(expected, _iam_fields(observed), scope="iam"):
