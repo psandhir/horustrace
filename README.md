@@ -792,9 +792,38 @@ objects into observed inventory or authority. The ordinary legacy
 are in `manifest_conformance.authority_results`. Non-authority legacy policy
 constraints not evaluated independently are explicitly reported as unresolved,
 rather than silently dropped. Without `--manifest-mode`, existing scan
-behavior is unchanged during migration. Native diff, GitHub Action and HTML
-report integration remain separate work. Strict MCP completeness limitations
+behavior is unchanged during migration. GitHub Action and HTML report
+integration remain separate work. Strict MCP completeness limitations
 still apply; neither mode certifies runtime compliance.
+
+### Governed Git diff
+
+```bash
+horustrace diff origin/main..HEAD --manifest-mode report --format markdown
+horustrace diff origin/main..HEAD --manifest-mode enforce --format json
+```
+
+The committed base and head snapshots are scanned independently without
+manifest overlays, local worktree changes, or default finding suppressions.
+Both strict conformance reports and a separate `manifest_intent_delta` are
+included in JSON. Console and Markdown summarize the gate and intent changes.
+The existing Authority Contract comparator classifies changes on uniquely
+matched declared identities; ordinary tool allowlist expansion and removal
+of denials are detected separately. Changed or removed source selectors
+require identity review, and omitted repository scopes are not empty scopes.
+
+Enforcement returns 1 for incomplete analysis of either revision, or 2 for
+head conformance issues, any declared intent change, or observed effective
+authority expansion. All manifest byte changes require review, including
+comments and formatting: this conservative catch-all prevents unclassified
+policy changes from silently passing, but does not label every edit a proven
+weakening. The existing policy-violation gate also blocks governed intent
+review requirements, observed head authority violations and unassessed legacy
+policy constraints. Existing finding severity and authority regression gates
+remain active. Report mode alone does not block these manifest-specific
+issues. This slice does not implement an approval workflow or certify semantic
+equivalence across revisions. Use the explicit governed mode; legacy diff is
+unchanged.
 
 ## Change-aware Git analysis
 

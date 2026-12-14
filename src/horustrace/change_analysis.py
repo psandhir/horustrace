@@ -11,6 +11,8 @@ from horustrace.authority_policy_delta import compare_authority_contracts
 from horustrace.authority_resolution import compare_authority_resolution
 from horustrace.config import load_config
 from horustrace.git_snapshot import GitSnapshot, materialize_git_ref
+from horustrace.manifest_conformance import build_manifest_conformance
+from horustrace.manifest_policy_delta import compare_manifest_intent
 from horustrace.models import Finding, Graph, Severity
 from horustrace.scanner import scan
 from horustrace.security_review import build_security_review
@@ -364,8 +366,12 @@ def compare_scans(
     }
 
 
-def build_git_diff(repo: Path, base_ref: str, head_ref: str) -> dict[str, Any]:
+def build_git_diff(
+    repo: Path, base_ref: str, head_ref: str, *, manifest_mode: str | None = None,
+) -> dict[str, Any]:
     """Materialize and scan two Git revisions, then compare their security models."""
+    if manifest_mode not in {None, "report", "enforce"}:
+        raise ValueError("unsupported manifest mode")
     with ExitStack() as stack:
         base_snapshot: GitSnapshot = stack.enter_context(
             materialize_git_ref(repo, base_ref)
@@ -376,17 +382,21 @@ def build_git_diff(repo: Path, base_ref: str, head_ref: str) -> dict[str, Any]:
 
         base_config = load_config(base_snapshot.root, None)
         head_config = load_config(head_snapshot.root, None)
+        base_manifests = [] if manifest_mode else None
+        head_manifests = [] if manifest_mode else None
         base_graph, base_findings = scan(
             base_snapshot.root,
             use_default_suppressions=False,
             config=base_config,
+            manifest_observations=base_manifests,
         )
         head_graph, head_findings = scan(
             head_snapshot.root,
             use_default_suppressions=False,
             config=head_config,
+            manifest_observations=head_manifests,
         )
-        return compare_scans(
+        report = compare_scans(
             base_graph,
             base_findings,
             base_snapshot.root,
@@ -400,6 +410,32 @@ def build_git_diff(repo: Path, base_ref: str, head_ref: str) -> dict[str, Any]:
             base_skipped_entries=base_snapshot.skipped_non_regular_entries,
             head_skipped_entries=head_snapshot.skipped_non_regular_entries,
         )
+        if base_manifests is not None and head_manifests is not None:
+            base_conformance = build_manifest_conformance(
+                base_graph, base_manifests, base_snapshot.root, strict=True,
+            )
+            head_conformance = build_manifest_conformance(
+                head_graph, head_manifests, head_snapshot.root, strict=True,
+            )
+            intent = compare_manifest_intent(
+                base_manifests, base_snapshot.root, head_manifests, head_snapshot.root,
+            )
+            report["manifest_mode"] = manifest_mode
+            report["manifest_conformance"] = {
+                "base": base_conformance, "head": head_conformance,
+            }
+            report["manifest_intent_delta"] = intent
+            report["manifest_gate"] = {
+                "head_issues": head_conformance["summary"]["issues"],
+                "intent_changes": intent["summary"]["changes"],
+                "observed_authority_expansions": report["summary"]["expanded_authority_relationships"],
+                "analysis_incomplete": (
+                    report["base"]["analysis_incomplete"] or report["head"]["analysis_incomplete"]
+                ),
+            }
+            gate = report["manifest_gate"]
+            gate["review_required"] = any(gate.values())
+        return report
 
 
 def _format_location(record: dict[str, Any]) -> str:
