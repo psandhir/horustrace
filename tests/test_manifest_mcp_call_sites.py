@@ -9,7 +9,6 @@ from horustrace.manifest_repository_inventory import repository_inventory_report
 from horustrace.models import Agent, Graph, MCPServer, SourceLocation, Tool
 from horustrace.scanner import scan
 
-
 _AGENT = """from pydantic_ai import Agent
 from pydantic_ai.mcp import MCPServerStdio
 client = MCPServerStdio("python", ["provider.py"])
