@@ -1,0 +1,249 @@
+{
+  "run_id": 49240280134,
+  "head": "ef1ca6fe9cc76ec88be19e06595ef245b78d020b",
+  "base": "331c93322b4a4098d5c87770b03929736bdaf44a",
+  "checkout": "49fbe724a586f5d2c543106f7a1c0201ed2f74be",
+  "reference_sha": "c35ac1c93ae12c070355f393bbc4b77879078293",
+  "reference_digest": "7d7b01bd5c9faeb466aa27f45ae71bc677802562fc33364c66c21dd6caea2490",
+  "cohort_digest": "3efc0558fe5c1d420a340f824a86a10977b061016524e1928cec6c1f14a7d4bb",
+  "artifacts": [
+    {
+      "case_id": "rw-147",
+      "artifact_id": 16729096298,
+      "sha256": "d94b9d4ae47df50c6b289acd94a471a8611f16976e0b5d8483938a0499ee8f5c",
+      "repo": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "source_sha": "0369d0675851071e9f2da850951144e2bb022b3f"
+    },
+    {
+      "case_id": "rw-148",
+      "artifact_id": 16728163597,
+      "sha256": "540e8df63463077e8f58f6dae3bedbd2117790404a943c7079485792b5a15160",
+      "repo": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "source_sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb"
+    },
+    {
+      "case_id": "rw-149",
+      "artifact_id": 16728966667,
+      "sha256": "62a5d8307d9b34966600f5d62c85648dbf3eba80e5fbc713c82e1eba88c1ede9",
+      "repo": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4"
+    },
+    {
+      "case_id": "rw-150",
+      "artifact_id": 16728639042,
+      "sha256": "6f55ebfc530b62129b9283211e1f2520255478082dc2e18c0e47d212870410bc",
+      "repo": "Amar-Ag/project-ideation-tool",
+      "source_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167"
+    },
+    {
+      "case_id": "rw-151",
+      "artifact_id": 16728139259,
+      "sha256": "2469594a19a38955f9e678a875dbcd3cbeacb161b9941ee0fa75a7414e8c4742",
+      "repo": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79"
+    },
+    {
+      "case_id": "rw-152",
+      "artifact_id": 16729540451,
+      "sha256": "daf799b13bb3e4e501d208eac971d284e6d0d5ab86398dd3308fbe8a540ebddd",
+      "repo": "kumarvipu1/agentic-ppt-slide",
+      "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8"
+    },
+    {
+      "case_id": "rw-153",
+      "artifact_id": 16728283269,
+      "sha256": "92271bfe185791ee8f19f8e4863bcbc2d768bc4d8473358c83b6c571ed43c3ee",
+      "repo": "abhaybhargav/pydanticai-sec-research-assistant",
+      "source_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f"
+    },
+    {
+      "case_id": "rw-154",
+      "artifact_id": 16728951777,
+      "sha256": "988d3f1fa414f3e930a5ba1776facb40bd73553e6379b2f199bd1b9a28b91ffc",
+      "repo": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e"
+    },
+    {
+      "case_id": "rw-155",
+      "artifact_id": 16729865332,
+      "sha256": "88fbd1dad2819bc4b0ed79df6a677b92e083cedbfb5c3fa2628daedeaad24c10",
+      "repo": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6"
+    },
+    {
+      "case_id": "rw-156",
+      "artifact_id": 16729725904,
+      "sha256": "4f882d466f95cf7b8aa7666e9a6eea81d94bc0b6781e31852b435f736e5403f4",
+      "repo": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "source_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85"
+    },
+    {
+      "case_id": "rw-157",
+      "artifact_id": 16728687628,
+      "sha256": "0e2f605534013d1e0c3084ce7291236e65f18b8c287b5154408995c374e344a7",
+      "repo": "LuizaRubim/chatbot_agent_music",
+      "source_sha": "54f135d00726cb8d91d8692498ebd03e214b4199"
+    },
+    {
+      "case_id": "rw-158",
+      "artifact_id": 16729466870,
+      "sha256": "15cbf45f8f3afe8be830910771f0443a02c64368a15be8c13292a67ef1b4d84a",
+      "repo": "newsbubbles/matplotlib_mcp",
+      "source_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07"
+    },
+    {
+      "case_id": "rw-159",
+      "artifact_id": 16728902629,
+      "sha256": "8abeaedc0b75336c34cef6699d0af2d4cfc59a025a0de588b95eee1e772c090a",
+      "repo": "GB153/AlpacaAgent",
+      "source_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711"
+    },
+    {
+      "case_id": "rw-160",
+      "artifact_id": 16729213126,
+      "sha256": "5e9bc1eb8d59a8ba1f319fd5078415faa7db7f2064f444cdfe0c7dd74c07c9f9",
+      "repo": "lladdy/progressive-disclosure-ai-assistant",
+      "source_sha": "6e46f905897f4d89ad7219041505b17e81f2114c"
+    },
+    {
+      "case_id": "rw-161",
+      "artifact_id": 16728712778,
+      "sha256": "f65aeae0b44631a0abaf4594ec8f27b57562dee5ba7e9f4daa4893736babdd92",
+      "repo": "mars-mx/portfolio",
+      "source_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3"
+    },
+    {
+      "case_id": "rw-162",
+      "artifact_id": 16728269326,
+      "sha256": "ee2a07129bc0a432fe52d9210a4a144d6eaee5e2377e26f1caef8198484d8304",
+      "repo": "SadeepaNHerath/risk-management-learning-agent",
+      "source_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9"
+    },
+    {
+      "case_id": "rw-163",
+      "artifact_id": 16729427893,
+      "sha256": "750bd51e7fb4b3d3a177a1733d40dac632c11f31eca0db2156c12c0ec061cddb",
+      "repo": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d"
+    },
+    {
+      "case_id": "rw-164",
+      "artifact_id": 16728654746,
+      "sha256": "70e9dba433ae1c4f04daa4cf42f3afd25311441f3a04903512df71c1d95d4180",
+      "repo": "amscotti/local-LLM-with-RAG",
+      "source_sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb"
+    },
+    {
+      "case_id": "rw-165",
+      "artifact_id": 16729188636,
+      "sha256": "b04915b9d716f85b6450f2e33524410cda6dc847eefa9428d8f625be84d6055c",
+      "repo": "abuiles/ramon",
+      "source_sha": "890b364018b8aea2ec50405cdde700fe824a9082"
+    },
+    {
+      "case_id": "rw-166",
+      "artifact_id": 16729880633,
+      "sha256": "bd528c67c888fe8d2c72196fbf526c3fba50d0246605ecdb170413b40b0e5714",
+      "repo": "NateMerriman/crawl4AI-agent-v2",
+      "source_sha": "8aed07f14bc2088890d899044b7e63ee83f61926"
+    },
+    {
+      "case_id": "rw-167",
+      "artifact_id": 16728418668,
+      "sha256": "219ec8481a7380af4e55f7284c17ab4a5f310b8565c03eecc22715dd2b3c2cad",
+      "repo": "coleam00/second-brain-research-dashboard",
+      "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e"
+    },
+    {
+      "case_id": "rw-168",
+      "artifact_id": 16729467327,
+      "sha256": "6351087e62f6f018ed5b3b2729b7a865619e699ae40a8d075a97cfb52c3046c4",
+      "repo": "hypermemory-ai/openrouter_provider_validator",
+      "source_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba"
+    },
+    {
+      "case_id": "rw-169",
+      "artifact_id": 16728304955,
+      "sha256": "e2ab8e5e7700e2c2c4713f92036fd95f27b94ab2f8fa593ec0c26d48048af68f",
+      "repo": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4"
+    },
+    {
+      "case_id": "rw-170",
+      "artifact_id": 16728789281,
+      "sha256": "0a144c4439dde03a9340261ff7814a6572e8e5ca49d1e860db8989e68308e2b0",
+      "repo": "Croups/smart-web-scraper",
+      "source_sha": "a157701a22ae1853a00156b2364830130958c82d"
+    },
+    {
+      "case_id": "rw-171",
+      "artifact_id": 16728134353,
+      "sha256": "38921cb8ae93c3f4a8a025695ccaa28a9ea71619bcaf1c98433016de1f440021",
+      "repo": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61"
+    },
+    {
+      "case_id": "rw-172",
+      "artifact_id": 16729278514,
+      "sha256": "39926812db4dc7d365d93ed8033e815d721da57662e6ac26cb271a31f3e22fb7",
+      "repo": "Krishnanand2517/rag-doc-agent",
+      "source_sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8"
+    },
+    {
+      "case_id": "rw-173",
+      "artifact_id": 16729246677,
+      "sha256": "66e25a5b8c8b4b7193a363377de3dcff04234b97e3e9fcf8c6d18952345043dc",
+      "repo": "xxLizXxx/AI-AgentTools-1",
+      "source_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc"
+    },
+    {
+      "case_id": "rw-174",
+      "artifact_id": 16729042396,
+      "sha256": "dc2b7178dcafbe532d9985858d7c6acdc6401da683ce71878024a1c5a47d446e",
+      "repo": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266"
+    },
+    {
+      "case_id": "rw-175",
+      "artifact_id": 16729053890,
+      "sha256": "d7186fafb6a14b56e007cc934a37df422b02c72bf7f8a751da0a1358e3b5662f",
+      "repo": "coleam00/orbit-support-agent",
+      "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c"
+    },
+    {
+      "case_id": "rw-176",
+      "artifact_id": 16728503445,
+      "sha256": "6ace789280260f8bbd4524bd5c4275fd1ba455567d2b56a196afb91a217ed4f0",
+      "repo": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc"
+    },
+    {
+      "case_id": "rw-177",
+      "artifact_id": 16730090269,
+      "sha256": "b87388f52af7af54dd6c3faeb5c879f1f096ebfd1825ba7e0b7eb8df82353f67",
+      "repo": "JUN176/exp-agent",
+      "source_sha": "e20250253039d4148ab8caca293a4cfef0f214af"
+    },
+    {
+      "case_id": "rw-178",
+      "artifact_id": 16729890763,
+      "sha256": "db42bb68d58264d4e0f3ccc6551d9886e4049ba16bbb13b4c9e8e460f4165eb9",
+      "repo": "MhankBarBar/zero-ichi",
+      "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6"
+    },
+    {
+      "case_id": "rw-179",
+      "artifact_id": 16730040579,
+      "sha256": "16b0b2204cc97ef13e93756e7409d6f7c06e2112c71a97ddac05db3b5a0c3de6",
+      "repo": "ShariqAli-Dev/graphiti-poc",
+      "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d"
+    },
+    {
+      "case_id": "rw-180",
+      "artifact_id": 16728503506,
+      "sha256": "74e9bf44fe3c907e7af5ded59024493cc5549c1b624084c969dc3df1213e1045",
+      "repo": "kai-feinberg/reddit-agent",
+      "source_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7"
+    }
+  ]
+}
