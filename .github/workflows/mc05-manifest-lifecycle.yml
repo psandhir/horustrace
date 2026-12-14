@@ -1,0 +1,88 @@
+name: MC05 manifest-enabled lifecycle study
+on:
+  pull_request:
+    paths:
+      - 'research/manifest-lifecycle-mc05/**'
+      - '.github/workflows/mc05-manifest-lifecycle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install scanner only
+        run: python -m pip install .
+      - name: Run manifest-enabled source and Git revision study
+        run: |
+          mkdir -p results
+          python research/manifest-lifecycle-mc05/run_study.py --output results --workspace "$RUNNER_TEMP/mc05-lifecycle"
+      - name: Read immutable control revisions
+        id: revisions
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          doc = json.loads(Path("results/bounded-control.json").read_text())
+          row = next(r for r in doc["results"] if r["scenario"] == "new_tool")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("base=" + row["base"], file=f)
+              print("head=" + row["head"], file=f)
+              print("baseline_exit=" + str(doc["baseline_exit"]), file=f)
+              print("diff_exit=" + str(row["diff_exit"]), file=f)
+          PY
+      - name: Exercise native governed Action baseline
+        id: scan
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: scan
+          path: ${{ runner.temp }}/mc05-lifecycle/bounded-control
+          manifest-mode: enforce
+          fail-on: none
+          format: json
+      - name: Exercise native governed Action source change
+        id: delta
+        continue-on-error: true
+        uses: ./
+        with:
+          mode: diff
+          path: ${{ runner.temp }}/mc05-lifecycle/bounded-control
+          base-sha: ${{ steps.revisions.outputs.base }}
+          head-sha: ${{ steps.revisions.outputs.head }}
+          manifest-mode: enforce
+          fail-on: none
+      - name: Verify Action agrees with native scanner decisions
+        env:
+          SCAN_OUTCOME: ${{ steps.scan.outcome }}
+          DIFF_OUTCOME: ${{ steps.delta.outcome }}
+          NATIVE_SCAN: ${{ steps.revisions.outputs.baseline_exit }}
+          NATIVE_DIFF: ${{ steps.revisions.outputs.diff_exit }}
+          BASE: ${{ steps.delta.outputs.base-sha }}
+          HEAD: ${{ steps.delta.outputs.head-sha }}
+          EXPECTED_BASE: ${{ steps.revisions.outputs.base }}
+          EXPECTED_HEAD: ${{ steps.revisions.outputs.head }}
+          REPORT: ${{ steps.delta.outputs.report-path }}
+        run: |
+          test "$BASE" = "$EXPECTED_BASE"
+          test "$HEAD" = "$EXPECTED_HEAD"
+          test -f "$REPORT"
+          cp "$REPORT" results/action-delta.md
+          if [[ "$NATIVE_SCAN" == 0 ]]; then test "$SCAN_OUTCOME" = success; else test "$SCAN_OUTCOME" = failure; fi
+          if [[ "$NATIVE_DIFF" == 0 ]]; then test "$DIFF_OUTCOME" = success; else test "$DIFF_OUTCOME" = failure; fi
+      - name: Archive lifecycle study evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mc05-lifecycle-evidence
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
