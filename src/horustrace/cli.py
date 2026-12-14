@@ -560,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             config = load_config(root, args.config)
             graph, _ = scan(root, config=config, manifest_observations=manifests)
-            report = build_manifest_conformance(graph, manifests, root)
+            report = build_manifest_conformance(graph, manifests, root, strict=True)
             output = json.dumps(report, indent=2)
             if args.output:
                 args.output.write_text(output + "\n", encoding="utf-8")
