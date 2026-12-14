@@ -411,6 +411,35 @@ def main():
             authority_ids.add(bid)
         if len(authority_ids) != authority["summary"]["assessments"]:
             raise ValueError("Wave D authority assessment count mismatch")
+        paths = candidate["path_assessment"]
+        if (paths["findings_claims"] or paths["attack_path_claims"] or paths["production_projection"]
+                or paths["score_eligible"] or len(paths["rows"]) != paths["summary"]["proposals"]
+                or len(paths["rows"]) > paths["summary"]["budget"]):
+            raise ValueError("Wave D path crossed security promotion boundary or budget")
+        seen_paths = set()
+        nodes = {n["entity_id"]: n for n in candidate["semantic_discovery"]["entities"]}
+        for row in paths["rows"]:
+            ids = tuple(row["binding_ids"])
+            chain = [bindings.get(bid) for bid in ids]
+            if (not ids or len(set(ids)) != len(ids) or ids in seen_paths or None in chain
+                    or ids[0] not in authority_ids
+                    or chain[0]["source_id"] != row["canonical_agent_id"]
+                    or any(x["target_id"] != y["source_id"] for x, y in zip(chain, chain[1:]))
+                    or row["disposition"] != "blocked_candidate" or row["findings_claims"]
+                    or row["attack_path_claims"] or row["score_eligible"] or row["production_projection"]
+                    or row["static_source_to_sink_established"] or row["authority_reachability_established"]):
+                raise ValueError("Wave D path evidence mismatch")
+            owner = nodes[row["canonical_agent_id"]]["metadata"]
+            if (row["call_context"] != owner.get("call_context", [])
+                    or row["source_context"] != owner.get("source_context", "unknown")):
+                raise ValueError("Wave D path context mismatch")
+            if (row["proposal_kind"] == "owner_binding" and len(chain) != 1
+                    or row["proposal_kind"] == "mcp_source_composition" and
+                    [e["kind"] for e in chain] != ["agent_binds_client", "client_connects_to_server", "exposes_tool"]
+                    or row["proposal_kind"] not in {"owner_binding", "mcp_source_composition"}):
+                raise ValueError("Wave D path shape mismatch")
+            seen_paths.add(ids)
+        result["summary"]["path_assessment"] = paths["summary"]
         result["wave_d_candidate"] = candidate
         result["summary"]["wave_d_candidate"] = candidate["summary"]
         result["summary"]["authority_assessment"] = authority["summary"]

@@ -356,6 +356,10 @@ def main():
 
         detail["wave_d_candidate"]["authority_assessment"] = assess_candidate_authority(
             detail["wave_d_candidate"])
+        from horustrace.wave_d_path_candidate import assess_candidate_paths
+
+        candidate = detail["wave_d_candidate"]
+        candidate["path_assessment"] = assess_candidate_paths(candidate, candidate["authority_assessment"])
         for key in ("source_constructor_sites", "scoped_registration_witnesses",
                     "variant_registration_witnesses", "class_collection_templates",
                     "factory_invocation_witnesses", "class_collection_caller_witnesses"):
