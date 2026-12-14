@@ -2196,13 +2196,18 @@ function renderContracts(mode="all"){{
  '<div class="cards">'+metric("Agents with contract",DATA.summary.agents_with_contract)+metric("Violations",DATA.summary.contract_violations,DATA.summary.contract_violations?"critical":"")+metric("Unresolved checks",DATA.summary.contract_unresolved,DATA.summary.contract_unresolved?"warn":"")+'</div>'+
  '<div class="toolbar"><div class="filter-chips">'+chips+'</div><div class="muted small">'+number(items.length)+' agents in view</div></div>'+
  (rows?'<div class="panel flush table-wrap"><table><thead><tr><th>Agent</th><th>Status</th><th>Violations</th><th>Unresolved</th><th>Relationships evaluated</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">No agents matched this contract filter.</div>');
+ if(DATA.manifest_conformance){{
+  const notice=document.createElement("div");notice.className="panel";
+  notice.textContent="Independent declared manifest contracts are assessed in Manifest governance, not in this observed-graph contract view.";
+  root.prepend(notice);
+ }}
  bindAgentRows(root);root.querySelectorAll("[data-contract-filter]").forEach(btn=>btn.addEventListener("click",()=>renderContracts(btn.dataset.contractFilter)));
 }}
 
-function manifestEvidenceRows(rows){{ 
+function manifestEvidenceRows(rows){{
  return rows.length?rows.map(row=>'<details class="panel"><summary><strong>'+esc(row.reason||row.status||row.agent||row.kind||"Evidence")+'</strong> · '+esc(row.agent||row.component||row.field||row.declared?.name||"")+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(JSON.stringify(row,null,2))+'</pre></details>').join(""):'<div class="empty">No entries in this category.</div>';
 }}
-function renderManifest(){{ 
+function renderManifest(){{
  const m=DATA.manifest_conformance;
  if(!m)return;
  const s=m.summary,r=m.repository_inventory||{{}},root=document.getElementById("manifest-governance");
@@ -2224,11 +2229,7 @@ function renderManifest(){{
  notice.innerHTML='<h2>Manifest governance · '+esc(m.status.replaceAll("_"," "))+'</h2><p>'+number(s.issues)+' conformance issues · '+number(s.authority_violations)+' independent authority violations · '+number(s.authority_unresolved)+' unresolved authority assessments.</p><p class="muted">Legacy contract metrics below describe the observed graph only. Review declared intent in the separate manifest view. Runtime effectiveness and source completeness are not verified.</p><button class="back" type="button">Review manifest conformance</button>';
  notice.querySelector("button").addEventListener("click",()=>showView("manifest-governance"));
  dashboard.prepend(notice);
- const contracts=document.getElementById("contracts");
- const contractNotice=document.createElement("div");
- contractNotice.className="panel";
- contractNotice.textContent="Independent declared manifest contracts are assessed in Manifest governance, not in this observed-graph contract view.";
- contracts.prepend(contractNotice);
+
 }}
 
 function renderEvidence(){{
