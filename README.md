@@ -620,10 +620,41 @@ logical name is only a provisional match. Source-qualified manifests require
 `manifest-check`; legacy scan/diff reject them rather than applying their
 policies by name. Existing unqualified manifests retain legacy behavior.
 
-Declared-only components are not proof of source absence. A clean report is
-**no detected discrepancies**, not certification of complete discovery or
-runtime compliance. Complete typed relationship reconciliation and native
-scan/diff/action integration remain follow-up work (#321).
+Optional `relationships` and `tool_policy` clauses enable a typed comparison
+of independently observed effective-authority bindings. For example, within
+one agent declaration:
+
+```yaml
+relationships:
+  - {kind: tool, target: lookup}
+  - {kind: mcp_server, target: search}
+  - {kind: skill, target: research}
+  - kind: delegation
+    target: reviewer
+    source: {path: src/reviewer.py, line: 21}
+tool_policy:
+  allow: [lookup]
+  deny: [execute]
+```
+
+Supported relationship kinds are `tool`, `mcp_server`, `skill`,
+`skill_catalogue` and `delegation`. A delegation target selector is optional
+and must agree with the independently resolved endpoint. A dynamic skill
+catalogue remains unresolved. An explicit empty relationship list expects
+no observed bindings. Tool policy compares exact ordinary-tool names:
+an explicit empty allowlist allows none, and deny takes precedence. It does
+not grant MCP tool, skill or delegated authority. Omitting either clause
+leaves that comparison explicitly not declared, rather than certified.
+The clauses supplement, not replace, the existing inventory and Authority
+Contract checks. Legacy scan/diff reject these new clauses pending integration.
+
+A server binding is not an MCP export or proof of an individual runtime call.
+Repository-global identities, unbound components and unresolved MCP references
+are counted separately as not assessed by this slice. Declared-only components
+are not proof of source absence. A clean report is **no detected discrepancies**
+within supported checks, not certification of complete discovery or runtime
+compliance. Full typed ADG, MCP export/call and repository-global reconciliation,
+and native scan/diff/action integration remain follow-up work (#321).
 
 ## Change-aware Git analysis
 
