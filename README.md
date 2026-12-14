@@ -792,8 +792,8 @@ objects into observed inventory or authority. The ordinary legacy
 are in `manifest_conformance.authority_results`. Non-authority legacy policy
 constraints not evaluated independently are explicitly reported as unresolved,
 rather than silently dropped. Without `--manifest-mode`, existing scan
-behavior is unchanged during migration. GitHub Action and HTML report
-integration remain separate work. Strict MCP completeness limitations
+behavior is unchanged during migration. Governed Action and HTML report modes
+are described below. Strict MCP completeness limitations
 still apply; neither mode certifies runtime compliance.
 
 ### Governed Git diff
