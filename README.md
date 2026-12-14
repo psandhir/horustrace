@@ -685,11 +685,43 @@ agent call, let alone runtime callability. The report explicitly states that
 agent-call evidence is not supported. Unresolved references cannot match cleanly.
 These new declarations require `manifest-check` until native integration.
 
-Declared-only components are not proof of source absence. A clean report is
-**no detected discrepancies** within supported checks, not certification of
-complete discovery or runtime compliance. Positive source-backed MCP call
-reconciliation, remaining typed ADG dimensions and native scan/diff/action
-integration remain follow-up work (#321).
+The `repository_inventory.adg_edges` list compares the existing canonical
+ADG projection by exact edge kind and typed source-qualified endpoints:
+
+```yaml
+repository_inventory:
+  components: []
+  mcp_links: []
+  adg_edges:
+    - kind: INVOKES
+      from: {kind: agent, name: worker, source: {path: app.py, line: 1}}
+      to: {kind: tool, name: 'worker:lookup', source: {path: app.py, line: 3}}
+```
+
+The ADG comparison uses canonical node names (including owner prefixes where
+present), not manifest-derived nodes. Missing locations, duplicate IDs, dangling
+edges and ambiguous endpoint matches block a clean comparison. This checks
+projection correspondence, not independent semantic truth, edge attributes,
+or runtime invocation. In particular, an ADG INVOKES edge may represent a
+registered binding rather than a witnessed call.
+
+Both CLI modes now use strict coverage: every agent must declare its source
+selector, relationship inventory and ordinary tool policy as well as its
+Authority Contract. Repository components, MCP links and ADG edges must each
+be explicitly declared; omission is not equivalent to an empty list. The
+report-only command still returns zero after successful evaluation; enforcement
+returns two when any issue remains. Programmatic consumers may explicitly use
+`strict=False` (declared scopes only); that is not a strict enforcement result.
+
+Strict coverage currently blocks repositories with observed agent MCP bindings
+or unresolved MCP references because individual source-level agent call evidence
+is not supported. This is an intentional fail-closed limitation, not proof of
+a violation. Legacy root-level identity contracts remain unassessed and also
+block strict coverage. Declared-only components are not proof of source absence.
+A clean report is **no detected discrepancies** within supported checks, not
+certification of complete discovery or runtime compliance. Positive source-backed
+MCP call reconciliation and native scan/diff/action integration remain follow-up
+work (#321).
 
 ## Change-aware Git analysis
 
