@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "qualification": "Manually source-reviewed bounded agent/tool declaration subsets; synthetic test policy is not maintainer-approved intent. No scanner output used to author these declarations.",
+  "cases": [
+    {
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "source_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "path": "agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 105,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "detect_query_type",
+          "line": 121
+        },
+        {
+          "name": "resolve_ticker",
+          "line": 133
+        },
+        {
+          "name": "initial_discovery_search",
+          "line": 153
+        },
+        {
+          "name": "deep_dive_search",
+          "line": 182
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent.py",
+        "app.py"
+      ],
+      "source_notes": "agent.py lines 105,120–182 directly declare one SDK constructor and four @agent.tool registrations; app.py imports run_agent. Reference agent label research_agent_definition is descriptive, not the source binding name."
+    },
+    {
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "source_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "path": "src/agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 360,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "research_domain",
+          "line": 402
+        },
+        {
+          "name": "fetch_curriculum",
+          "line": 425
+        }
+      ],
+      "reviewed_python_paths": [
+        "eval/judge.py",
+        "src/__init__.py",
+        "src/agent.py",
+        "src/app.py",
+        "src/config.py",
+        "src/database.py",
+        "src/tavily_research.py"
+      ],
+      "source_notes": "src/agent.py lines 360,401–425 directly declare the constructor and two @agent.tool registrations. research_gate at line 368 is not included as an ordinary registered tool; src/app.py imports the agent. Scope is declaration subset, not complete authority."
+    }
+  ]
+}
