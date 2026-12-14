@@ -291,6 +291,10 @@ def _parser() -> argparse.ArgumentParser:
             "candidate-to-canonical correspondences. Not runtime authority."
         ),
     )
+    report_parser.add_argument(
+        "--manifest-mode", choices=["report", "enforce"],
+        help="Include independent manifest conformance; enforce fails on issues after writing HTML.",
+    )
     report_parser.add_argument("--config", type=Path)
     report_parser.add_argument(
         "--authority-source",
@@ -836,11 +840,21 @@ def main(argv: list[str] | None = None) -> int:
         try:
             root = target if target.is_dir() else target.parent
             config = load_config(root, args.config)
+            governed_report = args.command == "report" and args.manifest_mode is not None
+            manifests = [] if governed_report else None
+            if governed_report and not target.is_dir():
+                print("horustrace: governed report requires a repository directory", file=sys.stderr)
+                return 1
             graph, findings = scan(
                 target,
                 config=config,
                 authority_source=getattr(args, "authority_source", None),
                 use_default_suppressions=args.command != "owasp",
+                **({"manifest_observations": manifests} if governed_report else {}),
+            )
+            manifest_report = (
+                build_manifest_conformance(graph, manifests, root.resolve(), strict=True)
+                if manifests is not None else None
             )
         except (ConfigError, ManifestError, ScannerError, SuppressionError, ScanLimitError) as exc:
             print(f"horustrace: {exc}", file=sys.stderr)
@@ -865,9 +879,11 @@ def main(argv: list[str] | None = None) -> int:
                     )
                 output = render_visual_report_html(
                     graph, findings, root, source_overlay=source_overlay,
+                    **({"manifest_conformance": manifest_report}
+                       if manifest_report is not None else {}),
                 )
             except (OSError, ValueError, TypeError, UnicodeError) as exc:
-                print(f"horustrace: invalid MCP source evidence: {exc}", file=sys.stderr)
+                print(f"horustrace: invalid report evidence: {exc}", file=sys.stderr)
                 return 1
         elif args.command == "authority":
             report = effective_authority_report(graph)
@@ -958,6 +974,11 @@ def main(argv: list[str] | None = None) -> int:
             args.output.write_text(output + "\n", encoding="utf-8")
         else:
             print(output)
+        if (
+            args.command == "report" and args.manifest_mode == "enforce"
+            and manifest_report is not None and manifest_report["issues"]
+        ):
+            return 2
         return 0
 
     try:
