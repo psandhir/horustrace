@@ -263,6 +263,9 @@ def scan_manifest(path: Path) -> Graph:
         if "source" in item:
             agent.metadata["manifest_source_selector"] = dict(item["source"])
             agent.location = _source_location(path, positions, agent_prefix)
+        for field in ("relationships", "tool_policy"):
+            if field in item:
+                agent.metadata[f"manifest_{field}"] = item[field]
         deployment = item.get("deployment")
         if isinstance(deployment, dict):
             workload_id = deployment.get("workload_id")
