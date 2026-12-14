@@ -411,9 +411,10 @@ def build_manifest_conformance(
                 if missing:
                     issue("global_identity_iam_scope_missing", identity=claim["name"],
                           source=claim["source"], fields=missing)
+        # A positive call-site witness is not a complete dynamic call inventory.
         if (
-            any(a.mcp_servers for a in observed.agents)
-            or observed.unresolved_mcp_references
+            (any(a.mcp_servers for a in observed.agents) or observed.unresolved_mcp_references)
+            and not repository_report["mcp_agent_call_completeness_verified"]
         ):
             issue("mcp_agent_call_coverage_unresolved")
 
