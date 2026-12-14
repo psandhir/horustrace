@@ -274,3 +274,158 @@ agents:
     assert manifests[0][1].agents[0].metadata["manifest_source_selector"] == {
         "path": "app.py", "line": 1,
     }
+
+
+def test_typed_inventory_and_tool_policy_distinguish_target_kinds(tmp_path: Path) -> None:
+    from horustrace.models import MCPServer, Skill
+
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    tools:
+      - name: lookup
+    mcp_servers:
+      - name: lookup
+    relationships:
+      - {kind: tool, target: lookup}
+      - {kind: mcp_server, target: lookup}
+      - {kind: skill, target: missing}
+    tool_policy:
+      allow: [lookup]
+      deny: [lookup]
+""")
+    agent = _agent(tmp_path, "worker")
+    loc = SourceLocation(tmp_path / "app.py", 2)
+    agent.tools = [Tool(name="lookup", kind="function", location=loc)]
+    agent.mcp_servers = [MCPServer(name="lookup", transport="stdio", location=loc)]
+    agent.skills = [Skill(name="actual", location=loc)]
+    report = build_manifest_conformance(
+        Graph(agents=[agent]), [(path, scan_manifest(path))], tmp_path,
+    )
+    assessment = report["relationship_assessments"][0]
+    checks = assessment["relationship_checks"]
+    assert [c["status"] for c in checks] == [
+        "matched", "matched", "declared_relationship_not_observed",
+        "relationship_not_declared",
+    ]
+    assert len(assessment["tool_policy_checks"]) == 1
+    assert assessment["tool_policy_checks"][0]["status"] == "tool_explicitly_denied"
+    assert report["status"] == "review_required"
+
+
+def test_empty_explicit_tool_allowlist_and_relationship_inventory(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    relationships: []
+    tool_policy:
+      allow: []
+""")
+    agent = _agent(tmp_path, "worker")
+    agent.tools = [
+        Tool(name="lookup", kind="function", location=SourceLocation(tmp_path / "app.py", 2)),
+    ]
+    report = build_manifest_conformance(
+        Graph(agents=[agent]), [(path, scan_manifest(path))], tmp_path,
+    )
+    reasons = {item["reason"] for item in report["issues"]}
+    assert {"relationship_not_declared", "tool_not_allowed"} <= reasons
+
+
+def test_relationship_declarations_do_not_inject_observed_edges(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    relationships:
+      - {kind: tool, target: absent}
+      - {kind: delegation, target: nonexistent}
+""")
+    agent = _agent(tmp_path, "worker")
+    report = build_manifest_conformance(
+        Graph(agents=[agent]), [(path, scan_manifest(path))], tmp_path,
+    )
+    assessment = report["relationship_assessments"][0]
+    assert not assessment["observed_relationships"]
+    assert [c["status"] for c in assessment["relationship_checks"]] == [
+        "declared_relationship_not_observed", "declared_relationship_not_observed",
+    ]
+    assert not agent.tools
+
+
+def test_delegation_endpoint_selector_and_ambiguous_target(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    relationships:
+      - {kind: delegation, target: child, source: {path: app.py, line: 8}}
+""")
+    worker, child, other = (
+        _agent(tmp_path, "worker"), _agent(tmp_path, "child", 8),
+        _agent(tmp_path, "child", 12),
+    )
+    tool = Tool(
+        name="delegate:child", kind="delegated_agent",
+        location=SourceLocation(tmp_path / "app.py", 3),
+        metadata={"authority_binding": "delegation_projection", "delegate_target": "child",
+                  "delegate_target_source_line": 8},
+    )
+    worker.tools = [tool]
+    graph = Graph(agents=[worker, child, other])
+    manifests = [(path, scan_manifest(path))]
+    report = build_manifest_conformance(graph, manifests, tmp_path)
+    checks = report["relationship_assessments"][0]["relationship_checks"]
+    assert len(checks) == 1
+    assert checks[0]["status"] == "matched"
+    assert checks[0]["observed"][0]["target_source"]["line"] == 8
+    del tool.metadata["delegate_target_source_line"]
+    report = build_manifest_conformance(graph, manifests, tmp_path)
+    checks = report["relationship_assessments"][0]["relationship_checks"]
+    assert {c["status"] for c in checks} == {
+        "declared_relationship_not_observed", "relationship_not_declared",
+    }
+    assert checks[1]["observed"][0]["resolution"] == "unresolved"
+
+
+def test_duplicate_relationship_claims_block_matching(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    relationships:
+      - {kind: tool, target: lookup}
+      - {kind: tool, target: lookup}
+""")
+    agent = _agent(tmp_path, "worker")
+    agent.tools = [
+        Tool(name="lookup", kind="function", location=SourceLocation(tmp_path / "app.py", 2)),
+    ]
+    report = build_manifest_conformance(
+        Graph(agents=[agent]), [(path, scan_manifest(path))], tmp_path,
+    )
+    checks = report["relationship_assessments"][0]["relationship_checks"]
+    assert [c["status"] for c in checks] == ["ambiguous_relationship_match"] * 2
+
+
+@pytest.mark.parametrize("extra", [
+    "relationships: [{kind: mcp_export, target: x}]",
+    "relationships: [{kind: tool}]",
+    "relationships: [{target: x}]",
+    "relationships: [{kind: tool, target: ''}]",
+    "relationships: [{kind: tool, target: x, source: {path: app.py, line: 1}}]",
+    "tool_policy: {}",
+    "tool_policy: {allow: [x, x]}",
+    "tool_policy: {deny: ['']}",
+])
+def test_invalid_typed_manifest_fails_closed(tmp_path: Path, extra: str) -> None:
+    path = _manifest(tmp_path, f"version: 1\nagents:\n  - name: worker\n    {extra}\n")
+    with pytest.raises(ManifestError):
+        scan_manifest(path)
+
+
+def test_legacy_scan_rejects_new_relationship_contract(tmp_path: Path) -> None:
+    _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    relationships: []
+""")
+    with pytest.raises(ManifestError, match="typed manifest relationships and tool policy"):
+        scan(tmp_path)

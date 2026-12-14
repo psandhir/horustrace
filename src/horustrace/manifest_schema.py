@@ -57,11 +57,14 @@ DEPLOYMENT = {'workload_id': str, 'name': str}
 MCP = dict.fromkeys(('name', 'transport', 'url', 'command', 'identity'), str) | dict.fromkeys(
     ('authenticated', 'approval', 'guardrails'), bool
 ) | {'args': [str], 'allowed_tools': STRINGS, 'denied_tools': STRINGS}
+SOURCE_SELECTOR = {'path': str, 'line': int, 'column': int, 'canonical_agent_id': str}
+RELATIONSHIP = {'kind': str, 'target': str, 'source': SOURCE_SELECTOR}
+TOOL_POLICY = {'allow': [str], 'deny': [str]}
 AGENT = {'name': str, 'data': [(str, DATA)], 'inputs': [(str, INPUT)],
          'identities': [(str, IDENTITY)], 'network': [(str, NETWORK)], 'tools': [TOOL],
          'mcp_servers': [MCP], 'policy': POLICY, 'permissions': POLICY,
          'deployment': DEPLOYMENT,
-         'source': {'path': str, 'line': int, 'column': int, 'canonical_agent_id': str}}
+         'source': SOURCE_SELECTOR, 'relationships': [RELATIONSHIP], 'tool_policy': TOOL_POLICY}
 SCHEMA = {'version': int, 'agents': [AGENT], 'agent': AGENT, 'identities': [IDENTITY]}
 
 
@@ -105,6 +108,21 @@ def validate(raw, fail, field='document', shape=SCHEMA):
                 fail(f'{field}.{key}', 'must be positive')
         if 'canonical_agent_id' in raw and not raw['canonical_agent_id'].strip():
             fail(f'{field}.canonical_agent_id', 'must not be blank')
+    if shape is RELATIONSHIP:
+        if raw.get('kind') not in {'tool', 'mcp_server', 'skill', 'skill_catalogue', 'delegation'}:
+            fail(f'{field}.kind', 'must be a supported effective-authority relationship kind')
+        if not raw.get('target', '').strip():
+            fail(f'{field}.target', 'requires a nonblank target name')
+        if 'source' in raw and raw['kind'] != 'delegation':
+            fail(f'{field}.source', 'is only supported for a delegation target')
+    if shape is TOOL_POLICY:
+        if not raw:
+            fail(field, 'requires allow or deny')
+        for mode, values in raw.items():
+            if any(not value.strip() for value in values):
+                fail(f'{field}.{mode}', 'must contain nonblank exact tool names')
+            if len(values) != len(set(values)):
+                fail(f'{field}.{mode}', 'must not contain duplicate tool names')
     if field.endswith('.trust') and raw not in {'trusted', 'untrusted'}:
         fail(field, 'must be trusted or untrusted')
     if field.endswith('.direction') and raw not in {'inbound', 'outbound'}:
