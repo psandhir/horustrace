@@ -2,11 +2,9 @@
 from __future__ import annotations
 
 import argparse
-import copy
 import hashlib
 import json
 import os
-import re
 import shutil
 import subprocess
 import tempfile
@@ -104,6 +102,8 @@ def exercise(root: Path, output: Path, *, real: bool) -> dict:
                                            "--fail-on", "none"])
     manifest_path.write_text(raw_manifest, encoding="utf-8")
     base = commit(root, "study-authored manifest adopted")
+    if git(root, "show", f"{base}:horustrace.manifest.yaml") != raw_manifest.strip():
+        raise ValueError("manifest was not committed byte-for-byte (apart from trailing whitespace)")
     scan_args = ["scan", str(root), "--format", "json", "--fail-on", "none",
                  "--manifest-mode", "enforce"]
     base_exit, base_scan = cli(output, "base-scan", scan_args)
@@ -140,6 +140,11 @@ def exercise(root: Path, output: Path, *, real: bool) -> dict:
         else:
             manifest_path.write_text(manifest, encoding="utf-8")
         head = commit(root, scenario)
+        if scenario in {"benign_edit", "new_agent", "new_tool"} and (
+            git(root, "show", f"{head}:horustrace.manifest.yaml")
+            != git(root, "show", f"{base}:horustrace.manifest.yaml")
+        ):
+            raise ValueError("source-only mutation modified committed intent")
         folder = output / scenario
         folder.mkdir()
         scan_exit, scan = cli(folder, "scan", scan_args)
