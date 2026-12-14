@@ -392,8 +392,28 @@ def main():
         if (candidate["score_eligible"] or candidate["production_projection"]
                 or any(candidate[k] for k in ("authority_claims", "findings_claims", "attack_path_claims"))):
             raise ValueError("Wave D candidate crossed security promotion boundary")
+        authority = candidate["authority_assessment"]
+        if (authority["authority_claims"] or authority["production_projection"]
+                or authority["score_eligible"]):
+            raise ValueError("Wave D authority crossed security promotion boundary")
+        bindings = {b["binding_id"]: b for b in candidate["semantic_discovery"]["bindings"]}
+        authority_ids = set()
+        for row in authority["rows"]:
+            bid = row["binding_id"]
+            edge = bindings.get(bid)
+            if (bid in authority_ids or edge is None
+                    or row["canonical_agent_id"] != edge["source_id"]
+                    or row["target_id"] != edge["target_id"]
+                    or row["source_sha256"] != edge["metadata"].get("source_sha256", {})
+                    or any(staged.get(p) != h for p, h in row["source_sha256"].items())
+                    or row["effective_authority"] != "unresolved"):
+                raise ValueError("Wave D authority evidence mismatch")
+            authority_ids.add(bid)
+        if len(authority_ids) != authority["summary"]["assessments"]:
+            raise ValueError("Wave D authority assessment count mismatch")
         result["wave_d_candidate"] = candidate
         result["summary"]["wave_d_candidate"] = candidate["summary"]
+        result["summary"]["authority_assessment"] = authority["summary"]
         wrappers = annotate_wrapper_bindings(reports, manifest)
         result["wrapper_context_evidence"] = wrappers
         lifecycle = annotate_lifecycle_bindings(reports, manifest)

@@ -73,3 +73,40 @@ def test_duplicate_dangling_and_promoted_edges_fail_closed():
     bindings[0]["kind"] = "agent_can_call"
     with pytest.raises(ValueError, match="callability"):
         assess_candidate_authority(candidate)
+
+
+def test_b16_owner_context_and_wrapper_control_provenance():
+    candidate = _candidate()
+    owner = candidate["semantic_discovery"]["entities"][0]["metadata"]
+    owner.update(constructor="factory.py:4:5", call_context=["tests/test_app.py:8:9"])
+    edge = candidate["semantic_discovery"]["bindings"][0]
+    edge["metadata"] = {
+        "owner_site": owner["constructor"], "call_context": owner["call_context"],
+        "source_context": "test", "constructor_source_context": "runtime",
+        "wrapper_options": ["prepare", "requires_approval"],
+        "source_sha256": {"factory.py": "a" * 64}, "effective_authority": "unresolved",
+    }
+    candidate["source_sha256"] = {"factory.py": "a" * 64}
+    result = assess_candidate_authority(candidate)
+    row = result["rows"][0]
+    assert row["call_context"] == owner["call_context"]
+    assert row["source_context"] == "test"
+    assert row["constructor_source_context"] == "runtime"
+    assert row["source_provenance"] == "candidate_manifest_matched"
+    assert row["approval_literal_declaration"] is None
+    assert row["availability_condition_unresolved"]
+    assert row["effective_authority"] == "unresolved"
+    edge["metadata"]["call_context"] = ["app.py:1:1"]
+    with pytest.raises(ValueError, match="context mismatch"):
+        assess_candidate_authority(candidate)
+    edge["metadata"]["call_context"] = owner["call_context"]
+    edge["metadata"]["source_sha256"]["factory.py"] = "b" * 64
+    with pytest.raises(ValueError, match="provenance mismatch"):
+        assess_candidate_authority(candidate)
+
+
+def test_non_owner_authority_promotion_is_rejected():
+    candidate = _candidate()
+    candidate["semantic_discovery"]["bindings"][1]["metadata"]["effective_authority"] = "granted"
+    with pytest.raises(ValueError, match="authority promotion"):
+        assess_candidate_authority(candidate)

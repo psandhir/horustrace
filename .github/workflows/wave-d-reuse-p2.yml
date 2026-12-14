@@ -13,6 +13,18 @@ on:
       - "src/horustrace/pydantic_project_scope.py"
       - "tests/test_wave_d_project_scope.py"
       - "tests/test_wave_d_sdk_contracts.py"
+      - "src/horustrace/python_program.py"
+      - "src/horustrace/python_values.py"
+      - "src/horustrace/pydantic_program_candidate.py"
+      - "src/horustrace/wave_d_security_candidate.py"
+      - "src/horustrace/wave_d_authority_candidate.py"
+      - "src/horustrace/effective_authority.py"
+      - "tests/test_wave_d_authority_candidate.py"
+      - "src/horustrace/pydantic_collection_witnesses.py"
+      - "src/horustrace/semantic_discovery.py"
+      - "src/horustrace/source_native_mcp.py"
+      - "tests/test_wave_d_security_candidate.py"
+      - "tests/test_pydantic_collection_witnesses.py"
   workflow_dispatch:
 permissions:
   contents: read

@@ -48,12 +48,27 @@ def assess_candidate_authority(candidate: dict[str, Any]) -> dict[str, Any]:
         kind = binding["kind"]
         if kind == "agent_can_call":
             raise ValueError("source candidate cannot assert callability")
-        if source["kind"] != "agent" or _OWNER_RELATIONS.get(kind) != target["kind"]:
-            skipped[kind] += 1
-            continue
         meta = binding["metadata"]
         if meta.get("effective_authority") not in (None, "unresolved"):
             raise ValueError("unexpected authority promotion")
+        if source["kind"] != "agent" or _OWNER_RELATIONS.get(kind) != target["kind"]:
+            skipped[kind] += 1
+            continue
+        owner_meta = source["metadata"]
+        owner_context = list(owner_meta.get("call_context", []))
+        owner_role = owner_meta.get("source_context", "unknown")
+        if "call_context" in meta and meta["call_context"] != owner_context:
+            raise ValueError("candidate owner context mismatch")
+        if "caller_site" in meta and (not owner_context or meta["caller_site"] != owner_context[-1]):
+            raise ValueError("candidate caller context mismatch")
+        if "owner_site" in meta and meta["owner_site"] != owner_meta.get("constructor"):
+            raise ValueError("candidate owner allocation mismatch")
+        if "source_context" in meta and meta["source_context"] != owner_role and "call_context" in meta:
+            raise ValueError("candidate owner source role mismatch")
+        hashes = dict(meta.get("source_sha256", {}))
+        staged = candidate.get("source_sha256", {})
+        if any(staged.get(path) != digest for path, digest in hashes.items()):
+            raise ValueError("candidate authority source provenance mismatch")
         contract = meta.get("sdk_registration_contract") or {}
         controls = contract.get("controls") or {}
         approval = controls.get("requires_approval") or {}
@@ -68,7 +83,8 @@ def assess_candidate_authority(candidate: dict[str, Any]) -> dict[str, Any]:
         wrapper_options = set(meta.get("wrapper_options", []))
         control_names = sorted(set(controls) | wrapper_options)
         conditional = ("prepare" in control_names or "defer_loading" in control_names
-                       or ("requires_approval" in control_names and declared is None))
+                       or ("requires_approval" in control_names and declared is None)
+                       or meta.get("condition_status") in {"conditional_unresolved", "literal_branch_excluded"})
         assurance = _control_assurance(
             approval=declared, guardrails=False,
             conditional_approval="requires_approval" in control_names and declared is None,
@@ -90,7 +106,11 @@ def assess_candidate_authority(candidate: dict[str, Any]) -> dict[str, Any]:
         rows.append({
             "binding_id": bid, "canonical_agent_id": source["entity_id"],
             "target_id": target["entity_id"], "target_kind": target["kind"],
-            "source_context": source["metadata"].get("source_context", "unknown"),
+            "source_context": owner_role,
+            "call_context": owner_context,
+            "owner_site": owner_meta.get("constructor"),
+            "constructor_source_context": meta.get("constructor_source_context"),
+            "source_provenance": "candidate_manifest_matched" if hashes else "unresolved",
             "binding_kind": kind, "source_resolution": binding["resolution"],
             "condition_status": meta.get("condition_status", "unresolved"),
             "condition_sites": list(meta.get("conditions", [])),
@@ -102,7 +122,7 @@ def assess_candidate_authority(candidate: dict[str, Any]) -> dict[str, Any]:
             "sdk_registration_version": contract.get("version") if supported else None,
             "dimensions": dimensions, "unresolved": unresolved,
             "resolution": _resolution_status(unresolved, dimensions),
-            "source_sha256": dict(meta.get("source_sha256", {})),
+            "source_sha256": hashes,
             "effective_authority": "unresolved",
             "runtime_effectiveness": "not_verified",
         })
@@ -110,6 +130,9 @@ def assess_candidate_authority(candidate: dict[str, Any]) -> dict[str, Any]:
         "schema_version": 1, "rows": rows,
         "summary": {"assessments": len(rows), "skipped_non_owner_bindings": dict(sorted(skipped.items())),
                     "declared_approval_literals": sum(r["approval_literal_declaration"] is not None
-                                                     for r in rows)},
+                                                     for r in rows),
+                    "source_roles": dict(sorted(Counter(r["source_context"] for r in rows).items())),
+                    "binding_kinds": dict(sorted(Counter(r["binding_kind"] for r in rows).items())),
+                    "provenance_unresolved": sum(r["source_provenance"] == "unresolved" for r in rows)},
         "authority_claims": 0, "production_projection": False, "score_eligible": False,
     }
