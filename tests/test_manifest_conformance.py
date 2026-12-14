@@ -143,3 +143,134 @@ agents:
         "required_approval_not_proven",
     }
     assert agent.tools[0].approval is None
+
+
+def test_qualified_same_name_agents_keep_authority_separate(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: agent
+    source: {path: app.py, line: 1, canonical_agent_id: agent:first}
+    tools:
+      - name: run
+    policy:
+      authority:
+        deny:
+          capabilities: [process.execute]
+  - name: agent
+    source: {path: app.py, line: 8, canonical_agent_id: agent:second}
+    tools:
+      - name: run
+    policy:
+      authority:
+        deny:
+          capabilities: [data.read]
+""")
+    first = _agent(tmp_path, "agent", 1)
+    second = _agent(tmp_path, "agent", 8)
+    for agent, canonical in ((first, "agent:first"), (second, "agent:second")):
+        agent.metadata["canonical_agent_id"] = canonical
+        agent.tools = [
+            Tool(
+                name="run", kind="function", capabilities={"process.execute"},
+                location=SourceLocation(tmp_path / "app.py", agent.location.line + 1),
+            ),
+        ]
+    report = build_manifest_conformance(
+        Graph(agents=[first, second]), [(path, scan_manifest(path))], tmp_path,
+    )
+    assert report["summary"]["source_qualified_agent_matches"] == 2
+    assert report["summary"]["provisional_agent_matches"] == 0
+    assert report["summary"]["authority_violations"] == 1
+    assert report["authority_results"][0]["canonical_agent_id"] == "agent:first"
+    assert report["authority_results"][0]["observed_agent"]["line"] == 1
+    assert {m["canonical_agent_id"] for m in report["agent_matches"]} == {
+        "agent:first", "agent:second",
+    }
+    assert first.policy.authority is None
+    assert second.policy.authority is None
+
+
+def test_stale_source_selector_does_not_fall_back_to_name(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: agent
+    source: {path: app.py, line: 99}
+""")
+    report = build_manifest_conformance(
+        Graph(agents=[_agent(tmp_path, "agent")]),
+        [(path, scan_manifest(path))], tmp_path,
+    )
+    assert not report["agent_matches"]
+    assert {issue["reason"] for issue in report["issues"]} == {
+        "declared_agent_not_observed", "agent_not_declared",
+    }
+
+
+def test_overlapping_source_selectors_cannot_share_owner(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: agent
+    source: {path: app.py, line: 1}
+  - name: agent
+    source: {path: app.py, line: 1, column: 1}
+""")
+    report = build_manifest_conformance(
+        Graph(agents=[_agent(tmp_path, "agent")]),
+        [(path, scan_manifest(path))], tmp_path,
+    )
+    assert not report["agent_matches"]
+    assert [issue["reason"] for issue in report["issues"]] == [
+        "ambiguous_agent_match", "ambiguous_agent_match",
+    ]
+
+
+def test_qualified_agent_with_colliding_authority_key_is_blocked(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: agent
+    source: {path: app.py, line: 1}
+  - name: agent
+    source: {path: app.py, line: 8}
+""")
+    first, second = _agent(tmp_path, "agent"), _agent(tmp_path, "agent", 8)
+    first.metadata["instance_key"] = second.metadata["instance_key"] = "collision"
+    report = build_manifest_conformance(
+        Graph(agents=[first, second]), [(path, scan_manifest(path))], tmp_path,
+    )
+    assert not report["agent_matches"]
+    assert not report["authority_results"]
+    assert [issue["reason"] for issue in report["issues"]] == [
+        "ambiguous_authority_owner", "ambiguous_authority_owner",
+    ]
+
+
+@pytest.mark.parametrize("selector", [
+    "{path: ../app.py, line: 1}",
+    "{path: /app.py, line: 1}",
+    "{path: app.py, line: 0}",
+    "{path: app.py, line: true}",
+    "{path: app.py, line: 1, column: 0}",
+    "{path: app.py}",
+    "{line: 1}",
+    "{path: app.py, line: 1, canonical_agent_id: ''}",
+])
+def test_invalid_source_selectors_fail_closed(tmp_path: Path, selector: str) -> None:
+    path = _manifest(tmp_path, f"version: 1\nagents:\n  - name: agent\n    source: {selector}\n")
+    with pytest.raises(ManifestError):
+        scan_manifest(path)
+
+
+def test_legacy_scan_rejects_qualified_manifest_without_overlay(tmp_path: Path) -> None:
+    _manifest(tmp_path, """version: 1
+agents:
+  - name: agent
+    source: {path: app.py, line: 1}
+""")
+    with pytest.raises(ManifestError, match="source-qualified manifests require manifest-check"):
+        scan(tmp_path)
+    manifests = []
+    observed, _ = scan(tmp_path, manifest_observations=manifests)
+    assert not observed.agents
+    assert manifests[0][1].agents[0].metadata["manifest_source_selector"] == {
+        "path": "app.py", "line": 1,
+    }
