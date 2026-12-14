@@ -67,19 +67,34 @@ def _preflight(reference: Path) -> tuple[dict, list[dict]]:
         for kind, expected in [("agent_definition", pilot["agent"])] + [
             ("local_tool", tool) for tool in pilot["tools"]
         ]:
+            reference_start = expected.get("reference_line_start", expected["line"])
+            if reference_start != expected["line"] and (
+                kind != "local_tool"
+                or reference_start != expected["line"] - 1
+                or not expected.get("reference_start_anchor", "").startswith("@")
+            ):
+                raise ValueError("unsupported explicit reference coordinate mapping")
             hits = []
             for node in ref["nodes"]:
                 if node["kind"] != kind:
                     continue
                 if any(
                     ref["source_evidence"][eid]["path"] == pilot["path"]
-                    and ref["source_evidence"][eid]["line_start"] == expected["line"]
+                    and ref["source_evidence"][eid]["line_start"] == reference_start
+                    and (
+                        reference_start == expected["line"]
+                        or ref["source_evidence"][eid]["line_end"] >= expected["line"]
+                    )
                     and ref["source_evidence"][eid].get("cell") is None
                     for eid in node["evidence_ids"]
                 ):
                     hits.append(node["id"])
             if len(hits) != 1:
                 raise ValueError(f"ambiguous/missing reference site for {pilot['case_id']}: {expected}")
+            if reference_start != expected["line"]:
+                node = next(node for node in ref["nodes"] if node["id"] == hits[0])
+                if node["name"] != expected["name"]:
+                    raise ValueError("mapped reference name differs from source definition")
             expected["reference_id"] = hits[0]
     return {
         "reference_commit": REFERENCE_COMMIT,
@@ -279,6 +294,11 @@ def _run_case(case: dict, output: Path) -> dict:
             for tool in case["tools"]:
                 if f"def {tool['name']}(" not in source[tool["line"] - 1]:
                     raise ValueError("tool source anchor differs")
+                if "reference_start_anchor" in tool and (
+                    source[tool["reference_line_start"] - 1].strip()
+                    != tool["reference_start_anchor"]
+                ):
+                    raise ValueError("explicit reference decorator witness differs")
             observed_manifests = []
             graph, _ = scan(root, manifest_observations=observed_manifests,
                             use_default_suppressions=False)
@@ -315,7 +335,17 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    provenance, cases = _preflight(args.reference)
+    try:
+        provenance, cases = _preflight(args.reference)
+    except Exception as exc:
+        _write(args.output / "preflight-error.json", {
+            "status": "reference_preflight_failed",
+            "reference_commit": REFERENCE_COMMIT,
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            "score_eligible": False,
+        })
+        raise
     provenance["scanner_commit"] = _git(Path(__file__).resolve().parents[2], "rev-parse", "HEAD")
     _write(args.output / "study-provenance.json", provenance)
     _write(args.output / "pilot-witnesses.json", {"cases": cases})
