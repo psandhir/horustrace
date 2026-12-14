@@ -116,12 +116,11 @@ def validate(raw, fail, field='document', shape=SCHEMA):
             fail(f'{field}.canonical_agent_id', 'must not be blank')
     if shape is REPOSITORY_INVENTORY and not raw:
         fail(field, 'requires components or mcp_links')
-    if shape is REPOSITORY_COMPONENT:
-        if raw.get('kind') not in {
-            'global_identity', 'unbound_tool', 'unbound_skill', 'unbound_mcp_server',
-            'unresolved_mcp_reference', 'mcp_provider', 'mcp_export_declaration',
-        }:
-            fail(f'{field}.kind', 'must be a supported repository component kind')
+    if shape is REPOSITORY_COMPONENT and raw.get('kind') not in {
+        'global_identity', 'unbound_tool', 'unbound_skill', 'unbound_mcp_server',
+        'unresolved_mcp_reference', 'mcp_provider', 'mcp_export_declaration',
+    }:
+        fail(f'{field}.kind', 'must be a supported repository component kind')
     if shape is REPOSITORY_COMPONENT or shape is MCP_ENDPOINT:
         if not raw.get('name', '').strip():
             fail(f'{field}.name', 'requires a nonblank name')
