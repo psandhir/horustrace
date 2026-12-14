@@ -109,3 +109,35 @@ def test_invalid_manifest_still_fails_closed(tmp_path: Path) -> None:
     with pytest.raises(ManifestError):
         scan(tmp_path, manifest_observations=[])
     assert main(["manifest-check", str(tmp_path), "--enforce"]) == 1
+
+
+def test_declared_approval_does_not_mask_source_authority(tmp_path: Path) -> None:
+    path = _manifest(tmp_path, """version: 1
+agents:
+  - name: worker
+    tools:
+      - name: execute
+        approval: true
+    policy:
+      authority:
+        deny:
+          capabilities: [process.execute]
+        require_approval_for: [process.execute]
+""")
+    agent = _agent(tmp_path, "worker")
+    agent.tools = [
+        Tool(
+            name="execute", kind="function", capabilities={"process.execute"},
+            location=SourceLocation(tmp_path / "app.py", 3),
+        ),
+    ]
+    report = build_manifest_conformance(
+        Graph(agents=[agent]), [(path, scan_manifest(path))], tmp_path,
+    )
+    assert report["summary"]["authority_violations"] == 1
+    assert report["summary"]["authority_unresolved"] == 1
+    assert {item["reason"] for item in report["authority_results"]} == {
+        "denied_capabilities_observed",
+        "required_approval_not_proven",
+    }
+    assert agent.tools[0].approval is None
