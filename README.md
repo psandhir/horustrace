@@ -673,8 +673,27 @@ an explicit empty list. Names and exact repository-relative source locations
 are required; optional columns further constrain matching. Other component
 kinds are `global_identity`, `unbound_tool`, `unbound_skill`,
 `unbound_mcp_server` and `unresolved_mcp_reference`. This compares inventory
-identity, not every field of a global IAM declaration. Legacy root-level
-`identities` declarations remain separately reported as not assessed here.
+identity. A global identity may also carry an explicit `iam` contract:
+
+```yaml
+- kind: global_identity
+  name: reader
+  source: {path: identity.tf, line: 12}
+  iam:
+    provider: aws
+    roles: [reader]
+    permissions: [s3:GetObject]
+    oauth_scopes: []
+```
+
+Strict coverage requires provider, roles, permissions and OAuth scopes on
+each matched global identity. Resource scope and credential source may also
+be compared. Lists compare as exact sets; additional observed grants cause
+drift. Empty observed grant sets, default generic providers and missing
+scalar evidence are unresolved, not proof of no effective permissions.
+Legacy root-level `identities` declarations compare explicitly present
+fields against a unique observed name with source evidence; this provisional
+join does not replace a source-qualified strict declaration.
 
 MCP link kinds are `provider_export`, `client_provider` and `agent_call`.
 Existing production ADG exposure edges with unique source witnesses can match
@@ -701,9 +720,14 @@ repository_inventory:
 The ADG comparison uses canonical node names (including owner prefixes where
 present), not manifest-derived nodes. Missing locations, duplicate IDs, dangling
 edges and ambiguous endpoint matches block a clean comparison. This checks
-projection correspondence, not independent semantic truth, edge attributes,
-or runtime invocation. In particular, an ADG INVOKES edge may represent a
-registered binding rather than a witnessed call.
+projection correspondence, not independent semantic truth or runtime
+invocation. An optional edge `source` selector distinguishes repeated
+endpoints at different sites. Optional `attributes` compares explicit
+security properties: basis, access, via_kind, via, authority_verified,
+deployment_verified, agent_binding, destination_key and resource_key.
+Missing attribute evidence is unresolved and changed values are mismatches.
+Unlisted attributes remain outside this comparison. An ADG INVOKES edge
+may represent a registered binding rather than a witnessed call.
 
 Both CLI modes now use strict coverage: every agent must declare its source
 selector, relationship inventory and ordinary tool policy as well as its
@@ -716,7 +740,7 @@ returns two when any issue remains. Programmatic consumers may explicitly use
 Strict coverage currently blocks repositories with observed agent MCP bindings
 or unresolved MCP references because individual source-level agent call evidence
 is not supported. This is an intentional fail-closed limitation, not proof of
-a violation. Legacy root-level identity contracts remain unassessed and also
+a violation. Global identity declarations without explicit IAM scope also
 block strict coverage. Declared-only components are not proof of source absence.
 A clean report is **no detected discrepancies** within supported checks, not
 certification of complete discovery or runtime compliance. Positive source-backed
