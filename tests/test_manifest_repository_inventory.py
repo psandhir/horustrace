@@ -258,3 +258,13 @@ def test_invalid_iam_attribute_contract(tmp_path: Path, clause: str) -> None:
         _manifest(tmp_path, "repository_inventory:\n  components:\n"
                   "    - kind: global_identity\n      name: reader\n"
                   "      source: {path: app.py, line: 1}\n      " + clause + "\n")
+
+
+def test_legacy_explicit_empty_grants_do_not_hide_observed_permissions(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, "identities: [{name: reader, permissions: []}]\n")
+    graph = Graph(identities=[
+        Identity(name="reader", permissions={"write"}, location=_loc(tmp_path, 1)),
+    ])
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert report["legacy_iam_checks"][0]["status"] == "iam_attribute_mismatch"
+    assert report["legacy_iam_checks"][0]["declared_value"] == []
