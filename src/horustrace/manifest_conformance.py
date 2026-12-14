@@ -65,6 +65,8 @@ def build_manifest_conformance(
 
     if not manifests:
         issue("manifest_missing")
+    if manifests and not declared:
+        issue("manifest_agent_inventory_empty")
     if observed.coverage.incomplete:
         issue("source_analysis_incomplete")
     for name in sorted(actual.keys() | declared.keys()):
@@ -125,6 +127,13 @@ def build_manifest_conformance(
         if contract is None:
             issue("authority_contract_missing", agent=name)
             continue
+        if not (
+            any(contract.allow.as_dict().values())
+            or any(contract.deny.as_dict().values())
+            or contract.require_approval_for
+            or any(item.allowed_tools or item.denied_tools for item in contract.mcp_tools)
+        ):
+            issue("authority_contract_empty", agent=name)
         # Evaluate only observed relationships. Never copy the declared policy,
         # tool approval, roles or permissions into the source graph.
         agent_relationships = [r for r in relationships if r.agent == name]
