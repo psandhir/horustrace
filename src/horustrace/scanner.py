@@ -2526,6 +2526,7 @@ def scan(
     authority_source: Path | None = None,
     llm_semantic_config: LLMSemanticConfig | None = None,
     trace: SemanticTrace | None = None,
+    manifest_observations: list[tuple[Path, Graph]] | None = None,
 ) -> tuple[Graph, list]:
     with tempfile.TemporaryDirectory(prefix="horustrace-notebooks-") as notebook_tempdir:
         return _scan(
@@ -2537,6 +2538,7 @@ def scan(
             llm_semantic_config=llm_semantic_config,
             trace=trace,
             notebook_tempdir=Path(notebook_tempdir),
+            manifest_observations=manifest_observations,
         )
 
 
@@ -2548,6 +2550,7 @@ def _scan(
     authority_source: Path | None = None,
     llm_semantic_config: LLMSemanticConfig | None = None,
     trace: SemanticTrace | None = None,
+    manifest_observations: list[tuple[Path, Graph]] | None = None,
     *,
     notebook_tempdir: Path,
 ) -> tuple[Graph, list]:
@@ -2778,7 +2781,13 @@ def _scan(
         elif candidate.name in AGENT365_CONFIG_FILENAMES:
             _merge(graph, scan_agent365_config(candidate), candidate)
         elif candidate.name in MANIFEST_FILENAMES:
-            _merge(graph, scan_manifest(candidate), candidate)
+            declared = scan_manifest(candidate)
+            if manifest_observations is None:
+                _merge(graph, declared, candidate)
+            else:
+                # Preserve approved-path validation, but never inject intended
+                # authority into the source graph used for conformance.
+                manifest_observations.append((candidate, declared))
         elif candidate.name == SKILL_FILENAME:
             _merge(graph, scan_skill_file(candidate), candidate)
         elif candidate.suffix.lower() in {".yaml", ".yml"}:
