@@ -5,6 +5,10 @@ inputs:
     description: Action mode (scan, reconcile, or diff)
     required: false
     default: scan
+  manifest-mode:
+    description: Independent manifest governance for scan or diff (blank, report, or enforce)
+    required: false
+    default: ""
   path:
     description: Path to scan, or any path inside the Git repository in diff mode
     required: false
@@ -90,11 +94,20 @@ runs:
       shell: bash
       env:
         ACTION_MODE: ${{ inputs.mode }}
+        MANIFEST_MODE: ${{ inputs.manifest-mode }}
       run: |
         case "$ACTION_MODE" in
           scan|reconcile|diff) ;;
           *) echo "mode must be scan, reconcile, or diff" >&2; exit 1 ;;
         esac
+        case "$MANIFEST_MODE" in
+          ""|report|enforce) ;;
+          *) echo "manifest-mode must be blank, report, or enforce" >&2; exit 1 ;;
+        esac
+        if [[ "$ACTION_MODE" == "reconcile" && -n "$MANIFEST_MODE" ]]; then
+          echo "manifest-mode is supported only in scan and diff modes" >&2
+          exit 1
+        fi
 
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
@@ -109,6 +122,7 @@ runs:
       shell: bash
       env:
         SCAN_PATH: ${{ inputs.path }}
+        SCAN_MANIFEST_MODE: ${{ inputs.manifest-mode }}
         SCAN_FAIL_ON: ${{ inputs.fail-on }}
         SCAN_FORMAT: ${{ inputs.format }}
         SCAN_STRICT: ${{ inputs.strict }}
@@ -136,6 +150,9 @@ runs:
         fi
         if [[ -n "$SCAN_MAX_UNRESOLVED_AUTHORITY" ]]; then
           scan_args+=(--max-unresolved-authority "$SCAN_MAX_UNRESOLVED_AUTHORITY")
+        fi
+        if [[ -n "$SCAN_MANIFEST_MODE" ]]; then
+          scan_args+=(--manifest-mode "$SCAN_MANIFEST_MODE")
         fi
         horustrace "${scan_args[@]}"
 
@@ -218,6 +235,7 @@ runs:
       shell: bash
       env:
         DIFF_REPO_ROOT: ${{ steps.prepare.outputs.repo_root }}
+        DIFF_MANIFEST_MODE: ${{ inputs.manifest-mode }}
         DIFF_REVISION_RANGE: ${{ steps.prepare.outputs.revision_range }}
         DIFF_FAIL_ON: ${{ inputs.fail-on }}
         DIFF_FAIL_ON_POLICY_VIOLATION: ${{ inputs.fail-on-policy-violation }}
@@ -269,6 +287,9 @@ runs:
           diff_args+=(--fail-on-authority-regression)
         fi
 
+        if [[ -n "$DIFF_MANIFEST_MODE" ]]; then
+          diff_args+=(--manifest-mode "$DIFF_MANIFEST_MODE")
+        fi
         set +e
         horustrace "${diff_args[@]}"
         status=$?
