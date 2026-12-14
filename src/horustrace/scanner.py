@@ -38,7 +38,7 @@ from horustrace.adapters.fast_agent_config import (
 )
 from horustrace.adapters.github_copilot_sdk import scan_github_copilot_sdk_file
 from horustrace.adapters.iac_identity import scan_terraform
-from horustrace.adapters.manifest import MANIFEST_FILENAMES, scan_manifest
+from horustrace.adapters.manifest import MANIFEST_FILENAMES, ManifestError, scan_manifest
 from horustrace.adapters.mcp_config import MCP_FILENAMES, scan_mcp_config
 from horustrace.adapters.microsoft_365_agents_dotnet import (
     scan_microsoft_365_agents_dotnet_file,
@@ -2783,6 +2783,14 @@ def _scan(
         elif candidate.name in MANIFEST_FILENAMES:
             declared = scan_manifest(candidate)
             if manifest_observations is None:
+                if any(
+                    "manifest_source_selector" in agent.metadata
+                    for agent in declared.agents
+                ):
+                    raise ManifestError(
+                        f"{candidate}: source-qualified manifests require manifest-check "
+                        "until native scan/diff integration is available"
+                    )
                 _merge(graph, declared, candidate)
             else:
                 # Preserve approved-path validation, but never inject intended
