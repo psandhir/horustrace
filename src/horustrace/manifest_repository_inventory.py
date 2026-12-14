@@ -5,8 +5,9 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from horustrace.manifest_schema import ADG_ATTRIBUTES
 from horustrace.mcp_source_implementation_shadow import project_bound_source_mcp_implementations
-from horustrace.models import Graph, SourceLocation
+from horustrace.models import Graph, Identity, SourceLocation
 
 
 def _location(location: SourceLocation | None, root: Path) -> dict | None:
@@ -41,10 +42,17 @@ def _link_matches(observed: dict, declared: dict) -> bool:
 
 
 def _adg_edge_matches(observed: dict, declared: dict) -> bool:
-    return observed["kind"] == declared["kind"] and all(
-        observed[key]["kind"] == declared[key]["kind"]
-        and _endpoint_matches(observed[key], declared[key])
-        for key in ("from", "to")
+    return (
+        observed["kind"] == declared["kind"]
+        and all(
+            observed[key]["kind"] == declared[key]["kind"]
+            and _endpoint_matches(observed[key], declared[key])
+            for key in ("from", "to")
+        )
+        and all(
+            (observed.get("observed") or {}).get(key) == value
+            for key, value in declared.get("source", {}).items()
+        )
     )
 
 
@@ -93,6 +101,8 @@ def _adg_rows(graph: Graph, root: Path) -> tuple[list[dict], list[dict]]:
             "resolution": "resolved" if source and target and site else "unresolved",
             "evidence_id": edge["id"],
             "basis": "canonical_adg_projection",
+            "attributes": {key: edge["attributes"][key] for key in ADG_ATTRIBUTES
+                           if key in edge["attributes"]},
             "runtime_verified": False,
         })
     return rows, checks
@@ -101,6 +111,74 @@ def _adg_rows(graph: Graph, root: Path) -> tuple[list[dict], list[dict]]:
 def _key(endpoint: dict) -> tuple:
     location = endpoint.get("source") or {}
     return (endpoint["name"], location.get("path"), location.get("line"))
+
+
+def _iam_fields(identity: Identity) -> dict:
+    return {
+        "provider": identity.provider,
+        "roles": sorted(identity.roles),
+        "permissions": sorted(identity.permissions),
+        "oauth_scopes": sorted(identity.oauth_scopes),
+        "resource_scope": identity.resource_scope,
+        "credential_source": identity.credential_source,
+    }
+
+
+def _field_checks(expected: dict, actual: dict, *, scope: str) -> list[dict]:
+    checks = []
+    for field, declared in expected.items():
+        observed = actual.get(field)
+        # Empty normalized IAM collections are not proof that the identity
+        # has no effective permissions; the scanner has no completeness flag.
+        if observed is None or (scope == "iam" and (
+            observed == [] or (field == "provider" and observed == "generic")
+        )):
+            status = f"{scope}_attribute_unresolved"
+        elif isinstance(declared, list):
+            status = "matched" if (
+                isinstance(observed, list)
+                and all(isinstance(value, str) for value in observed)
+                and sorted(declared) == sorted(observed)
+            ) else f"{scope}_attribute_mismatch"
+        else:
+            status = "matched" if (
+                type(declared) is type(observed) and declared == observed
+            ) else f"{scope}_attribute_mismatch"
+        checks.append({
+            "status": status, "field": field,
+            "declared_value": declared, "observed_value": observed,
+        })
+    return checks
+
+
+def _legacy_iam_checks(graph: Graph, manifests: list[tuple[Path, Graph]], root: Path) -> list[dict]:
+    claims = [identity for _, intent in manifests for identity in intent.identities]
+    counts = Counter(identity.name for identity in claims)
+    checks = []
+    for claim in claims:
+        candidates = [identity for identity in graph.identities if identity.name == claim.name]
+        detail = {"identity": claim.name, "match_basis": "legacy_unique_name"}
+        if not candidates:
+            checks.append({"status": "legacy_iam_not_observed", **detail})
+            continue
+        if len(candidates) != 1 or counts[claim.name] != 1:
+            checks.append({"status": "legacy_iam_ambiguous", **detail})
+            continue
+        observed = candidates[0]
+        location = _location(observed.location, root)
+        if location is None:
+            checks.append({"status": "legacy_iam_source_unresolved", **detail})
+            continue
+        expected = _iam_fields(claim)
+        # Legacy normalization loses presence for empty collections; do not
+        # silently treat an omitted field as an explicit negative grant.
+        expected = {key: value for key, value in expected.items()
+                    if value not in (None, [], "", "generic")}
+        if not expected:
+            checks.append({"status": "legacy_iam_contract_empty", **detail})
+        for check in _field_checks(expected, _iam_fields(observed), scope="iam"):
+            checks.append({**check, **detail, "observed": location})
+    return checks
 
 
 def _components(graph: Graph, root: Path) -> list[dict]:
@@ -130,6 +208,7 @@ def _components(graph: Graph, root: Path) -> list[dict]:
                     else "unresolved"
                 ),
                 "basis": "observed_repository_inventory",
+                **({"iam": _iam_fields(item)} if field == "identities" else {}),
             })
     return rows
 
@@ -276,6 +355,20 @@ def repository_inventory_report(
             checks.append({"status": "mcp_source_graph_unavailable"})
         for item in unresolved:
             checks.append({"status": "mcp_source_link_unresolved", "detail": item})
+    attribute_checks = []
+    for check in checks:
+        if check["status"] != "matched":
+            continue
+        claim = check["declared"]
+        row = check["observed"][0]
+        for field, scope in (("iam", "iam"), ("attributes", "adg")):
+            if field not in claim:
+                continue
+            for result in _field_checks(claim[field], row.get(field, {}), scope=scope):
+                attribute_checks.append({**result, "claim": claim})
+    legacy_checks = _legacy_iam_checks(graph, manifests, root)
+    checks.extend(attribute_checks)
+    checks.extend(legacy_checks)
     return {
         "component_scope": "explicit" if component_scope else "not_declared",
         "mcp_link_scope": "explicit" if link_scope else "not_declared",
@@ -286,9 +379,10 @@ def repository_inventory_report(
         "observed_mcp_links": links,
         "unresolved_mcp_source_links": unresolved,
         "checks": checks,
-        "legacy_global_identity_declarations_not_assessed": sum(
-            len(intent.identities) for _, intent in manifests
-        ),
+        "legacy_global_identity_declarations_not_assessed": 0,
+        "legacy_iam_checks": legacy_checks,
+        "attribute_checks": attribute_checks,
+        "iam_runtime_effectiveness": "not_verified",
         "mcp_agent_call_evidence": "not_supported",
         "runtime_call_verified": False,
         "source_completeness_certified": False,
