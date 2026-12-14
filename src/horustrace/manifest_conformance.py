@@ -398,8 +398,19 @@ def build_manifest_conformance(
         for field in ("component_scope", "mcp_link_scope", "adg_edge_scope"):
             if repository_report[field] != "explicit":
                 issue("repository_inventory_scope_missing", scope=field)
-        if repository_report["legacy_global_identity_declarations_not_assessed"]:
-            issue("legacy_global_identity_contract_not_assessed")
+        # The legacy identity name join does not replace a source-qualified
+        # repository identity declaration with explicit IAM scope.
+        for check in repository_report["checks"]:
+            claim = check.get("declared")
+            if (
+                check["status"] == "matched" and isinstance(claim, dict)
+                and claim.get("kind") == "global_identity"
+            ):
+                required = {"provider", "roles", "permissions", "oauth_scopes"}
+                missing = sorted(required - set(claim.get("iam", {})))
+                if missing:
+                    issue("global_identity_iam_scope_missing", identity=claim["name"],
+                          source=claim["source"], fields=missing)
         if (
             any(a.mcp_servers for a in observed.agents)
             or observed.unresolved_mcp_references
