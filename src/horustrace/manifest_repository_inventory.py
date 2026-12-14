@@ -37,8 +37,13 @@ def _component_matches(observed: dict, declared: dict) -> bool:
 
 
 def _link_matches(observed: dict, declared: dict) -> bool:
-    return observed["kind"] == declared["kind"] and all(
-        _endpoint_matches(observed[key], declared[key]) for key in ("from", "to")
+    return (
+        observed["kind"] == declared["kind"]
+        and all(_endpoint_matches(observed[key], declared[key]) for key in ("from", "to"))
+        and all(
+            (observed.get("observed") or {}).get(key) == value
+            for key, value in declared.get("source", {}).items()
+        )
     )
 
 
@@ -285,6 +290,7 @@ def _mcp_evidence(graph: Graph, root: Path, components: list[dict]) -> tuple[lis
             "resolution": "candidate", "basis": edge["basis"],
             "evidence_id": edge["id"], "runtime_call_verified": False,
         })
+    links.extend(project_mcp_call_sites(graph, root))
     return links, shadow["unresolved"]
 
 
@@ -296,9 +302,8 @@ def _reconcile(claims: list[dict], observed: list[dict], matches, *, scope: str)
     counts = Counter(index for candidates in hits for index in candidates)
     checks = []
     for claim, candidates in zip(claims, hits, strict=True):
-        if scope == "mcp_link" and claim["kind"] == "agent_call":
-            # No current source projection proves an individual agent-to-MCP
-            # tool invocation. An allowlist, server binding or export is not one.
+        if scope == "mcp_link" and claim["kind"] == "agent_call" and not candidates:
+            # A registration or allowlist is never a call-site witness.
             status = "mcp_agent_call_unresolved"
         elif not candidates:
             status = f"declared_{scope}_not_observed"
@@ -391,7 +396,8 @@ def repository_inventory_report(
         "legacy_iam_checks": legacy_checks,
         "attribute_checks": attribute_checks,
         "iam_runtime_effectiveness": "not_verified",
-        "mcp_agent_call_evidence": "not_supported",
+        "mcp_agent_call_evidence": "bounded_source_sites_only",
+        "mcp_agent_call_completeness_verified": False,
         "runtime_call_verified": False,
         "source_completeness_certified": False,
     }
