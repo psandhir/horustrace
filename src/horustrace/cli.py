@@ -626,9 +626,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "diff":
         try:
             base_ref, head_ref = _parse_revision_range(args.revision_range)
-            report = build_git_diff(
-                args.repo, base_ref, head_ref, manifest_mode=args.manifest_mode,
-            )
+            if args.manifest_mode is None:
+                report = build_git_diff(args.repo, base_ref, head_ref)
+            else:
+                report = build_git_diff(
+                    args.repo, base_ref, head_ref, manifest_mode=args.manifest_mode,
+                )
         except (
             ValueError,
             GitSnapshotError,
