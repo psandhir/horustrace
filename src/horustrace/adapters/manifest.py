@@ -260,6 +260,9 @@ def scan_manifest(path: Path) -> Graph:
         if not isinstance(item, dict):
             continue
         agent = Agent(name=str(item.get("name") or "unnamed-agent"), location=SourceLocation(path=path))
+        if "source" in item:
+            agent.metadata["manifest_source_selector"] = dict(item["source"])
+            agent.location = _source_location(path, positions, agent_prefix)
         deployment = item.get("deployment")
         if isinstance(deployment, dict):
             workload_id = deployment.get("workload_id")
