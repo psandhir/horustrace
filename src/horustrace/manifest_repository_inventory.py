@@ -40,6 +40,64 @@ def _link_matches(observed: dict, declared: dict) -> bool:
     )
 
 
+def _adg_edge_matches(observed: dict, declared: dict) -> bool:
+    return observed["kind"] == declared["kind"] and all(
+        observed[key]["kind"] == declared[key]["kind"]
+        and _endpoint_matches(observed[key], declared[key])
+        for key in ("from", "to")
+    )
+
+
+def _adg_location(location: dict | None, root: Path) -> dict | None:
+    # ADG locations are portable paths; do not mistake an unknown/synthetic
+    # endpoint for a source-qualified one. This is projection comparison only.
+    if not location or not isinstance(location.get("path"), str):
+        return None
+    path = location["path"]
+    if (
+        Path(path).is_absolute() or "\\" in path
+        or any(part in {"", ".", ".."} for part in path.split("/"))
+        or type(location.get("line")) is not int or location["line"] < 1
+    ):
+        return None
+    try:
+        (root / path).resolve().relative_to(root.resolve())
+    except ValueError:
+        return None
+    return {key: location.get(key) for key in ("path", "line", "column")}
+
+
+def _adg_rows(graph: Graph, root: Path) -> tuple[list[dict], list[dict]]:
+    if graph.adg is None:
+        return [], [{"status": "adg_projection_unavailable"}]
+    doc = graph.adg.as_dict()
+    nodes = {row["id"]: row for row in doc["nodes"]}
+    edge_ids = Counter(row["id"] for row in doc["edges"])
+    if len(nodes) != len(doc["nodes"]) or any(n != 1 for n in edge_ids.values()):
+        return [], [{"status": "adg_projection_identity_ambiguous"}]
+    rows = []
+    checks = []
+    for edge in doc["edges"]:
+        left, right = nodes.get(edge["source"]), nodes.get(edge["target"])
+        if left is None or right is None:
+            checks.append({"status": "adg_projection_dangling_edge", "evidence_id": edge["id"]})
+            continue
+        source = _adg_location(left.get("location"), root)
+        target = _adg_location(right.get("location"), root)
+        site = _adg_location(edge.get("location"), root)
+        rows.append({
+            "kind": edge["kind"],
+            "from": {"kind": left["kind"], **_endpoint(left["name"], source)},
+            "to": {"kind": right["kind"], **_endpoint(right["name"], target)},
+            "observed": site,
+            "resolution": "resolved" if source and target and site else "unresolved",
+            "evidence_id": edge["id"],
+            "basis": "canonical_adg_projection",
+            "runtime_verified": False,
+        })
+    return rows, checks
+
+
 def _key(endpoint: dict) -> tuple:
     location = endpoint.get("source") or {}
     return (endpoint["name"], location.get("path"), location.get("line"))
@@ -199,7 +257,15 @@ def repository_inventory_report(
     link_claims = [
         row for item in declarations for row in item.get("mcp_links", [])
     ]
+    adg_scope = any("adg_edges" in item for item in declarations)
+    adg_claims = [
+        row for item in declarations for row in item.get("adg_edges", [])
+    ]
+    adg_rows, adg_checks = _adg_rows(graph, root) if adg_scope else ([], [])
     checks = []
+    if adg_scope:
+        checks.extend(adg_checks)
+        checks.extend(_reconcile(adg_claims, adg_rows, _adg_edge_matches, scope="adg_edge"))
     if component_scope:
         checks.extend(_reconcile(
             component_claims, components, _component_matches, scope="repository_component",
@@ -213,6 +279,9 @@ def repository_inventory_report(
     return {
         "component_scope": "explicit" if component_scope else "not_declared",
         "mcp_link_scope": "explicit" if link_scope else "not_declared",
+        "adg_edge_scope": "explicit" if adg_scope else "not_declared",
+        "observed_adg_edges": adg_rows,
+        "adg_comparison_basis": "projection_only_not_independent_semantic_truth",
         "observed_components": components,
         "observed_mcp_links": links,
         "unresolved_mcp_source_links": unresolved,
