@@ -1,0 +1,26 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-149; LeonieFreisinger/pydanticai-base-agent @ 0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Shared BaseAgent SQL tool registration is a template, not a runtime multiplicity count. Review per-caller configuration, database authority and exact constructor position before enforcing.
+version: 1
+agents:
+  # Reference: rw-149:agent_definition:agent%2Fbase_agent.py:file:120:BaseAgent._agent
+  # Source role: application_or_support, test_support_helper; source excerpt rechecked; selector/name still candidate
+  - name: "_agent"
+    source: {path: "agent/base_agent.py", line: 120}
+    tools:
+      - {name: "list_tables"}
+      - {name: "describe_table"}
+      - {name: "execute_query"}
+      - {name: "get_current_date"}
+      - {name: "get_stock_query_template"}
+    relationships:
+      - {kind: tool, target: "list_tables"}
+      - {kind: tool, target: "describe_table"}
+      - {kind: tool, target: "execute_query"}
+      - {kind: tool, target: "get_current_date"}
+      - {kind: tool, target: "get_stock_query_template"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["list_tables","describe_table","execute_query","get_current_date","get_stock_query_template"]

@@ -1,0 +1,18 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-164; amscotti/local-LLM-with-RAG @ 832fb9a2970884e61a6ca2eabcfa103b78df4cfb
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Local LLM RAG search is a registered tool; deployment-specific local model, retrieval store and file scopes remain unverified.
+version: 1
+agents:
+  # Reference: rw-164:agent_definition:core%2Fagent.py:file:77:ResearchAgent.self.agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "ResearchAgent.self.agent"
+    source: {path: "core/agent.py", line: 77}
+    tools:
+      - {name: "search_documents"}
+    relationships:
+      - {kind: tool, target: "search_documents"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["search_documents"]

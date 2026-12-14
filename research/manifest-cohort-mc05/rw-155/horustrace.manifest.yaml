@@ -1,0 +1,106 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-155; shotgun-sh/shotgun @ 4d344d5a46aafc815de441ff670d4131187f33e6
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Shotgun factory and five contextual variants must stay separate; router delegation and dynamic user-configured MCP catalogue remain conditional. Do not combine variant-specific tool authority into the shared constructor.
+version: 1
+agents:
+  # Reference: rw-155:agent_definition:evals%2Fjudges%2Ffile_requests_judge.py:file:238:file_requests_judge
+  # Source role: evaluation_or_learning; reference-derived selector/name; source recheck pending
+  - name: "file_requests_judge"
+    source: {path: "evals/judges/file_requests_judge.py", line: 238}
+  # Reference: rw-155:agent_definition:evals%2Fjudges%2Frouter_quality_judge.py:file:190:router_quality_judge
+  # Source role: evaluation_or_learning; reference-derived selector/name; source recheck pending
+  - name: "router_quality_judge"
+    source: {path: "evals/judges/router_quality_judge.py", line: 190}
+  # Reference: rw-155:agent_definition:evals%2Fjudges%2Fweb_search_efficiency_judge.py:file:223:web_search_efficiency_judge
+  # Source role: evaluation_or_learning; reference-derived selector/name; source recheck pending
+  - name: "web_search_efficiency_judge"
+    source: {path: "evals/judges/web_search_efficiency_judge.py", line: 223}
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Flightweight_parser.py:file:136:LightweightTasksParser._status_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "LightweightTasksParser._status_agent"
+    source: {path: "src/shotgun/agents/autopilot/lightweight_parser.py", line: 136}
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Flightweight_parser.py:file:153:LightweightTasksParser._single_stage_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "LightweightTasksParser._single_stage_agent"
+    source: {path: "src/shotgun/agents/autopilot/lightweight_parser.py", line: 153}
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Fllm_parser.py:file:83:LLMTasksParser._agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "LLMTasksParser._agent"
+    source: {path: "src/shotgun/agents/autopilot/llm_parser.py", line: 83}
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fautopilot%2Fstage_monitor.py:file:88:StageMonitor._agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "StageMonitor._agent"
+    source: {path: "src/shotgun/agents/autopilot/stage_monitor.py", line: 88}
+    tools:
+      - {name: "read_tasks_file"}
+      - {name: "read_spec_file"}
+      - {name: "read_plan_file"}
+      - {name: "read_file"}
+    relationships:
+      - {kind: tool, target: "read_tasks_file"}
+      - {kind: tool, target: "read_spec_file"}
+      - {kind: tool, target: "read_plan_file"}
+      - {kind: tool, target: "read_file"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["read_tasks_file","read_spec_file","read_plan_file","read_file"]
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Fcommon.py:file:308:create_base_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "create_base_agent"
+    source: {path: "src/shotgun/agents/common.py", line: 308}
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Ffile_read.py:file:103:file_read
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "file_read"
+    source: {path: "src/shotgun/agents/file_read.py", line: 103}
+    tools:
+      - {name: "read_file"}
+      - {name: "file_read"}
+      - {name: "directory_lister"}
+      - {name: "multimodal_file_read"}
+    relationships:
+      - {kind: tool, target: "read_file"}
+      - {kind: tool, target: "file_read"}
+      - {kind: tool, target: "directory_lister"}
+      - {kind: tool, target: "multimodal_file_read"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["read_file","file_read","directory_lister","multimodal_file_read"]
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fagents%2Frouter%2Frouter.py:file:135:router
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "router"
+    source: {path: "src/shotgun/agents/router/router.py", line: 135}
+    tools:
+      - {name: "delegate_to_research"}
+      - {name: "delegate_to_specification"}
+      - {name: "delegate_to_plan"}
+      - {name: "delegate_to_tasks"}
+      - {name: "delegate_to_export"}
+      - {name: "create_plan"}
+      - {name: "mark_step_done"}
+      - {name: "add_step"}
+      - {name: "remove_step"}
+      - {name: "read_file"}
+    relationships:
+      - {kind: tool, target: "delegate_to_research"}
+      - {kind: tool, target: "delegate_to_specification"}
+      - {kind: tool, target: "delegate_to_plan"}
+      - {kind: tool, target: "delegate_to_tasks"}
+      - {kind: tool, target: "delegate_to_export"}
+      - {kind: tool, target: "create_plan"}
+      - {kind: tool, target: "mark_step_done"}
+      - {kind: tool, target: "add_step"}
+      - {kind: tool, target: "remove_step"}
+      - {kind: tool, target: "read_file"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["delegate_to_research","delegate_to_specification","delegate_to_plan","delegate_to_tasks","delegate_to_export","create_plan","mark_step_done","add_step","remove_step","read_file"]
+  # Reference: rw-155:agent_definition:src%2Fshotgun%2Fcodebase%2Fcore%2Fnl_query.py:file:40:cypher_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "cypher_agent"
+    source: {path: "src/shotgun/codebase/core/nl_query.py", line: 40}
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: unbound_tool, name: "delete_file", source: {path: "src/shotgun/agents/tools/file_management.py", line: 349}}

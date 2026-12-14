@@ -1,0 +1,132 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-158; newsbubbles/matplotlib_mcp @ 5628ad1370acb03b4cba265bcf0a322a7ded1c07
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Matplotlib agent has a local stdio client. Preserve active and superseded providers separately; only active provider exports become draft MCP links, not proof of individual agent calls.
+version: 1
+agents:
+  # Reference: rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "MatplotlibVisualizer"
+    source: {path: "agent.py", line: 70}
+    mcp_servers:
+      - {name: "stdio_matplotlib", transport: "stdio"}
+    relationships:
+      - {kind: mcp_server, target: "stdio_matplotlib"}
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: mcp_provider, name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+    - {kind: mcp_export_declaration, name: "create_figure", source: {path: "mcp_server.py", line: 323}}
+    - {kind: mcp_export_declaration, name: "create_subplots", source: {path: "mcp_server.py", line: 345}}
+    - {kind: mcp_export_declaration, name: "create_subplot_mosaic", source: {path: "mcp_server.py", line: 383}}
+    - {kind: mcp_export_declaration, name: "plot_line", source: {path: "mcp_server.py", line: 408}}
+    - {kind: mcp_export_declaration, name: "plot_scatter", source: {path: "mcp_server.py", line: 431}}
+    - {kind: mcp_export_declaration, name: "plot_bar", source: {path: "mcp_server.py", line: 454}}
+    - {kind: mcp_export_declaration, name: "plot_histogram", source: {path: "mcp_server.py", line: 477}}
+    - {kind: mcp_export_declaration, name: "plot_contour", source: {path: "mcp_server.py", line: 502}}
+    - {kind: mcp_export_declaration, name: "plot_imshow", source: {path: "mcp_server.py", line: 525}}
+    - {kind: mcp_export_declaration, name: "plot_pie", source: {path: "mcp_server.py", line: 550}}
+    - {kind: mcp_export_declaration, name: "create_special_axes", source: {path: "mcp_server.py", line: 575}}
+    - {kind: mcp_export_declaration, name: "plot_polar", source: {path: "mcp_server.py", line: 602}}
+    - {kind: mcp_export_declaration, name: "plot_quiver", source: {path: "mcp_server.py", line: 625}}
+    - {kind: mcp_export_declaration, name: "plot_3d", source: {path: "mcp_server.py", line: 648}}
+    - {kind: mcp_export_declaration, name: "plot_surface_3d", source: {path: "mcp_server.py", line: 671}}
+    - {kind: mcp_export_declaration, name: "configure_axes", source: {path: "mcp_server.py", line: 694}}
+    - {kind: mcp_export_declaration, name: "add_legend", source: {path: "mcp_server.py", line: 717}}
+    - {kind: mcp_export_declaration, name: "add_text", source: {path: "mcp_server.py", line: 740}}
+    - {kind: mcp_export_declaration, name: "save_figure", source: {path: "mcp_server.py", line: 763}}
+    - {kind: mcp_export_declaration, name: "set_style", source: {path: "mcp_server.py", line: 798}}
+    - {kind: mcp_export_declaration, name: "apply_tight_layout", source: {path: "mcp_server.py", line: 821}}
+    - {kind: mcp_export_declaration, name: "set_figure_title", source: {path: "mcp_server.py", line: 842}}
+    - {kind: mcp_export_declaration, name: "plot_boxplot", source: {path: "mcp_server.py", line: 867}}
+    - {kind: mcp_export_declaration, name: "plot_heatmap", source: {path: "mcp_server.py", line: 892}}
+    - {kind: mcp_export_declaration, name: "plot_violinplot", source: {path: "mcp_server.py", line: 917}}
+    - {kind: mcp_export_declaration, name: "plot_errorbar", source: {path: "mcp_server.py", line: 940}}
+    - {kind: mcp_export_declaration, name: "clear_figure", source: {path: "mcp_server.py", line: 963}}
+    - {kind: mcp_export_declaration, name: "close_figure", source: {path: "mcp_server.py", line: 984}}
+  mcp_links:
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "create_figure", source: {path: "mcp_server.py", line: 323}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "create_subplots", source: {path: "mcp_server.py", line: 345}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "create_subplot_mosaic", source: {path: "mcp_server.py", line: 383}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_line", source: {path: "mcp_server.py", line: 408}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_scatter", source: {path: "mcp_server.py", line: 431}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_bar", source: {path: "mcp_server.py", line: 454}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_histogram", source: {path: "mcp_server.py", line: 477}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_contour", source: {path: "mcp_server.py", line: 502}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_imshow", source: {path: "mcp_server.py", line: 525}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_pie", source: {path: "mcp_server.py", line: 550}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "create_special_axes", source: {path: "mcp_server.py", line: 575}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_polar", source: {path: "mcp_server.py", line: 602}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_quiver", source: {path: "mcp_server.py", line: 625}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_3d", source: {path: "mcp_server.py", line: 648}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_surface_3d", source: {path: "mcp_server.py", line: 671}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "configure_axes", source: {path: "mcp_server.py", line: 694}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "add_legend", source: {path: "mcp_server.py", line: 717}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "add_text", source: {path: "mcp_server.py", line: 740}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "save_figure", source: {path: "mcp_server.py", line: 763}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "set_style", source: {path: "mcp_server.py", line: 798}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "apply_tight_layout", source: {path: "mcp_server.py", line: 821}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "set_figure_title", source: {path: "mcp_server.py", line: 842}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_boxplot", source: {path: "mcp_server.py", line: 867}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_heatmap", source: {path: "mcp_server.py", line: 892}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_violinplot", source: {path: "mcp_server.py", line: 917}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "plot_errorbar", source: {path: "mcp_server.py", line: 940}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "clear_figure", source: {path: "mcp_server.py", line: 963}}
+    - kind: provider_export
+      from: {name: "mcp_server.py:mcp@77", source: {path: "mcp_server.py", line: 77}}
+      to: {name: "close_figure", source: {path: "mcp_server.py", line: 984}}

@@ -1,0 +1,553 @@
+{
+  "case_id": "rw-166",
+  "repository": "NateMerriman/crawl4AI-agent-v2",
+  "source_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "RAG retrieval registration is known; crawler/store/model identity and data access scope are not closed.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "rag_agent.py",
+        "line": 47
+      },
+      "reference_id": "rw-166:agent_definition:rag_agent.py:file:47:agent",
+      "tools": [
+        "retrieve"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "retrieve"
+        }
+      ],
+      "edgeIds": [
+        "rw-166|local_tool_binding|rw-166:agent_definition:rag_agent.py:file:47:agent|rw-166:local_tool:rag_agent.py:file:61:retrieve"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "retrieve"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-166:agent_definition:rag_agent.py:file:47:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 47,
+          "line_end": 57
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-166:local_tool:rag_agent.py:file:61:retrieve",
+      "kind": "local_tool",
+      "name": "retrieve",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 127
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-166:resource:utils.py:file:28:collection_lookup_or_create",
+      "kind": "resource",
+      "name": "collection_lookup_or_create",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "utils.py",
+          "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 61
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:resource:utils.py:file:101:collection_query",
+      "kind": "resource",
+      "name": "collection_query",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "utils.py",
+          "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+          "cell": null,
+          "line_start": 101,
+          "line_end": 124
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:resource:utils.py:file:12:local_db_directory",
+      "kind": "resource",
+      "name": "local_db_directory",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "utils.py",
+          "blob_sha": "3e611a68fefc58226d65944e333fe4c7d0900937",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:resource:insert_docs.py:file:166:ingestion_network",
+      "kind": "resource",
+      "name": "ingestion_network",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "insert_docs.py",
+          "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+          "cell": null,
+          "line_start": 166,
+          "line_end": 200
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:resource:insert_docs.py:file:273:ingestion_document_write",
+      "kind": "resource",
+      "name": "ingestion_document_write",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "insert_docs.py",
+          "blob_sha": "88c5361223fbde8d25ce3e80751830a5280e396c",
+          "cell": null,
+          "line_start": 273,
+          "line_end": 302
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:resource:view_chroma_data_full_export.py:file:169:operator_csv_write",
+      "kind": "resource",
+      "name": "operator_csv_write",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "view_chroma_data_full_export.py",
+          "blob_sha": "5f9f4c59ec3bf866ce72a65bf10a6209763b6930",
+          "cell": null,
+          "line_start": 169,
+          "line_end": 185
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:rag_agent.py:file:28:missing_api_key_gate",
+      "kind": "control",
+      "name": "missing_api_key_gate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:rag_agent.py:file:50:prompt_retrieval_order",
+      "kind": "control",
+      "name": "prompt_retrieval_order",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 56
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:streamlit_app.py:file:82:ui_collection_options",
+      "kind": "control",
+      "name": "ui_collection_options",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "streamlit_app.py",
+          "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+          "cell": null,
+          "line_start": 82,
+          "line_end": 90
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:streamlit_app.py:file:110:ui_result_limit",
+      "kind": "control",
+      "name": "ui_result_limit",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "streamlit_app.py",
+          "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+          "cell": null,
+          "line_start": 110,
+          "line_end": 112
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:streamlit_app.py:file:126:ui_history_reset",
+      "kind": "control",
+      "name": "ui_history_reset",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "streamlit_app.py",
+          "blob_sha": "d5ba520d7cf7c7fede959ee6b41cb47879f7b84b",
+          "cell": null,
+          "line_start": 126,
+          "line_end": 143
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:rag_agent.py:file:150:cli_missing_required_dep",
+      "kind": "control",
+      "name": "cli_missing_required_dep",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 150,
+          "line_end": 157
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-166:control:rag_agent.py:file:106:query_filter_not_supplied",
+      "kind": "control",
+      "name": "query_filter_not_supplied",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 106,
+          "line_end": 110
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-166|local_tool_binding|rw-166:agent_definition:rag_agent.py:file:47:agent|rw-166:local_tool:rag_agent.py:file:61:retrieve",
+      "kind": "local_tool_binding",
+      "from": "rw-166:agent_definition:rag_agent.py:file:47:agent",
+      "to": "rw-166:local_tool:rag_agent.py:file:61:retrieve",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "rag_agent.py",
+          "blob_sha": "a2805715c8558c0cfada8a384663ba515008236a",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 60
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-166:conditional_path:rw166_retrieve_collection_mutation",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        16,
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:conditional_path:rw166_ingested_content_to_model",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:conditional_path:rw166_ui_source_display",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        22,
+        3
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:ui_import_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        23
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:deps_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        24
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:chroma_client_not_mcp",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:query_helper_not_independent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        3
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:document_add_not_agent_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        25
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:ingestion_crawler_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        26
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:export_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        27
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:collection_listing_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        28
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:example_not_agent%3Acrawl4AI-examples%2F1-crawl_single_page.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        29
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:example_not_agent%3Acrawl4AI-examples%2F2-crawl_docs_sequential.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        30
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:example_not_agent%3Acrawl4AI-examples%2F3-crawl_sitemap_in_parallel.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:example_not_agent%3Acrawl4AI-examples%2F4-crawl_llms_txt.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:negative_claim:example_not_agent%3Acrawl4AI-examples%2F5-crawl_site_recursively.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        33
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:context_evidence:cli_and_ui_share_agent",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        34
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:context_evidence:ui_streaming_args_unknown",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:context_evidence:browser_sandbox_disabled_example",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        36
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:context_evidence:browser_sandbox_disabled_parallel_example",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        37
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-166:agent_identity_witness:rw-166%3Arag_agent.py%3Afile%3A47%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        38
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

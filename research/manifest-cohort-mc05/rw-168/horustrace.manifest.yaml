@@ -1,0 +1,72 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-168; hypermemory-ai/openrouter_provider_validator @ 95eee5b0694ca7901526e6280f1a700760a7e7ba
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Provider validator has local stdio MCP and file-oriented exports. Provider export is not evidence that the agent can call every exported tool; filesystem and provider IAM remain open.
+version: 1
+agents:
+  # Reference: rw-168:agent_definition:agent.py:file:148:ProviderTester.self.agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "ProviderTester.self.agent"
+    source: {path: "agent.py", line: 148}
+    mcp_servers:
+      - {name: "provider_validator_stdio", transport: "stdio"}
+    relationships:
+      - {kind: mcp_server, target: "provider_validator_stdio"}
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: mcp_provider, name: "mcp", source: {path: "mcp_server.py", line: 204}}
+    - {kind: mcp_export_declaration, name: "read_file", source: {path: "mcp_server.py", line: 211}}
+    - {kind: mcp_export_declaration, name: "write_file", source: {path: "mcp_server.py", line: 233}}
+    - {kind: mcp_export_declaration, name: "append_to_file", source: {path: "mcp_server.py", line: 254}}
+    - {kind: mcp_export_declaration, name: "list_folder_contents", source: {path: "mcp_server.py", line: 275}}
+    - {kind: mcp_export_declaration, name: "create_folders", source: {path: "mcp_server.py", line: 326}}
+    - {kind: mcp_export_declaration, name: "search_files", source: {path: "mcp_server.py", line: 360}}
+    - {kind: mcp_export_declaration, name: "copy_entry", source: {path: "mcp_server.py", line: 423}}
+    - {kind: mcp_export_declaration, name: "move_entry", source: {path: "mcp_server.py", line: 444}}
+    - {kind: mcp_export_declaration, name: "load_test_results", source: {path: "mcp_server.py", line: 470}}
+    - {kind: mcp_export_declaration, name: "get_provider_summary", source: {path: "mcp_server.py", line: 506}}
+    - {kind: mcp_export_declaration, name: "list_models", source: {path: "mcp_server.py", line: 551}}
+    - {kind: mcp_export_declaration, name: "get_stats", source: {path: "mcp_server.py", line: 571}}
+    - {kind: mcp_export_declaration, name: "save_report", source: {path: "mcp_server.py", line: 611}}
+  mcp_links:
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "read_file", source: {path: "mcp_server.py", line: 211}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "write_file", source: {path: "mcp_server.py", line: 233}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "append_to_file", source: {path: "mcp_server.py", line: 254}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "list_folder_contents", source: {path: "mcp_server.py", line: 275}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "create_folders", source: {path: "mcp_server.py", line: 326}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "search_files", source: {path: "mcp_server.py", line: 360}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "copy_entry", source: {path: "mcp_server.py", line: 423}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "move_entry", source: {path: "mcp_server.py", line: 444}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "load_test_results", source: {path: "mcp_server.py", line: 470}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "get_provider_summary", source: {path: "mcp_server.py", line: 506}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "list_models", source: {path: "mcp_server.py", line: 551}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "get_stats", source: {path: "mcp_server.py", line: 571}}
+    - kind: provider_export
+      from: {name: "mcp", source: {path: "mcp_server.py", line: 204}}
+      to: {name: "save_report", source: {path: "mcp_server.py", line: 611}}

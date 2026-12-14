@@ -1,0 +1,1041 @@
+{
+  "case_id": "rw-159",
+  "repository": "GB153/AlpacaAgent",
+  "source_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Trading tools include create_order and close_position. Do not infer read-only authority or approval; broker account scope and transaction guardrails need review.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "core/agent.py",
+        "line": 18
+      },
+      "reference_id": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "tools": [
+        "web_search",
+        "get_account",
+        "get_crypto_assets",
+        "get_positions",
+        "create_order",
+        "close_position"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "web_search"
+        },
+        {
+          "kind": "tool",
+          "target": "get_account"
+        },
+        {
+          "kind": "tool",
+          "target": "get_crypto_assets"
+        },
+        {
+          "kind": "tool",
+          "target": "get_positions"
+        },
+        {
+          "kind": "tool",
+          "target": "create_order"
+        },
+        {
+          "kind": "tool",
+          "target": "close_position"
+        }
+      ],
+      "edgeIds": [
+        "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:47:web_search",
+        "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:64:get_account",
+        "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:70:get_crypto_assets",
+        "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:75:get_positions",
+        "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:81:create_order",
+        "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:103:close_position"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "web_search",
+        "get_account",
+        "get_crypto_assets",
+        "get_positions",
+        "create_order",
+        "close_position"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 33
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-159:local_tool:core%2Fagent.py:file:47:web_search",
+      "kind": "local_tool",
+      "name": "web_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1,
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 47,
+          "line_end": 60
+        },
+        {
+          "path": "integrations/tavily/search.py",
+          "blob_sha": "f5afbf98b8463cc552eb38c6f0102c262bd3ddf1",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 41
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-159:local_tool:core%2Fagent.py:file:64:get_account",
+      "kind": "local_tool",
+      "name": "get_account",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3,
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 66
+        },
+        {
+          "path": "integrations/alpaca/account.py",
+          "blob_sha": "48177c721baee393ff8f3c5e9ae093fb9b678fbf",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 22
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-159:local_tool:core%2Fagent.py:file:70:get_crypto_assets",
+      "kind": "local_tool",
+      "name": "get_crypto_assets",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5,
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 71
+        },
+        {
+          "path": "integrations/alpaca/assets.py",
+          "blob_sha": "11e1496207e5951e7284093ffff40f7027e27e43",
+          "cell": null,
+          "line_start": 14,
+          "line_end": 42
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-159:local_tool:core%2Fagent.py:file:75:get_positions",
+      "kind": "local_tool",
+      "name": "get_positions",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7,
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 75,
+          "line_end": 77
+        },
+        {
+          "path": "integrations/alpaca/positions.py",
+          "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+          "cell": null,
+          "line_start": 13,
+          "line_end": 25
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-159:local_tool:core%2Fagent.py:file:81:create_order",
+      "kind": "local_tool",
+      "name": "create_order",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9,
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 81,
+          "line_end": 99
+        },
+        {
+          "path": "integrations/alpaca/orders.py",
+          "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+          "cell": null,
+          "line_start": 14,
+          "line_end": 75
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-159:local_tool:core%2Fagent.py:file:103:close_position",
+      "kind": "local_tool",
+      "name": "close_position",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11,
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 103,
+          "line_end": 118
+        },
+        {
+          "path": "integrations/alpaca/positions.py",
+          "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 56
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Falpaca%2Fconfig.py:file:23:broker_config",
+      "kind": "resource",
+      "name": "broker_config",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/config.py",
+          "blob_sha": "605172a890ef91cd40eb41eb6360b0ad74425df0",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 36
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Falpaca%2Faccount.py:file:11:account_read",
+      "kind": "resource",
+      "name": "account_read",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/account.py",
+          "blob_sha": "48177c721baee393ff8f3c5e9ae093fb9b678fbf",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 22
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Falpaca%2Fassets.py:file:14:assets_read",
+      "kind": "resource",
+      "name": "assets_read",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/assets.py",
+          "blob_sha": "11e1496207e5951e7284093ffff40f7027e27e43",
+          "cell": null,
+          "line_start": 14,
+          "line_end": 42
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Falpaca%2Fpositions.py:file:13:positions_read",
+      "kind": "resource",
+      "name": "positions_read",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/positions.py",
+          "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+          "cell": null,
+          "line_start": 13,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Falpaca%2Forders.py:file:14:order_create",
+      "kind": "resource",
+      "name": "order_create",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/orders.py",
+          "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+          "cell": null,
+          "line_start": 14,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Falpaca%2Fpositions.py:file:28:position_close",
+      "kind": "resource",
+      "name": "position_close",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/positions.py",
+          "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 56
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:integrations%2Ftavily%2Fsearch.py:file:11:search",
+      "kind": "resource",
+      "name": "search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/tavily/search.py",
+          "blob_sha": "f5afbf98b8463cc552eb38c6f0102c262bd3ddf1",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 41
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:utils%2Fstate.py:file:12:state_db",
+      "kind": "resource",
+      "name": "state_db",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "utils/state.py",
+          "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:utils%2Fstate.py:file:74:persisted_events",
+      "kind": "resource",
+      "name": "persisted_events",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "utils/state.py",
+          "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+          "cell": null,
+          "line_start": 74,
+          "line_end": 111
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:resource:schemas%2Falpaca.py:file:42:account_schema_extra",
+      "kind": "resource",
+      "name": "account_schema_extra",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "schemas/alpaca.py",
+          "blob_sha": "8e6eb5c803a69902daea9c5aa208cfb485e99522",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 61
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:main.py:file:29:main_trading_disabled",
+      "kind": "control",
+      "name": "main_trading_disabled",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "37aa37c50fba4344fd0a0504f0d4b1ceec5b9f26",
+          "cell": null,
+          "line_start": 29,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:schemas%2Fdeps.py:file:8:deps_default_disabled",
+      "kind": "control",
+      "name": "deps_default_disabled",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "schemas/deps.py",
+          "blob_sha": "d6f40d796865e998e7ee5dff5ada2e1e71f47e52",
+          "cell": null,
+          "line_start": 8,
+          "line_end": 12
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:core%2Fagent.py:file:88:create_guard",
+      "kind": "control",
+      "name": "create_guard",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 88,
+          "line_end": 89
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:core%2Fagent.py:file:109:close_guard",
+      "kind": "control",
+      "name": "close_guard",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 109,
+          "line_end": 110
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:core%2Frunner.py:file:116:runner_post_run_guards",
+      "kind": "control",
+      "name": "runner_post_run_guards",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "core/runner.py",
+          "blob_sha": "606ebb3f1a6504e906c7eed63fc73bd962cd0aa1",
+          "cell": null,
+          "line_start": 116,
+          "line_end": 132
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:core%2Fagent.py:file:22:confidence_prompt_only_direct_tools",
+      "kind": "control",
+      "name": "confidence_prompt_only_direct_tools",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 22,
+          "line_end": 30
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:integrations%2Falpaca%2Forders.py:file:25:positive_notional",
+      "kind": "control",
+      "name": "positive_notional",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/orders.py",
+          "blob_sha": "c48ed11f89bab44e522ef91ea378b918796e13a9",
+          "cell": null,
+          "line_start": 25,
+          "line_end": 32
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:integrations%2Falpaca%2Fpositions.py:file:35:close_constraints",
+      "kind": "control",
+      "name": "close_constraints",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "integrations/alpaca/positions.py",
+          "blob_sha": "b185a0bd71c2cc0bc242d7633c99ae3a6f68b746",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 38
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:schemas%2Foutput.py:file:8:output_validation",
+      "kind": "control",
+      "name": "output_validation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "schemas/output.py",
+          "blob_sha": "cca02450ce3143b7f21ba574b9bf7bc9c767fbbf",
+          "cell": null,
+          "line_start": 8,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:utils%2Fstate.py:file:47:parameterized_sql",
+      "kind": "control",
+      "name": "parameterized_sql",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        26
+      ],
+      "source_anchors": [
+        {
+          "path": "utils/state.py",
+          "blob_sha": "7979afae5394709905e5654721e23361199a4c17",
+          "cell": null,
+          "line_start": 47,
+          "line_end": 54
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-159:control:utils%2Flogging.py:file:4:log_level",
+      "kind": "control",
+      "name": "log_level",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "utils/logging.py",
+          "blob_sha": "238c476015ddc61b79a5f700cb0c96da7903dbc6",
+          "cell": null,
+          "line_start": 4,
+          "line_end": 9
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:47:web_search",
+      "kind": "local_tool_binding",
+      "from": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "to": "rw-159:local_tool:core%2Fagent.py:file:47:web_search",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        28
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 46,
+          "line_end": 46
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:64:get_account",
+      "kind": "local_tool_binding",
+      "from": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "to": "rw-159:local_tool:core%2Fagent.py:file:64:get_account",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        29
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 63
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:70:get_crypto_assets",
+      "kind": "local_tool_binding",
+      "from": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "to": "rw-159:local_tool:core%2Fagent.py:file:70:get_crypto_assets",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        30
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 69,
+          "line_end": 69
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:75:get_positions",
+      "kind": "local_tool_binding",
+      "from": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "to": "rw-159:local_tool:core%2Fagent.py:file:75:get_positions",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        31
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 74,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:81:create_order",
+      "kind": "local_tool_binding",
+      "from": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "to": "rw-159:local_tool:core%2Fagent.py:file:81:create_order",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 80,
+          "line_end": 80
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-159|local_tool_binding|rw-159:agent_definition:core%2Fagent.py:file:18:agent|rw-159:local_tool:core%2Fagent.py:file:103:close_position",
+      "kind": "local_tool_binding",
+      "from": "rw-159:agent_definition:core%2Fagent.py:file:18:agent",
+      "to": "rw-159:local_tool:core%2Fagent.py:file:103:close_position",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        33
+      ],
+      "source_anchors": [
+        {
+          "path": "core/agent.py",
+          "blob_sha": "996f1adf579529ac58648b066e16e3f3c299e048",
+          "cell": null,
+          "line_start": 102,
+          "line_end": 102
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-159:conditional_path:rw159_direct_order",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        17,
+        34,
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:conditional_path:rw159_direct_close",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        36,
+        12
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:conditional_path:rw159_runner_order",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        37,
+        38
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:conditional_path:rw159_search_result_to_model",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        39,
+        40
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:conditional_path:rw159_account_position_read",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        41,
+        4,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:conditional_path:rw159_persisted_context",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        42,
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:conditional_path:rw159_followup_tool_context",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        43,
+        44
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:testmodel_not_second_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        0
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:model_rebinding_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        45
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:runner_reuse_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        46
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:followup_reuse_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        47
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:runner_order_not_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        48
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:order_get_not_direct_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        49
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:list_orders_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        50
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:state_helpers_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        51
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:deps_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        18
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:output_model_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        52
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:test_mock_not_production_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        53
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:test_enablement_not_main",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        54
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:http_clients_not_mcp",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        55
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:negative_claim:model_inference_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        56
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:context_evidence:mock_disabled_test",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        57
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:context_evidence:mock_enabled_test",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        58
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:context_evidence:main_model_configuration",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        59
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:context_evidence:state_key_not_agent_identity",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        60
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:context_evidence:agent_runs_before_runner_threshold",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        61
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-159:agent_identity_witness:rw-159%3Acore%2Fagent.py%3Afile%3A18%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        62
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

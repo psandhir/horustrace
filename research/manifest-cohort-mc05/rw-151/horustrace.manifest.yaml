@@ -1,0 +1,39 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-151; harshalmore31/phoenix-os @ 1c7f552d9d7515f065f68306a4b066dd6e3afc79
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Phoenix uses seven constructor definitions and six YAML-configured variants. Do not merge configured variant authority into the factory; the registry-conditioned delegation and configuration bindings are retained in the ledger.
+version: 1
+agents:
+  # Reference: rw-151:agent_definition:learning%2Fdataset%2Fgenerate.py:file:75:query_generator
+  # Source role: evaluation_or_learning; source excerpt rechecked; selector/name still candidate
+  - name: "query_generator"
+    source: {path: "learning/dataset/generate.py", line: 75}
+  # Reference: rw-151:agent_definition:learning%2Fevaluator%2Fjudge.py:file:80:Judge._agent
+  # Source role: evaluation_or_learning; source excerpt rechecked; selector/name still candidate
+  - name: "Judge._agent"
+    source: {path: "learning/evaluator/judge.py", line: 80}
+  # Reference: rw-151:agent_definition:phoenix%2Fambient%2Fnudge.py:file:79:NudgeEngine.decide
+  # Source role: application_or_support; source excerpt rechecked; selector/name still candidate
+  - name: "NudgeEngine.decide"
+    source: {path: "phoenix/ambient/nudge.py", line: 79}
+  # Reference: rw-151:agent_definition:phoenix%2Fcore%2Fcritic.py:file:66:critic
+  # Source role: application_or_support; source excerpt rechecked; selector/name still candidate
+  - name: "critic"
+    source: {path: "phoenix/core/critic.py", line: 66}
+  # Reference: rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent
+  # Source role: application_or_support; source excerpt rechecked; selector/name still candidate
+  - name: "build_agent"
+    source: {path: "phoenix/core/factory.py", line: 87}
+  # Reference: rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:237:TopicTracker.topic_analysis
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "TopicTracker.topic_analysis"
+    source: {path: "phoenix/memory/session.py", line: 237}
+  # Reference: rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:361:TopicTracker.session_summary
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "TopicTracker.session_summary"
+    source: {path: "phoenix/memory/session.py", line: 361}
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: unbound_tool, name: "bash_bg", source: {path: "phoenix/abilities/bash.py", line: 359}}

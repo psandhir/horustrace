@@ -1,0 +1,22 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-148; FaustoS88/Pydantic-AI-Pinescript-Expert @ 03cbd93c486435df08d70185fbab9aa61fff5fbb
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Pinescript retrieval and the separate diagnostic constructor must remain distinct. Capability-mediated retrieve is a candidate binding, not proof of SDK callable scope; same-line diagnostic alternatives need column review.
+version: 1
+agents:
+  # Reference: rw-148:agent_definition:agent.py:file:201:pinescript_agent
+  # Source role: application_or_support; source excerpt rechecked; selector/name still candidate
+  - name: "pinescript_agent"
+    source: {path: "agent.py", line: 201}
+    tools:
+      - {name: "retrieve"}
+    relationships:
+      - {kind: tool, target: "retrieve"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["retrieve"]
+  # Reference: rw-148:agent_definition:api_debug.py:file:84:api_debug.main.agent
+  # Source role: diagnostic; source excerpt rechecked; selector/name still candidate
+  - name: "agent"
+    source: {path: "api_debug.py", line: 84}

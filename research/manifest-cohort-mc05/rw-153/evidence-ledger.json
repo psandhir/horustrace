@@ -1,0 +1,272 @@
+{
+  "case_id": "rw-153",
+  "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+  "source_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "SEC research includes search and markdown file writing; treat external destination and filesystem scope as open. No blanket read-only policy.",
+  "agent_declarations": [
+    {
+      "name": "research_agent",
+      "source": {
+        "path": "research_agent.py",
+        "line": 30
+      },
+      "reference_id": "rw-153:agent_definition:research_agent.py:file:30:research_agent_definition",
+      "tools": [
+        "search_in_tavily",
+        "write_to_md_file"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_in_tavily"
+        },
+        {
+          "kind": "tool",
+          "target": "write_to_md_file"
+        }
+      ],
+      "edgeIds": [
+        "rw-153|local_tool_binding|rw-153:agent_definition:research_agent.py:file:30:research_agent_definition|rw-153:local_tool:research_agent.py:file:45:search_in_tavily",
+        "rw-153|local_tool_binding|rw-153:agent_definition:research_agent.py:file:30:research_agent_definition|rw-153:local_tool:research_agent.py:file:57:write_to_md_file"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_in_tavily",
+        "write_to_md_file"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-153:agent_definition:research_agent.py:file:30:research_agent_definition",
+      "kind": "agent_definition",
+      "name": "research_agent_definition",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 42
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-153:local_tool:research_agent.py:file:45:search_in_tavily",
+      "kind": "local_tool",
+      "name": "search_in_tavily",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 54
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-153:local_tool:research_agent.py:file:57:write_to_md_file",
+      "kind": "local_tool",
+      "name": "write_to_md_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 72
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-153:resource:research_agent.py:file:50:tavily_search",
+      "kind": "resource",
+      "name": "tavily_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 52
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-153:resource:research_agent.py:file:61:dated_report_file",
+      "kind": "resource",
+      "name": "dated_report_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 70
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-153:control:research_agent.py:file:75:fixed_cli_date",
+      "kind": "control",
+      "name": "fixed_cli_date",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 75,
+          "line_end": 81
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-153:control:research_agent.py:file:34:prompt_article_count",
+      "kind": "control",
+      "name": "prompt_article_count",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 34,
+          "line_end": 41
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-153|local_tool_binding|rw-153:agent_definition:research_agent.py:file:30:research_agent_definition|rw-153:local_tool:research_agent.py:file:45:search_in_tavily",
+      "kind": "local_tool_binding",
+      "from": "rw-153:agent_definition:research_agent.py:file:30:research_agent_definition",
+      "to": "rw-153:local_tool:research_agent.py:file:45:search_in_tavily",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-153|local_tool_binding|rw-153:agent_definition:research_agent.py:file:30:research_agent_definition|rw-153:local_tool:research_agent.py:file:57:write_to_md_file",
+      "kind": "local_tool_binding",
+      "from": "rw-153:agent_definition:research_agent.py:file:30:research_agent_definition",
+      "to": "rw-153:local_tool:research_agent.py:file:57:write_to_md_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 56
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-153:conditional_path:search_to_report",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        9,
+        10,
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-153:negative_claim:ResearchOutput_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        11
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-153:negative_claim:TavilyClient_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        12
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-153:agent_identity_witness:rw-153%3Aresearch_agent.py%3Afile%3A30%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        13
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

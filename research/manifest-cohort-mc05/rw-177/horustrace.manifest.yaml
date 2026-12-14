@@ -1,0 +1,45 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-177; JUN176/exp-agent @ e20250253039d4148ab8caca293a4cfef0f214af
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Module and fresh-agent constructor sites are separate even with identical declared tools. Tool effects and deployment controls require review; no authority expansion inferred.
+version: 1
+agents:
+  # Reference: rw-177:agent_definition:agent.py:file:48:module_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "module_agent"
+    source: {path: "agent.py", line: 48}
+    tools:
+      - {name: "read_file_content"}
+      - {name: "read_rtl_lines"}
+      - {name: "create_exploit_package"}
+      - {name: "list_index_categories"}
+      - {name: "read_index_file"}
+    relationships:
+      - {kind: tool, target: "read_file_content"}
+      - {kind: tool, target: "read_rtl_lines"}
+      - {kind: tool, target: "create_exploit_package"}
+      - {kind: tool, target: "list_index_categories"}
+      - {kind: tool, target: "read_index_file"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["read_file_content","read_rtl_lines","create_exploit_package","list_index_categories","read_index_file"]
+  # Reference: rw-177:agent_definition:agent.py:file:59:create_fresh_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "create_fresh_agent"
+    source: {path: "agent.py", line: 59}
+    tools:
+      - {name: "read_file_content"}
+      - {name: "read_rtl_lines"}
+      - {name: "create_exploit_package"}
+      - {name: "list_index_categories"}
+      - {name: "read_index_file"}
+    relationships:
+      - {kind: tool, target: "read_file_content"}
+      - {kind: tool, target: "read_rtl_lines"}
+      - {kind: tool, target: "create_exploit_package"}
+      - {kind: tool, target: "list_index_categories"}
+      - {kind: tool, target: "read_index_file"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["read_file_content","read_rtl_lines","create_exploit_package","list_index_categories","read_index_file"]

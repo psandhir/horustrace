@@ -1,0 +1,114 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-163; rachedblili/MCP-Transition @ 7c1941f6b592787622b91a321d031c1cd77a688d
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Separate naive/improved and five MCP-enabled agent definitions; transport bindings are conditional. Preserve provider exports without promoting candidate client-provider links or individual tool calls.
+version: 1
+agents:
+  # Reference: rw-163:agent_definition:naive_agent.py:file:33:naive.Agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "naive.Agent"
+    source: {path: "naive_agent.py", line: 33}
+    tools:
+      - {name: "date_tool"}
+      - {name: "web_search"}
+    relationships:
+      - {kind: tool, target: "date_tool"}
+      - {kind: tool, target: "web_search"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["date_tool","web_search"]
+  # Reference: rw-163:agent_definition:improved_agent.py:file:43:improved.Agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "improved.Agent"
+    source: {path: "improved_agent.py", line: 43}
+    tools:
+      - {name: "date_tool"}
+      - {name: "web_search"}
+    relationships:
+      - {kind: tool, target: "date_tool"}
+      - {kind: tool, target: "web_search"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["date_tool","web_search"]
+  # Reference: rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "custom.MCPEnabledAgent"
+    source: {path: "mcp_agent_with_custom_client.py", line: 44}
+    mcp_servers:
+      - {name: "custom_stdio", transport: "stdio"}
+    relationships:
+      - {kind: mcp_server, target: "custom_stdio"}
+  # Reference: rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "standard.MCPEnabledAgent"
+    source: {path: "mcp_agent_with_standard_client.py", line: 50}
+    mcp_servers:
+      - {name: "standard_stdio", transport: "stdio"}
+    relationships:
+      - {kind: mcp_server, target: "standard_stdio"}
+  # Reference: rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "SSEMCPAgent"
+    source: {path: "mcp_agent_sse.py", line: 51}
+    mcp_servers:
+      - {name: "sse", transport: "sse"}
+    relationships:
+      - {kind: mcp_server, target: "sse"}
+  # Reference: rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "StreamableHTTPMCPAgent"
+    source: {path: "mcp_agent_streamable.py", line: 51}
+    mcp_servers:
+      - {name: "streamable_http", transport: "streamable_http"}
+    relationships:
+      - {kind: mcp_server, target: "streamable_http"}
+  # Reference: rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "MultiTransportMCPAgent"
+    source: {path: "mcp_agent_multi_transport.py", line: 63}
+    mcp_servers:
+      - {name: "multi_stdio", transport: "stdio"}
+      - {name: "multi_sse", transport: "sse"}
+    relationships:
+      - {kind: mcp_server, target: "multi_stdio"}
+      - {kind: mcp_server, target: "multi_sse"}
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: mcp_provider, name: "mcp_server_stdio.py", source: {path: "mcp_server_stdio.py", line: 33}}
+    - {kind: mcp_export_declaration, name: "date_tool", source: {path: "mcp_server_stdio.py", line: 44}}
+    - {kind: mcp_export_declaration, name: "web_search", source: {path: "mcp_server_stdio.py", line: 58}}
+    - {kind: mcp_provider, name: "mcp_server_sse.py", source: {path: "mcp_server_sse.py", line: 51}}
+    - {kind: mcp_export_declaration, name: "current_weather", source: {path: "mcp_server_sse.py", line: 202}}
+    - {kind: mcp_export_declaration, name: "weather_forecast", source: {path: "mcp_server_sse.py", line: 220}}
+    - {kind: mcp_export_declaration, name: "weather_by_coordinates", source: {path: "mcp_server_sse.py", line: 238}}
+    - {kind: mcp_provider, name: "mcp_server_streamable.py", source: {path: "mcp_server_streamable.py", line: 49}}
+    - {kind: mcp_export_declaration, name: "current_weather", source: {path: "mcp_server_streamable.py", line: 200}}
+    - {kind: mcp_export_declaration, name: "weather_forecast", source: {path: "mcp_server_streamable.py", line: 218}}
+    - {kind: mcp_export_declaration, name: "weather_by_coordinates", source: {path: "mcp_server_streamable.py", line: 236}}
+  mcp_links:
+    - kind: provider_export
+      from: {name: "mcp_server_stdio.py", source: {path: "mcp_server_stdio.py", line: 33}}
+      to: {name: "date_tool", source: {path: "mcp_server_stdio.py", line: 44}}
+    - kind: provider_export
+      from: {name: "mcp_server_stdio.py", source: {path: "mcp_server_stdio.py", line: 33}}
+      to: {name: "web_search", source: {path: "mcp_server_stdio.py", line: 58}}
+    - kind: provider_export
+      from: {name: "mcp_server_sse.py", source: {path: "mcp_server_sse.py", line: 51}}
+      to: {name: "current_weather", source: {path: "mcp_server_sse.py", line: 202}}
+    - kind: provider_export
+      from: {name: "mcp_server_sse.py", source: {path: "mcp_server_sse.py", line: 51}}
+      to: {name: "weather_forecast", source: {path: "mcp_server_sse.py", line: 220}}
+    - kind: provider_export
+      from: {name: "mcp_server_sse.py", source: {path: "mcp_server_sse.py", line: 51}}
+      to: {name: "weather_by_coordinates", source: {path: "mcp_server_sse.py", line: 238}}
+    - kind: provider_export
+      from: {name: "mcp_server_streamable.py", source: {path: "mcp_server_streamable.py", line: 49}}
+      to: {name: "current_weather", source: {path: "mcp_server_streamable.py", line: 200}}
+    - kind: provider_export
+      from: {name: "mcp_server_streamable.py", source: {path: "mcp_server_streamable.py", line: 49}}
+      to: {name: "weather_forecast", source: {path: "mcp_server_streamable.py", line: 218}}
+    - kind: provider_export
+      from: {name: "mcp_server_streamable.py", source: {path: "mcp_server_streamable.py", line: 49}}
+      to: {name: "weather_by_coordinates", source: {path: "mcp_server_streamable.py", line: 236}}

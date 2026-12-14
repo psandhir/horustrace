@@ -1,0 +1,59 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-154; aws-samples/sample-agentic-platform @ 3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Notebook cells have cell-local coordinates that cannot be represented by v1 source selectors. Preserve all 12 definitions, two variants and notebook MCP evidence in the ledger; only ordinary-file MCP provider/export declarations are representable. Not a deployable manifest.
+version: 1
+# No ordinary-file agent selector representable in this schema; see notebook ledger.
+agents: []
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: mcp_provider, name: "weather_script", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 10}}
+    - {kind: mcp_export_declaration, name: "get_alerts", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 30}}
+    - {kind: mcp_export_declaration, name: "get_forecast", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 49}}
+    - {kind: mcp_provider, name: "bedrock_kb", source: {path: "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py", line: 25}}
+    - {kind: mcp_export_declaration, name: "query_knowledge_base", source: {path: "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py", line: 44}}
+    - {kind: mcp_provider, name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+    - {kind: mcp_export_declaration, name: "trace_impact", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 148}}
+    - {kind: mcp_export_declaration, name: "find_callers", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 175}}
+    - {kind: mcp_export_declaration, name: "find_dependencies", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 190}}
+    - {kind: mcp_export_declaration, name: "find_importers", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 215}}
+    - {kind: mcp_export_declaration, name: "graph_stats", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 232}}
+    - {kind: mcp_export_declaration, name: "rebuild", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 239}}
+    - {kind: mcp_export_declaration, name: "run_query", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 292}}
+    - {kind: mcp_export_declaration, name: "get_branches", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 352}}
+  mcp_links:
+    - kind: provider_export
+      from: {name: "weather_script", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 10}}
+      to: {name: "get_alerts", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 30}}
+    - kind: provider_export
+      from: {name: "weather_script", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 10}}
+      to: {name: "get_forecast", source: {path: "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py", line: 49}}
+    - kind: provider_export
+      from: {name: "bedrock_kb", source: {path: "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py", line: 25}}
+      to: {name: "query_knowledge_base", source: {path: "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py", line: 44}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "trace_impact", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 148}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "find_callers", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 175}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "find_dependencies", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 190}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "find_importers", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 215}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "graph_stats", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 232}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "rebuild", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 239}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "run_query", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 292}}
+    - kind: provider_export
+      from: {name: "code_graph", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 59}}
+      to: {name: "get_branches", source: {path: "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py", line: 352}}

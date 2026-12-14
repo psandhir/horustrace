@@ -1,0 +1,309 @@
+{
+  "case_id": "rw-167",
+  "repository": "coleam00/second-brain-research-dashboard",
+  "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Research dashboard agent has three source-declared tools; markdown content and generated components need file/destination and trust-boundary review.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "agent/agent.py",
+        "line": 68
+      },
+      "reference_id": "rw-167:agent_definition:agent%2Fagent.py:file:68:agent",
+      "tools": [
+        "get_markdown_content",
+        "analyze_content",
+        "generate_components"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "get_markdown_content"
+        },
+        {
+          "kind": "tool",
+          "target": "analyze_content"
+        },
+        {
+          "kind": "tool",
+          "target": "generate_components"
+        }
+      ],
+      "edgeIds": [
+        "rw-167|local_tool_binding|rw-167:agent_definition:agent%2Fagent.py:file:68:agent|rw-167:local_tool:agent%2Fagent.py:file:89:get_markdown_content",
+        "rw-167|local_tool_binding|rw-167:agent_definition:agent%2Fagent.py:file:68:agent|rw-167:local_tool:agent%2Fagent.py:file:97:analyze_content",
+        "rw-167|local_tool_binding|rw-167:agent_definition:agent%2Fagent.py:file:68:agent|rw-167:local_tool:agent%2Fagent.py:file:153:generate_components"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "get_markdown_content",
+        "analyze_content",
+        "generate_components"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-167:agent_definition:agent%2Fagent.py:file:68:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 68
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-167:local_tool:agent%2Fagent.py:file:89:get_markdown_content",
+      "kind": "local_tool",
+      "name": "get_markdown_content",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 89,
+          "line_end": 94
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-167:local_tool:agent%2Fagent.py:file:97:analyze_content",
+      "kind": "local_tool",
+      "name": "analyze_content",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 150
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-167:local_tool:agent%2Fagent.py:file:153:generate_components",
+      "kind": "local_tool",
+      "name": "generate_components",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 153,
+          "line_end": 210
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-167|local_tool_binding|rw-167:agent_definition:agent%2Fagent.py:file:68:agent|rw-167:local_tool:agent%2Fagent.py:file:89:get_markdown_content",
+      "kind": "local_tool_binding",
+      "from": "rw-167:agent_definition:agent%2Fagent.py:file:68:agent",
+      "to": "rw-167:local_tool:agent%2Fagent.py:file:89:get_markdown_content",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 89,
+          "line_end": 94
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-167|local_tool_binding|rw-167:agent_definition:agent%2Fagent.py:file:68:agent|rw-167:local_tool:agent%2Fagent.py:file:97:analyze_content",
+      "kind": "local_tool_binding",
+      "from": "rw-167:agent_definition:agent%2Fagent.py:file:68:agent",
+      "to": "rw-167:local_tool:agent%2Fagent.py:file:97:analyze_content",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 150
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-167|local_tool_binding|rw-167:agent_definition:agent%2Fagent.py:file:68:agent|rw-167:local_tool:agent%2Fagent.py:file:153:generate_components",
+      "kind": "local_tool_binding",
+      "from": "rw-167:agent_definition:agent%2Fagent.py:file:68:agent",
+      "to": "rw-167:local_tool:agent%2Fagent.py:file:153:generate_components",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 153,
+          "line_end": 210
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-167:negative_claim:inventory_negatives%3A0",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:unresolved_boundary:dynamic_boundaries%3A0",
+      "kind": "unresolved_boundary",
+      "status": "unresolved",
+      "evidence_ids": [
+        7,
+        8,
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:prior_source_disposition:v17%3A0%3Aagent_definition",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:prior_source_disposition:v17%3A1%3Alocal_tool_binding",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        1
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:prior_source_disposition:v17%3A2%3Alocal_tool_binding",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        2
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:prior_source_disposition:v17%3A3%3Alocal_tool_binding",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        3
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:prior_source_disposition:v17%3A4%3Anegative_direct_model_client",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:prior_source_disposition:v17%3A5%3Aconditional_data_flow",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        6
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:agent_identity_witness:rw-167%3Aagent%2Fagent.py%3Afile%3A68%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:authority_source_disposition:milestone5:legacy_receiver_compatibility",
+      "kind": "authority_source_disposition",
+      "status": "unresolved",
+      "evidence_ids": [
+        7,
+        8,
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-167:authority_source_disposition:milestone5:document_model_egress",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        2,
+        3,
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

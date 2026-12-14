@@ -1,0 +1,2333 @@
+{
+  "case_id": "rw-169",
+  "repository": "badlydrawnrod/agent-c",
+  "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Agent-C is a coding agent; shell/file-write tools are intentional candidates. Conditional bundled skill, user overrides, approval and resource restrictions are unresolved; do not add a generic shell denial.",
+  "agent_declarations": [
+    {
+      "name": "create_agent return Agent",
+      "source": {
+        "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+        "line": 70
+      },
+      "reference_id": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "tools": [
+        "list_files",
+        "glob_paths",
+        "search_files",
+        "read_file",
+        "ask_user",
+        "create_file",
+        "edit_file",
+        "apply_hunks",
+        "run_command"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "list_files"
+        },
+        {
+          "kind": "tool",
+          "target": "glob_paths"
+        },
+        {
+          "kind": "tool",
+          "target": "search_files"
+        },
+        {
+          "kind": "tool",
+          "target": "read_file"
+        },
+        {
+          "kind": "tool",
+          "target": "ask_user"
+        },
+        {
+          "kind": "tool",
+          "target": "create_file"
+        },
+        {
+          "kind": "tool",
+          "target": "edit_file"
+        },
+        {
+          "kind": "tool",
+          "target": "apply_hunks"
+        },
+        {
+          "kind": "tool",
+          "target": "run_command"
+        }
+      ],
+      "edgeIds": [
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:22:list_files",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:42:glob_paths",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:78:search_files",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:37:read_file",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fask_user.py:file:31:ask_user",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:56:create_file",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:72:edit_file",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:102:apply_hunks",
+        "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fexecution.py:file:25:run_command"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "list_files",
+        "glob_paths",
+        "search_files",
+        "read_file",
+        "ask_user",
+        "create_file",
+        "edit_file",
+        "apply_hunks",
+        "run_command"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "kind": "agent_definition",
+      "name": "create_agent return Agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 113
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/session_factory.py",
+          "blob_sha": "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+          "cell": null,
+          "line_start": 32,
+          "line_end": 46
+        },
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "cell": null,
+          "line_start": 110,
+          "line_end": 116
+        },
+        {
+          "path": "src/agentc/entrypoints/run_textual.py",
+          "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+          "cell": null,
+          "line_start": 21,
+          "line_end": 37
+        },
+        {
+          "path": "src/agentc/ui/textual_app.py",
+          "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+          "cell": null,
+          "line_start": 274,
+          "line_end": 292
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:22:list_files",
+      "kind": "local_tool",
+      "name": "list_files",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "cell": null,
+          "line_start": 22,
+          "line_end": 39
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:42:glob_paths",
+      "kind": "local_tool",
+      "name": "glob_paths",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 75
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:78:search_files",
+      "kind": "local_tool",
+      "name": "search_files",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "cell": null,
+          "line_start": 78,
+          "line_end": 121
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:37:read_file",
+      "kind": "local_tool",
+      "name": "read_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 37,
+          "line_end": 53
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fask_user.py:file:31:ask_user",
+      "kind": "local_tool",
+      "name": "ask_user",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/ask_user.py",
+          "blob_sha": "fb57a479b18674e5f55c914c62c1a5af34e1b94f",
+          "cell": null,
+          "line_start": 31,
+          "line_end": 61
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:56:create_file",
+      "kind": "local_tool",
+      "name": "create_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 69
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:72:edit_file",
+      "kind": "local_tool",
+      "name": "edit_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 72,
+          "line_end": 99
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:102:apply_hunks",
+      "kind": "local_tool",
+      "name": "apply_hunks",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 102,
+          "line_end": 147
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fexecution.py:file:25:run_command",
+      "kind": "local_tool",
+      "name": "run_command",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+          "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+          "cell": null,
+          "line_start": 25,
+          "line_end": 37
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-169:skill:src%2Fagentc%2Fskills%2Ffibonacci-number%2FSKILL.md:file:1:fibonacci-number",
+      "kind": "skill",
+      "name": "fibonacci-number",
+      "status": "bundled_source_discoverable",
+      "evidence_ids": [
+        15,
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/skills/fibonacci-number/SKILL.md",
+          "blob_sha": "b1381798c2780b67fd87466bd1d0bd219c2dddcc",
+          "cell": null,
+          "line_start": 1,
+          "line_end": 27
+        },
+        {
+          "path": "src/agentc/skills/fibonacci-number/fib.py",
+          "blob_sha": "f35f29392abeb1b9db581c923b3007bd4cf105b4",
+          "cell": null,
+          "line_start": 1,
+          "line_end": 32
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:skill_loader:src%2Fagentc%2Fcore%2Fskill_loader.py:file:24:discover_skills",
+      "kind": "skill_loader",
+      "name": "discover_skills",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "cell": null,
+          "line_start": 24,
+          "line_end": 41
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:skill_loader:src%2Fagentc%2Fcore%2Fskill_loader.py:file:43:get_default_skill_dirs",
+      "kind": "skill_loader",
+      "name": "get_default_skill_dirs",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:skill_loader:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:67:skill_metadata_prompt",
+      "kind": "skill_loader",
+      "name": "skill_metadata_prompt",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:skill_loader:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:104:skill_summary_interpolation",
+      "kind": "skill_loader",
+      "name": "skill_summary_interpolation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 104,
+          "line_end": 105
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:skill_loader:src%2Fagentc%2Fcore%2Fbackends%2Fgithub_copilot%2Fsession_factory.py:file:62:copilot_skill_directories",
+      "kind": "skill_loader",
+      "name": "copilot_skill_directories",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+          "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 68
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:other_framework_session:src%2Fagentc%2Fcore%2Fbackends%2Fgithub_copilot%2Fsession_factory.py:file:62:GitHub%20Copilot%20session",
+      "kind": "other_framework_session",
+      "name": "GitHub Copilot session",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+          "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 78
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fdeps.py:file:16:workspace_roots",
+      "kind": "resource",
+      "name": "workspace_roots",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/deps.py",
+          "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+          "cell": null,
+          "line_start": 16,
+          "line_end": 30
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fskill_loader.py:file:55:skill_install_files",
+      "kind": "resource",
+      "name": "skill_install_files",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fexecution.py:file:11:process_shell",
+      "kind": "resource",
+      "name": "process_shell",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+          "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 22
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:59:file_create",
+      "kind": "resource",
+      "name": "file_create",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        26
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 65
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:79:file_backup_edit",
+      "kind": "resource",
+      "name": "file_backup_edit",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 95
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:108:file_patch",
+      "kind": "resource",
+      "name": "file_patch",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        28
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 108,
+          "line_end": 135
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fentrypoints%2Frun_textual_gh.py:file:35:copilot_cli",
+      "kind": "resource",
+      "name": "copilot_cli",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        29
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/entrypoints/run_textual_gh.py",
+          "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 49
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Floop.py:file:215:history",
+      "kind": "resource",
+      "name": "history",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        30
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+          "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+          "cell": null,
+          "line_start": 215,
+          "line_end": 220
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fproviders.toml:file:1:provider_toml",
+      "kind": "resource",
+      "name": "provider_toml",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        31
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/providers.toml",
+          "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+          "cell": null,
+          "line_start": 1,
+          "line_end": 67
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:pyproject.toml:file:31:packaging_entrypoints",
+      "kind": "resource",
+      "name": "packaging_entrypoints",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "pyproject.toml",
+          "blob_sha": "5b48b105e81d6e5920284c467fe1f7a2f9de0f85",
+          "cell": null,
+          "line_start": 31,
+          "line_end": 35
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Fprovider_loader.py:file:139:provider_env_and_endpoint",
+      "kind": "resource",
+      "name": "provider_env_and_endpoint",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        33
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "cell": null,
+          "line_start": 139,
+          "line_end": 168
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:resource:src%2Fagentc%2Fcore%2Fpatching%2Ftransaction.py:file:12:patch_temp_backup",
+      "kind": "resource",
+      "name": "patch_temp_backup",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        34
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 43
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2F_shared.py:file:11:root_resolution",
+      "kind": "control",
+      "name": "root_resolution",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        35
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+          "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 21
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fdeps.py:file:20:skill_roots_added",
+      "kind": "control",
+      "name": "skill_roots_added",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/deps.py",
+          "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 41
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:55:approval_flags",
+      "kind": "control",
+      "name": "approval_flags",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        37
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 65
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Floop.py:file:179:deferred_approval_mapping",
+      "kind": "control",
+      "name": "deferred_approval_mapping",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        38
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+          "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+          "cell": null,
+          "line_start": 179,
+          "line_end": 196
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Floop.py:file:288:approval_resume",
+      "kind": "control",
+      "name": "approval_resume",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        39
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+          "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+          "cell": null,
+          "line_start": 288,
+          "line_end": 308
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fentrypoints%2Frun_console.py:file:60:console_auto_approval",
+      "kind": "control",
+      "name": "console_auto_approval",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 81
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fentrypoints%2Frun_textual_gh.py:file:29:copilot_auto_approval",
+      "kind": "control",
+      "name": "copilot_auto_approval",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/entrypoints/run_textual_gh.py",
+          "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+          "cell": null,
+          "line_start": 29,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:88:search_nested_path_not_revalidated",
+      "kind": "control",
+      "name": "search_nested_path_not_revalidated",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        42
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "cell": null,
+          "line_start": 88,
+          "line_end": 105
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fexecution.py:file:11:shell_cwd_not_sandbox",
+      "kind": "control",
+      "name": "shell_cwd_not_sandbox",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        43
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+          "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 29
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:108:patch_retry_rollback_gap",
+      "kind": "control",
+      "name": "patch_retry_rollback_gap",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "cell": null,
+          "line_start": 108,
+          "line_end": 147
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fskill_loader.py:file:29:skill_discovery_no_dedup",
+      "kind": "control",
+      "name": "skill_discovery_no_dedup",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        45
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "cell": null,
+          "line_start": 29,
+          "line_end": 41
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fskill_loader.py:file:101:skill_frontmatter_parser",
+      "kind": "control",
+      "name": "skill_frontmatter_parser",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        46
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "cell": null,
+          "line_start": 101,
+          "line_end": 131
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:63:discovery_output_line_limit",
+      "kind": "control",
+      "name": "discovery_output_line_limit",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        47
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 70
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fui%2Fwidgets.py:file:172:textual_human_batch_decision",
+      "kind": "control",
+      "name": "textual_human_batch_decision",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        48
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/ui/widgets.py",
+          "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+          "cell": null,
+          "line_start": 172,
+          "line_end": 205
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fadapters%2Ftextual_messages.py:file:51:textual_approval_future",
+      "kind": "control",
+      "name": "textual_approval_future",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        49
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/adapters/textual_messages.py",
+          "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 62
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fadapters%2Ftextual.py:file:114:textual_approval_wait",
+      "kind": "control",
+      "name": "textual_approval_wait",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        50
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/adapters/textual.py",
+          "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 121
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fmiddleware%2Fdebouncing.py:file:59:debounce_preserves_decision",
+      "kind": "control",
+      "name": "debounce_preserves_decision",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        51
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/middleware/debouncing.py",
+          "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 81
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Fprovider_loader.py:file:68:provider_override_priority",
+      "kind": "control",
+      "name": "provider_override_priority",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        52
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 111
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Fprovider_loader.py:file:114:provider_dynamic_class_resolution",
+      "kind": "control",
+      "name": "provider_dynamic_class_resolution",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        53
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 168
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Fprovider_loader.py:file:139:credential_env_selection",
+      "kind": "control",
+      "name": "credential_env_selection",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        54
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "cell": null,
+          "line_start": 139,
+          "line_end": 161
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fpatching%2Ftransaction.py:file:12:atomic_temp_path_fixed",
+      "kind": "control",
+      "name": "atomic_temp_path_fixed",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        55
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 27
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fpatching%2Ftransaction.py:file:46:transaction_rollback_helper",
+      "kind": "control",
+      "name": "transaction_rollback_helper",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        56
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "cell": null,
+          "line_start": 46,
+          "line_end": 81
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fpatching%2Fengine.py:file:37:hunk_match_validation",
+      "kind": "control",
+      "name": "hunk_match_validation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        57
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/patching/engine.py",
+          "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+          "cell": null,
+          "line_start": 37,
+          "line_end": 93
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Fbackends%2Fgithub_copilot%2Floop.py:file:143:copilot_cancellation_scope",
+      "kind": "control",
+      "name": "copilot_cancellation_scope",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        58
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/github_copilot/loop.py",
+          "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+          "cell": null,
+          "line_start": 143,
+          "line_end": 161
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fadapters%2Ftextual.py:file:76:textual_cancellation_wait",
+      "kind": "control",
+      "name": "textual_cancellation_wait",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        59
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/adapters/textual.py",
+          "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 82
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Ftypes.py:file:71:approval_response_batch_schema",
+      "kind": "control",
+      "name": "approval_response_batch_schema",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        60
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/types.py",
+          "blob_sha": "f5c69cbac734071150fd24dbd1d9bba5fd800a95",
+          "cell": null,
+          "line_start": 71,
+          "line_end": 83
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-169:control:src%2Fagentc%2Fcore%2Ftool_parsing.py:file:7:tool_arg_parse_not_validation",
+      "kind": "control",
+      "name": "tool_arg_parse_not_validation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        61
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/tool_parsing.py",
+          "blob_sha": "82369e202f5e2437216fbb342b5974ff9fe66b97",
+          "cell": null,
+          "line_start": 7,
+          "line_end": 23
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:22:list_files",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:22:list_files",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        62,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 56
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:42:glob_paths",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:42:glob_paths",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        63,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 57
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:78:search_files",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Ffilesystem.py:file:78:search_files",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        64,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:37:read_file",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:37:read_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        65,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 59
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fask_user.py:file:31:ask_user",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fask_user.py:file:31:ask_user",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        66,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 60
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:56:create_file",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:56:create_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        67,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 61
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:72:edit_file",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:72:edit_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        68,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 62
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:102:apply_hunks",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fediting.py:file:102:apply_hunks",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        69,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 63
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|local_tool_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fexecution.py:file:25:run_command",
+      "kind": "local_tool_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:local_tool:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ftools%2Fexecution.py:file:25:run_command",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        70,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 64
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-169|conditional_agent_skill_binding|rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent|rw-169:skill:src%2Fagentc%2Fskills%2Ffibonacci-number%2FSKILL.md:file:1:fibonacci-number",
+      "kind": "conditional_agent_skill_binding",
+      "from": "rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent",
+      "to": "rw-169:skill:src%2Fagentc%2Fskills%2Ffibonacci-number%2FSKILL.md:file:1:fibonacci-number",
+      "status": "conditional_on_loader_configuration",
+      "evidence_ids": [
+        19,
+        71,
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 75
+        },
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "cell": null,
+          "line_start": 24,
+          "line_end": 99
+        },
+        {
+          "path": "src/agentc/skills/fibonacci-number/SKILL.md",
+          "blob_sha": "b1381798c2780b67fd87466bd1d0bd219c2dddcc",
+          "cell": null,
+          "line_start": 1,
+          "line_end": 27
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-169:conditional_path:rw169_skill_to_prompt",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        17,
+        72,
+        19,
+        20,
+        73,
+        70
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_console_approval",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        74,
+        38,
+        39,
+        40,
+        75
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_shell_scope",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        70,
+        43,
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_search_symlink_boundary",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        76,
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_skill_scope_write",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        36,
+        35,
+        11,
+        67
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_partial_patch_retry",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        77,
+        78
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_copilot_permission",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        41,
+        79,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_skill_install",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        80,
+        18
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_user_input",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        81,
+        82,
+        83
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_textual_human_approval",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        32,
+        84,
+        85,
+        86,
+        49,
+        50,
+        87
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_provider_config_trust",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        88,
+        52,
+        53
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_provider_credential_boundary",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        33,
+        89
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_patch_sibling_temp",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        55
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_copilot_local_cancellation",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        90,
+        91
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:conditional_path:rw169_textual_pending_approval_cancel",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        92,
+        59,
+        50
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:session_wrapper_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        93
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:pydantic_session_factory_not_second_definition",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        2
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:copilot_client_not_pydantic_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        94
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:copilot_session_replacement",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        95
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:apply_updates_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        96
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:skill_script_not_direct_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:skill_metadata_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        97
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:command_parser_not_model_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        98
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:approval_resumption_not_agent_creation",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:tool_result_not_separate_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        99
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:ignore_rules_not_authorization",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        100
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:console_user_response_not_real_human",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        83
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:skill_install_not_model_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        101
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:copilot_catalogue_not_inferred",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:textual_session_reuses_factory",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:textual_command_replacement_not_definition",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:console_adapter_not_inherently_auto_approval",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        102
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:provider_presets_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        103
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:provider_constructor_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        104
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:copilot_tool_events_not_catalogue",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        105
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:patch_engine_pure_logic",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        106
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:transaction_helper_not_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        56
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:generic_agent_alias_not_constructor",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        107
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:session_protocol_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        108
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:approval_request_data_not_enforcement",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        60
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:provider_config_data_not_instance",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        109
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:patch_updates_field_not_registered_operation",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        110
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:package_exports_not_tool_registrations",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        111
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:factory_test_calls_reuse_template",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        112
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:factory_mock_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        113
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:pydantic_session_test_reuses_factory",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        114
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:copilot_mock_sessions_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        115
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:pydantic_mock_stream_not_runtime",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        116
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:copilot_mock_tool_names_not_catalogue",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        117
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:test_skill_fixtures_not_production_skills",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        118
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:test_direct_command_not_agent_binding",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        119
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:test_transaction_helper_not_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        120
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:negative_claim:provider_fixture_not_production_config",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        121
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:test_context:test_factory_default_and_explicit",
+      "kind": "test_context",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        112
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:test_context:test_session_factory_default_and_override",
+      "kind": "test_context",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        114
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:factory_model_configuration",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        122
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:session_history_reset",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        123
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:copilot_root_scope_not_forwarded",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:default_repo_skill_roots",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        124
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:pydantic_version_floor",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        125
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:default_textual_not_demo",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:copilot_user_input_distinct_from_permissions",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        126
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:history_buffer_ui",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        127
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:test_approval_mock_only",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        128
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:test_patch_rollback_coverage_boundary",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        129
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:test_empty_root_command",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        130
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:test_copilot_cancellation_boundary",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        131
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:test_provider_override",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        132
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:context_evidence:test_middleware_handshake",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        133
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py%3Afile%3A70%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        134
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Fsession_factory.py%3Afile%3A33%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        135
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fentrypoints%2Frun_console.py%3Afile%3A115%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        136
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:agent_identity_witness:rw-169%3Asrc%2Fagentc%2Fentrypoints%2Frun_textual.py%3Afile%3A30%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        137
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-18",
+      "kind": "supplemental_source_disposition",
+      "status": "literal_set_resolved",
+      "evidence_ids": [
+        134,
+        138
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-control-adjudication-v3.json:-rows-7",
+      "kind": "supplemental_source_disposition",
+      "status": "source_supported_declaration",
+      "evidence_ids": [
+        138
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-control-adjudication-v3.json:-rows-8",
+      "kind": "supplemental_source_disposition",
+      "status": "negative_specific_claim",
+      "evidence_ids": [
+        40,
+        139
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-control-adjudication-v3.json:-rows-9",
+      "kind": "supplemental_source_disposition",
+      "status": "source_supported_conditional_finding",
+      "evidence_ids": [
+        138,
+        40,
+        139
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-0",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        84,
+        140,
+        50,
+        85,
+        141,
+        49,
+        142
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-1",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        88,
+        52,
+        143,
+        144
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-2",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        33,
+        145
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-3",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-4",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        56,
+        106
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-5",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        55
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-6",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        146
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-7",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        90,
+        91
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-169:supplemental_source_disposition:source-agentc-control-adjudication-v15b.json:-observations-8",
+      "kind": "supplemental_source_disposition",
+      "status": "prior_source_observation_runtime_unverified",
+      "evidence_ids": [
+        147
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

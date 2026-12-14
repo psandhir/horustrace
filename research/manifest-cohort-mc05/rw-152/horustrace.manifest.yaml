@@ -1,0 +1,54 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-152; kumarvipu1/agentic-ppt-slide @ 2614076f9fbb0cdde10e481918b5177c5c3399c8
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Planner, slide generator and presentation assembler are separate. Python execution and file/image/slide creation are deliberately not denied by default; deployment and approval constraints need owner review.
+version: 1
+agents:
+  # Reference: rw-152:agent_definition:agent.py:file:64:planner_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "planner_agent"
+    source: {path: "agent.py", line: 64}
+    tools:
+      - {name: "get_column_list"}
+      - {name: "get_column_description"}
+    relationships:
+      - {kind: tool, target: "get_column_list"}
+      - {kind: tool, target: "get_column_description"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["get_column_list","get_column_description"]
+  # Reference: rw-152:agent_definition:agent.py:file:109:slide_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "slide_agent"
+    source: {path: "agent.py", line: 109}
+    tools:
+      - {name: "get_source_url"}
+      - {name: "web_scraper"}
+      - {name: "python_execution_tool"}
+      - {name: "generate_and_save_image"}
+      - {name: "graph_generator"}
+      - {name: "get_column_list"}
+      - {name: "get_column_description"}
+    relationships:
+      - {kind: tool, target: "get_source_url"}
+      - {kind: tool, target: "web_scraper"}
+      - {kind: tool, target: "python_execution_tool"}
+      - {kind: tool, target: "generate_and_save_image"}
+      - {kind: tool, target: "graph_generator"}
+      - {kind: tool, target: "get_column_list"}
+      - {kind: tool, target: "get_column_description"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["get_source_url","web_scraper","python_execution_tool","generate_and_save_image","graph_generator","get_column_list","get_column_description"]
+  # Reference: rw-152:agent_definition:agent.py:file:165:presentation_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "presentation_agent"
+    source: {path: "agent.py", line: 165}
+    tools:
+      - {name: "generate_powerpoint_slides"}
+    relationships:
+      - {kind: tool, target: "generate_powerpoint_slides"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["generate_powerpoint_slides"]

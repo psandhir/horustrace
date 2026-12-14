@@ -1,0 +1,391 @@
+{
+  "case_id": "rw-147",
+  "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+  "source_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Research-only agent. The four tools classify, resolve ticker and perform initial/deep discovery. Study policy denies process execution and publishing; no claim of a closed egress catalogue.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "agent.py",
+        "line": 105
+      },
+      "reference_id": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "tools": [
+        "detect_query_type",
+        "resolve_ticker",
+        "initial_discovery_search",
+        "deep_dive_search"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "detect_query_type"
+        },
+        {
+          "kind": "tool",
+          "target": "resolve_ticker"
+        },
+        {
+          "kind": "tool",
+          "target": "initial_discovery_search"
+        },
+        {
+          "kind": "tool",
+          "target": "deep_dive_search"
+        }
+      ],
+      "edgeIds": [
+        "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:121:detect_query_type",
+        "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:133:resolve_ticker",
+        "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:153:initial_discovery_search",
+        "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:182:deep_dive_search"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": true,
+      "suggested_tool_allowlist": [
+        "detect_query_type",
+        "resolve_ticker",
+        "initial_discovery_search",
+        "deep_dive_search"
+      ],
+      "studyPolicy": {
+        "denyCapabilities": [
+          "process.execute"
+        ],
+        "denyTools": [
+          "publish"
+        ]
+      }
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "kind": "agent_definition",
+      "name": "research_agent_definition",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 105,
+          "line_end": 117
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-147:local_tool:agent.py:file:121:detect_query_type",
+      "kind": "local_tool",
+      "name": "detect_query_type",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 121,
+          "line_end": 129
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-147:local_tool:agent.py:file:133:resolve_ticker",
+      "kind": "local_tool",
+      "name": "resolve_ticker",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 133,
+          "line_end": 149
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-147:local_tool:agent.py:file:153:initial_discovery_search",
+      "kind": "local_tool",
+      "name": "initial_discovery_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 153,
+          "line_end": 178
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-147:local_tool:agent.py:file:182:deep_dive_search",
+      "kind": "local_tool",
+      "name": "deep_dive_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 182,
+          "line_end": 205
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-147:resource:agent.py:file:57:search_provider",
+      "kind": "resource",
+      "name": "search_provider",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-147:resource:agent.py:file:81:page_url",
+      "kind": "resource",
+      "name": "page_url",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 81,
+          "line_end": 87
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-147:control:agent.py:file:81:page_timeout_and_truncation",
+      "kind": "control",
+      "name": "page_timeout_and_truncation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 81,
+          "line_end": 98
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-147:control:agent.py:file:81:no_source_destination_validation_in_fetch_helper",
+      "kind": "control",
+      "name": "no_source_destination_validation_in_fetch_helper",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 81,
+          "line_end": 101
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:121:detect_query_type",
+      "kind": "local_tool_binding",
+      "from": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "to": "rw-147:local_tool:agent.py:file:121:detect_query_type",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 120,
+          "line_end": 120
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:133:resolve_ticker",
+      "kind": "local_tool_binding",
+      "from": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "to": "rw-147:local_tool:agent.py:file:133:resolve_ticker",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 132,
+          "line_end": 132
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:153:initial_discovery_search",
+      "kind": "local_tool_binding",
+      "from": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "to": "rw-147:local_tool:agent.py:file:153:initial_discovery_search",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 152,
+          "line_end": 152
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-147|local_tool_binding|rw-147:agent_definition:agent.py:file:105:research_agent_definition|rw-147:local_tool:agent.py:file:182:deep_dive_search",
+      "kind": "local_tool_binding",
+      "from": "rw-147:agent_definition:agent.py:file:105:research_agent_definition",
+      "to": "rw-147:local_tool:agent.py:file:182:deep_dive_search",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "cell": null,
+          "line_start": 181,
+          "line_end": 181
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-147:conditional_path:research_external_content",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        13,
+        14,
+        15,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-147:negative_claim:Evidence_is_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-147:negative_claim:search_web_not_independent_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-147:negative_claim:fetch_page_content_not_independent_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-147:negative_claim:gradio_ui_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        18
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-147:agent_identity_witness:rw-147%3Aagent.py%3Afile%3A105%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        19
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

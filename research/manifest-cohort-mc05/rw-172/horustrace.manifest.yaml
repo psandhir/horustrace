@@ -1,0 +1,24 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-172; Krishnanand2517/rag-doc-agent @ a56e3f85e5738f3865efc90e7212f8bd4e98dfa8
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# RAG document search/listing are registered; one additional local definition is not a verified binding. Keep it unbound candidate and review full inventory.
+version: 1
+agents:
+  # Reference: rw-172:agent_definition:agent.py:file:75:rag_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "agent"
+    source: {path: "agent.py", line: 75}
+    tools:
+      - {name: "search_knowledge_base"}
+      - {name: "list_documents"}
+    relationships:
+      - {kind: tool, target: "search_knowledge_base"}
+      - {kind: tool, target: "list_documents"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["search_knowledge_base","list_documents"]
+repository_inventory:
+  # Known source candidates only; not a complete repository inventory.
+  components:
+    - {kind: unbound_tool, name: "search_knowledge_base_multi", source: {path: "agent.py", line: 49}}

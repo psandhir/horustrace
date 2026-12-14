@@ -1,0 +1,34 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-169; badlydrawnrod/agent-c @ 9789e93dab47c4bd38ccc6fe19c3761f611d09e4
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Agent-C is a coding agent; shell/file-write tools are intentional candidates. Conditional bundled skill, user overrides, approval and resource restrictions are unresolved; do not add a generic shell denial.
+version: 1
+agents:
+  # Reference: rw-169:agent_definition:src%2Fagentc%2Fcore%2Fbackends%2Fpydantic_ai%2Ffactory.py:file:70:create_agent%20return%20Agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "create_agent return Agent"
+    source: {path: "src/agentc/core/backends/pydantic_ai/factory.py", line: 70}
+    tools:
+      - {name: "list_files"}
+      - {name: "glob_paths"}
+      - {name: "search_files"}
+      - {name: "read_file"}
+      - {name: "ask_user"}
+      - {name: "create_file"}
+      - {name: "edit_file"}
+      - {name: "apply_hunks"}
+      - {name: "run_command"}
+    relationships:
+      - {kind: tool, target: "list_files"}
+      - {kind: tool, target: "glob_paths"}
+      - {kind: tool, target: "search_files"}
+      - {kind: tool, target: "read_file"}
+      - {kind: tool, target: "ask_user"}
+      - {kind: tool, target: "create_file"}
+      - {kind: tool, target: "edit_file"}
+      - {kind: tool, target: "apply_hunks"}
+      - {kind: tool, target: "run_command"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["list_files","glob_paths","search_files","read_file","ask_user","create_file","edit_file","apply_hunks","run_command"]

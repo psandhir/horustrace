@@ -1,0 +1,640 @@
+{
+  "case_id": "rw-171",
+  "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+  "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Clinical assistant and generic assistant are distinct. Medical data classification and access controls are not inferred merely from tool names; no patient records inspected.",
+  "agent_declarations": [
+    {
+      "name": "clinical_assistant",
+      "source": {
+        "path": "agent.py",
+        "line": 156
+      },
+      "reference_id": "rw-171:agent_definition:agent.py:file:156:clinical_assistant",
+      "tools": [
+        "analyze_lab_results",
+        "query_clinical_pathway",
+        "verify_drug_safety_and_dosage"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "analyze_lab_results"
+        },
+        {
+          "kind": "tool",
+          "target": "query_clinical_pathway"
+        },
+        {
+          "kind": "tool",
+          "target": "verify_drug_safety_and_dosage"
+        }
+      ],
+      "edgeIds": [
+        "rw-171|local_tool_binding|rw-171:agent_definition:agent.py:file:156:clinical_assistant|rw-171:local_tool:agent.py:file:202:analyze_lab_results",
+        "rw-171|local_tool_binding|rw-171:agent_definition:agent.py:file:156:clinical_assistant|rw-171:local_tool:agent.py:file:282:query_clinical_pathway",
+        "rw-171|local_tool_binding|rw-171:agent_definition:agent.py:file:156:clinical_assistant|rw-171:local_tool:agent.py:file:354:verify_drug_safety_and_dosage"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "analyze_lab_results",
+        "query_clinical_pathway",
+        "verify_drug_safety_and_dosage"
+      ]
+    },
+    {
+      "name": "generic_assistant",
+      "source": {
+        "path": "agent.py",
+        "line": 187
+      },
+      "reference_id": "rw-171:agent_definition:agent.py:file:187:generic_assistant",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 2,
+    "representable_draft_definitions": 2,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-171:agent_definition:agent.py:file:156:clinical_assistant",
+      "kind": "agent_definition",
+      "name": "clinical_assistant",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 156,
+          "line_end": 179
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-171:agent_definition:agent.py:file:187:generic_assistant",
+      "kind": "agent_definition",
+      "name": "generic_assistant",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 187,
+          "line_end": 195
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-171:local_tool:agent.py:file:202:analyze_lab_results",
+      "kind": "local_tool",
+      "name": "analyze_lab_results",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 202,
+          "line_end": 275
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-171:local_tool:agent.py:file:282:query_clinical_pathway",
+      "kind": "local_tool",
+      "name": "query_clinical_pathway",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 282,
+          "line_end": 347
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-171:local_tool:agent.py:file:354:verify_drug_safety_and_dosage",
+      "kind": "local_tool",
+      "name": "verify_drug_safety_and_dosage",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 354,
+          "line_end": 420
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-171:resource:agent.py:file:50:model_provider_routing",
+      "kind": "resource",
+      "name": "model_provider_routing",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 112
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:resource:main.py:file:58:clinical_database_identity",
+      "kind": "resource",
+      "name": "clinical_database_identity",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 67
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:resource:agent.py:file:307:guideline_rpc",
+      "kind": "resource",
+      "name": "guideline_rpc",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 307,
+          "line_end": 315
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:resource:agent.py:file:379:drug_label_rpc",
+      "kind": "resource",
+      "name": "drug_label_rpc",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 379,
+          "line_end": 387
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:resource:ingest.py:file:77:offline_ingestion_database_write",
+      "kind": "resource",
+      "name": "offline_ingestion_database_write",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "ingest.py",
+          "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 98
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:resource:agent.py:file:119:telemetry_configuration",
+      "kind": "resource",
+      "name": "telemetry_configuration",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 119,
+          "line_end": 119
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:main.py:file:72:request_validation",
+      "kind": "control",
+      "name": "request_validation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+          "cell": null,
+          "line_start": 72,
+          "line_end": 92
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:main.py:file:47:cors_configuration",
+      "kind": "control",
+      "name": "cors_configuration",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+          "cell": null,
+          "line_start": 47,
+          "line_end": 53
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:main.py:file:116:missing_database_gate",
+      "kind": "control",
+      "name": "missing_database_gate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+          "cell": null,
+          "line_start": 116,
+          "line_end": 120
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:agent.py:file:307:retrieval_threshold_and_empty_result",
+      "kind": "control",
+      "name": "retrieval_threshold_and_empty_result",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 307,
+          "line_end": 327
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:agent.py:file:160:clinical_reasoning_prompt",
+      "kind": "control",
+      "name": "clinical_reasoning_prompt",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 160,
+          "line_end": 178
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:medhalt_eval.py:file:305:evaluation_killswitch",
+      "kind": "control",
+      "name": "evaluation_killswitch",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "medhalt_eval.py",
+          "blob_sha": "b70459428875a62e6a6269bc430a1f3beaf64db7",
+          "cell": null,
+          "line_start": 305,
+          "line_end": 313
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-171:control:main.py:file:149:generic_ingress_auth_unknown",
+      "kind": "control",
+      "name": "generic_ingress_auth_unknown",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+          "cell": null,
+          "line_start": 149,
+          "line_end": 171
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-171|local_tool_binding|rw-171:agent_definition:agent.py:file:156:clinical_assistant|rw-171:local_tool:agent.py:file:202:analyze_lab_results",
+      "kind": "local_tool_binding",
+      "from": "rw-171:agent_definition:agent.py:file:156:clinical_assistant",
+      "to": "rw-171:local_tool:agent.py:file:202:analyze_lab_results",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 201,
+          "line_end": 201
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-171|local_tool_binding|rw-171:agent_definition:agent.py:file:156:clinical_assistant|rw-171:local_tool:agent.py:file:282:query_clinical_pathway",
+      "kind": "local_tool_binding",
+      "from": "rw-171:agent_definition:agent.py:file:156:clinical_assistant",
+      "to": "rw-171:local_tool:agent.py:file:282:query_clinical_pathway",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 281,
+          "line_end": 281
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-171|local_tool_binding|rw-171:agent_definition:agent.py:file:156:clinical_assistant|rw-171:local_tool:agent.py:file:354:verify_drug_safety_and_dosage",
+      "kind": "local_tool_binding",
+      "from": "rw-171:agent_definition:agent.py:file:156:clinical_assistant",
+      "to": "rw-171:local_tool:agent.py:file:354:verify_drug_safety_and_dosage",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "cell": null,
+          "line_start": 353,
+          "line_end": 353
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-171:conditional_path:rw171_clinical_ingress_to_rpc",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        21,
+        22,
+        23
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:conditional_path:rw171_retrieved_text_to_model_and_response",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        24,
+        25,
+        26
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:conditional_path:rw171_offline_ingestion_to_retrieval_corpus",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        27,
+        28,
+        29,
+        30,
+        7,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:model_factory_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:embedding_model_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:get_embedding_not_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:generic_assistant_not_registered_for_clinical_tools",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        33
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:main_import_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        34
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:ingestion_upsert_not_agent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:negative_claim:evaluation_http_client_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:context_evidence:rag_and_generic_route_separation",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        36
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:context_evidence:per_request_dependency",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        37
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:context_evidence:offline_ingestion_entrypoint",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        38
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:context_evidence:evaluation_endpoint_selection",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:agent_identity_witness:rw-171%3Aagent.py%3Afile%3A156%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        40
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-171:agent_identity_witness:rw-171%3Aagent.py%3Afile%3A187%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        41
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

@@ -1,0 +1,759 @@
+{
+  "case_id": "rw-161",
+  "repository": "mars-mx/portfolio",
+  "source_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Portfolio assistant searches knowledge, offers profile downloads and booking, reads documents; review service identity and resource boundaries rather than guessing.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "backend/app/agent/assistant.py",
+        "line": 56
+      },
+      "reference_id": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "tools": [
+        "search_knowledge",
+        "offer_profile_download",
+        "offer_booking",
+        "read_document"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_knowledge"
+        },
+        {
+          "kind": "tool",
+          "target": "offer_profile_download"
+        },
+        {
+          "kind": "tool",
+          "target": "offer_booking"
+        },
+        {
+          "kind": "tool",
+          "target": "read_document"
+        }
+      ],
+      "edgeIds": [
+        "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:77:search_knowledge",
+        "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:93:offer_profile_download",
+        "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:119:offer_booking",
+        "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:149:read_document"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_knowledge",
+        "offer_profile_download",
+        "offer_booking",
+        "read_document"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 63
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:77:search_knowledge",
+      "kind": "local_tool",
+      "name": "search_knowledge",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 89
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:93:offer_profile_download",
+      "kind": "local_tool",
+      "name": "offer_profile_download",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 93,
+          "line_end": 113
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:119:offer_booking",
+      "kind": "local_tool",
+      "name": "offer_booking",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 119,
+          "line_end": 145
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:149:read_document",
+      "kind": "local_tool",
+      "name": "read_document",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 149,
+          "line_end": 159
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-161:hosted_capability:backend%2Fapp%2Fagent%2Fassistant.py:file:61:WebSearch",
+      "kind": "hosted_capability",
+      "name": "WebSearch",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5,
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 61
+        },
+        {
+          "path": "backend/app/core/config.py",
+          "blob_sha": "cef8dcdccdbc160be218704bd037fe56c9a86be9",
+          "cell": null,
+          "line_start": 22,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:resource:backend%2Fapp%2Fagent%2Fknowledge.py:file:30:knowledge_directory",
+      "kind": "resource",
+      "name": "knowledge_directory",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/knowledge.py",
+          "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 32
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:resource:backend%2Fapp%2Fagent%2Fknowledge.py:file:81:document_read",
+      "kind": "resource",
+      "name": "document_read",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/knowledge.py",
+          "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+          "cell": null,
+          "line_start": 81,
+          "line_end": 93
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:resource:backend%2Fapp%2Fagent%2Fknowledge.py:file:193:embedding_api",
+      "kind": "resource",
+      "name": "embedding_api",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/knowledge.py",
+          "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+          "cell": null,
+          "line_start": 193,
+          "line_end": 211
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:resource:backend%2Fapp%2Fagent%2Fknowledge.py:file:224:cache_write",
+      "kind": "resource",
+      "name": "cache_write",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/knowledge.py",
+          "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+          "cell": null,
+          "line_start": 224,
+          "line_end": 259
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:resource:backend%2Fapp%2Fagent%2Fassistant.py:file:116:booking_url",
+      "kind": "resource",
+      "name": "booking_url",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 116,
+          "line_end": 145
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:resource:backend%2Fapp%2Fapi%2Froutes.py:file:58:chat_consent_log",
+      "kind": "resource",
+      "name": "chat_consent_log",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/api/routes.py",
+          "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 73
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fapi%2Froutes.py:file:26:chat_usage_limit",
+      "kind": "control",
+      "name": "chat_usage_limit",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/api/routes.py",
+          "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+          "cell": null,
+          "line_start": 26,
+          "line_end": 29
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fapi%2Froutes.py:file:96:conditional_chat_gate",
+      "kind": "control",
+      "name": "conditional_chat_gate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/api/routes.py",
+          "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+          "cell": null,
+          "line_start": 96,
+          "line_end": 106
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fcore%2Fturnstile.py:file:35:session_hmac_expiry",
+      "kind": "control",
+      "name": "session_hmac_expiry",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/core/turnstile.py",
+          "blob_sha": "7c446bbd4b8bbf954d08d1cfbfbacbf80fde77d8",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 57
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fapi%2Froutes.py:file:76:turnstile_verification",
+      "kind": "control",
+      "name": "turnstile_verification",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/api/routes.py",
+          "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 93
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fmain.py:file:37:cors_not_auth",
+      "kind": "control",
+      "name": "cors_not_auth",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/main.py",
+          "blob_sha": "34d6fc43e7c00dfd957d38ccb6b3acd7cc4cb77b",
+          "cell": null,
+          "line_start": 37,
+          "line_end": 43
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fagent%2Fassistant.py:file:155:document_name_lookup",
+      "kind": "control",
+      "name": "document_name_lookup",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 155,
+          "line_end": 159
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fagent%2Fknowledge.py:file:81:knowledge_exclusions",
+      "kind": "control",
+      "name": "knowledge_exclusions",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/knowledge.py",
+          "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+          "cell": null,
+          "line_start": 81,
+          "line_end": 93
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-161:control:backend%2Fapp%2Fagent%2Fassistant.py:file:18:prompt_grounding",
+      "kind": "control",
+      "name": "prompt_grounding",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 38
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:77:search_knowledge",
+      "kind": "local_tool_binding",
+      "from": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "to": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:77:search_knowledge",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 76
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:93:offer_profile_download",
+      "kind": "local_tool_binding",
+      "from": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "to": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:93:offer_profile_download",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 92,
+          "line_end": 92
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:119:offer_booking",
+      "kind": "local_tool_binding",
+      "from": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "to": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:119:offer_booking",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 118,
+          "line_end": 118
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-161|local_tool_binding|rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent|rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:149:read_document",
+      "kind": "local_tool_binding",
+      "from": "rw-161:agent_definition:backend%2Fapp%2Fagent%2Fassistant.py:file:56:agent",
+      "to": "rw-161:local_tool:backend%2Fapp%2Fagent%2Fassistant.py:file:149:read_document",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "cell": null,
+          "line_start": 148,
+          "line_end": 148
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-161:conditional_path:rw161_http_agent_document_read",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        14,
+        24,
+        25,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:conditional_path:rw161_search_transitive_cache_write",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        24,
+        26,
+        10
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:conditional_path:rw161_embedding_query_transfer",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        24,
+        27,
+        28
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:conditional_path:rw161_booking_link_output",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        11,
+        29
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:conditional_path:rw161_conditional_hosted_search",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        0,
+        6
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:instruction_hook_not_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        30
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:embedding_client_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:knowledge_base_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:router_import_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:index_cli_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        33
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:startup_hook_not_agent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        34
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:booking_ui_not_booking_execution",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        11
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:pdf_offer_not_file_read",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:contact_endpoint_not_agent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        36
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:turnstile_http_not_agent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        37
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:settings_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        38
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:negative_claim:schema_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:context_evidence:usage_limits_wiring",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        40
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:context_evidence:startup_and_lazy_cache",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        34
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:context_evidence:cache_integrity_scope",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        41
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:context_evidence:query_limit",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        27
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:context_evidence:challenge_session_lifetime",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        42
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-161:agent_identity_witness:rw-161%3Abackend%2Fapp%2Fagent%2Fassistant.py%3Afile%3A56%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        43
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

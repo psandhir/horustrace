@@ -1,0 +1,495 @@
+{
+  "case_id": "rw-173",
+  "repository": "xxLizXxx/AI-AgentTools-1",
+  "source_sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Coding agent has file read/create/edit/rename tools. Authority over paths, approvals and filesystem scope remains unverified.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "Agent.py",
+        "line": 79
+      },
+      "reference_id": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "tools": [
+        "read_files",
+        "list_directory_or_file",
+        "renamed_file_name",
+        "create_file",
+        "edit_file"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "read_files"
+        },
+        {
+          "kind": "tool",
+          "target": "list_directory_or_file"
+        },
+        {
+          "kind": "tool",
+          "target": "renamed_file_name"
+        },
+        {
+          "kind": "tool",
+          "target": "create_file"
+        },
+        {
+          "kind": "tool",
+          "target": "edit_file"
+        }
+      ],
+      "edgeIds": [
+        "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:98:read_files",
+        "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:113:list_directory_or_file",
+        "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:124:renamed_file_name",
+        "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:141:create_file",
+        "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:160:edit_file"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "read_files",
+        "list_directory_or_file",
+        "renamed_file_name",
+        "create_file",
+        "edit_file"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "kind": "agent_definition",
+      "name": "coding_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 131
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-173:local_tool:tool.py:file:98:read_files",
+      "kind": "local_tool",
+      "name": "read_files",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 98,
+          "line_end": 109
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-173:local_tool:tool.py:file:113:list_directory_or_file",
+      "kind": "local_tool",
+      "name": "list_directory_or_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 113,
+          "line_end": 120
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-173:local_tool:tool.py:file:124:renamed_file_name",
+      "kind": "local_tool",
+      "name": "renamed_file_name",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 124,
+          "line_end": 137
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-173:local_tool:tool.py:file:141:create_file",
+      "kind": "local_tool",
+      "name": "create_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 141,
+          "line_end": 156
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-173:local_tool:tool.py:file:160:edit_file",
+      "kind": "local_tool",
+      "name": "edit_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 160,
+          "line_end": 175
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-173:resource:tool.py:file:55:workspace_files",
+      "kind": "resource",
+      "name": "workspace_files",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-173:resource:Agent.py:file:33:history_file",
+      "kind": "resource",
+      "name": "history_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 33,
+          "line_end": 49
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-173:resource:Agent.py:file:30:provider_credential",
+      "kind": "resource",
+      "name": "provider_credential",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 32
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-173:resource:Agent.py:file:76:openai_model_destination",
+      "kind": "resource",
+      "name": "openai_model_destination",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 77
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-173:control:tool.py:file:128:rename_destination_prefix_check",
+      "kind": "control",
+      "name": "rename_destination_prefix_check",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 128,
+          "line_end": 133
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-173:control:tool.py:file:145:create_existence_check",
+      "kind": "control",
+      "name": "create_existence_check",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 145,
+          "line_end": 153
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-173:control:tool.py:file:167:edit_existence_check",
+      "kind": "control",
+      "name": "edit_existence_check",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "tool.py",
+          "blob_sha": "303b1f5b386c27a7a397359e1c326ec34a72c367",
+          "cell": null,
+          "line_start": 167,
+          "line_end": 172
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:98:read_files",
+      "kind": "local_tool_binding",
+      "from": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "to": "rw-173:local_tool:tool.py:file:98:read_files",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 130,
+          "line_end": 130
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:113:list_directory_or_file",
+      "kind": "local_tool_binding",
+      "from": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "to": "rw-173:local_tool:tool.py:file:113:list_directory_or_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 130,
+          "line_end": 130
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:124:renamed_file_name",
+      "kind": "local_tool_binding",
+      "from": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "to": "rw-173:local_tool:tool.py:file:124:renamed_file_name",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 130,
+          "line_end": 130
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:141:create_file",
+      "kind": "local_tool_binding",
+      "from": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "to": "rw-173:local_tool:tool.py:file:141:create_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 130,
+          "line_end": 130
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-173|local_tool_binding|rw-173:agent_definition:Agent.py:file:79:coding_agent|rw-173:local_tool:tool.py:file:160:edit_file",
+      "kind": "local_tool_binding",
+      "from": "rw-173:agent_definition:Agent.py:file:79:coding_agent",
+      "to": "rw-173:local_tool:tool.py:file:160:edit_file",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "Agent.py",
+          "blob_sha": "341f2ab7d647566240944130598ebd1551458e2d",
+          "cell": null,
+          "line_start": 130,
+          "line_end": 130
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-173:conditional_path:model_path_to_file_effect",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        13,
+        14,
+        1,
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-173:conditional_path:credential_to_log",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-173:negative_claim:local_tool_decorator_not_registration",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-173:negative_claim:diagnostic_read_file_not_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-173:negative_claim:workspace_math_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        18
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-173:negative_claim:model_provider_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-173:agent_identity_witness:rw-173%3AAgent.py%3Afile%3A79%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        19
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}
