@@ -171,6 +171,8 @@ def project_mcp_call_sites(graph: Graph, root: Path) -> list[dict]:
     authorization, general dynamic dispatch coverage or absence of other calls.
     """
     root = root.resolve()
+    if not any(agent.mcp_servers for agent in graph.agents):
+        return []
     paths = set()
     exports = []
     for item in graph.unbound_tools:
@@ -231,10 +233,31 @@ def project_mcp_call_sites(graph: Graph, root: Path) -> list[dict]:
             # The same client must be explicitly bound to this exact Agent.
             registrations = [kw.value for kw in owner.keywords
                              if kw.arg in {"mcp_servers", "toolsets"}]
-            if len(registrations) != 1 or not isinstance(registrations[0], (ast.List, ast.Tuple)):
+            if (
+                any(kw.arg is None for kw in owner.keywords)
+                or len(registrations) != 1
+                or not isinstance(registrations[0], (ast.List, ast.Tuple))
+                or any(isinstance(item, ast.Starred) for item in registrations[0].elts)
+            ):
                 continue
             if sum(isinstance(item, ast.Name) and item.id == receiver
                    for item in registrations[0].elts) != 1 or client.lineno >= owner.lineno:
+                continue
+            # Reject alias escapes and arbitrary extra client uses. Only the
+            # direct registration and other narrow wrappers may reference it.
+            allowed_uses = {
+                id(item) for item in registrations[0].elts
+                if isinstance(item, ast.Name) and item.id == receiver
+            }
+            for stmt in unit.tree.body:
+                other = _direct_wrapper(stmt, agent.name)
+                if other is not None and other[0] == receiver:
+                    allowed_uses.add(id(other[1].func.value))
+            if any(
+                isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load)
+                and node.id == receiver and id(node) not in allowed_uses
+                for node in ast.walk(unit.tree)
+            ):
                 continue
             bound = [
                 s for s in agent.mcp_servers
