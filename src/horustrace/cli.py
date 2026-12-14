@@ -189,6 +189,11 @@ def _parser() -> argparse.ArgumentParser:
             "violation. Unresolved contract assessments do not fail this gate."
         ),
     )
+    scan_parser.add_argument(
+        "--manifest-mode",
+        choices=["report", "enforce"],
+        help="Use independent strict manifest conformance; enforce returns 2 on any issue.",
+    )
     conformance_parser = sub.add_parser(
         "manifest-check",
         help="Compare independent source observations with repository agent manifests",
@@ -968,6 +973,18 @@ def main(argv: list[str] | None = None) -> int:
             except ValueError as exc:
                 print(f"horustrace: {exc}", file=sys.stderr)
                 return 1
+        manifest_report = None
+        manifests = [] if args.manifest_mode else None
+        if manifests is not None and not target.is_dir():
+            print("horustrace: governed scan requires a repository directory", file=sys.stderr)
+            return 1
+        if manifests is not None and llm_semantic_config is not None:
+            print(
+                "horustrace: governed scan requires deterministic source evidence; "
+                "LLM enrichment is not supported in this mode",
+                file=sys.stderr,
+            )
+            return 1
         semantic_trace = SemanticTrace(target) if args.semantic_trace_output else None
         graph, findings = scan(
             target,
@@ -976,7 +993,12 @@ def main(argv: list[str] | None = None) -> int:
             authority_source=args.authority_source,
             llm_semantic_config=llm_semantic_config,
             trace=semantic_trace,
+            manifest_observations=manifests,
         )
+        if manifests is not None:
+            manifest_report = build_manifest_conformance(
+                graph, manifests, target.resolve(), strict=True,
+            )
         if semantic_trace is not None:
             args.semantic_trace_output.write_text(
                 json.dumps(semantic_trace.as_dict(), indent=2, sort_keys=True) + "\n",
@@ -1049,10 +1071,26 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if args.format == "console":
         output = render_console(graph, findings, target, authority_contract)
+        if manifest_report is not None:
+            summary = manifest_report["summary"]
+            output += (
+                "\n\nManifest conformance (independent strict evidence)\n"
+                f"  Mode: {args.manifest_mode}\n"
+                f"  Status: {manifest_report['status']}\n"
+                f"  Observed agents: {summary['observed_agents']}\n"
+                f"  Declared agents: {summary['declared_agents']}\n"
+                f"  Issues: {summary['issues']}\n"
+                "  Runtime effectiveness: not verified\n"
+                "  Source completeness: not certified"
+            )
+            for issue in manifest_report["issues"]:
+                output += f"\n  - {issue['reason']}"
     elif args.format == "json":
         output = json.dumps(
             {
                 "version": __version__,
+                **({"manifest_conformance": manifest_report,
+                    "manifest_mode": args.manifest_mode} if manifest_report is not None else {}),
                 "coverage": graph.coverage.as_dict(),
                 "skills": {
                     "bound": [
@@ -1230,11 +1268,16 @@ def main(argv: list[str] | None = None) -> int:
             indent=2,
         )
     else:
-        output = json.dumps(render_sarif(
+        sarif = render_sarif(
             findings, graph.coverage, control_observations(graph),
             graph.suppressed_findings, graph.suppression_diagnostics,
             graph.flow_paths, disabled_rules, authority_contract,
-        ), indent=2)
+        )
+        if manifest_report is not None:
+            properties = sarif["runs"][0].setdefault("properties", {})
+            properties["manifest_conformance"] = manifest_report
+            properties["manifest_mode"] = args.manifest_mode
+        output = json.dumps(sarif, indent=2)
 
     if args.output:
         args.output.write_text(output + "\n", encoding="utf-8")
@@ -1258,7 +1301,20 @@ def main(argv: list[str] | None = None) -> int:
     if (args.strict or config.strict) and (graph.coverage.incomplete or expired_suppression):
         return 1
 
-    if args.fail_on_policy_violation and authority_contract["summary"]["violations"]:
+    if (
+        args.manifest_mode == "enforce"
+        and manifest_report is not None and manifest_report["issues"]
+    ):
+        return 2
+
+    if args.fail_on_policy_violation and (
+        authority_contract["summary"]["violations"]
+        or (manifest_report is not None and (
+            manifest_report["summary"]["authority_violations"]
+            or any(i["reason"] == "legacy_policy_constraints_not_assessed"
+                   for i in manifest_report["issues"])
+        ))
+    ):
         return 2
 
     if args.fail_on != "none":
