@@ -883,7 +883,8 @@ def main(argv: list[str] | None = None) -> int:
                        if manifest_report is not None else {}),
                 )
             except (OSError, ValueError, TypeError, UnicodeError) as exc:
-                print(f"horustrace: invalid report evidence: {exc}", file=sys.stderr)
+                label = "report evidence" if governed_report else "MCP source evidence"
+                print(f"horustrace: invalid {label}: {exc}", file=sys.stderr)
                 return 1
         elif args.command == "authority":
             report = effective_authority_report(graph)
