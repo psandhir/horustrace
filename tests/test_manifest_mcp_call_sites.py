@@ -7,6 +7,7 @@ from horustrace.manifest_conformance import build_manifest_conformance
 from horustrace.manifest_mcp_call_sites import project_mcp_call_sites
 from horustrace.manifest_repository_inventory import repository_inventory_report
 from horustrace.models import Agent, Graph, MCPServer, SourceLocation, Tool
+from horustrace.scanner import scan
 
 
 _AGENT = """from pydantic_ai import Agent
@@ -83,7 +84,7 @@ def test_manifest_call_matches_but_completeness_still_blocks_strict(tmp_path: Pa
     graph = _fixture(tmp_path)
     manifests = [_manifest(tmp_path)]
     report = repository_inventory_report(graph, manifests, tmp_path)
-    checks = [c for c in report["checks"] if c.get("declared", {}).get("kind") == "agent_call"]
+    checks = [c for c in report["checks"] if (c.get("declared") or {}).get("kind") == "agent_call"]
     assert len(checks) == 1 and checks[0]["status"] == "matched"
     assert not report["mcp_agent_call_completeness_verified"]
     full = build_manifest_conformance(graph, manifests, tmp_path, strict=True)
@@ -140,3 +141,19 @@ def test_no_manifest_directed_source_io(tmp_path: Path) -> None:
     graph = _fixture(tmp_path)
     graph.agents[0].mcp_servers.clear()
     assert not project_mcp_call_sites(graph, tmp_path)
+
+
+def test_scanner_to_manifest_call_site_end_to_end(tmp_path: Path) -> None:
+    _fixture(tmp_path)
+    _manifest(tmp_path)
+    manifests = []
+    graph, _ = scan(tmp_path, manifest_observations=manifests)
+    report = repository_inventory_report(graph, manifests, tmp_path)
+    checks = [
+        c for c in report["checks"]
+        if (c.get("declared") or {}).get("kind") == "agent_call"
+    ]
+    assert len(checks) == 1
+    assert checks[0]["status"] == "matched", checks
+    assert checks[0]["observed"][0]["runtime_call_verified"] is False
+    assert graph.manifest_repository_inventory is None
