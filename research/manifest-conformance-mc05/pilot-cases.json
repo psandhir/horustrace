@@ -67,6 +67,188 @@
         "src/tavily_research.py"
       ],
       "source_notes": "src/agent.py lines 360,401–425 directly declare the constructor and two @agent.tool registrations. research_gate at line 368 is not included as an ordinary registered tool; src/app.py imports the agent. Scope is declaration subset, not complete authority."
+    },
+    {
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "source_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "path": "research_agent.py",
+      "agent": {
+        "name": "research_agent",
+        "line": 30,
+        "anchor": "research_agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "search_in_tavily",
+          "line": 45
+        },
+        {
+          "name": "write_to_md_file",
+          "line": 57
+        }
+      ],
+      "reviewed_python_paths": [
+        "research_agent.py"
+      ],
+      "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
+    },
+    {
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "source_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "path": "agent/agent.py",
+      "agent": {
+        "name": "rag_agent",
+        "line": 55,
+        "anchor": "rag_agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "vector_search",
+          "line": 64
+        },
+        {
+          "name": "graph_search",
+          "line": 104
+        },
+        {
+          "name": "hybrid_search",
+          "line": 139
+        },
+        {
+          "name": "get_document",
+          "line": 182
+        },
+        {
+          "name": "list_documents",
+          "line": 218
+        },
+        {
+          "name": "get_entity_relationships",
+          "line": 255
+        },
+        {
+          "name": "get_entity_timeline",
+          "line": 283
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent/agent.py"
+      ],
+      "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
+    },
+    {
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "source_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "path": "agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 8,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "consult_policies",
+          "line": 27
+        },
+        {
+          "name": "execute_sql",
+          "line": 38
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent.py"
+      ],
+      "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
+    },
+    {
+      "case_id": "rw-159",
+      "repository": "GB153/AlpacaAgent",
+      "source_sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "path": "core/agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 18,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "web_search",
+          "line": 47
+        },
+        {
+          "name": "get_account",
+          "line": 64
+        },
+        {
+          "name": "get_crypto_assets",
+          "line": 70
+        },
+        {
+          "name": "get_positions",
+          "line": 75
+        },
+        {
+          "name": "create_order",
+          "line": 81
+        },
+        {
+          "name": "close_position",
+          "line": 103
+        }
+      ],
+      "reviewed_python_paths": [
+        "core/agent.py"
+      ],
+      "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
+    },
+    {
+      "case_id": "rw-162",
+      "repository": "SadeepaNHerath/risk-management-learning-agent",
+      "source_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "path": "agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 28,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "predict_risks",
+          "line": 48
+        },
+        {
+          "name": "log_new_incident",
+          "line": 54
+        }
+      ],
+      "reviewed_python_paths": [
+        "agent.py"
+      ],
+      "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
+    },
+    {
+      "case_id": "rw-166",
+      "repository": "NateMerriman/crawl4AI-agent-v2",
+      "source_sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "path": "rag_agent.py",
+      "agent": {
+        "name": "agent",
+        "line": 47,
+        "anchor": "agent = Agent("
+      },
+      "tools": [
+        {
+          "name": "retrieve",
+          "line": 61
+        }
+      ],
+      "reviewed_python_paths": [
+        "rag_agent.py"
+      ],
+      "source_notes": "Source declaration file and explicit @owner.tool or @owner.tool_plain sites examined at pinned SHA; bounded selected agent subset only, not a whole-repository absence claim. Other agent definitions, dynamic registrations, authority and repository scopes remain out of this pilot."
     }
   ]
 }
