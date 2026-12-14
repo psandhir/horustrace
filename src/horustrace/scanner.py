@@ -2791,6 +2791,15 @@ def _scan(
                         f"{candidate}: source-qualified manifests require manifest-check "
                         "until native scan/diff integration is available"
                     )
+                if any(
+                    "manifest_relationships" in agent.metadata
+                    or "manifest_tool_policy" in agent.metadata
+                    for agent in declared.agents
+                ):
+                    raise ManifestError(
+                        f"{candidate}: typed manifest relationships and tool policy "
+                        "require manifest-check until native integration is available"
+                    )
                 _merge(graph, declared, candidate)
             else:
                 # Preserve approved-path validation, but never inject intended
