@@ -182,3 +182,79 @@ def test_legacy_scan_rejects_new_repository_inventory(tmp_path: Path) -> None:
     graph, _ = scan(tmp_path, manifest_observations=manifests)
     assert graph.manifest_repository_inventory is None
     assert manifests[0][1].manifest_repository_inventory == {"components": []}
+
+
+def test_source_qualified_iam_detects_added_permission(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, """repository_inventory:
+  components:
+    - kind: global_identity
+      name: reader
+      source: {path: app.py, line: 1}
+      iam: {provider: aws, roles: [reader], permissions: [read]}
+""")
+    graph = Graph(identities=[
+        Identity(name="reader", provider="aws", roles={"reader"},
+                 permissions={"read", "write"}, location=_loc(tmp_path, 1)),
+    ])
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert [c["status"] for c in report["attribute_checks"]] == [
+        "matched", "matched", "iam_attribute_mismatch",
+    ]
+    assert graph.identities[0].permissions == {"read", "write"}
+
+
+def test_empty_observed_iam_is_not_proof_of_no_grants(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, """repository_inventory:
+  components:
+    - kind: global_identity
+      name: reader
+      source: {path: app.py, line: 1}
+      iam: {permissions: []}
+""")
+    graph = Graph(identities=[Identity(name="reader", location=_loc(tmp_path, 1))])
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert report["attribute_checks"][0]["status"] == "iam_attribute_unresolved"
+
+
+def test_legacy_iam_checks_unique_observed_identity(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, """identities:
+  - name: reader
+    provider: aws
+    permissions: [read]
+""")
+    identity = Identity(name="reader", provider="aws", permissions={"read", "write"},
+                        location=_loc(tmp_path, 1))
+    graph = Graph(identities=[identity])
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert [c["status"] for c in report["legacy_iam_checks"]] == [
+        "matched", "iam_attribute_mismatch",
+    ]
+    graph.identities.append(Identity(name="reader", location=_loc(tmp_path, 2)))
+    report = repository_inventory_report(graph, [intent], tmp_path)
+    assert report["legacy_iam_checks"][0]["status"] == "legacy_iam_ambiguous"
+
+
+def test_strict_global_identity_requires_iam_scope(tmp_path: Path) -> None:
+    intent = _manifest(tmp_path, """repository_inventory:
+  components:
+    - {kind: global_identity, name: reader, source: {path: app.py, line: 1}}
+  mcp_links: []
+  adg_edges: []
+""")
+    graph = Graph(identities=[Identity(name="reader", location=_loc(tmp_path, 1))],
+                  adg=AgentDependencyGraph())
+    report = build_manifest_conformance(graph, [intent], tmp_path, strict=True)
+    assert "global_identity_iam_scope_missing" in {i["reason"] for i in report["issues"]}
+
+
+@pytest.mark.parametrize("clause", [
+    "iam: {}",
+    "iam: {roles: [reader, reader]}",
+    "iam: {permissions: ['']}",
+    "iam: {unknown_field: x}",
+])
+def test_invalid_iam_attribute_contract(tmp_path: Path, clause: str) -> None:
+    with pytest.raises(ManifestError):
+        _manifest(tmp_path, "repository_inventory:\n  components:\n"
+                  "    - kind: global_identity\n      name: reader\n"
+                  "      source: {path: app.py, line: 1}\n      " + clause + "\n")
