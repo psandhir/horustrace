@@ -95,7 +95,7 @@ def exercise(root: Path, output: Path, *, real: bool) -> dict:
     manifest_path = root / "horustrace.manifest.yaml"
     raw_source = source_path.read_text(encoding="utf-8")
     raw_manifest = (HERE / ("deep-research-intent.yaml" if real else
-                           "control/horustrace.manifest.yaml")).read_text(encoding="utf-8")
+                           "control/horustrace.manifest.yaml.fixture")).read_text(encoding="utf-8")
     agent_name = "agent" if real else "worker"
     original = commit(root, "source-only original")
     _, legacy = cli(output, "source-only", ["scan", str(root), "--format", "json",
@@ -219,7 +219,7 @@ def main() -> int:
             if real:
                 prepare_real(root)
             else:
-                shutil.copyfile(HERE / "control/app.py", root / "app.py")
+                shutil.copyfile(HERE / "control/app.py.fixture", root / "app.py")
             row = exercise(root, args.output / name, real=real)
             row["status"] = "completed"
         except Exception as exc:
