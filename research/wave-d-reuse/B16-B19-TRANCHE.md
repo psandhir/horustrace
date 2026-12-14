@@ -18,6 +18,29 @@ Parent #682 / #694 / #700. Start after #716 candidate acceptance (main 98ba55e0b
 Candidate-only extension of the existing IR (prior view retained for comparison). Exact existing agent allocation and single caller context join for factory registration witnesses; do not materialize class-dispatch-uncertain objects. Reuse source-native local stdio/FastMCP producer, reconcile its line-only endpoints against unique exact indexed constructor/callable anchors and canonical owner aliases. Reject ambiguous same-line clients, missing source or upstream endpoints; typed agent-client, client-server, server-exposure edges preserve original native source evidence as partial candidates. No AGENT_CAN_CALL, effective authority, finding or attack-path claim. Original candidate agent IDs and existing evidence unchanged. Host checks source hashes against staged manifest, repeats compare entire candidate document. This is not B16 completion, B17/B18 security implementation or B19 score. No gate relaxation. Remaining B14b gaps and broader typed source linkage must be reviewed before any security promotion.
 
 
+## Second vertical slice — factory-return owner identity
+
+#717 exact P2 outcome: 1,034 targeted queries; 28 existing candidate agents;
+zero additional entities or relationships. The 119 owner-context-unresolved
+registration witnesses and five excluded branches all occur in rw-155
+(shotgun-sh/shotgun, pinned 4d344d5a46aafc815de441ff670d4131187f33e6).
+Source review: common.py:187–351, agent allocation 308:13; router/router.py:49–166,
+allocation 135:47; export.py:49 and plan.py:49 await create_base_agent and
+unpack the first tuple slot. The existing return-contract producer emits
+12 caller contexts (six runtime, one CLI, five test); module-assignment
+resolution cannot represent these async/local returns. Reuse those exact
+FactoryInvocation witnesses, not a new parser, and the existing canonical
+allocation-plus-context ID recipe. Accept only exact resolved imports/callers,
+reviewed constructor argument shape, unique source anchors and disjoint
+context; reuse existing IDs; abstain on overlap with a longer context.
+Attach distinct source-return observations, role, tuple slot, literal
+boolean argument conditions and source hashes. Keep registration candidates
+partial; branch exclusions, unresolved callables and controls remain explicit.
+No deployment, reachability, instance count, authority or score assertion.
+Review actual cohort output against #717, including role-separated candidate
+owners, callable/registration witness correspondence and no double counting.
+B14b class/registry and broader B16 toolset/delegation coverage still open.
+
 ## Parallel B16 slice — constructor-supplied tools and MCP clients
 
 Build independently against #717 main while #718 validates; reconcile the
@@ -37,3 +60,7 @@ names without evaluating them. Missing owners remain diagnostic; every
 retained source anchor must be staged and hashed. P1/P2 existing full
 candidate repeat and source provenance gates apply. No AGENT_CAN_CALL,
 authority, findings, attack paths, runtime or accuracy promotion.
+
+## B15/B16 reconciliation
+
+Reconciled with #718 merge 8b18b4a3a07f43f822e584ea3c0a0aeebdee6bff. Both branches had identical workflow trigger changes; preserve B15 canonical context identity and role partitioning. Constructor composition edges identify the exact owner context, preserve constructor source role separately from caller role, and explicitly leave runtime instance identity unresolved. A combined regression control exercises awaited tuple factory owners and shared source-level tool/client declarations across runtime and test callers. Full same-head P1/P2 and Fresh16/Full60 gates required; no accuracy or authority promotion.

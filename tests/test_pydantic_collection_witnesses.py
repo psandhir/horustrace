@@ -102,3 +102,47 @@ agent = Agent('model', toolsets=clients)
     clients = [e for e in candidate["semantic_discovery"]["entities"] if e["kind"] == "mcp_client"]
     assert len({e["entity_id"] for e in clients}) == 2
     assert candidate["authority_claims"] == 0
+
+
+def test_b15_factory_contexts_reuse_b16_composition_without_role_collapse(tmp_path):
+    from horustrace.pydantic_sdk_contracts import _CONTRACTS
+
+    (tmp_path / "factory.py").write_text("""from pydantic_ai import Agent, Tool
+from pydantic_ai.mcp import MCPServerStreamableHTTP
+def delegate(): return 1
+async def make():
+    agent = Agent("model", tools=[Tool(delegate)], toolsets=[MCPServerStreamableHTTP("https://example.invalid/mcp")])
+    return agent, object()
+""", encoding="utf-8")
+    (tmp_path / "app.py").write_text("""from factory import make
+async def run():
+    agent, deps = await make()
+""", encoding="utf-8")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests/test_factory.py").write_text("""from factory import make
+async def test_make():
+    agent, deps = await make()
+""", encoding="utf-8")
+    index = PythonSourceIndex(tmp_path, sorted(tmp_path.rglob("*.py")))
+    version = "1.70.0"
+    dependency = {"declared_lock_version_candidate": version,
+                  "contract": _CONTRACTS[version], "boundaries": []}
+    candidate = build_pydantic_program_report(
+        index, dependency_evidence=dependency, include_wave_d_candidate=True,
+    )["wave_d_candidate"]
+    graph = candidate["semantic_discovery"]
+    owners = {e["entity_id"]: e for e in graph["entities"] if e["kind"] == "agent"}
+    assert len(owners) == 2
+    assert candidate["summary"]["factory_context_source_roles"] == {"runtime": 1, "test": 1}
+    assert candidate["summary"]["added_bindings"] == {"agent_binds_client": 2, "contains": 2}
+    for edge in graph["bindings"]:
+        owner = owners[edge["source_id"]]
+        metadata = edge["metadata"]
+        assert metadata["call_context"] == owner["metadata"]["call_context"]
+        assert metadata["source_context"] == owner["metadata"]["source_context"]
+        assert metadata["constructor_source_context"] == "runtime"
+        assert metadata["runtime_instance_identity"] == "unresolved"
+        assert metadata["effective_authority"] == "unresolved"
+        assert edge["resolution"] == "partial"
+    assert candidate["authority_claims"] == candidate["findings_claims"] == candidate["attack_path_claims"] == 0
+    assert not candidate["score_eligible"]
