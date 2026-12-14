@@ -114,7 +114,10 @@ def _manifest(case: dict) -> dict:
 
 def _variants(base: dict) -> dict[str, dict | None]:
     result = {"missing_manifest": None, "source_subset": base}
-    for name in ("remove_agent", "stale_selector", "invent_agent", "remove_tool", "deny_tool"):
+    for name in (
+        "remove_agent", "stale_selector", "invent_agent", "remove_tool", "deny_tool",
+        "remove_relationship", "invent_relationship",
+    ):
         doc = copy.deepcopy(base)
         agent = doc["agents"][0]
         if name == "remove_agent":
@@ -127,6 +130,10 @@ def _variants(base: dict) -> dict[str, dict | None]:
             agent["tools"].pop(0)
         elif name == "deny_tool":
             agent["tool_policy"]["deny"] = [agent["tools"][0]["name"]]
+        elif name == "remove_relationship":
+            agent["relationships"].pop(0)
+        elif name == "invent_relationship":
+            agent["relationships"].append({"kind": "tool", "target": "mc05_invented_tool_relation"})
         result[name] = doc
     return result
 
@@ -168,6 +175,44 @@ def _assess(case: dict, reports: dict) -> dict:
         for expected in case["tools"]
     ]
     tool_observed = tool_sites[0]["source_site_matched"]
+    matched_relationships = [
+        check for assessment in base["relationship_assessments"]
+        if assessment["agent"] == agent
+        and assessment["observed_agent"]["path"] == case["path"]
+        and assessment["observed_agent"]["line"] == case["agent"]["line"]
+        for check in assessment["relationship_checks"]
+        if check["status"] == "matched"
+    ]
+    for expected, site in zip(case["tools"], tool_sites, strict=True):
+        site["typed_relationship_matched"] = matched and sum(
+            check["declared"]["kind"] == "tool"
+            and check["declared"]["target"] == expected["name"]
+            and len(check["observed"]) == 1
+            and exact_site(check["observed"][0], expected)
+            for check in matched_relationships
+        ) == 1
+
+    def omitted_relationship(report: dict) -> bool:
+        return any(
+            issue["reason"] == "relationship_not_declared"
+            and issue.get("agent") == agent
+            and any(
+                exact_site(row, case["tools"][0])
+                for row in issue.get("check", {}).get("observed", [])
+            )
+            for issue in report["issues"]
+        )
+
+    def fabricated_relationship(report: dict) -> bool:
+        return any(
+            issue["reason"] == "declared_relationship_not_observed"
+            and issue.get("agent") == agent
+            and issue.get("check", {}).get("declared") == {
+                "kind": "tool", "target": "mc05_invented_tool_relation",
+            }
+            and not issue.get("check", {}).get("observed")
+            for issue in report["issues"]
+        )
 
     def exact_denial(report: dict) -> bool:
         return any(
@@ -194,6 +239,10 @@ def _assess(case: dict, reports: dict) -> dict:
             for issue in reports["remove_tool"]["issues"]
         ) and not _reason(base, "component_not_declared", agent=agent, component=tool)),
         ("deny_tool", tool_observed, exact_denial(reports["deny_tool"]) and not exact_denial(base)),
+        ("remove_relationship", tool_sites[0]["typed_relationship_matched"],
+         omitted_relationship(reports["remove_relationship"]) and not omitted_relationship(base)),
+        ("invent_relationship", matched, fabricated_relationship(reports["invent_relationship"])
+         and not fabricated_relationship(base)),
     ]
     return {
         "source_agent_matched": matched,
