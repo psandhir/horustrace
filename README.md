@@ -854,6 +854,28 @@ from disabling it. Manifest governance is opt-in until organization rollout.
 An approval mechanism for legitimate manifest changes and central inventory
 aggregation remain separate requirements.
 
+### Governed HTML report
+
+```bash
+horustrace report . --manifest-mode report --output horustrace-report.html
+horustrace report . --manifest-mode enforce --output horustrace-report.html
+```
+
+The report command uses one independent source scan and the same strict
+manifest-conformance assessment as `manifest-check`. A dashboard notice and
+Manifest governance navigation expose observed/declared agent counts,
+source-qualified correspondence, manifest files, coverage scope, discrepancies,
+repository inventory checks, relationship/tool-policy assessments and independent
+authority results. Evidence rows expand to the original assessment. Existing
+legacy contract views remain separate from independently declared intent;
+manifest data never changes source nodes or findings. Enforcement writes the
+HTML before returning exit 2 for conformance issues. Without the new option,
+legacy reporting remains unchanged. The report is offline, with escaped
+manifest-controlled strings. Treat the artifact as sensitive security evidence
+and restrict distribution appropriately. Runtime effectiveness and complete
+source discovery remain uncertified. This is a snapshot conformance view, not
+an HTML rendering of the separate Git revision delta or an approval workflow.
+
 ## Change-aware Git analysis
 
 Compare two committed Git revisions without checking out or executing target code:
