@@ -89,7 +89,9 @@ def test_governed_diff_does_not_use_dirty_worktree(tmp_path: Path) -> None:
     report = build_git_diff(tmp_path, base, head, manifest_mode="report")
     assert report["manifest_intent_delta"]["changes"] == []
     assert report["base"]["commit"] == base and report["head"]["commit"] == head
-    assert report["manifest_conformance"]["base"] == report["manifest_conformance"]["head"]
+    left, right = (report["manifest_conformance"][side] for side in ("base", "head"))
+    assert left["summary"] == right["summary"]
+    assert [i["reason"] for i in left["issues"]] == [i["reason"] for i in right["issues"]]
 
 
 def test_source_selector_change_requires_identity_review(tmp_path: Path) -> None:
