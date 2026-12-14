@@ -42,7 +42,9 @@ agents:
     report = build_manifest_conformance(observed, manifests, tmp_path)
     assert report["summary"]["observed_agents"] == 0
     assert report["summary"]["declared_agents"] == 1
-    assert report["issues"][0]["reason"] == "declared_agent_not_observed"
+    reasons = {issue["reason"] for issue in report["issues"]}
+    assert {"declared_agent_not_observed", "source_analysis_incomplete"} <= reasons
+    assert report["status"] == "review_required"
 
 
 def test_duplicate_agent_names_never_share_contract(tmp_path: Path) -> None:
