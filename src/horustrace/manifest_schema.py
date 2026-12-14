@@ -69,7 +69,11 @@ REPOSITORY_SOURCE = {'path': str, 'line': int, 'column': int}
 REPOSITORY_COMPONENT = {'kind': str, 'name': str, 'source': REPOSITORY_SOURCE}
 MCP_ENDPOINT = {'name': str, 'source': REPOSITORY_SOURCE}
 MCP_LINK = {'kind': str, 'from': MCP_ENDPOINT, 'to': MCP_ENDPOINT}
-REPOSITORY_INVENTORY = {'components': [REPOSITORY_COMPONENT], 'mcp_links': [MCP_LINK]}
+ADG_ENDPOINT = {'kind': str, 'name': str, 'source': REPOSITORY_SOURCE}
+ADG_EDGE = {'kind': str, 'from': ADG_ENDPOINT, 'to': ADG_ENDPOINT}
+REPOSITORY_INVENTORY = {
+    'components': [REPOSITORY_COMPONENT], 'mcp_links': [MCP_LINK], 'adg_edges': [ADG_EDGE],
+}
 SCHEMA = {'version': int, 'agents': [AGENT], 'agent': AGENT, 'identities': [IDENTITY],
           'repository_inventory': REPOSITORY_INVENTORY}
 
@@ -115,17 +119,25 @@ def validate(raw, fail, field='document', shape=SCHEMA):
         if 'canonical_agent_id' in raw and not raw['canonical_agent_id'].strip():
             fail(f'{field}.canonical_agent_id', 'must not be blank')
     if shape is REPOSITORY_INVENTORY and not raw:
-        fail(field, 'requires components or mcp_links')
+        fail(field, 'requires components, mcp_links or adg_edges')
     if shape is REPOSITORY_COMPONENT and raw.get('kind') not in {
         'global_identity', 'unbound_tool', 'unbound_skill', 'unbound_mcp_server',
         'unresolved_mcp_reference', 'mcp_provider', 'mcp_export_declaration',
     }:
         fail(f'{field}.kind', 'must be a supported repository component kind')
-    if shape is REPOSITORY_COMPONENT or shape is MCP_ENDPOINT:
+    if shape is REPOSITORY_COMPONENT or shape is MCP_ENDPOINT or shape is ADG_ENDPOINT:
         if not raw.get('name', '').strip():
             fail(f'{field}.name', 'requires a nonblank name')
         if 'source' not in raw:
             fail(f'{field}.source', 'requires a source selector')
+    if shape is ADG_ENDPOINT and not raw.get('kind', '').strip():
+        fail(f'{field}.kind', 'requires a nonblank ADG node kind')
+    if shape is ADG_EDGE:
+        if not raw.get('kind', '').strip():
+            fail(f'{field}.kind', 'requires a nonblank ADG edge kind')
+        for endpoint in ('from', 'to'):
+            if endpoint not in raw:
+                fail(f'{field}.{endpoint}', 'requires a typed source-qualified endpoint')
     if shape is MCP_LINK:
         if raw.get('kind') not in {'client_provider', 'provider_export', 'agent_call'}:
             fail(f'{field}.kind', 'must be a supported MCP link kind')
