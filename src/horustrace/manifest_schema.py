@@ -1,6 +1,8 @@
 """Version 1 manifest schema, including the documented legacy field aliases."""
 from __future__ import annotations
 
+from pathlib import PurePosixPath
+
 # Shapes are types, tuples of types, nested mappings, or single-item list schemas.
 STRINGS = (str, list)
 IDENTITY = dict.fromkeys(
@@ -58,7 +60,8 @@ MCP = dict.fromkeys(('name', 'transport', 'url', 'command', 'identity'), str) | 
 AGENT = {'name': str, 'data': [(str, DATA)], 'inputs': [(str, INPUT)],
          'identities': [(str, IDENTITY)], 'network': [(str, NETWORK)], 'tools': [TOOL],
          'mcp_servers': [MCP], 'policy': POLICY, 'permissions': POLICY,
-         'deployment': DEPLOYMENT}
+         'deployment': DEPLOYMENT,
+         'source': {'path': str, 'line': int, 'column': int, 'canonical_agent_id': str}}
 SCHEMA = {'version': int, 'agents': [AGENT], 'agent': AGENT, 'identities': [IDENTITY]}
 
 
@@ -87,6 +90,21 @@ def validate(raw, fail, field='document', shape=SCHEMA):
             fail(field, 'must be a string or list of strings')
     elif type(raw) is not shape:
         fail(field, f'must be {shape.__name__}')
+    if field.endswith('.source') and isinstance(shape, dict):
+        if 'path' not in raw or 'line' not in raw:
+            fail(field, 'requires path and line')
+        path = raw['path']
+        if (
+            not path or PurePosixPath(path).is_absolute()
+            or '\\' in path or ':' in path or '\x00' in path
+            or any(part in {'', '.', '..'} for part in path.split('/'))
+        ):
+            fail(f'{field}.path', 'must be a normalized repository-relative POSIX path')
+        for key in ('line', 'column'):
+            if key in raw and raw[key] < 1:
+                fail(f'{field}.{key}', 'must be positive')
+        if 'canonical_agent_id' in raw and not raw['canonical_agent_id'].strip():
+            fail(f'{field}.canonical_agent_id', 'must not be blank')
     if field.endswith('.trust') and raw not in {'trusted', 'untrusted'}:
         fail(field, 'must be trusted or untrusted')
     if field.endswith('.direction') and raw not in {'inbound', 'outbound'}:

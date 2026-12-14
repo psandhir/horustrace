@@ -589,15 +589,41 @@ returns 2 for detected discrepancies, missing/empty contracts, ambiguous
 matches, incomplete analysis or unresolved contract evidence; input/scan
 errors return 1. Existing scan and diff behavior is unchanged.
 
-This initial slice provisionally matches unique logical agent names and compares
-explicit v1 per-agent tool, MCP server, identity, data, input and network
-inventories in both directions. It evaluates declared Authority Contracts
-against independently reconstructed relationships. Repeated names are blocked,
-not assigned the same contract. Declared-only components are not proof of source
-absence. A clean report is **no detected discrepancies**, not a certification
-of complete discovery, source-qualified identity or runtime compliance.
-Source-qualified selectors, complete typed relationship reconciliation and
-native scan/diff/action integration remain follow-up work (#321).
+Manifest conformance compares explicit v1 per-agent tool, MCP server, identity,
+data, input and network inventories in both directions. It evaluates declared
+Authority Contracts against independently reconstructed relationships using the
+observed agent's unique authority owner key.
+
+Use an exact repository-relative source selector to distinguish same-name
+agents. For example:
+
+```yaml
+version: 1
+agents:
+  - name: worker
+    source:
+      path: src/worker.py
+      line: 12
+      column: 1
+      # Optional: canonical_agent_id from the observed graph.
+    policy:
+      authority:
+        deny:
+          capabilities: [process.execute]
+```
+
+`path` and positive `line` are required; positive `column` and
+`canonical_agent_id` are optional additional constraints. All selectors for
+a repeated logical name must be qualified, unique and non-overlapping. A stale
+selector never falls back to a name. When no selector is provided, a unique
+logical name is only a provisional match. Source-qualified manifests require
+`manifest-check`; legacy scan/diff reject them rather than applying their
+policies by name. Existing unqualified manifests retain legacy behavior.
+
+Declared-only components are not proof of source absence. A clean report is
+**no detected discrepancies**, not certification of complete discovery or
+runtime compliance. Complete typed relationship reconciliation and native
+scan/diff/action integration remain follow-up work (#321).
 
 ## Change-aware Git analysis
 
