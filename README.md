@@ -698,11 +698,30 @@ join does not replace a source-qualified strict declaration.
 MCP link kinds are `provider_export`, `client_provider` and `agent_call`.
 Existing production ADG exposure edges with unique source witnesses can match
 a provider export. Existing local stdio source implementation shadow links
-are candidate-only and require review. An agent-call claim remains unresolved:
-a server binding, allowlist or export does not prove a source-level individual
-agent call, let alone runtime callability. The report explicitly states that
-agent-call evidence is not supported. Unresolved references cannot match cleanly.
-These new declarations require `manifest-check` until native integration.
+are candidate-only and require review. An `agent_call` claim may match a bounded
+static witness: an observed Pydantic agent, a directly registered async
+`@agent.tool_plain` wrapper, an exact local stdio client constructor and
+an explicit `return await client.call_tool("name", {...})` expression. The
+provider registration and unique observed export must agree. An optional
+`source` selector on an MCP link qualifies the actual observed call site:
+
+```yaml
+- kind: agent_call
+  from: {name: worker, source: {path: app.py, line: 4}}
+  to: {name: lookup, source: {path: provider.py, line: 4}}
+  source: {path: app.py, line: 7}
+```
+
+The projector reuses the Wave D Python source index and local MCP provider
+analysis, reads only already observed repository source paths (bounded to
+128 files and the source index's per-file budget), and never imports or runs
+target code. Dynamic dispatch, receiver alias escapes, nonliteral tool names,
+unresolved ownership and unsupported wrappers remain unresolved. A match is
+evidence of an explicit source expression, not installed SDK validity,
+effective authorization, successful execution or complete call discovery.
+A server binding, allowlist or export is not a call-site witness. Unresolved
+references cannot match cleanly. These declarations require `manifest-check`
+until native integration.
 
 The `repository_inventory.adg_edges` list compares the existing canonical
 ADG projection by exact edge kind and typed source-qualified endpoints:
@@ -738,13 +757,13 @@ returns two when any issue remains. Programmatic consumers may explicitly use
 `strict=False` (declared scopes only); that is not a strict enforcement result.
 
 Strict coverage currently blocks repositories with observed agent MCP bindings
-or unresolved MCP references because individual source-level agent call evidence
-is not supported. This is an intentional fail-closed limitation, not proof of
-a violation. Global identity declarations without explicit IAM scope also
+or unresolved MCP references because bounded positive call-site witnesses
+do not establish complete invocation coverage. This is an intentional
+fail-closed limitation, not proof of a violation. Global identity declarations without explicit IAM scope also
 block strict coverage. Declared-only components are not proof of source absence.
 A clean report is **no detected discrepancies** within supported checks, not
-certification of complete discovery or runtime compliance. Positive source-backed
-MCP call reconciliation and native scan/diff/action integration remain follow-up
+certification of complete discovery or runtime compliance. General MCP
+dispatch coverage and native scan/diff/action integration remain follow-up
 work (#321).
 
 ## Change-aware Git analysis

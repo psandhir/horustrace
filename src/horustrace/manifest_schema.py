@@ -74,7 +74,8 @@ REPOSITORY_COMPONENT = {
     'kind': str, 'name': str, 'source': REPOSITORY_SOURCE, 'iam': IAM_FIELDS,
 }
 MCP_ENDPOINT = {'name': str, 'source': REPOSITORY_SOURCE}
-MCP_LINK = {'kind': str, 'from': MCP_ENDPOINT, 'to': MCP_ENDPOINT}
+MCP_LINK = {'kind': str, 'from': MCP_ENDPOINT, 'to': MCP_ENDPOINT,
+            'source': REPOSITORY_SOURCE}
 ADG_ENDPOINT = {'kind': str, 'name': str, 'source': REPOSITORY_SOURCE}
 ADG_ATTRIBUTES = {
     'basis': str, 'access': [str], 'via_kind': str, 'via': str,
