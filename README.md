@@ -573,6 +573,32 @@ agents:
 
 This enables least-privilege comparison between **required** and **effective** capabilities and lets Layers 4–5 reason about data and network paths.
 
+## Independent manifest conformance (experimental)
+
+The opt-in `manifest-check` command compares source observations against
+repository-local v1 manifest declarations without merging those declarations
+into the observed graph.
+
+```bash
+horustrace manifest-check . --output manifest-conformance.json
+horustrace manifest-check . --enforce --output manifest-conformance.json
+```
+
+Report-only mode returns zero after a successful evaluation. Enforcement mode
+returns 2 for detected discrepancies, missing/empty contracts, ambiguous
+matches, incomplete analysis or unresolved contract evidence; input/scan
+errors return 1. Existing scan and diff behavior is unchanged.
+
+This initial slice provisionally matches unique logical agent names and compares
+explicit v1 per-agent tool, MCP server, identity, data, input and network
+inventories in both directions. It evaluates declared Authority Contracts
+against independently reconstructed relationships. Repeated names are blocked,
+not assigned the same contract. Declared-only components are not proof of source
+absence. A clean report is **no detected discrepancies**, not a certification
+of complete discovery, source-qualified identity or runtime compliance.
+Source-qualified selectors, complete typed relationship reconciliation and
+native scan/diff/action integration remain follow-up work (#321).
+
 ## Change-aware Git analysis
 
 Compare two committed Git revisions without checking out or executing target code:

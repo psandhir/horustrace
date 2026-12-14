@@ -42,6 +42,7 @@ from horustrace.effective_authority import (
 from horustrace.git_snapshot import GitSnapshotError
 from horustrace.limits import ScanLimitError
 from horustrace.llm_semantics import LLMSemanticConfig
+from horustrace.manifest_conformance import build_manifest_conformance
 from horustrace.mcp_c03_workbench import attach_mcp_c03_crosswalk_preview
 from horustrace.mcp_effective import effective_mcp_authority_report
 from horustrace.models import Severity
@@ -187,6 +188,17 @@ def _parser() -> argparse.ArgumentParser:
             "Return exit code 2 when the current scan proves an Authority Contract "
             "violation. Unresolved contract assessments do not fail this gate."
         ),
+    )
+    conformance_parser = sub.add_parser(
+        "manifest-check",
+        help="Compare independent source observations with repository agent manifests",
+    )
+    conformance_parser.add_argument("path", nargs="?", default=".")
+    conformance_parser.add_argument("--config", type=Path)
+    conformance_parser.add_argument("--output", type=Path)
+    conformance_parser.add_argument(
+        "--enforce", action="store_true",
+        help="Return exit code 2 on detected drift, missing contracts or unresolved evidence.",
     )
     baseline_parser = sub.add_parser("baseline", help="Create expiring suppressions for current findings")
     baseline_parser.add_argument("path", nargs="?", default=".")
@@ -539,6 +551,27 @@ def _parse_revision_range(value: str) -> tuple[str, str]:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "manifest-check":
+        root = Path(args.path).resolve()
+        if not root.is_dir():
+            print("horustrace: manifest-check requires a repository directory", file=sys.stderr)
+            return 1
+        manifests = []
+        try:
+            config = load_config(root, args.config)
+            graph, _ = scan(root, config=config, manifest_observations=manifests)
+            report = build_manifest_conformance(graph, manifests, root)
+            output = json.dumps(report, indent=2)
+            if args.output:
+                args.output.write_text(output + "\n", encoding="utf-8")
+            else:
+                print(output)
+        except (
+            ConfigError, ManifestError, ScannerError, SuppressionError, ScanLimitError, OSError,
+        ) as exc:
+            print(f"horustrace: {exc}", file=sys.stderr)
+            return 1
+        return 2 if args.enforce and report["issues"] else 0
     if args.command == "adapters":
         report = {
             "schema_version": 1,
