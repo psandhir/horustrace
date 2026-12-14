@@ -1301,9 +1301,11 @@ def main(argv: list[str] | None = None) -> int:
     if (args.strict or config.strict) and (graph.coverage.incomplete or expired_suppression):
         return 1
 
-    if args.manifest_mode == "enforce" and manifest_report is not None:
-        if manifest_report["issues"]:
-            return 2
+    if (
+        args.manifest_mode == "enforce"
+        and manifest_report is not None and manifest_report["issues"]
+    ):
+        return 2
 
     if args.fail_on_policy_violation and (
         authority_contract["summary"]["violations"]
