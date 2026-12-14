@@ -243,6 +243,9 @@ def scan_manifest(path: Path) -> Graph:
     for raw_identity in raw.get("identities", []) or []:
         if isinstance(raw_identity, dict):
             graph.identities.append(_identity(raw_identity, path))
+            graph.manifest_legacy_identity_fields.append(
+                {"oauth_scopes" if key == "scopes" else key for key in raw_identity}
+            )
 
     agent_items = raw.get("agents")
     agent_prefixes: list[str] = []

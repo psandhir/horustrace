@@ -66,11 +66,25 @@ AGENT = {'name': str, 'data': [(str, DATA)], 'inputs': [(str, INPUT)],
          'deployment': DEPLOYMENT,
          'source': SOURCE_SELECTOR, 'relationships': [RELATIONSHIP], 'tool_policy': TOOL_POLICY}
 REPOSITORY_SOURCE = {'path': str, 'line': int, 'column': int}
-REPOSITORY_COMPONENT = {'kind': str, 'name': str, 'source': REPOSITORY_SOURCE}
+IAM_FIELDS = {
+    'provider': str, 'roles': [str], 'permissions': [str], 'oauth_scopes': [str],
+    'resource_scope': str, 'credential_source': str,
+}
+REPOSITORY_COMPONENT = {
+    'kind': str, 'name': str, 'source': REPOSITORY_SOURCE, 'iam': IAM_FIELDS,
+}
 MCP_ENDPOINT = {'name': str, 'source': REPOSITORY_SOURCE}
 MCP_LINK = {'kind': str, 'from': MCP_ENDPOINT, 'to': MCP_ENDPOINT}
 ADG_ENDPOINT = {'kind': str, 'name': str, 'source': REPOSITORY_SOURCE}
-ADG_EDGE = {'kind': str, 'from': ADG_ENDPOINT, 'to': ADG_ENDPOINT}
+ADG_ATTRIBUTES = {
+    'basis': str, 'access': [str], 'via_kind': str, 'via': str,
+    'authority_verified': bool, 'deployment_verified': bool,
+    'agent_binding': str, 'destination_key': str, 'resource_key': str,
+}
+ADG_EDGE = {
+    'kind': str, 'from': ADG_ENDPOINT, 'to': ADG_ENDPOINT,
+    'source': REPOSITORY_SOURCE, 'attributes': ADG_ATTRIBUTES,
+}
 REPOSITORY_INVENTORY = {
     'components': [REPOSITORY_COMPONENT], 'mcp_links': [MCP_LINK], 'adg_edges': [ADG_EDGE],
 }
@@ -130,6 +144,18 @@ def validate(raw, fail, field='document', shape=SCHEMA):
             fail(f'{field}.name', 'requires a nonblank name')
         if 'source' not in raw:
             fail(f'{field}.source', 'requires a source selector')
+    if shape is REPOSITORY_COMPONENT and 'iam' in raw and raw['kind'] != 'global_identity':
+        fail(f'{field}.iam', 'is only supported for a global identity')
+    if shape is IAM_FIELDS or shape is ADG_ATTRIBUTES:
+        if not raw:
+            fail(field, 'must contain at least one explicit field')
+        for key, value in raw.items():
+            if isinstance(value, str) and not value.strip():
+                fail(f'{field}.{key}', 'must not be blank')
+            if isinstance(value, list) and (
+                any(not item.strip() for item in value) or len(value) != len(set(value))
+            ):
+                fail(f'{field}.{key}', 'must contain unique nonblank strings')
     if shape is ADG_ENDPOINT and not raw.get('kind', '').strip():
         fail(f'{field}.kind', 'requires a nonblank ADG node kind')
     if shape is ADG_EDGE:
