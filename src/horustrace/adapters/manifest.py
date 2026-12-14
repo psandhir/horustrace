@@ -238,6 +238,7 @@ def scan_manifest(path: Path) -> Graph:
     except OSError as exc:
         raise ManifestError(f"{path}: cannot read manifest") from exc
     positions = _validate_manifest(raw, path, text)
+    graph.manifest_repository_inventory = raw.get("repository_inventory")
 
     for raw_identity in raw.get("identities", []) or []:
         if isinstance(raw_identity, dict):
