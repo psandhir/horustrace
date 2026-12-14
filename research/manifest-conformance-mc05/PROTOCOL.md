@@ -6,6 +6,10 @@ This is a sixteen-repository expanded pilot, not a certified accuracy benchmark 
 
 The manually reviewed declaration witnesses are committed in `pilot-cases.json`: source binding names, constructor lines and explicit registered tool function sites. The source tree and named registration sites were examined before running the scanner. Candidate reference record names may be descriptive; do not replace source names with scanner-generated names. The runner validates reference/site correspondence, fetches exact source commits into temporary repositories, uses the existing bounded Git snapshot materializer, scans source once without overlaying declared objects, and then compares independently authored test declarations. No target dependency install or target code execution. The scanner revision, reference and cohort digests, source digest, skipped entries, and reports are retained. The pilot does not overwrite real manifests.
 
+### Coordinate reconciliation
+
+The first MC05c attempt at `1bd392f` stopped before scanner execution: six candidate reference tool spans begin at their decorators, one line before the independently reviewed function definitions (rw-167, rw-172, rw-180). Explicit reference-start coordinates and exact decorator text are recorded for those six witnesses. The preflight requires unique reference node, matching name, enclosing span and exact pinned source decorator witness. The function definition coordinate remains unchanged for the scanner comparison. No general line-distance matching, candidate-reference edit or probe removal is permitted. Global preflight errors are now archived even when scanning cannot begin.
+
 ## Hypotheses and expected mutation outcomes
 
 | Scenario | Expected reason | Prerequisite |
