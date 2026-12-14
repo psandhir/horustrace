@@ -148,9 +148,34 @@ def _assess(case: dict, reports: dict) -> dict:
         and row["observed"]["line"] == case["agent"]["line"]
         for row in base["agent_matches"]
     )
-    tool_observed = matched and not _reason(
-        base, "declared_component_not_observed", agent=agent, component=tool,
-    ) and not _reason(base, "ambiguous_component_match", agent=agent, component=tool)
+    def exact_site(row: dict, expected: dict) -> bool:
+        loc = row.get("observed") or {}
+        return (
+            row.get("kind") == "tool" and row.get("target") == expected["name"]
+            and loc.get("path") == case["path"] and loc.get("line") == expected["line"]
+        )
+
+    owner_rows = [
+        rel for assessment in base["relationship_assessments"]
+        if assessment["agent"] == agent
+        and assessment["observed_agent"]["path"] == case["path"]
+        and assessment["observed_agent"]["line"] == case["agent"]["line"]
+        for rel in assessment["observed_relationships"]
+    ]
+    tool_sites = [
+        {"tool": expected["name"], "reference_id": expected["reference_id"],
+         "source_site_matched": matched and sum(exact_site(row, expected) for row in owner_rows) == 1}
+        for expected in case["tools"]
+    ]
+    tool_observed = tool_sites[0]["source_site_matched"]
+
+    def exact_denial(report: dict) -> bool:
+        return any(
+            issue["reason"] == "tool_explicitly_denied" and issue.get("agent") == agent
+            and exact_site(issue.get("check", {}).get("observed", {}), case["tools"][0])
+            for issue in report["issues"]
+        )
+
     probes = [
         ("missing_manifest", True, _reason(reports["missing_manifest"], "manifest_missing")),
         ("remove_agent", matched, _reason(reports["remove_agent"], "agent_not_declared", agent=agent)),
@@ -158,14 +183,22 @@ def _assess(case: dict, reports: dict) -> dict:
                                              "declared_agent_not_observed", agent=agent)),
         ("invent_agent", True, _reason(reports["invent_agent"],
                                        "declared_agent_not_observed", agent="mc05_invented_agent")),
-        ("remove_tool", tool_observed, _reason(reports["remove_tool"],
-                                              "component_not_declared", agent=agent, component=tool)),
-        ("deny_tool", tool_observed, _reason(reports["deny_tool"],
-                                            "tool_explicitly_denied", agent=agent)),
+        ("remove_tool", tool_observed, any(
+            issue["reason"] == "component_not_declared" and issue.get("agent") == agent
+            and issue.get("component_kind") == "tools" and issue.get("component") == tool
+            and any(
+                loc and loc.get("path") == case["path"]
+                and loc.get("line") == case["tools"][0]["line"]
+                for loc in issue.get("observed", [])
+            )
+            for issue in reports["remove_tool"]["issues"]
+        ) and not _reason(base, "component_not_declared", agent=agent, component=tool)),
+        ("deny_tool", tool_observed, exact_denial(reports["deny_tool"]) and not exact_denial(base)),
     ]
     return {
         "source_agent_matched": matched,
         "first_tool_observation_prerequisite": tool_observed,
+        "tool_site_correspondence": tool_sites,
         "base_summary": base["summary"],
         "base_issue_reasons": sorted({row["reason"] for row in base["issues"]}),
         "probes": [
