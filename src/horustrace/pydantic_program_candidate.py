@@ -341,7 +341,8 @@ def build_pydantic_program_report(
     registrations_by_owner: dict[str, list[int]] = {}
     for i, registration in enumerate(registrations):
         registrations_by_owner.setdefault(registration["owner_site"], []).append(i)
-    for invocation in factory_invocations(index, constructor_calls, calls):
+    factory_contexts = list(factory_invocations(index, constructor_calls, calls))
+    for invocation in factory_contexts:
         owner = _key(invocation.allocation.site)
         caller = _key(invocation.caller.site)
         invocation_id = len(invocations)
@@ -478,5 +479,8 @@ def build_pydantic_program_report(
     if include_wave_d_candidate:
         from horustrace.wave_d_security_candidate import build_wave_d_candidate
 
-        report["wave_d_candidate"] = build_wave_d_candidate(index, discovery, report)
+        report["wave_d_candidate"] = build_wave_d_candidate(
+            index, discovery, report, factory_contexts=factory_contexts,
+            dependency_evidence=dependency_evidence,
+        )
     return report
