@@ -16,6 +16,8 @@ on:
       - "src/horustrace/wave_d_security_candidate.py"
       - "src/horustrace/wave_d_authority_candidate.py"
       - "src/horustrace/wave_d_path_candidate.py"
+      - "research/wave-d-reuse/audit_final_tranche.py"
+      - "research/wave-d-reuse/test_final_tranche_audit.py"
       - "src/horustrace/attack_path_proof.py"
       - "tests/test_wave_d_path_candidate.py"
       - "src/horustrace/effective_authority.py"

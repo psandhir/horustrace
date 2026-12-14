@@ -1,0 +1,24 @@
+name: Wave D final tranche offline audit controls
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/wave-d-final-audit.yml"
+      - "research/wave-d-reuse/audit_final_tranche.py"
+      - "research/wave-d-reuse/test_final_tranche_audit.py"
+      - "research/wave-d-reuse/p1_run.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Validate offline audit contract
+        run: python research/wave-d-reuse/test_final_tranche_audit.py
