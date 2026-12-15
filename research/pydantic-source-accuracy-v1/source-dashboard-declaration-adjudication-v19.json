@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "study": "pydantic-source-accuracy-v1",
+  "prior_commit": "7a48c21cce58795d329f46f738a52496bce28dbf",
+  "case_id": "rw-167",
+  "repository": "coleam00/second-brain-research-dashboard",
+  "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+  "scope_review_status": "all_tracked_python_declaration_candidates_reviewed",
+  "source_reference_complete": false,
+  "method": "All 13 pinned Python paths fetched, path/blob identity matched tree; model reviewed declaration/registration/import/selected effect excerpts with broad lexical candidate check. Large generator and test bodies not exhaustively semantically reviewed, so not equivalent to prior full-body checkpoint. No target execution. Prior V17 claims may be corroborated, not additive.",
+  "source_population": [
+    {
+      "path": "agent/__init__.py",
+      "blob_sha": "1bde7587d84cf57824b88cb246e051c9f44ff484",
+      "line_count_as_returned": 4,
+      "role": "package",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/a2ui_generator.py",
+      "blob_sha": "12df420f699c567a562b0e3f75a8e7396f2ac7b2",
+      "line_count_as_returned": 5371,
+      "role": "component_builder",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/agent.py",
+      "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+      "line_count_as_returned": 211,
+      "role": "application_agent",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/content_analyzer.py",
+      "blob_sha": "af22e7dd6f40da185d9a0a16bfd11a007b45d805",
+      "line_count_as_returned": 408,
+      "role": "legacy_helper",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/layout_selector.py",
+      "blob_sha": "67665796093e3b15f7c930beca0354e85b149072",
+      "line_count_as_returned": 330,
+      "role": "legacy_helper",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/llm_orchestrator.py",
+      "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+      "line_count_as_returned": 1224,
+      "role": "direct_model_orchestration",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/main.py",
+      "blob_sha": "ddca8483fa4827e0df427c862e86f566e3cb1469",
+      "line_count_as_returned": 254,
+      "role": "application_ingress",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/prompts.py",
+      "blob_sha": "c87a310c149cc594fdbb8e43a4c35c2a356b08fb",
+      "line_count_as_returned": 756,
+      "role": "prompt_helpers",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/tests/test_a2ui_generator.py",
+      "blob_sha": "976adf02de2eecd29758328724515c029c21b935",
+      "line_count_as_returned": 6720,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/tests/test_layout_generators.py",
+      "blob_sha": "4a8d2d2e7af29bb858bf87cf7faaaf363be58e02",
+      "line_count_as_returned": 886,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/tests/test_orchestrator.py",
+      "blob_sha": "138bab1a30a1b93d6daf539d24880da7284f9c8e",
+      "line_count_as_returned": 754,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/tests/test_prompts.py",
+      "blob_sha": "121ab293e023621abac45250cfb03393a9b03bd8",
+      "line_count_as_returned": 656,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed"
+    },
+    {
+      "path": "agent/tests/test_tag_generators.py",
+      "blob_sha": "7ccfeb45e2e7be81cfaca4694d8af1e75a61bb2a",
+      "line_count_as_returned": 473,
+      "role": "test",
+      "review_status": "declaration_candidates_reviewed"
+    }
+  ],
+  "counts": {
+    "python_files": 13,
+    "application_and_support": 8,
+    "test_files": 5,
+    "agent_definitions": 1,
+    "registered_tool_definitions": 3,
+    "declared_tool_bindings": 3,
+    "explicit_mcp_or_skill_declaration_candidates": 0,
+    "selected_source_dispositions": 23
+  },
+  "claims": [
+    {
+      "id": "rw-167-v19-1",
+      "kind": "agent_definition",
+      "status": "source_disposition",
+      "reason": "One module-level PydanticAI Agent; OpenAIModel construction at 57–64 is provider/model, not second agent.",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+        "line_start": 68,
+        "line_end": 86
+      }
+    },
+    {
+      "id": "rw-167-v19-2",
+      "kind": "tool_definition_registration",
+      "status": "source_disposition",
+      "reason": "get_markdown_content: shared-state read.",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+        "line_start": 89,
+        "line_end": 94
+      }
+    },
+    {
+      "id": "rw-167-v19-3",
+      "kind": "tool_definition_registration",
+      "status": "source_disposition",
+      "reason": "analyze_content: state read, direct model analysis via helper, shared-state update and snapshot.",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+        "line_start": 97,
+        "line_end": 150
+      }
+    },
+    {
+      "id": "rw-167-v19-4",
+      "kind": "tool_definition_registration",
+      "status": "source_disposition",
+      "reason": "generate_components: orchestration of direct model calls and state updates/snapshot.",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+        "line_start": 153,
+        "line_end": 210
+      }
+    },
+    {
+      "id": "rw-167-v19-5",
+      "kind": "negative_schema",
+      "status": "source_disposition",
+      "reason": "DashboardState is Pydantic BaseModel, not agent or tool.",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+        "line_start": 25,
+        "line_end": 56
+      }
+    },
+    {
+      "id": "rw-167-v19-6",
+      "kind": "agent_reuse",
+      "status": "source_disposition",
+      "reason": "AG-UI adapter receives existing agent and StateDeps; no independent SDK agent construction.",
+      "source": {
+        "path": "agent/main.py",
+        "blob_sha": "ddca8483fa4827e0df427c862e86f566e3cb1469",
+        "line_start": 119,
+        "line_end": 124
+      }
+    },
+    {
+      "id": "rw-167-v19-7",
+      "kind": "application_ingress",
+      "status": "source_disposition",
+      "reason": "Request body forwarded to SDK POST handler; SSE response transformation. Source route and error disclosure observed; deployment authentication unknown.",
+      "source": {
+        "path": "agent/main.py",
+        "blob_sha": "ddca8483fa4827e0df427c862e86f566e3cb1469",
+        "line_start": 128,
+        "line_end": 172
+      }
+    },
+    {
+      "id": "rw-167-v19-8",
+      "kind": "application_control",
+      "status": "source_disposition",
+      "reason": "Root POST forwards to same handler; wildcard CORS is not authentication. No deployment claim.",
+      "source": {
+        "path": "agent/main.py",
+        "blob_sha": "ddca8483fa4827e0df427c862e86f566e3cb1469",
+        "line_start": 211,
+        "line_end": 233
+      }
+    },
+    {
+      "id": "rw-167-v19-9",
+      "kind": "unresolved_legacy_invocation",
+      "status": "unresolved",
+      "reason": "Optional injected agent parameter calls run; legacy AgentState import does not match current DashboardState declaration. Exception fallback; no new fixed agent or established delegation edge.",
+      "source": {
+        "path": "agent/content_analyzer.py",
+        "blob_sha": "af22e7dd6f40da185d9a0a16bfd11a007b45d805",
+        "line_start": 247,
+        "line_end": 270
+      }
+    },
+    {
+      "id": "rw-167-v19-10",
+      "kind": "unresolved_legacy_invocation",
+      "status": "unresolved",
+      "reason": "Optional agent helper imports missing local AgentState; not a constructor or proof of runtime delegation.",
+      "source": {
+        "path": "agent/layout_selector.py",
+        "blob_sha": "67665796093e3b15f7c930beca0354e85b149072",
+        "line_start": 186,
+        "line_end": 236
+      }
+    },
+    {
+      "id": "rw-167-v19-11",
+      "kind": "negative_direct_model_client",
+      "status": "source_disposition",
+      "reason": "Direct HTTP model request, not Pydantic agent; credential use and outbound payload source-declared.",
+      "source": {
+        "path": "agent/llm_orchestrator.py",
+        "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+        "line_start": 187,
+        "line_end": 231
+      }
+    },
+    {
+      "id": "rw-167-v19-12",
+      "kind": "conditional_data_flow",
+      "status": "source_disposition",
+      "reason": "Document prompt sent to direct model helper; error/JSON parsing fallback.",
+      "source": {
+        "path": "agent/llm_orchestrator.py",
+        "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+        "line_start": 329,
+        "line_end": 367
+      }
+    },
+    {
+      "id": "rw-167-v19-13",
+      "kind": "conditional_data_flow",
+      "status": "source_disposition",
+      "reason": "Component selection includes document text limited to first 30,000 characters; length limit is not data authorization.",
+      "source": {
+        "path": "agent/llm_orchestrator.py",
+        "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+        "line_start": 429,
+        "line_end": 451
+      }
+    },
+    {
+      "id": "rw-167-v19-14",
+      "kind": "control_boundary",
+      "status": "source_disposition",
+      "reason": "JSON extraction and variety validation; warnings are logged rather than enforcing rejection for variety violations.",
+      "source": {
+        "path": "agent/llm_orchestrator.py",
+        "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+        "line_start": 459,
+        "line_end": 474
+      }
+    },
+    {
+      "id": "rw-167-v19-15",
+      "kind": "conditional_flow",
+      "status": "source_disposition",
+      "reason": "Multi-stage direct model analysis, selection and component generation; helper sequence not separate agent delegation.",
+      "source": {
+        "path": "agent/llm_orchestrator.py",
+        "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+        "line_start": 1136,
+        "line_end": 1205
+      }
+    },
+    {
+      "id": "rw-167-v19-16",
+      "kind": "control_boundary",
+      "status": "source_disposition",
+      "reason": "External URL validation helper checks scheme, selected loopback strings and length; not complete network authorization; frontend fetch/use unresolved.",
+      "source": {
+        "path": "agent/a2ui_generator.py",
+        "blob_sha": "12df420f699c567a562b0e3f75a8e7396f2ac7b2",
+        "line_start": 23,
+        "line_end": 47
+      }
+    },
+    {
+      "id": "rw-167-v19-17",
+      "kind": "negative_schema",
+      "status": "source_disposition",
+      "reason": "A2UIComponent is a Pydantic data model, not agent.",
+      "source": {
+        "path": "agent/a2ui_generator.py",
+        "blob_sha": "12df420f699c567a562b0e3f75a8e7396f2ac7b2",
+        "line_start": 101,
+        "line_end": 101
+      }
+    },
+    {
+      "id": "rw-167-v19-18",
+      "kind": "negative_prompt_helper",
+      "status": "source_disposition",
+      "reason": "Prompt formatter functions do not register callable tools or agents.",
+      "source": {
+        "path": "agent/prompts.py",
+        "blob_sha": "c87a310c149cc594fdbb8e43a4c35c2a356b08fb",
+        "line_start": 573,
+        "line_end": 594
+      }
+    },
+    {
+      "id": "rw-167-v19-19",
+      "kind": "negative_test",
+      "status": "source_disposition",
+      "reason": "Test imports and component generator fixtures; not SDK registration.",
+      "source": {
+        "path": "agent/tests/test_a2ui_generator.py",
+        "blob_sha": "976adf02de2eecd29758328724515c029c21b935",
+        "line_start": 13,
+        "line_end": 16
+      }
+    },
+    {
+      "id": "rw-167-v19-20",
+      "kind": "negative_test",
+      "status": "source_disposition",
+      "reason": "Component tests not agent definitions.",
+      "source": {
+        "path": "agent/tests/test_layout_generators.py",
+        "blob_sha": "4a8d2d2e7af29bb858bf87cf7faaaf363be58e02",
+        "line_start": 15,
+        "line_end": 16
+      }
+    },
+    {
+      "id": "rw-167-v19-21",
+      "kind": "negative_test",
+      "status": "source_disposition",
+      "reason": "Test component imports, no independent agent declaration candidate.",
+      "source": {
+        "path": "agent/tests/test_orchestrator.py",
+        "blob_sha": "138bab1a30a1b93d6daf539d24880da7284f9c8e",
+        "line_start": 13,
+        "line_end": 14
+      }
+    },
+    {
+      "id": "rw-167-v19-22",
+      "kind": "negative_test",
+      "status": "source_disposition",
+      "reason": "Prompt tests not agent definitions.",
+      "source": {
+        "path": "agent/tests/test_prompts.py",
+        "blob_sha": "121ab293e023621abac45250cfb03393a9b03bd8",
+        "line_start": 12,
+        "line_end": 13
+      }
+    },
+    {
+      "id": "rw-167-v19-23",
+      "kind": "negative_test",
+      "status": "source_disposition",
+      "reason": "Component tests not agent definitions.",
+      "source": {
+        "path": "agent/tests/test_tag_generators.py",
+        "blob_sha": "7ccfeb45e2e7be81cfaca4694d8af1e75a61bb2a",
+        "line_start": 13,
+        "line_end": 14
+      }
+    }
+  ],
+  "limitations": [
+    "Legacy injected-agent helper resolution and SDK AG-UI behavior unresolved.",
+    "Full component/frontend rendering trust, dependency versions, deployment/runtime, and all findings/path completeness remain unverified.",
+    "Lexical candidate review plus original inventory not a fresh independent exhaustive parser or full-body verification."
+  ],
+  "scanner_blind": false,
+  "independent_certified": false,
+  "accuracy": null
+}

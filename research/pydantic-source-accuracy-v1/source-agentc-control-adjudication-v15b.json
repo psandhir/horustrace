@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-agentc-authority-adjudication-v15.json",
+  "case_id": "rw-169",
+  "repository": "badlydrawnrod/agent-c",
+  "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+  "tree_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+  "scope_review_status": "partial_targeted_source_adjudication",
+  "method": "Nine additional full Python bodies, one targeted widget file and full bundled TOML. Exact pinned blob verification. No runtime execution.",
+  "reviewed_files": [
+    {
+      "path": "src/agentc/adapters/textual.py",
+      "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+      "line_count": 129,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/entrypoints/run_textual.py",
+      "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+      "line_count": 41,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/core/patching/transaction.py",
+      "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+      "line_count": 81,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+      "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+      "line_count": 177,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/ui/textual_app.py",
+      "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+      "line_count": 376,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/core/backends/github_copilot/loop.py",
+      "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+      "line_count": 216,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/ui/widgets.py",
+      "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+      "line_count": 602,
+      "review_status": "targeted_structural_review"
+    },
+    {
+      "path": "src/agentc/adapters/textual_messages.py",
+      "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+      "line_count": 105,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/middleware/debouncing.py",
+      "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+      "line_count": 97,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/core/patching/engine.py",
+      "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+      "line_count": 124,
+      "review_status": "full_source_review"
+    },
+    {
+      "path": "src/agentc/providers.toml",
+      "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+      "line_count": 67,
+      "review_status": "full_source_review"
+    }
+  ],
+  "observations": [
+    {
+      "name": "textual_human_approval",
+      "reason": "Textual path waits for UI response and offers approve/deny; not console autoapproval. Batch-level decision, not per-tool decision.",
+      "source_steps": [
+        {
+          "path": "src/agentc/entrypoints/run_textual.py",
+          "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+          "line_start": 28,
+          "line_end": 37
+        },
+        {
+          "path": "src/agentc/adapters/textual.py",
+          "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+          "line_start": 98,
+          "line_end": 102
+        },
+        {
+          "path": "src/agentc/adapters/textual.py",
+          "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+          "line_start": 114,
+          "line_end": 121
+        },
+        {
+          "path": "src/agentc/ui/textual_app.py",
+          "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+          "line_start": 240,
+          "line_end": 258
+        },
+        {
+          "path": "src/agentc/ui/widgets.py",
+          "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+          "line_start": 175,
+          "line_end": 192
+        },
+        {
+          "path": "src/agentc/adapters/textual_messages.py",
+          "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+          "line_start": 51,
+          "line_end": 62
+        },
+        {
+          "path": "src/agentc/middleware/debouncing.py",
+          "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+          "line_start": 65,
+          "line_end": 81
+        }
+      ]
+    },
+    {
+      "name": "provider_configuration_trust",
+      "reason": "Repository provider configuration overrides user and bundled entries; class paths dynamically imported and instantiated. Conditional trust boundary, not proof of malicious code or actual execution.",
+      "source_steps": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "line_start": 27,
+          "line_end": 65
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "line_start": 68,
+          "line_end": 111
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "line_start": 114,
+          "line_end": 137
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "line_start": 151,
+          "line_end": 168
+        }
+      ]
+    },
+    {
+      "name": "provider_endpoint_and_credentials",
+      "reason": "Configured environment variable names and endpoint overrides reach provider constructor; actual network requests and credential transmission depend on SDK and runtime.",
+      "source_steps": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "line_start": 139,
+          "line_end": 168
+        },
+        {
+          "path": "src/agentc/providers.toml",
+          "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+          "line_start": 1,
+          "line_end": 31
+        }
+      ]
+    },
+    {
+      "name": "provider_presets_not_agents",
+      "reason": "Six backend definitions and nine model presets in bundled TOML, not additional agents.",
+      "source_steps": [
+        {
+          "path": "src/agentc/providers.toml",
+          "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+          "line_start": 1,
+          "line_end": 67
+        }
+      ]
+    },
+    {
+      "name": "patch_helper_distinction",
+      "reason": "Separate transaction helper backs up all files before writing; registered apply_hunks uses its own loop as documented in V15. Do not attribute helper rollback guarantees to registered path.",
+      "source_steps": [
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "line_start": 46,
+          "line_end": 81
+        },
+        {
+          "path": "src/agentc/core/patching/engine.py",
+          "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+          "line_start": 96,
+          "line_end": 124
+        }
+      ]
+    },
+    {
+      "name": "temporary_file_boundary",
+      "reason": "Predictable sibling temporary path is written and replaced, then removed if present. Conditional preexisting path/symlink issue, no actual filesystem state verified.",
+      "source_steps": [
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "line_start": 12,
+          "line_end": 27
+        }
+      ]
+    },
+    {
+      "name": "copilot_runtime_catalogue",
+      "reason": "SDK tool events expose runtime names but do not establish full catalogue; report_intent filtered from start events.",
+      "source_steps": [
+        {
+          "path": "src/agentc/core/backends/github_copilot/loop.py",
+          "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+          "line_start": 185,
+          "line_end": 208
+        }
+      ]
+    },
+    {
+      "name": "copilot_cancellation_boundary",
+      "reason": "Loop breaks on cancellation and cancels local tasks; no explicit remote abort in reviewed run body. Actual SDK cancellation behavior unknown.",
+      "source_steps": [
+        {
+          "path": "src/agentc/core/backends/github_copilot/loop.py",
+          "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+          "line_start": 125,
+          "line_end": 161
+        },
+        {
+          "path": "src/agentc/core/backends/github_copilot/loop.py",
+          "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+          "line_start": 209,
+          "line_end": 216
+        }
+      ]
+    },
+    {
+      "name": "session_replacement",
+      "reason": "Textual UI replaces session via injected factory, not a new static agent definition.",
+      "source_steps": [
+        {
+          "path": "src/agentc/ui/textual_app.py",
+          "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+          "line_start": 274,
+          "line_end": 294
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "additional_full_python_files": 9,
+    "additional_targeted_python_files": 1,
+    "additional_config_files": 1,
+    "cumulative_full_python_files": 25,
+    "tracked_python_population": 66,
+    "observations": 9,
+    "anchors_verified": 21
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

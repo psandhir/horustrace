@@ -1,0 +1,773 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v10b.json",
+  "method": "Full tracked Python declaration review plus SQL schema; pinned tree and nonempty blob/line bounds validated. Runtime and independent certification excluded.",
+  "cases": [
+    {
+      "case_id": "rw-150",
+      "repository": "Amar-Ag/project-ideation-tool",
+      "source_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "tree_sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "scope": "All seven tracked Python files and SQL schema supplementary evidence. Source declarations and selected implementation effects; deployment and runtime grants excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "eval/judge.py",
+          "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+          "line_start": 1,
+          "line_end": 766,
+          "role": "evaluation_harness",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agent.py",
+          "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+          "line_start": 1,
+          "line_end": 475,
+          "role": "application_agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/app.py",
+          "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+          "line_start": 1,
+          "line_end": 556,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/config.py",
+          "blob_sha": "66caf3719534c99bfc47f0409e420679aec39e0e",
+          "line_start": 1,
+          "line_end": 28,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/database.py",
+          "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+          "line_start": 1,
+          "line_end": 158,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/tavily_research.py",
+          "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+          "line_start": 1,
+          "line_end": 95,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "agent",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 360,
+            "line_end": 364
+          },
+          "reason": "Single SDK agent.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "src/agent.py",
+                "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+                "line_start": 360,
+                "line_end": 364
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "research_domain",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 402,
+            "line_end": 421
+          },
+          "reason": "Search and dependency state mutation.",
+          "implementation_sources": [
+            {
+              "path": "src/tavily_research.py",
+              "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+              "line_start": 16,
+              "line_end": 63
+            },
+            {
+              "path": "src/tavily_research.py",
+              "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+              "line_start": 66,
+              "line_end": 95
+            }
+          ]
+        },
+        {
+          "name": "fetch_curriculum",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 425,
+            "line_end": 475
+          },
+          "reason": "Direct HTTP fetch, redirects and text extraction.",
+          "implementation_sources": [
+            {
+              "path": "src/agent.py",
+              "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+              "line_start": 436,
+              "line_end": 475
+            }
+          ]
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "research_domain",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 401,
+            "line_end": 401
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "fetch_curriculum",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 424,
+            "line_end": 424
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or executable skill loading in reviewed Python. Direct HTTP/Tavily/Groq/Supabase clients not MCP. Direct judge model calls tracked as non-SDK evaluation context.",
+      "negative_claims": [
+        {
+          "name": "model_not_agent",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 355,
+            "line_end": 358
+          },
+          "reason": "Groq model adapter."
+        },
+        {
+          "name": "research_instruction_not_tool",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 367,
+            "line_end": 393
+          },
+          "reason": "Dynamic instruction callback, not programmatic call gate."
+        },
+        {
+          "name": "session_context_not_agent",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 29,
+            "line_end": 37
+          },
+          "reason": "Dependency dataclass."
+        },
+        {
+          "name": "app_reuses_agent",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 373,
+            "line_end": 377
+          },
+          "reason": "Existing agent binding."
+        },
+        {
+          "name": "opening_text_not_model_run",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 288,
+            "line_end": 299
+          },
+          "reason": "Static opening."
+        },
+        {
+          "name": "db_delete_not_agent_tool",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 188,
+            "line_end": 196
+          },
+          "reason": "User-triggered session deletion."
+        },
+        {
+          "name": "db_auth_not_agent_tool",
+          "source": {
+            "path": "src/database.py",
+            "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+            "line_start": 19,
+            "line_end": 39
+          },
+          "reason": "App authentication helpers."
+        },
+        {
+          "name": "brief_save_not_registered",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 498,
+            "line_end": 516
+          },
+          "reason": "Output-triggered application persistence."
+        },
+        {
+          "name": "mode_inference_not_agent",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 439,
+            "line_end": 457
+          },
+          "reason": "String matching."
+        },
+        {
+          "name": "research_helper_not_extra_tool",
+          "source": {
+            "path": "src/tavily_research.py",
+            "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+            "line_start": 16,
+            "line_end": 63
+          },
+          "reason": "Underlying implementation."
+        },
+        {
+          "name": "judge_not_sdk_agent",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 280,
+            "line_end": 305
+          },
+          "reason": "Direct Groq completion, separate evaluation workflow."
+        },
+        {
+          "name": "service_role_not_chat_authority",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 218,
+            "line_end": 267
+          },
+          "reason": "Operator evaluation client separate from application anonymous-key client."
+        },
+        {
+          "name": "judge_report_writes_not_agent_tools",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 735,
+            "line_end": 755
+          },
+          "reason": "CLI result writes."
+        },
+        {
+          "name": "transcript_export_not_agent_tool",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 200,
+            "line_end": 209
+          },
+          "reason": "UI download."
+        }
+      ],
+      "resources": [
+        {
+          "name": "groq_model",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 355,
+            "line_end": 358
+          },
+          "reason": "Model provider configured."
+        },
+        {
+          "name": "tavily",
+          "source": {
+            "path": "src/tavily_research.py",
+            "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+            "line_start": 11,
+            "line_end": 63
+          },
+          "reason": "Search provider."
+        },
+        {
+          "name": "http_fetch",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 436,
+            "line_end": 441
+          },
+          "reason": "Model-supplied URL to HTTP client, redirects enabled."
+        },
+        {
+          "name": "chat_db",
+          "source": {
+            "path": "src/database.py",
+            "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+            "line_start": 9,
+            "line_end": 11
+          },
+          "reason": "Application client uses configured anon key."
+        },
+        {
+          "name": "session_messages",
+          "source": {
+            "path": "src/database.py",
+            "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+            "line_start": 104,
+            "line_end": 120
+          },
+          "reason": "Stored chat."
+        },
+        {
+          "name": "briefs",
+          "source": {
+            "path": "src/database.py",
+            "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+            "line_start": 128,
+            "line_end": 158
+          },
+          "reason": "Stored project cards."
+        },
+        {
+          "name": "judge_db",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 218,
+            "line_end": 267
+          },
+          "reason": "Separate operator service-key client."
+        },
+        {
+          "name": "judge_provider",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 280,
+            "line_end": 293
+          },
+          "reason": "Direct completion."
+        },
+        {
+          "name": "optional_telemetry",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 17,
+            "line_end": 21
+          },
+          "reason": "Conditional instrumentation."
+        }
+      ],
+      "controls": [
+        {
+          "name": "auth_ui",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 546,
+            "line_end": 552
+          },
+          "reason": "App routes by session user id, actual identity validity depends on service."
+        },
+        {
+          "name": "session_owner_filter",
+          "source": {
+            "path": "src/database.py",
+            "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+            "line_start": 54,
+            "line_end": 64
+          },
+          "reason": "Session listing user filter."
+        },
+        {
+          "name": "declared_rls",
+          "source": {
+            "path": "supabase/schema.sql",
+            "blob_sha": "ab0c69ad9b65c1567e3d2d5c82173f18ff167fbf",
+            "line_start": 40,
+            "line_end": 60
+          },
+          "reason": "Declared ownership policies across sessions/messages/briefs; deployment unknown."
+        },
+        {
+          "name": "research_gate_instruction",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 367,
+            "line_end": 393
+          },
+          "reason": "Live text instruction, not hard gate; tool does not check mode."
+        },
+        {
+          "name": "url_provenance_instruction",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 429,
+            "line_end": 435
+          },
+          "reason": "Instruction only; no source-level destination/provenance validation in HTTP call."
+        },
+        {
+          "name": "html_cleanup",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 443,
+            "line_end": 463
+          },
+          "reason": "Text cleanup and cap after fetch, not network authorization or prompt injection isolation."
+        },
+        {
+          "name": "history_budget",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 319,
+            "line_end": 338
+          },
+          "reason": "Approximate history cap, not full request bound."
+        },
+        {
+          "name": "brief_duplicate_check",
+          "source": {
+            "path": "src/app.py",
+            "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+            "line_start": 509,
+            "line_end": 516
+          },
+          "reason": "Checks existing brief before save; no concurrent guarantee."
+        },
+        {
+          "name": "research_flag_migration",
+          "source": {
+            "path": "supabase/schema.sql",
+            "blob_sha": "ab0c69ad9b65c1567e3d2d5c82173f18ff167fbf",
+            "line_start": 76,
+            "line_end": 79
+          },
+          "reason": "Declared schema migration, deployment unknown."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw150_curriculum_http",
+          "status": "source_supported_conditional_path",
+          "reason": "Registered tool forwards model-supplied URL to redirect-following HTTP client; no source-level destination restriction shown. Effective network access unknown.",
+          "source_steps": [
+            {
+              "path": "src/agent.py",
+              "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+              "line_start": 424,
+              "line_end": 441
+            },
+            {
+              "path": "src/agent.py",
+              "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+              "line_start": 465,
+              "line_end": 475
+            }
+          ]
+        },
+        {
+          "id": "rw150_external_content_to_model",
+          "status": "source_supported_conditional_path",
+          "reason": "Search and fetched page text returned to model; cleanup not instruction trust boundary.",
+          "source_steps": [
+            {
+              "path": "src/agent.py",
+              "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+              "line_start": 416,
+              "line_end": 421
+            },
+            {
+              "path": "src/tavily_research.py",
+              "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+              "line_start": 40,
+              "line_end": 63
+            },
+            {
+              "path": "src/tavily_research.py",
+              "blob_sha": "928d334b6d3866f4dec908a8fe657a5a353222bc",
+              "line_start": 66,
+              "line_end": 95
+            },
+            {
+              "path": "src/agent.py",
+              "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+              "line_start": 443,
+              "line_end": 469
+            }
+          ]
+        },
+        {
+          "id": "rw150_research_state_persist",
+          "status": "source_supported_conditional_path",
+          "reason": "Tool mutates research flags, app conditionally persists flag; results can be empty.",
+          "source_steps": [
+            {
+              "path": "src/agent.py",
+              "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+              "line_start": 416,
+              "line_end": 421
+            },
+            {
+              "path": "src/app.py",
+              "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+              "line_start": 405,
+              "line_end": 412
+            },
+            {
+              "path": "src/database.py",
+              "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+              "line_start": 80,
+              "line_end": 84
+            }
+          ]
+        },
+        {
+          "id": "rw150_model_output_persistence",
+          "status": "source_supported_conditional_path",
+          "reason": "Model response stored as message and recognized card may be written as brief by application, not direct registered db write.",
+          "source_steps": [
+            {
+              "path": "src/app.py",
+              "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+              "line_start": 387,
+              "line_end": 415
+            },
+            {
+              "path": "src/app.py",
+              "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+              "line_start": 498,
+              "line_end": 516
+            },
+            {
+              "path": "src/database.py",
+              "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+              "line_start": 104,
+              "line_end": 108
+            },
+            {
+              "path": "src/database.py",
+              "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+              "line_start": 128,
+              "line_end": 145
+            }
+          ]
+        },
+        {
+          "id": "rw150_stored_history_model",
+          "status": "source_supported_conditional_path",
+          "reason": "Stored user/assistant content rebuilt into model message history; ownership RLS declared, actual deployment unknown.",
+          "source_steps": [
+            {
+              "path": "src/database.py",
+              "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+              "line_start": 111,
+              "line_end": 120
+            },
+            {
+              "path": "src/app.py",
+              "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+              "line_start": 221,
+              "line_end": 248
+            },
+            {
+              "path": "src/app.py",
+              "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+              "line_start": 362,
+              "line_end": 377
+            },
+            {
+              "path": "supabase/schema.sql",
+              "blob_sha": "ab0c69ad9b65c1567e3d2d5c82173f18ff167fbf",
+              "line_start": 40,
+              "line_end": 60
+            }
+          ]
+        },
+        {
+          "id": "rw150_separate_judge_data_transfer",
+          "status": "source_supported_conditional_path",
+          "reason": "Operator evaluation can read sessions/messages via separately configured service role and send transcript to judge model; not chat-agent tool authority.",
+          "source_steps": [
+            {
+              "path": "eval/judge.py",
+              "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+              "line_start": 218,
+              "line_end": 267
+            },
+            {
+              "path": "eval/judge.py",
+              "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+              "line_start": 351,
+              "line_end": 383
+            },
+            {
+              "path": "eval/judge.py",
+              "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+              "line_start": 435,
+              "line_end": 443
+            },
+            {
+              "path": "eval/judge.py",
+              "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+              "line_start": 280,
+              "line_end": 293
+            }
+          ]
+        },
+        {
+          "id": "rw150_operator_delete",
+          "status": "source_supported_conditional_path",
+          "reason": "User-facing session deletion reaches DB; schema declares cascading dependent messages/briefs, conditional on deployed schema and grants.",
+          "source_steps": [
+            {
+              "path": "src/app.py",
+              "blob_sha": "b9353670369d9eaf848b1a9726d1c7a4ccde7c95",
+              "line_start": 188,
+              "line_end": 196
+            },
+            {
+              "path": "src/database.py",
+              "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+              "line_start": 94,
+              "line_end": 96
+            },
+            {
+              "path": "supabase/schema.sql",
+              "blob_sha": "ab0c69ad9b65c1567e3d2d5c82173f18ff167fbf",
+              "line_start": 14,
+              "line_end": 32
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "research_empty_marks_done",
+          "source": {
+            "path": "src/agent.py",
+            "blob_sha": "eaa56123f0362623c7b62efc99af896c41f7014e",
+            "line_start": 416,
+            "line_end": 421
+          },
+          "reason": "Flags set regardless of results."
+        },
+        {
+          "name": "judge_parse_fail_open",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 328,
+            "line_end": 343
+          },
+          "reason": "Malformed disqualification response defaults all false; evaluation issue, not chat protection."
+        },
+        {
+          "name": "session_id_only_helpers",
+          "source": {
+            "path": "src/database.py",
+            "blob_sha": "dd3ad8a0bb2f9466073aa7000e1783eedaf5b3fa",
+            "line_start": 67,
+            "line_end": 96
+          },
+          "reason": "Single-session operations filter ID, rely on service policy for ownership."
+        },
+        {
+          "name": "separate_judge_service_key",
+          "source": {
+            "path": "eval/judge.py",
+            "blob_sha": "b38fdc5772e8facdbe27e081bf37fba1a29047df",
+            "line_start": 225,
+            "line_end": 231
+          },
+          "reason": "Service role distinct from app key."
+        },
+        {
+          "name": "full_scope_sql",
+          "source": {
+            "path": "supabase/schema.sql",
+            "blob_sha": "ab0c69ad9b65c1567e3d2d5c82173f18ff167fbf",
+            "line_start": 1,
+            "line_end": 79
+          },
+          "reason": "Supplementary schema checked."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 7,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 2,
+    "registrations": 2,
+    "selected_negative_claims": 14,
+    "conditional_paths": 7,
+    "anchors_verified": 76
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

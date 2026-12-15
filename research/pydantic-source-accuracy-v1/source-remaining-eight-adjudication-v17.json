@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "study": "pydantic-source-accuracy-v1",
+  "prior_commit": "2fc9bd0322bb2a10bc4b15e173c158df76ab0eb4",
+  "prior_bounded_reference": "source-static-declaration-reference-v16.json",
+  "method": "Single targeted review batch covering all eight outstanding repositories. Source-only exact-commit GitHub reads and tree path/blob reconciliation. Path role counts are provisional partitions, not semantic exclusion or completeness. Notebook cell indices zero-based; line ranges one-based. Existing claims may be corroborated; not additive to prior totals. No target execution.",
+  "source_reference_complete": false,
+  "scanner_blind": false,
+  "independent_certified": false,
+  "accuracy": null,
+  "counts": {
+    "targeted_cases": 8,
+    "python_files": 2984,
+    "notebooks": 29,
+    "targeted_claims": 51,
+    "path_blob_mismatches": 0,
+    "bounded_complete_cases_unchanged": 26
+  },
+  "cases": [
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "tree_truncated": false,
+      "python_files": 167,
+      "notebooks": 0,
+      "path_role_counts": {
+        "example_path": 3,
+        "other_path": 103,
+        "eval_learning_path": 11,
+        "test_path": 50
+      },
+      "claims": [
+        {
+          "id": "rw-151-v17-1",
+          "kind": "conditional_agent_template",
+          "status": "targeted_source_disposition",
+          "reason": "One SDK constructor template with registry-selected YAML configuration, interceptor-wrapped abilities and optional extra tools; dynamic set is not a fixed tool count.",
+          "source": {
+            "path": "phoenix/core/factory.py",
+            "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+            "line_start": 59,
+            "line_end": 94
+          }
+        },
+        {
+          "id": "rw-151-v17-2",
+          "kind": "conditional_delegation",
+          "status": "targeted_source_disposition",
+          "reason": "Registry-selected subagent construction and invocation; rejects self-delegation to brain; timeout is execution bound, not permission control.",
+          "source": {
+            "path": "phoenix/core/delegate.py",
+            "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+            "line_start": 245,
+            "line_end": 274
+          }
+        }
+      ],
+      "remaining": "Resolve all registry configurations, intercepted abilities, hook enforcement, evaluation/test constructors and remaining source files.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "tree_truncated": false,
+      "python_files": 166,
+      "notebooks": 29,
+      "path_role_counts": {
+        "other_path": 8,
+        "lab_path": 37,
+        "src_path": 98,
+        "test_path": 52
+      },
+      "claims": [
+        {
+          "id": "rw-154-v17-1",
+          "kind": "notebook_agent_and_registration",
+          "status": "targeted_source_disposition",
+          "reason": "Research agent and search_web registration.",
+          "source": {
+            "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+            "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+            "line_start": 29,
+            "line_end": 35,
+            "cell": 9
+          }
+        },
+        {
+          "id": "rw-154-v17-2",
+          "kind": "notebook_agent",
+          "status": "targeted_source_disposition",
+          "reason": "Writer agent construction in separate cell.",
+          "source": {
+            "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+            "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+            "line_start": 39,
+            "line_end": 42,
+            "cell": 12
+          }
+        },
+        {
+          "id": "rw-154-v17-3",
+          "kind": "notebook_agent",
+          "status": "targeted_source_disposition",
+          "reason": "Supervisor agent construction.",
+          "source": {
+            "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+            "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+            "line_start": 38,
+            "line_end": 41,
+            "cell": 15
+          }
+        },
+        {
+          "id": "rw-154-v17-4",
+          "kind": "notebook_delegation",
+          "status": "targeted_source_disposition",
+          "reason": "Supervisor tool registration and research agent call.",
+          "source": {
+            "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+            "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+            "line_start": 3,
+            "line_end": 11,
+            "cell": 17
+          }
+        },
+        {
+          "id": "rw-154-v17-5",
+          "kind": "notebook_delegation",
+          "status": "targeted_source_disposition",
+          "reason": "Supervisor tool registration and writer agent call.",
+          "source": {
+            "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+            "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+            "line_start": 17,
+            "line_end": 34,
+            "cell": 17
+          }
+        },
+        {
+          "id": "rw-154-v17-6",
+          "kind": "mcp_provider_constructor",
+          "status": "targeted_source_disposition",
+          "reason": "FastMCP server template and registration invocation.",
+          "source": {
+            "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+            "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+            "line_start": 9,
+            "line_end": 12
+          }
+        },
+        {
+          "id": "rw-154-v17-7",
+          "kind": "mcp_export",
+          "status": "targeted_source_disposition",
+          "reason": "get_alerts declared provider export; not independently proven agent-callable.",
+          "source": {
+            "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+            "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+            "line_start": 30,
+            "line_end": 31
+          }
+        },
+        {
+          "id": "rw-154-v17-8",
+          "kind": "mcp_export",
+          "status": "targeted_source_disposition",
+          "reason": "get_forecast declared provider export.",
+          "source": {
+            "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+            "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+            "line_start": 49,
+            "line_end": 50
+          }
+        },
+        {
+          "id": "rw-154-v17-9",
+          "kind": "mcp_provider_entrypoint",
+          "status": "targeted_source_disposition",
+          "reason": "One exported server binding and stdio startup when executed as main.",
+          "source": {
+            "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+            "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+            "line_start": 84,
+            "line_end": 87
+          }
+        }
+      ],
+      "remaining": "Other notebook cells, six known unresolved notebook parse/retrieval cases, other framework roles, provider/client binding and full tree still need review.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "tree_truncated": false,
+      "python_files": 536,
+      "notebooks": 0,
+      "path_role_counts": {
+        "eval_learning_path": 29,
+        "root_path": 1,
+        "other_path": 1,
+        "src_path": 286,
+        "test_path": 219
+      },
+      "claims": [
+        {
+          "id": "rw-155-v17-1",
+          "kind": "agent_and_conditional_bindings",
+          "status": "targeted_source_disposition",
+          "reason": "One router constructor, five prepare-controlled delegation registrations and conditional configured MCP toolsets.",
+          "source": {
+            "path": "src/shotgun/agents/router/router.py",
+            "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+            "line_start": 126,
+            "line_end": 145
+          }
+        },
+        {
+          "id": "rw-155-v17-2",
+          "kind": "local_registration_set",
+          "status": "targeted_source_disposition",
+          "reason": "Five direct local registrations: four plan management functions and read_file. No conclusion about transitive authority.",
+          "source": {
+            "path": "src/shotgun/agents/router/router.py",
+            "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+            "line_start": 147,
+            "line_end": 154
+          }
+        },
+        {
+          "id": "rw-155-v17-3",
+          "kind": "conditional_transport_templates",
+          "status": "targeted_source_disposition",
+          "reason": "Two alternative MCP transport constructors, stdio and Streamable HTTP; not two fixed deployed servers.",
+          "source": {
+            "path": "src/shotgun/agents/tools/mcp_servers.py",
+            "blob_sha": "34f7feb8a837bfd058a8e6a71b1c2b0743acfc9b",
+            "line_start": 26,
+            "line_end": 36
+          }
+        },
+        {
+          "id": "rw-155-v17-4",
+          "kind": "dynamic_catalogue",
+          "status": "targeted_source_disposition",
+          "reason": "User config determines runtime server list; catalogue and grants remain unresolved.",
+          "source": {
+            "path": "src/shotgun/agents/tools/mcp_servers.py",
+            "blob_sha": "34f7feb8a837bfd058a8e6a71b1c2b0743acfc9b",
+            "line_start": 42,
+            "line_end": 52
+          }
+        }
+      ],
+      "remaining": "Review common factory and five specialization implementations, tool definitions/ownership, conditional visibility controls, evaluations, tests, remaining source.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-167",
+      "repository": "coleam00/second-brain-research-dashboard",
+      "source_sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "tree_truncated": false,
+      "python_files": 13,
+      "notebooks": 0,
+      "path_role_counts": {
+        "other_path": 8,
+        "test_path": 5
+      },
+      "claims": [
+        {
+          "id": "rw-167-v17-1",
+          "kind": "agent_definition",
+          "status": "targeted_source_disposition",
+          "reason": "One module-level Pydantic agent.",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+            "line_start": 68,
+            "line_end": 86
+          }
+        },
+        {
+          "id": "rw-167-v17-2",
+          "kind": "local_tool_binding",
+          "status": "targeted_source_disposition",
+          "reason": "get_markdown_content reads shared state.",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+            "line_start": 89,
+            "line_end": 94
+          }
+        },
+        {
+          "id": "rw-167-v17-3",
+          "kind": "local_tool_binding",
+          "status": "targeted_source_disposition",
+          "reason": "analyze_content reads Markdown, invokes LLM analysis and updates shared state.",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+            "line_start": 97,
+            "line_end": 150
+          }
+        },
+        {
+          "id": "rw-167-v17-4",
+          "kind": "local_tool_binding",
+          "status": "targeted_source_disposition",
+          "reason": "generate_components invokes orchestrator and updates shared frontend state.",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+            "line_start": 153,
+            "line_end": 210
+          }
+        },
+        {
+          "id": "rw-167-v17-5",
+          "kind": "negative_direct_model_client",
+          "status": "targeted_source_disposition",
+          "reason": "Direct HTTP model API call is not another Pydantic agent; outbound prompt and configured credential transmission conditional on invocation.",
+          "source": {
+            "path": "agent/llm_orchestrator.py",
+            "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+            "line_start": 187,
+            "line_end": 231
+          }
+        },
+        {
+          "id": "rw-167-v17-6",
+          "kind": "conditional_data_flow",
+          "status": "targeted_source_disposition",
+          "reason": "Markdown passed into LLM analysis; full downstream field-by-field flow and output rendering controls remain open.",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+            "line_start": 122,
+            "line_end": 134
+          }
+        }
+      ],
+      "remaining": "Review remaining 11 Python files, complete orchestrator body and frontend rendering/validation; distinguish model calls, tools, and data flows.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "tree_truncated": false,
+      "python_files": 34,
+      "notebooks": 0,
+      "path_role_counts": {
+        "example_path": 15,
+        "other_path": 6,
+        "test_path": 13
+      },
+      "claims": [
+        {
+          "id": "rw-174-v17-1",
+          "kind": "wrapper_identity",
+          "status": "targeted_source_disposition",
+          "reason": "CollabAgent creates SDK Agent only when existing agent absent; forwards tools/toolsets; wrapping an existing agent is not a new constructor.",
+          "source": {
+            "path": "pydantic_collab/_types.py",
+            "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+            "line_start": 426,
+            "line_end": 456
+          }
+        },
+        {
+          "id": "rw-174-v17-2",
+          "kind": "example_agent_configurations",
+          "status": "targeted_source_disposition",
+          "reason": "Six named example configuration starts at 75,94,119,147,180,208; shared constructor is not a seventh agent.",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 75,
+            "line_end": 208
+          }
+        },
+        {
+          "id": "rw-174-v17-3",
+          "kind": "local_registration_set",
+          "status": "targeted_source_disposition",
+          "reason": "13 explicit registration edges to seven distinct named callable symbols; definition/effect bodies pending.",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 241,
+            "line_end": 258
+          }
+        },
+        {
+          "id": "rw-174-v17-4",
+          "kind": "handoff_declarations",
+          "status": "targeted_source_disposition",
+          "reason": "Five sequential handoff declarations at 91,116,144,177,205; handoff is not ordinary tool invocation.",
+          "source": {
+            "path": "examples/12_data_analysis_pipeline.py",
+            "blob_sha": "08b2d2881afcc8e44f17c056f9e8ce21b47f6e38",
+            "line_start": 91,
+            "line_end": 205
+          }
+        },
+        {
+          "id": "rw-174-v17-5",
+          "kind": "topology_control",
+          "status": "targeted_source_disposition",
+          "reason": "Separates agent calls and handoffs, rejects self edges, only constructs handoff map when final agent differs from starting agent.",
+          "source": {
+            "path": "pydantic_collab/collab.py",
+            "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+            "line_start": 595,
+            "line_end": 610
+          }
+        },
+        {
+          "id": "rw-174-v17-6",
+          "kind": "conditional_handoff_control",
+          "status": "targeted_source_disposition",
+          "reason": "Tool-run context suppresses handoff targets.",
+          "source": {
+            "path": "pydantic_collab/collab.py",
+            "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+            "line_start": 736,
+            "line_end": 744
+          }
+        }
+      ],
+      "remaining": "Other examples, all test roles, tool implementations, generated delegation tools, memory/history and control semantics still open.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "tree_truncated": false,
+      "python_files": 1304,
+      "notebooks": 0,
+      "path_role_counts": {
+        "root_path": 1,
+        "backend_path": 17,
+        "test_path": 2,
+        "checked_in_venv": 1284
+      },
+      "claims": [
+        {
+          "id": "rw-176-v17-1",
+          "kind": "integration_example_agent",
+          "status": "targeted_source_disposition",
+          "reason": "Root example constructs a Pydantic Agent when configured; not the backend mock.",
+          "source": {
+            "path": "ai_service.py",
+            "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+            "line_start": 20,
+            "line_end": 25
+          }
+        },
+        {
+          "id": "rw-176-v17-2",
+          "kind": "negative_mock_service",
+          "status": "targeted_source_disposition",
+          "reason": "Backend class stores API key and logs configuration; docstring model examples are not executable clients.",
+          "source": {
+            "path": "backend/app/services/ai_service.py",
+            "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+            "line_start": 19,
+            "line_end": 40
+          }
+        },
+        {
+          "id": "rw-176-v17-3",
+          "kind": "negative_mock_service",
+          "status": "targeted_source_disposition",
+          "reason": "Backend chat method returns conditional canned strings, not SDK invocation.",
+          "source": {
+            "path": "backend/app/services/ai_service.py",
+            "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+            "line_start": 72,
+            "line_end": 87
+          }
+        },
+        {
+          "id": "rw-176-v17-4",
+          "kind": "unresolved_malformed_source",
+          "status": "unresolved",
+          "reason": "Malformed source line at 23; textual backend service association, no executable reachability claim.",
+          "source": {
+            "path": "backend/app/core/ws_manager.py",
+            "blob_sha": "60766172d7712f7165af7e542fbdb0afe868533a",
+            "line_start": 23,
+            "line_end": 35
+          }
+        },
+        {
+          "id": "rw-176-v17-5",
+          "kind": "unresolved_malformed_source",
+          "status": "unresolved",
+          "reason": "Textual chat handler invokes mock service; parse failure prevents executable inference.",
+          "source": {
+            "path": "backend/app/core/ws_manager.py",
+            "blob_sha": "60766172d7712f7165af7e542fbdb0afe868533a",
+            "line_start": 168,
+            "line_end": 199
+          }
+        }
+      ],
+      "remaining": "20 non-venv Python files total; 1284 checked-in environment files require dependency-role policy and evidence, not deletion from denominator. Resolve malformed backend and remaining application source.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "source_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "tree_truncated": false,
+      "python_files": 602,
+      "notebooks": 0,
+      "path_role_counts": {
+        "root_path": 4,
+        "embedded_opentitan": 598
+      },
+      "claims": [
+        {
+          "id": "rw-177-v17-1",
+          "kind": "two_construction_contexts",
+          "status": "targeted_source_disposition",
+          "reason": "Module agent and per-input fresh agent factory, each declares same five callable symbols; runtime multiplicity not fixed.",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+            "line_start": 48,
+            "line_end": 64
+          }
+        },
+        {
+          "id": "rw-177-v17-2",
+          "kind": "conditional_factory_call",
+          "status": "targeted_source_disposition",
+          "reason": "Fresh instance invoked per input. No additional static definition per item.",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+            "line_start": 97,
+            "line_end": 127
+          }
+        },
+        {
+          "id": "rw-177-v17-3",
+          "kind": "tool_definitions",
+          "status": "targeted_source_disposition",
+          "reason": "list_index_categories and read_index_file implementations.",
+          "source": {
+            "path": "tools.py",
+            "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+            "line_start": 43,
+            "line_end": 76
+          }
+        },
+        {
+          "id": "rw-177-v17-4",
+          "kind": "tool_definitions",
+          "status": "targeted_source_disposition",
+          "reason": "read_file_content and read_rtl_lines implementations.",
+          "source": {
+            "path": "tools.py",
+            "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+            "line_start": 82,
+            "line_end": 191
+          }
+        },
+        {
+          "id": "rw-177-v17-5",
+          "kind": "tool_definition",
+          "status": "targeted_source_disposition",
+          "reason": "Registered package-generation callable includes filesystem writes; no execution of generated artifacts established.",
+          "source": {
+            "path": "tools.py",
+            "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+            "line_start": 270,
+            "line_end": 356
+          }
+        },
+        {
+          "id": "rw-177-v17-6",
+          "kind": "negative_unregistered_helper",
+          "status": "targeted_source_disposition",
+          "reason": "CSV reader is not among either explicit constructor tool list.",
+          "source": {
+            "path": "tools.py",
+            "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+            "line_start": 210,
+            "line_end": 238
+          }
+        },
+        {
+          "id": "rw-177-v17-7",
+          "kind": "operator_only_candidate",
+          "status": "targeted_source_disposition",
+          "reason": "Separate CLI build/test invocation, not one of the declared SDK tools.",
+          "source": {
+            "path": "bazel.py",
+            "blob_sha": "65931583ff22e14188788d3f380dc2df5d44c26c",
+            "line_start": 124,
+            "line_end": 126
+          }
+        },
+        {
+          "id": "rw-177-v17-8",
+          "kind": "operator_only_candidate",
+          "status": "targeted_source_disposition",
+          "reason": "Separate CLI deletion operation, not one of the declared SDK tools.",
+          "source": {
+            "path": "delete.py",
+            "blob_sha": "a26f705531dc71f39d2ba8e96bd10a2a04e65403",
+            "line_start": 54,
+            "line_end": 60
+          }
+        },
+        {
+          "id": "rw-177-v17-9",
+          "kind": "operator_only_candidate",
+          "status": "targeted_source_disposition",
+          "reason": "Separate CLI build-file update, no source-proven agent binding.",
+          "source": {
+            "path": "delete.py",
+            "blob_sha": "a26f705531dc71f39d2ba8e96bd10a2a04e65403",
+            "line_start": 116,
+            "line_end": 122
+          }
+        }
+      ],
+      "remaining": "Four root Python files targeted; 598 embedded OpenTitan Python files need explicit source-role/dependency adjudication. No whole-repository completeness or runtime exploit claim.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    },
+    {
+      "case_id": "rw-178",
+      "repository": "MhankBarBar/zero-ichi",
+      "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "tree_truncated": false,
+      "python_files": 162,
+      "notebooks": 0,
+      "path_role_counts": {
+        "other_path": 2,
+        "src_path": 160
+      },
+      "claims": [
+        {
+          "id": "rw-178-v17-1",
+          "kind": "agent_factory",
+          "status": "targeted_source_disposition",
+          "reason": "Bot SDK template calls two registrar functions.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 78,
+            "line_end": 90
+          }
+        },
+        {
+          "id": "rw-178-v17-2",
+          "kind": "local_tool_bindings",
+          "status": "targeted_source_disposition",
+          "reason": "reply and get_commands registrations.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 96,
+            "line_end": 129
+          }
+        },
+        {
+          "id": "rw-178-v17-3",
+          "kind": "conditional_command_binding",
+          "status": "targeted_source_disposition",
+          "reason": "run_command registration dynamically resolves command and explicitly checks policy and caller permissions before dispatch.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 131,
+            "line_end": 162
+          }
+        },
+        {
+          "id": "rw-178-v17-4",
+          "kind": "local_tool_bindings",
+          "status": "targeted_source_disposition",
+          "reason": "toggle_feature and get_group_info separately registered; command dispatcher checks cannot be assumed to cover these direct tools.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 168,
+            "line_end": 181
+          }
+        },
+        {
+          "id": "rw-178-v17-5",
+          "kind": "source_policy",
+          "status": "targeted_source_disposition",
+          "reason": "Blocked commands denied, nonempty allow list restricts; empty allow list alone is not denial.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 59,
+            "line_end": 75
+          }
+        },
+        {
+          "id": "rw-178-v17-6",
+          "kind": "lifecycle_identity",
+          "status": "targeted_source_disposition",
+          "reason": "Cached bot Agent reused; wrapper instance not automatically independent SDK agent.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 187,
+            "line_end": 192
+          }
+        },
+        {
+          "id": "rw-178-v17-7",
+          "kind": "conditional_skill_prompt",
+          "status": "targeted_source_disposition",
+          "reason": "Loaded skill content incorporated in instructions; skill is not callable tool by virtue of text inclusion.",
+          "source": {
+            "path": "src/ai/agent.py",
+            "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+            "line_start": 281,
+            "line_end": 290
+          }
+        },
+        {
+          "id": "rw-178-v17-8",
+          "kind": "skill_ingress",
+          "status": "targeted_source_disposition",
+          "reason": "File and URL skill loading declarations; downstream checks and trust boundaries unresolved.",
+          "source": {
+            "path": "src/ai/skills.py",
+            "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+            "line_start": 75,
+            "line_end": 94
+          }
+        },
+        {
+          "id": "rw-178-v17-9",
+          "kind": "skill_persistence",
+          "status": "targeted_source_disposition",
+          "reason": "Skill persistence declaration; actual caller authorization and path controls require further review.",
+          "source": {
+            "path": "src/ai/skills.py",
+            "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+            "line_start": 110,
+            "line_end": 130
+          }
+        },
+        {
+          "id": "rw-178-v17-10",
+          "kind": "separate_agent_definition",
+          "status": "targeted_source_disposition",
+          "reason": "Per-call text prompt Agent constructor, no local tool list shown.",
+          "source": {
+            "path": "src/commands/utility/_ai_text.py",
+            "blob_sha": "e982771440e982826ea376c11f6f8cecb9c0a297",
+            "line_start": 53,
+            "line_end": 61
+          }
+        }
+      ],
+      "remaining": "Remaining commands, effective delegated command authority, permission/owner checks, skill installation/trigger handling and remaining files require review.",
+      "scope_review_status": "targeted_partial",
+      "source_reference_complete": false
+    }
+  ]
+}

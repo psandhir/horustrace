@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "revision": "milestone5-six-case-authority-2",
+  "base_reference_commit": "50aa8281fe12e7721d8556593734dff37c917a11",
+  "method": "Fresh exact-pin source body and prior reference comparison, model-assisted; source-only, no target execution. Do not increment fixed inventory or close row-level queue without original operation IDs.",
+  "claims": [
+    {
+      "case_id": "rw-155",
+      "key": "delegation_visibility",
+      "status": "source_conditional",
+      "component_names": [
+        "router",
+        "delegate_to_research",
+        "delegate_to_specification",
+        "delegate_to_plan",
+        "delegate_to_tasks",
+        "delegate_to_export"
+      ],
+      "reason": "Five router tools use the prepare callback. Drafting exposes tools; planning hides them when no plan or pending approval. Execution helper relies on prepare rather than repeating this check. Source tool visibility control is not universal downstream effect authorization.",
+      "runtime_unknown": "SDK prepare behavior, caller paths, plan state and actual invocation unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "cell": null,
+          "line_start": 126,
+          "line_end": 143
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 92
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 314,
+          "line_end": 355
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "key": "cached_delegation_lifecycle",
+      "status": "source_conditional",
+      "component_names": [
+        "router",
+        "create_base_agent"
+      ],
+      "reason": "Delegation obtains a subagent from the per-type cache or factory; propagated context and cancellation are separate from capability grants. Failed calls can evict cache. Do not count cache entries as additional fixed definitions.",
+      "runtime_unknown": "Cache lifetime, selected model, and runtime instance count unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 172,
+          "line_end": 207
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 353,
+          "line_end": 375
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 397,
+          "line_end": 412
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 497,
+          "line_end": 524
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "key": "preload_separate_read_path",
+      "status": "source_conditional",
+      "component_names": [
+        "router",
+        "delegate_to_research"
+      ],
+      "reason": "Preload helper reads supplied paths joined to the base directory, then creates synthetic tool-call/return history. This helper is a distinct source read path, not evidence of actual read_file invocation; its body does not apply the scoped path validator. Other caller validation not yet established.",
+      "runtime_unknown": "Input validation in all callers, filesystem state, actual read and model disclosure unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 229,
+          "line_end": 294
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 377,
+          "line_end": 383
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 553,
+          "line_end": 583
+        },
+        {
+          "path": "src/shotgun/agents/tools/file_management.py",
+          "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+          "cell": null,
+          "line_start": 162,
+          "line_end": 188
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "key": "fixed_vs_optional_bindings",
+      "status": "source_conditional",
+      "component_names": [
+        "create_base_agent",
+        "codebase_shell",
+        "write_file",
+        "append_file",
+        "delete_file"
+      ],
+      "reason": "Factory registers common file/markdown and validation tools, optional codebase tools, and supplied additional tools. Delete implementation is distinct from the factory's enumerated common registrations; do not infer universal delete-tool exposure.",
+      "runtime_unknown": "Other registration owners, selected options, installed SDK and effective grants unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/common.py",
+          "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+          "cell": null,
+          "line_start": 308,
+          "line_end": 351
+        },
+        {
+          "path": "src/shotgun/agents/tools/file_management.py",
+          "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+          "cell": null,
+          "line_start": 349,
+          "line_end": 386
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "key": "mcp_config_boundary",
+      "status": "source_conditional",
+      "component_names": [
+        "create_base_agent",
+        "user_configured_mcp_set",
+        "user_stdio",
+        "user_streamable_http"
+      ],
+      "reason": "Configured server entries create stdio or streamable HTTP client templates with optional environment or headers. Invalid entries may be skipped; toolsets supplied to Agent. Prompt metadata and client construction do not establish actual remote catalogues, grants or successful connection.",
+      "runtime_unknown": "User configuration, environment, credentials, SDK lifecycle and catalogue unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/tools/mcp_servers.py",
+          "blob_sha": "34f7feb8a837bfd058a8e6a71b1c2b0743acfc9b",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 60
+        },
+        {
+          "path": "src/shotgun/agents/common.py",
+          "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+          "cell": null,
+          "line_start": 252,
+          "line_end": 270
+        },
+        {
+          "path": "src/shotgun/agents/common.py",
+          "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+          "cell": null,
+          "line_start": 308,
+          "line_end": 317
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "key": "artifact_write_scope",
+      "status": "source_conditional",
+      "component_names": [
+        "write_file",
+        "append_file",
+        "delete_file"
+      ],
+      "reason": "Write and delete validate against agent-mode scope; append delegates to write. Validator applies lexical mode-specific checks before resolved containment within base directory. No mode-specific resolved containment beyond that base established in this helper. No-mode branch uses base containment only.",
+      "runtime_unknown": "Path state, agent mode, symlink and filesystem permissions, other guards unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/tools/file_management.py",
+          "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+          "cell": null,
+          "line_start": 71,
+          "line_end": 159
+        },
+        {
+          "path": "src/shotgun/agents/tools/file_management.py",
+          "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+          "cell": null,
+          "line_start": 291,
+          "line_end": 323
+        },
+        {
+          "path": "src/shotgun/agents/tools/file_management.py",
+          "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+          "cell": null,
+          "line_start": 331,
+          "line_end": 346
+        },
+        {
+          "path": "src/shotgun/agents/tools/file_management.py",
+          "blob_sha": "33834d7831624a8fd06976298434f9cf3da250ba",
+          "cell": null,
+          "line_start": 372,
+          "line_end": 386
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "key": "codebase_shell_controls",
+      "status": "source_conditional",
+      "component_names": [
+        "codebase_shell"
+      ],
+      "reason": "Conditional process operation uses command allowlist and argument-pattern rejection, selects indexed repository, invokes subprocess without shell interpolation, and sets a timeout. Repository cwd alone is not an OS sandbox.",
+      "runtime_unknown": "Executable behavior, permitted arguments, process privileges, file/network effects and invocation unknown.",
+      "source": [
+        {
+          "path": "src/shotgun/agents/tools/codebase/codebase_shell.py",
+          "blob_sha": "4ac2e7e112bc83e293fe0f5314dc11d80389a41c",
+          "cell": null,
+          "line_start": 90,
+          "line_end": 128
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/codebase_shell.py",
+          "blob_sha": "4ac2e7e112bc83e293fe0f5314dc11d80389a41c",
+          "cell": null,
+          "line_start": 129,
+          "line_end": 184
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/codebase_shell.py",
+          "blob_sha": "4ac2e7e112bc83e293fe0f5314dc11d80389a41c",
+          "cell": null,
+          "line_start": 186,
+          "line_end": 200
+        }
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "key": "provider_graph_lazy_effect",
+      "status": "source_conditional",
+      "component_names": [
+        "code_graph",
+        "code_graph:trace_impact",
+        "code_graph:graph_stats"
+      ],
+      "reason": "Graph retrieval tools can trigger lazy initialization, source parsing and cache write before query. Source read/compute operation is not necessarily effect-free, even if export appears informational.",
+      "runtime_unknown": "Provider deployment, repo path, filesystem permissions, caller attachment and invocation unknown.",
+      "source": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 95,
+          "line_end": 112
+        },
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 148,
+          "line_end": 173
+        },
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 232,
+          "line_end": 237
+        }
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "key": "provider_rebuild_state",
+      "status": "source_conditional",
+      "component_names": [
+        "code_graph:rebuild"
+      ],
+      "reason": "Export accepts optional file/repository path; incremental branch changes graph and invalidates cache, full branch can change process repository setting and rebuild. These are provider-scoped effects, not established Pydantic agent authority.",
+      "runtime_unknown": "Path inputs, cache implementation effects, grants and MCP client attachment unknown.",
+      "source": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 239,
+          "line_end": 289
+        },
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 95,
+          "line_end": 112
+        }
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "key": "provider_query_execution_boundary",
+      "status": "source_conditional",
+      "component_names": [
+        "code_graph:run_query"
+      ],
+      "reason": "Custom graph query export parses and validates AST against selected blocked nodes/calls before executing with restricted builtins and graph objects. The source itself explicitly distinguishes this from a hardened sandbox. Do not infer a successful sandbox escape or arbitrary host effects.",
+      "runtime_unknown": "Runtime namespace behavior, actual input, provider grants, and client reachability unknown.",
+      "source": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 143
+        },
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 322,
+          "line_end": 350
+        }
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "key": "provider_bedrock_retrieve",
+      "status": "source_conditional",
+      "component_names": [
+        "bedrock_kb",
+        "bedrock_kb:query_knowledge_base"
+      ],
+      "reason": "Provider initializes knowledge-base ID from environment and regional AWS SDK client, submits query to retrieval API and returns retrieved text; query and source metadata are logged. No agent attachment or IAM grant inferred from provider declaration.",
+      "runtime_unknown": "Actual AWS identity, IAM scope, KB content, logging retention and connection unknown.",
+      "source": [
+        {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+          "cell": null,
+          "line_start": 25,
+          "line_end": 39
+        },
+        {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 94
+        },
+        {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+          "cell": null,
+          "line_start": 105,
+          "line_end": 114
+        }
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "key": "notebook_supervisor_delegation",
+      "status": "source_conditional",
+      "component_names": [
+        "supervisor_agent",
+        "research_agent",
+        "research_agent_tool",
+        "writer_agent_tool"
+      ],
+      "reason": "Notebook supervisor tool functions call existing researcher and writer agents, pass shared usage object and return their outputs. These are notebook-scoped invocation relationships, not new constructor sites or deployed agents.",
+      "runtime_unknown": "Notebook execution order, model choices, network use and runtime authorization unknown.",
+      "source": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 15,
+          "line_start": 38,
+          "line_end": 41
+        },
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 3,
+          "line_end": 36
+        }
+      ]
+    },
+    {
+      "case_id": "rw-167",
+      "key": "legacy_receiver_compatibility",
+      "status": "unresolved",
+      "component_names": [
+        "agent"
+      ],
+      "reason": "Two optional injected-agent helper paths import AgentState and call run; current pinned declaration uses DashboardState. Content classifier catches exceptions and falls back. No extra fixed constructor or guaranteed delegation from these legacy paths.",
+      "runtime_unknown": "Runtime import resolution, injected receiver and execution compatibility unknown.",
+      "source": [
+        {
+          "path": "agent/content_analyzer.py",
+          "blob_sha": "af22e7dd6f40da185d9a0a16bfd11a007b45d805",
+          "cell": null,
+          "line_start": 247,
+          "line_end": 270
+        },
+        {
+          "path": "agent/layout_selector.py",
+          "blob_sha": "67665796093e3b15f7c930beca0354e85b149072",
+          "cell": null,
+          "line_start": 186,
+          "line_end": 236
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 86
+        }
+      ]
+    },
+    {
+      "case_id": "rw-167",
+      "key": "document_model_egress",
+      "status": "source_conditional",
+      "component_names": [
+        "agent",
+        "analyze_content",
+        "generate_components"
+      ],
+      "reason": "Registered analysis and generation tools consume shared Markdown, call direct model helpers, mutate dashboard state and return snapshots. Direct HTTP model helper supplies credential and prompt; direct client is not a separate SDK agent.",
+      "runtime_unknown": "Provider availability, input content, deployment and actual requests unknown.",
+      "source": [
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 150
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 153,
+          "line_end": 210
+        },
+        {
+          "path": "agent/llm_orchestrator.py",
+          "blob_sha": "6d4198e09cee9b07bedbf6244d896243170643fa",
+          "cell": null,
+          "line_start": 187,
+          "line_end": 231
+        }
+      ]
+    },
+    {
+      "case_id": "rw-174",
+      "key": "generated_call_handoff_boundary",
+      "status": "source_conditional",
+      "component_names": [
+        "CollabAgent.__init__",
+        "call_agent"
+      ],
+      "reason": "Per-run generated call tool is present only when configured caller targets exist and remaining call depth is positive. Runtime name membership is checked. Nested tool runs disable handoffs; decrement depth and pass dependencies, with optional per-target call-history reuse. A handoff and a call are not interchangeable.",
+      "runtime_unknown": "Valid configuration, actual call selection, SDK enforcement and toolset availability unknown.",
+      "source": [
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "cell": null,
+          "line_start": 720,
+          "line_end": 760
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "cell": null,
+          "line_start": 984,
+          "line_end": 1068
+        }
+      ]
+    },
+    {
+      "case_id": "rw-174",
+      "key": "memory_and_toolset_boundary",
+      "status": "source_conditional",
+      "component_names": [
+        "CollabAgent.__init__",
+        "add_to_memory"
+      ],
+      "reason": "Generated memory writer attaches when configured permission includes write; validates nonempty and maximum line length before updating memory list. Global, dynamic and agent-specific toolsets are combined at run. Not evidence of fixed runtime catalogue or persistent external store.",
+      "runtime_unknown": "Artifact configuration, memory lifetime, actual model use, provider catalogue and grants unknown.",
+      "source": [
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "cell": null,
+          "line_start": 751,
+          "line_end": 760
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "cell": null,
+          "line_start": 764,
+          "line_end": 796
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "cell": null,
+          "line_start": 947,
+          "line_end": 982
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "key": "attempted_registration_boundary",
+      "status": "unresolved",
+      "component_names": [
+        "AIAgentService.self.agent",
+        "get_issues",
+        "create_issue",
+        "create_branch",
+        "push_file",
+        "push_files",
+        "create_pull_request",
+        "get_pull_requests",
+        "get_file_content"
+      ],
+      "reason": "Root module imports a relative GitHubService absent as a root sibling in pinned tree; constructor/add_tool/run_async compatibility is not proven. Eight named add_tool declarations are attempted bindings, not verified callable GitHub effects.",
+      "runtime_unknown": "Packaging/import resolution, installed SDK compatibility and service grants unknown.",
+      "source": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 7,
+          "line_end": 8
+        },
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 76
+        },
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 78,
+          "line_end": 85
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "key": "backend_mock_and_parse_boundary",
+      "status": "source_supported",
+      "component_names": [],
+      "reason": "Separate backend service contains mock responses rather than executable SDK integration; WebSocket manager source has malformed import syntax before service construction. Neither proves the root SDK example is active in backend.",
+      "runtime_unknown": "Alternative runtime source, installed code and deployment entrypoint unknown.",
+      "source": [
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "cell": null,
+          "line_start": 19,
+          "line_end": 87
+        },
+        {
+          "path": "backend/app/core/ws_manager.py",
+          "blob_sha": "60766172d7712f7165af7e542fbdb0afe868533a",
+          "cell": null,
+          "line_start": 13,
+          "line_end": 34
+        }
+      ]
+    },
+    {
+      "case_id": "rw-177",
+      "key": "source_file_read_scope",
+      "status": "source_conditional",
+      "component_names": [
+        "read_file_content",
+        "read_rtl_lines",
+        "read_index_file"
+      ],
+      "reason": "Index read joins supplied filename with index directory, and general read accepts supplied path, checks file existence and line bounds, then opens file. Reviewed index/general helpers do not explicitly enforce resolved root containment; embedded dependency role does not imply inaccessibility.",
+      "runtime_unknown": "Actual path, runtime filesystem grants and other caller controls unknown.",
+      "source": [
+        {
+          "path": "tools.py",
+          "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 143
+        },
+        {
+          "path": "agent.py",
+          "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+          "cell": null,
+          "line_start": 48,
+          "line_end": 65
+        }
+      ]
+    },
+    {
+      "case_id": "rw-177",
+      "key": "factory_runtime_boundary",
+      "status": "source_conditional",
+      "component_names": [
+        "module_agent",
+        "create_fresh_agent"
+      ],
+      "reason": "Module agent and per-case factory have same five tool declarations; worker obtains new agent through factory. Separate constructor definitions and per-call runtime multiplicity preserved; no automatic assumption generated artifacts are executed.",
+      "runtime_unknown": "Actual worker count, provider availability, tool selection and downstream execution unknown.",
+      "source": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+          "cell": null,
+          "line_start": 19,
+          "line_end": 24
+        },
+        {
+          "path": "agent.py",
+          "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 65
+        },
+        {
+          "path": "agent.py",
+          "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 98
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "No runtime authority or exploit established.",
+    "No full-body scope or benchmark eligibility promotion.",
+    "All source anchors checked against pinned tree identities."
+  ]
+}

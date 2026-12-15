@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v4b.json",
+  "method": "Full-file model-assisted bounded Python declaration review; exact pinned tree/file population and blob/line bounds verified; prior exposed, not independent certification. No scanner outputs, historic labels, or target execution.",
+  "cases": [
+    {
+      "case_id": "rw-171",
+      "repository": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "source_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "tree_sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "scope": "All tracked Python/stub/notebook static declarations at pinned source. Non-Python configuration, SQL definitions, installed dependencies, deployed authentication and runtime excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+          "line_start": 1,
+          "line_end": 420,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "main.py",
+          "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+          "line_start": 1,
+          "line_end": 171,
+          "role": "api",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ingest.py",
+          "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+          "line_start": 1,
+          "line_end": 353,
+          "role": "ingestion",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "medhalt_eval.py",
+          "blob_sha": "b70459428875a62e6a6269bc430a1f3beaf64db7",
+          "line_start": 1,
+          "line_end": 648,
+          "role": "evaluation",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "clinical_assistant",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 156,
+            "line_end": 179
+          },
+          "reason": "Module binding with dependency context; API supplies model override, not new agent.",
+          "bindings": [
+            {
+              "name": "clinical_assistant",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+                "line_start": 156,
+                "line_end": 179
+              }
+            }
+          ]
+        },
+        {
+          "name": "generic_assistant",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 187,
+            "line_end": 195
+          },
+          "reason": "Separate module binding, no registered tools in tracked Python.",
+          "bindings": [
+            {
+              "name": "generic_assistant",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+                "line_start": 187,
+                "line_end": 195
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "analyze_lab_results",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 202,
+            "line_end": 275
+          },
+          "reason": "Local lab interpretation; no database call"
+        },
+        {
+          "name": "query_clinical_pathway",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 282,
+            "line_end": 347
+          },
+          "reason": "Guideline RPC and retrieved text"
+        },
+        {
+          "name": "verify_drug_safety_and_dosage",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 354,
+            "line_end": 420
+          },
+          "reason": "Drug label RPC and retrieved text"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "clinical_assistant",
+          "tool": "analyze_lab_results",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 201,
+            "line_end": 201
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "clinical_assistant",
+          "tool": "query_clinical_pathway",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 281,
+            "line_end": 281
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "clinical_assistant",
+          "tool": "verify_drug_safety_and_dosage",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 353,
+            "line_end": 353
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or skill loader declarations in the four tracked Python files. No inference about external configuration or dependencies.",
+      "negative_claims": [
+        {
+          "name": "model_factory_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 50,
+            "line_end": 112
+          },
+          "reason": "Returns SDK model adapters; not Agent constructors."
+        },
+        {
+          "name": "embedding_model_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 36,
+            "line_end": 37
+          },
+          "reason": "SentenceTransformer embedding model."
+        },
+        {
+          "name": "get_embedding_not_registered_tool",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 138,
+            "line_end": 150
+          },
+          "reason": "Plain helper used by registered tools."
+        },
+        {
+          "name": "generic_assistant_not_registered_for_clinical_tools",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 187,
+            "line_end": 202
+          },
+          "reason": "All three decorators target clinical_assistant; not generic_assistant."
+        },
+        {
+          "name": "main_import_not_new_agent",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 7,
+            "line_end": 11
+          },
+          "reason": "Imports existing bindings; endpoint calls reuse them."
+        },
+        {
+          "name": "ingestion_upsert_not_agent_tool",
+          "source": {
+            "path": "ingest.py",
+            "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+            "line_start": 77,
+            "line_end": 98
+          },
+          "reason": "Offline helper not registered with either agent."
+        },
+        {
+          "name": "evaluation_http_client_not_agent",
+          "source": {
+            "path": "medhalt_eval.py",
+            "blob_sha": "b70459428875a62e6a6269bc430a1f3beaf64db7",
+            "line_start": 230,
+            "line_end": 275
+          },
+          "reason": "Benchmark calls existing API routes, not new SDK agent."
+        }
+      ],
+      "resources": [
+        {
+          "name": "model_provider_routing",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 50,
+            "line_end": 112
+          },
+          "reason": "Local Ollama, Gemini or OpenRouter route based on selected model; environment credentials and conditional global environment mutation."
+        },
+        {
+          "name": "clinical_database_identity",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 58,
+            "line_end": 67
+          },
+          "reason": "Source passes environment service-key reference to client; actual grants unknown."
+        },
+        {
+          "name": "guideline_rpc",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 307,
+            "line_end": 315
+          },
+          "reason": "Named RPC with query embedding and threshold; SQL implementation/grants not reviewed."
+        },
+        {
+          "name": "drug_label_rpc",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 379,
+            "line_end": 387
+          },
+          "reason": "Named RPC with query embedding and threshold; actual effect/grants unknown."
+        },
+        {
+          "name": "offline_ingestion_database_write",
+          "source": {
+            "path": "ingest.py",
+            "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+            "line_start": 77,
+            "line_end": 98
+          },
+          "reason": "Upsert is in separate ingestion context, not an agent registration."
+        },
+        {
+          "name": "telemetry_configuration",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 119,
+            "line_end": 119
+          },
+          "reason": "Conditional token-dependent Logfire sending; captured data and destination not established."
+        }
+      ],
+      "controls": [
+        {
+          "name": "request_validation",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 72,
+            "line_end": 92
+          },
+          "reason": "Nonempty model/query and max query length; no model allowlist here."
+        },
+        {
+          "name": "cors_configuration",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 47,
+            "line_end": 53
+          },
+          "reason": "Wildcard origin, methods, headers; credentials disabled; CORS is not authentication."
+        },
+        {
+          "name": "missing_database_gate",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 116,
+            "line_end": 120
+          },
+          "reason": "RAG route returns 503 when database client absent."
+        },
+        {
+          "name": "retrieval_threshold_and_empty_result",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 307,
+            "line_end": 327
+          },
+          "reason": "Threshold/count and failure messages; not guarantee of output behavior."
+        },
+        {
+          "name": "clinical_reasoning_prompt",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+            "line_start": 160,
+            "line_end": 178
+          },
+          "reason": "Prompt-only tool ordering and evidence constraints; not executable enforcement."
+        },
+        {
+          "name": "evaluation_killswitch",
+          "source": {
+            "path": "medhalt_eval.py",
+            "blob_sha": "b70459428875a62e6a6269bc430a1f3beaf64db7",
+            "line_start": 305,
+            "line_end": 313
+          },
+          "reason": "Evaluation script exits on repeated JSON parse failures; not an agent runtime guard."
+        },
+        {
+          "name": "generic_ingress_auth_unknown",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 149,
+            "line_end": 171
+          },
+          "reason": "No route-local authentication visible; upstream or deployment controls unreviewed."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw171_clinical_ingress_to_rpc",
+          "status": "source_supported_conditional_path",
+          "reason": "HTTP request can reach clinical agent and its registered guideline/drug label RPC tools if client configured and model invokes tool. RPC permissions and deployment reachability unknown.",
+          "source_steps": [
+            {
+              "path": "main.py",
+              "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+              "line_start": 108,
+              "line_end": 134
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+              "line_start": 281,
+              "line_end": 315
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+              "line_start": 353,
+              "line_end": 387
+            }
+          ]
+        },
+        {
+          "id": "rw171_retrieved_text_to_model_and_response",
+          "status": "source_supported_conditional_path",
+          "reason": "If tools run and RPC returns records, content becomes tool output and collected sources returned by API; no exploitability or patient-data disclosure established.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+              "line_start": 329,
+              "line_end": 347
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+              "line_start": 401,
+              "line_end": 420
+            },
+            {
+              "path": "main.py",
+              "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+              "line_start": 127,
+              "line_end": 134
+            }
+          ]
+        },
+        {
+          "id": "rw171_offline_ingestion_to_retrieval_corpus",
+          "status": "source_supported_conditional_path",
+          "reason": "Separate ingestion context reads local data and upserts into clinical_guidelines/drug_labels; link to RPC result contents conditional on unreviewed database definitions. Not agent write authority.",
+          "source_steps": [
+            {
+              "path": "ingest.py",
+              "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+              "line_start": 278,
+              "line_end": 302
+            },
+            {
+              "path": "ingest.py",
+              "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+              "line_start": 305,
+              "line_end": 335
+            },
+            {
+              "path": "ingest.py",
+              "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+              "line_start": 204,
+              "line_end": 214
+            },
+            {
+              "path": "ingest.py",
+              "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+              "line_start": 247,
+              "line_end": 259
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+              "line_start": 307,
+              "line_end": 315
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "fc2eeea14699d18413a268c7db6e6d0769fa337a",
+              "line_start": 379,
+              "line_end": 387
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "rag_and_generic_route_separation",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 108,
+            "line_end": 171
+          },
+          "reason": "Two API routes use existing agents independently; no source delegation edge."
+        },
+        {
+          "name": "per_request_dependency",
+          "source": {
+            "path": "main.py",
+            "blob_sha": "00eb35c7a80b4f9eacb9584b56a164f8aa7f7ce0",
+            "line_start": 124,
+            "line_end": 134
+          },
+          "reason": "Fresh deps instance for each RAG request; does not instantiate agent."
+        },
+        {
+          "name": "offline_ingestion_entrypoint",
+          "source": {
+            "path": "ingest.py",
+            "blob_sha": "ec101cc6a253f27e9b171ad8414a063a392be50d",
+            "line_start": 344,
+            "line_end": 353
+          },
+          "reason": "Separate process context."
+        },
+        {
+          "name": "evaluation_endpoint_selection",
+          "source": {
+            "path": "medhalt_eval.py",
+            "blob_sha": "b70459428875a62e6a6269bc430a1f3beaf64db7",
+            "line_start": 230,
+            "line_end": 258
+          },
+          "reason": "Benchmark HTTP request dispatch, not model-visible delegation."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 4,
+    "agent_definitions": 2,
+    "source_agent_bindings": 2,
+    "tool_definitions": 3,
+    "registrations": 3,
+    "selected_negative_claims": 7,
+    "conditional_paths": 3,
+    "anchors_verified": 50
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

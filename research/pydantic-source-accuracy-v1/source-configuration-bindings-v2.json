@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reconciliation": "9c6ca887ef1f010e96836fc6a69d19375b3d97de",
+  "method": "Pinned source configuration/caller review, model-assisted, no scanner output or historical labels. Declared configuration edges only, not effective authority.",
+  "phoenix": {
+    "case_id": "rw-151",
+    "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+    "configuration_count": 6,
+    "ability_definition_count": 10,
+    "configured_edges": [
+      {
+        "agent_config": "brain",
+        "ability": "ask_user",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 37,
+          "end_line": 37,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/ask_user.py",
+          "blob_sha": "b9751bb2eb6cfdd16e59eab8f054bfdc16bc026e",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "bash",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 38,
+          "end_line": 38,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "line": 327,
+          "end_line": 328,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "read_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 39,
+          "end_line": 39,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 49,
+          "end_line": 50,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "read_document",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 40,
+          "end_line": 40,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "line": 43,
+          "end_line": 51,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "grep",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 41,
+          "end_line": 41,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "line": 54,
+          "end_line": 55,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "git_info",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 42,
+          "end_line": 42,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "line": 18,
+          "end_line": 19,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "notes",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 43,
+          "end_line": 43,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/notes.py",
+          "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+          "line": 36,
+          "end_line": 44,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "brain",
+        "ability": "web_search",
+        "configuration": {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "line": 44,
+          "end_line": 44,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "line": 28,
+          "end_line": 33,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry eligibility includes BRAVE_API_KEY; installed dependencies, external access and registry state unknown"
+      },
+      {
+        "agent_config": "coder",
+        "ability": "bash",
+        "configuration": {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line": 63,
+          "end_line": 63,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "line": 327,
+          "end_line": 328,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "coder",
+        "ability": "read_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line": 64,
+          "end_line": 64,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 49,
+          "end_line": 50,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "coder",
+        "ability": "write_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line": 65,
+          "end_line": 65,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 97,
+          "end_line": 98,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "coder",
+        "ability": "search_replace",
+        "configuration": {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line": 66,
+          "end_line": 66,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 170,
+          "end_line": 171,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "coder",
+        "ability": "grep",
+        "configuration": {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line": 67,
+          "end_line": 67,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "line": 54,
+          "end_line": 55,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "coder",
+        "ability": "git_info",
+        "configuration": {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "line": 68,
+          "end_line": 68,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "line": 18,
+          "end_line": 19,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "explorer",
+        "ability": "read_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "line": 21,
+          "end_line": 21,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 49,
+          "end_line": 50,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "explorer",
+        "ability": "read_document",
+        "configuration": {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "line": 22,
+          "end_line": 22,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "line": 43,
+          "end_line": 51,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "explorer",
+        "ability": "grep",
+        "configuration": {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "line": 23,
+          "end_line": 23,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "line": 54,
+          "end_line": 55,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "explorer",
+        "ability": "git_info",
+        "configuration": {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "line": 24,
+          "end_line": 24,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "line": 18,
+          "end_line": 19,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "planner",
+        "ability": "read_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "line": 20,
+          "end_line": 20,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 49,
+          "end_line": 50,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "planner",
+        "ability": "read_document",
+        "configuration": {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "line": 21,
+          "end_line": 21,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "line": 43,
+          "end_line": 51,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "planner",
+        "ability": "grep",
+        "configuration": {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "line": 22,
+          "end_line": 22,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "line": 54,
+          "end_line": 55,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "planner",
+        "ability": "git_info",
+        "configuration": {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "line": 23,
+          "end_line": 23,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "line": 18,
+          "end_line": 19,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "research-agent",
+        "ability": "web_search",
+        "configuration": {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "line": 56,
+          "end_line": 56,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "line": 28,
+          "end_line": 33,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry eligibility includes BRAVE_API_KEY; installed dependencies, external access and registry state unknown"
+      },
+      {
+        "agent_config": "research-agent",
+        "ability": "read_document",
+        "configuration": {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "line": 57,
+          "end_line": 57,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "line": 43,
+          "end_line": 51,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "bash",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 23,
+          "end_line": 23,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "line": 327,
+          "end_line": 328,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "read_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 24,
+          "end_line": 24,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 49,
+          "end_line": 50,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "read_document",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 25,
+          "end_line": 25,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "line": 43,
+          "end_line": 51,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "write_file",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 26,
+          "end_line": 26,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 97,
+          "end_line": 98,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "search_replace",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 27,
+          "end_line": 27,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "line": 170,
+          "end_line": 171,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "grep",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 28,
+          "end_line": 28,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "line": 54,
+          "end_line": 55,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "git_info",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 29,
+          "end_line": 29,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "line": 18,
+          "end_line": 19,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry must load ability and applicable dependencies/configuration; runtime authority unverified"
+      },
+      {
+        "agent_config": "worker",
+        "ability": "web_search",
+        "configuration": {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "line": 30,
+          "end_line": 30,
+          "cell": null
+        },
+        "definition": {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "line": 28,
+          "end_line": 33,
+          "cell": null
+        },
+        "status": "declared_configuration_binding",
+        "condition": "Registry eligibility includes BRAVE_API_KEY; installed dependencies, external access and registry state unknown"
+      }
+    ],
+    "definition_witnesses": {
+      "ask_user": {
+        "path": "phoenix/abilities/ask_user.py",
+        "blob_sha": "b9751bb2eb6cfdd16e59eab8f054bfdc16bc026e",
+        "line": 7,
+        "end_line": 8,
+        "cell": null
+      },
+      "bash": {
+        "path": "phoenix/abilities/bash.py",
+        "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+        "line": 327,
+        "end_line": 328,
+        "cell": null
+      },
+      "read_file": {
+        "path": "phoenix/abilities/file_ops.py",
+        "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+        "line": 49,
+        "end_line": 50,
+        "cell": null
+      },
+      "write_file": {
+        "path": "phoenix/abilities/file_ops.py",
+        "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+        "line": 97,
+        "end_line": 98,
+        "cell": null
+      },
+      "search_replace": {
+        "path": "phoenix/abilities/file_ops.py",
+        "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+        "line": 170,
+        "end_line": 171,
+        "cell": null
+      },
+      "git_info": {
+        "path": "phoenix/abilities/git.py",
+        "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+        "line": 18,
+        "end_line": 19,
+        "cell": null
+      },
+      "grep": {
+        "path": "phoenix/abilities/grep.py",
+        "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+        "line": 54,
+        "end_line": 55,
+        "cell": null
+      },
+      "notes": {
+        "path": "phoenix/abilities/notes.py",
+        "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+        "line": 36,
+        "end_line": 44,
+        "cell": null
+      },
+      "read_document": {
+        "path": "phoenix/abilities/read_document.py",
+        "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+        "line": 43,
+        "end_line": 51,
+        "cell": null
+      },
+      "web_search": {
+        "path": "phoenix/abilities/web_search.py",
+        "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+        "line": 28,
+        "end_line": 33,
+        "cell": null
+      }
+    },
+    "factory": {
+      "path": "phoenix/core/factory.py",
+      "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+      "line": 59,
+      "end_line": 94,
+      "cell": null
+    },
+    "registry": {
+      "path": "phoenix/core/registry.py",
+      "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+      "line": 77,
+      "end_line": 97,
+      "cell": null
+    },
+    "interceptor": {
+      "path": "phoenix/core/interceptor.py",
+      "blob_sha": "b7dc19d3c9b966c6a0642fce3af1f6b33af5b586",
+      "line": 89,
+      "end_line": 129,
+      "cell": null
+    },
+    "remaining": "Optional extra tools, registry loading and external/local override configurations remain unresolved. Six YAML configurations not six deployed instances."
+  },
+  "shotgun": {
+    "case_id": "rw-155",
+    "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+    "factory_signature": {
+      "path": "src/shotgun/agents/common.py",
+      "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+      "line": 187,
+      "end_line": 195,
+      "cell": null
+    },
+    "factory_registration": {
+      "path": "src/shotgun/agents/common.py",
+      "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+      "line": 323,
+      "end_line": 348,
+      "cell": null
+    },
+    "configurations": [
+      {
+        "configuration": "export",
+        "source": {
+          "path": "src/shotgun/agents/export.py",
+          "blob_sha": "acb89719b16a17945768982c19aa31eca22b5c2b",
+          "line": 49,
+          "end_line": 57,
+          "cell": null
+        },
+        "common_tools": [
+          "write_file",
+          "append_file",
+          "read_file",
+          "replace_markdown_section",
+          "insert_markdown_section",
+          "remove_markdown_section",
+          "validate_mermaid",
+          "validate_mermaid_in_content"
+        ],
+        "codebase_tools": [],
+        "additional_tools": "default None",
+        "status": "source_configuration_resolved_runtime_unverified"
+      },
+      {
+        "configuration": "plan",
+        "source": {
+          "path": "src/shotgun/agents/plan.py",
+          "blob_sha": "f2faf15d50b7d7a7de0aa402fcd4361b6a226ac4",
+          "line": 49,
+          "end_line": 58,
+          "cell": null
+        },
+        "common_tools": [
+          "write_file",
+          "append_file",
+          "read_file",
+          "replace_markdown_section",
+          "insert_markdown_section",
+          "remove_markdown_section",
+          "validate_mermaid",
+          "validate_mermaid_in_content"
+        ],
+        "codebase_tools": [
+          "query_graph",
+          "retrieve_code",
+          "file_read",
+          "directory_lister",
+          "codebase_shell"
+        ],
+        "additional_tools": "explicit None",
+        "status": "source_configuration_resolved_runtime_unverified"
+      },
+      {
+        "configuration": "specify",
+        "source": {
+          "path": "src/shotgun/agents/specify.py",
+          "blob_sha": "e54648c38e737be0959fa24df6e7997c26ec6678",
+          "line": 49,
+          "end_line": 58,
+          "cell": null
+        },
+        "common_tools": [
+          "write_file",
+          "append_file",
+          "read_file",
+          "replace_markdown_section",
+          "insert_markdown_section",
+          "remove_markdown_section",
+          "validate_mermaid",
+          "validate_mermaid_in_content"
+        ],
+        "codebase_tools": [
+          "query_graph",
+          "retrieve_code",
+          "file_read",
+          "directory_lister",
+          "codebase_shell"
+        ],
+        "additional_tools": "explicit None",
+        "status": "source_configuration_resolved_runtime_unverified"
+      },
+      {
+        "configuration": "tasks",
+        "source": {
+          "path": "src/shotgun/agents/tasks.py",
+          "blob_sha": "bcf16d3624a3b41018616fc90ff27945bffd209c",
+          "line": 49,
+          "end_line": 56,
+          "cell": null
+        },
+        "common_tools": [
+          "write_file",
+          "append_file",
+          "read_file",
+          "replace_markdown_section",
+          "insert_markdown_section",
+          "remove_markdown_section",
+          "validate_mermaid",
+          "validate_mermaid_in_content"
+        ],
+        "codebase_tools": [
+          "query_graph",
+          "retrieve_code",
+          "file_read",
+          "directory_lister",
+          "codebase_shell"
+        ],
+        "additional_tools": "default None",
+        "status": "source_configuration_resolved_runtime_unverified"
+      },
+      {
+        "configuration": "research",
+        "source": {
+          "path": "src/shotgun/agents/research.py",
+          "blob_sha": "084ce7859d0edb036c5b12c8e7ad953ef180ff07",
+          "line": 76,
+          "end_line": 85,
+          "cell": null
+        },
+        "common_tools": [
+          "write_file",
+          "append_file",
+          "read_file",
+          "replace_markdown_section",
+          "insert_markdown_section",
+          "remove_markdown_section",
+          "validate_mermaid",
+          "validate_mermaid_in_content"
+        ],
+        "codebase_tools": [
+          "query_graph",
+          "retrieve_code",
+          "file_read",
+          "directory_lister",
+          "codebase_shell"
+        ],
+        "additional_tools": "web_search_tools returned by configuration-dependent selector",
+        "status": "source_configuration_resolved_runtime_unverified"
+      }
+    ],
+    "remaining": "Research web search selector depends on runtime configuration; remote MCP catalogues not enumerated."
+  },
+  "aws": {
+    "case_id": "rw-154",
+    "source_sha": "3013ce28c58c3a6242a8fc8bcfc133a4e3f82e",
+    "source": {
+      "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+      "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+      "line": 10,
+      "end_line": 10,
+      "cell": 21
+    },
+    "tool_list_origin": {
+      "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+      "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+      "line": 13,
+      "end_line": 13,
+      "cell": 15
+    },
+    "wrapper_registration": {
+      "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+      "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+      "line": 15,
+      "end_line": 15,
+      "cell": 20
+    },
+    "tool_symbols": [
+      "weather_report",
+      "handle_calculation"
+    ],
+    "status": "caller_list_source_resolved",
+    "remaining": "Notebook execution order and SDK return values unverified; no runtime count claimed."
+  },
+  "complete_reference": false
+}

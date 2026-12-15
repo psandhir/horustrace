@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "revision": "milestone5-unresolved-boundary-anchor-reconciliation",
+  "base_reference_commit": "673eeac1e3ba8d650b72b172b1ebd0edf8e667ed",
+  "method": "Add direct source witnesses to prior text-only unresolved boundary claims; original provenance and unresolved status retained. Evidence supports source boundary, not exhaustive absence or runtime outcome.",
+  "boundaries": [
+    {
+      "case_id": "rw-155",
+      "claim_id": "rw-155:unresolved_boundary:dynamic_boundaries%3A0",
+      "qualification": "Dynamic MCP, provider selection and cache/manager distinctions source-supported; actual catalogue and multiplicity remain unknown.",
+      "status": "unresolved",
+      "source": [
+        {
+          "path": "src/shotgun/agents/tools/mcp_servers.py",
+          "blob_sha": "34f7feb8a837bfd058a8e6a71b1c2b0743acfc9b",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 60
+        },
+        {
+          "path": "src/shotgun/agents/tools/web_search/__init__.py",
+          "blob_sha": "1405f5e49d65dc912f0c0c5e4b6e3292914bae37",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 90
+        },
+        {
+          "path": "src/shotgun/agents/agent_manager.py",
+          "blob_sha": "25accce00bebbbbe39a8480586e43e67206dce5b",
+          "cell": null,
+          "line_start": 424,
+          "line_end": 447
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "cell": null,
+          "line_start": 172,
+          "line_end": 207
+        }
+      ]
+    },
+    {
+      "case_id": "rw-167",
+      "claim_id": "rw-167:unresolved_boundary:dynamic_boundaries%3A0",
+      "qualification": "Two optional injected receiver paths and mismatched state import directly anchored. Runtime target/import availability not asserted.",
+      "status": "unresolved",
+      "source": [
+        {
+          "path": "agent/content_analyzer.py",
+          "blob_sha": "af22e7dd6f40da185d9a0a16bfd11a007b45d805",
+          "cell": null,
+          "line_start": 247,
+          "line_end": 270
+        },
+        {
+          "path": "agent/layout_selector.py",
+          "blob_sha": "67665796093e3b15f7c930beca0354e85b149072",
+          "cell": null,
+          "line_start": 186,
+          "line_end": 236
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "46bc1be472840e8bd418a885fac884d54ff3a145",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 86
+        }
+      ]
+    },
+    {
+      "case_id": "rw-174",
+      "claim_id": "rw-174:unresolved_boundary:dynamic_boundaries%3A0",
+      "qualification": "Four StarCollab call sites pass max_handoffs, absent from the pinned StarCollab signature. Call topology, handoff topology and generated toolsets are distinct. Hosted capability effects remain runtime unknown.",
+      "status": "unresolved",
+      "source": [
+        {
+          "path": "pydantic_collab/custom_collabs.py",
+          "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 61
+        },
+        {
+          "path": "examples/03_parallel_fanout.py",
+          "blob_sha": "9003300bde1c83ace1c10ba77b1dfce2037bc283",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 60
+        },
+        {
+          "path": "examples/05_hierarchical_escalation.py",
+          "blob_sha": "5b3acae0068090e2fd8b90a917c8c4adacd65f35",
+          "cell": null,
+          "line_start": 86,
+          "line_end": 86
+        },
+        {
+          "path": "examples/08_mesh_with_tools.py",
+          "blob_sha": "9b56e072562f8de9903edc2ed5786ffc1bb77d18",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 45
+        },
+        {
+          "path": "examples/10_handoff_include_history.py",
+          "blob_sha": "a51ae9eb5f7cf91d319f0401a99876e36585258f",
+          "cell": null,
+          "line_start": 27,
+          "line_end": 27
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "cell": null,
+          "line_start": 729,
+          "line_end": 760
+        }
+      ]
+    },
+    {
+      "case_id": "rw-177",
+      "claim_id": "rw-177:unresolved_boundary:dynamic_boundaries%3A0",
+      "qualification": "Root agent tool declarations and read/write source witnesses support distinction between embedded resources and execution. Role partition is retained from V18, not a proof of inaccessibility; generation is not execution. Other execution paths remain unreviewed.",
+      "status": "unresolved",
+      "source": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5b0b1a6c0b47be69d1acf9105e7d63a6df81d745",
+          "cell": null,
+          "line_start": 48,
+          "line_end": 65
+        },
+        {
+          "path": "tools.py",
+          "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 143
+        },
+        {
+          "path": "tools.py",
+          "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+          "cell": null,
+          "line_start": 146,
+          "line_end": 207
+        },
+        {
+          "path": "tools.py",
+          "blob_sha": "cf3d012f044d4f9d862f58a8c9aae6ba436ba189",
+          "cell": null,
+          "line_start": 310,
+          "line_end": 368
+        }
+      ]
+    },
+    {
+      "case_id": "rw-178",
+      "claim_id": "rw-178:unresolved_boundary:dynamic_boundaries%3A0",
+      "qualification": "Dynamic command imports, runtime command policy, distinct direct tools, skill prompt inclusion and middleware ingress gate directly supported; catalogue, grants and other caller paths unknown.",
+      "status": "unresolved",
+      "source": [
+        {
+          "path": "src/core/command.py",
+          "blob_sha": "73e2c9dcb4016f77ea7147e75fd2e46e736eeb18",
+          "cell": null,
+          "line_start": 348,
+          "line_end": 396
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 131,
+          "line_end": 181
+        },
+        {
+          "path": "src/ai/agent.py",
+          "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+          "cell": null,
+          "line_start": 441,
+          "line_end": 460
+        },
+        {
+          "path": "src/core/middlewares/ai.py",
+          "blob_sha": "443d10f0cf764f9ee1ff06f082465568eac33390",
+          "cell": null,
+          "line_start": 8,
+          "line_end": 22
+        }
+      ]
+    }
+  ]
+}

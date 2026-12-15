@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "study": "pydantic-source-accuracy-v1",
+  "source_population_blob": "61f80a058722c811b6bb2f80a4fba8153cacbd16",
+  "source_population_path": "research/real-world-agent-security-2026/cohort.json",
+  "scope": "repository-wide source inventory, with designated application_path recorded as entry point, source roles separately adjudicated; exact same scope required for scanner comparison",
+  "historical_labels_used": false,
+  "scanner_outputs_used_as_truth": false,
+  "known_cohort_not_blind_holdout": true,
+  "cases": [
+    {
+      "case_id": "rw-147",
+      "repo": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-148",
+      "repo": "FaustoS88/Pydantic-AI-Pinescript-Expert",
+      "sha": "03cbd93c486435df08d70185fbab9aa61fff5fbb",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-149",
+      "repo": "LeonieFreisinger/pydanticai-base-agent",
+      "sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "application_path": "app.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-150",
+      "repo": "Amar-Ag/project-ideation-tool",
+      "sha": "169a9d50841de7cf05bfd5240f9509e0eccd5167",
+      "application_path": "src/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-151",
+      "repo": "harshalmore31/phoenix-os",
+      "sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "application_path": "phoenix",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-152",
+      "repo": "kumarvipu1/agentic-ppt-slide",
+      "sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-153",
+      "repo": "abhaybhargav/pydanticai-sec-research-assistant",
+      "sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "application_path": "research_agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-154",
+      "repo": "aws-samples/sample-agentic-platform",
+      "sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "application_path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "application_path": "src/shotgun/agents/router/router.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-156",
+      "repo": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "application_path": "agent/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-157",
+      "repo": "LuizaRubim/chatbot_agent_music",
+      "sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-158",
+      "repo": "newsbubbles/matplotlib_mcp",
+      "sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-159",
+      "repo": "GB153/AlpacaAgent",
+      "sha": "56e1156a7ab7afee072deef9a6a950c2ea469711",
+      "application_path": "core/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-160",
+      "repo": "lladdy/progressive-disclosure-ai-assistant",
+      "sha": "6e46f905897f4d89ad7219041505b17e81f2114c",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-161",
+      "repo": "mars-mx/portfolio",
+      "sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "application_path": "backend/app/agent/assistant.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-162",
+      "repo": "SadeepaNHerath/risk-management-learning-agent",
+      "sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-163",
+      "repo": "rachedblili/MCP-Transition",
+      "sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "application_path": "improved_agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-164",
+      "repo": "amscotti/local-LLM-with-RAG",
+      "sha": "832fb9a2970884e61a6ca2eabcfa103b78df4cfb",
+      "application_path": "core/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-165",
+      "repo": "abuiles/ramon",
+      "sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "application_path": "ramon/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-166",
+      "repo": "NateMerriman/crawl4AI-agent-v2",
+      "sha": "8aed07f14bc2088890d899044b7e63ee83f61926",
+      "application_path": "rag_agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-167",
+      "repo": "coleam00/second-brain-research-dashboard",
+      "sha": "908fb63f99a9aaf60b60dd3ea719dbf48822ea0e",
+      "application_path": "agent/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-168",
+      "repo": "hypermemory-ai/openrouter_provider_validator",
+      "sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-169",
+      "repo": "badlydrawnrod/agent-c",
+      "sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "application_path": "src/agentc",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-170",
+      "repo": "Croups/smart-web-scraper",
+      "sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "application_path": "scraping_agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-171",
+      "repo": "Rehaan-2006/Virtual_Clinical_Assistant",
+      "sha": "a55ce1b3220909cdf6f183412db3830c6f41ef61",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-172",
+      "repo": "Krishnanand2517/rag-doc-agent",
+      "sha": "a56e3f85e5738f3865efc90e7212f8bd4e98dfa8",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-173",
+      "repo": "xxLizXxx/AI-AgentTools-1",
+      "sha": "abf454c18134ef82902bed94ae4b3e99fde926fc",
+      "application_path": "Agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-174",
+      "repo": "Unfold-Security/pydantic-collab",
+      "sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "application_path": "examples/12_data_analysis_pipeline.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-175",
+      "repo": "coleam00/orbit-support-agent",
+      "sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "application_path": "agent_v1_style.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-176",
+      "repo": "djaboxx/template-ai-chat-stack",
+      "sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "application_path": "ai_service.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-177",
+      "repo": "JUN176/exp-agent",
+      "sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-178",
+      "repo": "MhankBarBar/zero-ichi",
+      "sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+      "application_path": "src/ai/agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-179",
+      "repo": "ShariqAli-Dev/graphiti-poc",
+      "sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "application_path": "agent.py",
+      "framework_stratum": "pydantic-ai"
+    },
+    {
+      "case_id": "rw-180",
+      "repo": "kai-feinberg/reddit-agent",
+      "sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "application_path": "ai_agent.py",
+      "framework_stratum": "pydantic-ai"
+    }
+  ]
+}

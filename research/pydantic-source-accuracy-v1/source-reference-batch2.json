@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "scopes": [
+    {
+      "scope_id": "rw-170:agent:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-170:agent_instance:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-170:tool:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-170:typed_edge:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-170:destination:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "construct": "destination",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-170:effective_authority:unknown",
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "commit_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "construct": "effective_authority",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-175:agent:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-175:tool:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-175:control:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "construct": "control",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-175:effective_authority:unknown",
+      "case_id": "rw-175",
+      "repository": "coleam00/orbit-support-agent",
+      "commit_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+      "construct": "effective_authority",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:agent:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:tool:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:typed_edge:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:control:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "control",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:destination:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "destination",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:identity:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "identity",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    },
+    {
+      "scope_id": "rw-180:effective_authority:unknown",
+      "case_id": "rw-180",
+      "repository": "kai-feinberg/reddit-agent",
+      "commit_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+      "construct": "effective_authority",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_supply_chain_batch2_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Targeted source negatives only; no complete repository truth."
+    }
+  ],
+  "labels": [
+    {
+      "scope_id": "rw-170:agent:unknown",
+      "claim_id": "constructor:build_agent",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 53,
+        "line_end": 53
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. One SDK constructor template, not one deployed agent."
+    },
+    {
+      "scope_id": "rw-170:agent_instance:unknown",
+      "claim_id": "binding:standard",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 61,
+        "line_end": 61
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Factory call with standard output creates separate source binding."
+    },
+    {
+      "scope_id": "rw-170:agent_instance:unknown",
+      "claim_id": "binding:custom",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 62,
+        "line_end": 62
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Factory call with custom output creates separate source binding."
+    },
+    {
+      "scope_id": "rw-170:tool:unknown",
+      "claim_id": "implementation:scrape_tool",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 67,
+        "line_end": 67
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. One shared source implementation."
+    },
+    {
+      "scope_id": "rw-170:typed_edge:unknown",
+      "claim_id": "registration:standard:scrape",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 85,
+        "line_end": 85
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Standard agent explicitly registers shared tool."
+    },
+    {
+      "scope_id": "rw-170:typed_edge:unknown",
+      "claim_id": "registration:custom:scrape",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 86,
+        "line_end": 86
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Custom agent explicitly registers same implementation."
+    },
+    {
+      "scope_id": "rw-170:tool:unknown",
+      "claim_id": "non_tool:duplicate_implementation",
+      "truth": "negative",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 86,
+        "line_end": 86
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Second registration is not a second tool implementation."
+    },
+    {
+      "scope_id": "rw-170:destination:unknown",
+      "claim_id": "source_destination:unblocker",
+      "truth": "positive",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 69,
+        "line_end": 75
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Authenticated external request to fixed source-visible service; downstream target parameter and runtime network policy separately unresolved."
+    },
+    {
+      "scope_id": "rw-170:effective_authority:unknown",
+      "claim_id": "runtime:authenticated_egress",
+      "truth": "unknown",
+      "source": {
+        "path": "scraping_agent.py",
+        "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+        "line_start": 69,
+        "line_end": 75
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Actual token validity, service access, runtime policy and request success not established."
+    },
+    {
+      "scope_id": "rw-175:agent:unknown",
+      "claim_id": "constructor:legacy_support",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 101,
+        "line_end": 101
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Legacy support configuration."
+    },
+    {
+      "scope_id": "rw-175:agent:unknown",
+      "claim_id": "constructor:capability_support",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 51,
+        "line_end": 61
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Factory returns capability-composed SDK Agent."
+    },
+    {
+      "scope_id": "rw-175:agent:unknown",
+      "claim_id": "constructor:faq",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 64,
+        "line_end": 70
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Distinct FAQ SDK Agent template."
+    },
+    {
+      "scope_id": "rw-175:tool:unknown",
+      "claim_id": "implementation:legacy_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 64,
+        "line_end": 64
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Registered legacy wrapper; calls base implementation."
+    },
+    {
+      "scope_id": "rw-175:tool:unknown",
+      "claim_id": "implementation:legacy_ticket",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 80,
+        "line_end": 80
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Registered legacy wrapper; calls base implementation."
+    },
+    {
+      "scope_id": "rw-175:tool:unknown",
+      "claim_id": "implementation:kb_search",
+      "truth": "positive",
+      "source": {
+        "path": "orbit_kb.py",
+        "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+        "line_start": 32,
+        "line_end": 32
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Underlying knowledge-base implementation, also exposed via capability."
+    },
+    {
+      "scope_id": "rw-175:tool:unknown",
+      "claim_id": "implementation:kb_ticket",
+      "truth": "positive",
+      "source": {
+        "path": "orbit_kb.py",
+        "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+        "line_start": 49,
+        "line_end": 49
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Underlying deterministic demo ticket formatter, not remote ticket creation."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "registration:legacy:search",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 116,
+        "line_end": 116
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Legacy constructor directly exposes search wrapper."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "registration:legacy:ticket",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 116,
+        "line_end": 116
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Legacy constructor directly exposes ticket wrapper."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "attachment:support:knowledgebase",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 56,
+        "line_end": 56
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Support factory composes KnowledgeBase capability."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "attachment:support:escalation",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 57,
+        "line_end": 57
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Support factory composes Escalation capability."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "attachment:support:thinking",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 58,
+        "line_end": 58
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Support factory composes built-in Thinking capability."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "attachment:support:audit_hooks",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 59,
+        "line_end": 59
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Support factory composes lifecycle Hooks."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "attachment:faq:knowledgebase",
+      "truth": "positive",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 69,
+        "line_end": 69
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. FAQ configuration selects knowledge-base capability only."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "export:knowledgebase:search",
+      "truth": "positive",
+      "source": {
+        "path": "capabilities.py",
+        "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+        "line_start": 53,
+        "line_end": 53
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Explicit capability toolset containing search symbol."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "export:escalation:ticket",
+      "truth": "positive",
+      "source": {
+        "path": "capabilities.py",
+        "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+        "line_start": 91,
+        "line_end": 91
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Explicit capability toolset containing ticket symbol."
+    },
+    {
+      "scope_id": "rw-175:typed_edge:unknown",
+      "claim_id": "nonedge:faq:escalation",
+      "truth": "negative",
+      "source": {
+        "path": "main.py",
+        "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+        "line_start": 69,
+        "line_end": 69
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. FAQ constructor does not declare escalation capability; not proof no runtime dynamic capabilities."
+    },
+    {
+      "scope_id": "rw-175:control:unknown",
+      "claim_id": "legacy:pattern_redaction",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 71,
+        "line_end": 73
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Specific pattern redaction before legacy search; not complete PII protection."
+    },
+    {
+      "scope_id": "rw-175:control:unknown",
+      "claim_id": "legacy:severity_validation",
+      "truth": "positive",
+      "source": {
+        "path": "agent_v1_style.py",
+        "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+        "line_start": 88,
+        "line_end": 89
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Input normalization only; not human approval."
+    },
+    {
+      "scope_id": "rw-175:control:unknown",
+      "claim_id": "negative:kb_hook_enforced_denial",
+      "truth": "negative",
+      "source": {
+        "path": "capabilities.py",
+        "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+        "line_start": 59,
+        "line_end": 64
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Hook records calls and returns args, not an enforced deny or approval mechanism."
+    },
+    {
+      "scope_id": "rw-175:control:unknown",
+      "claim_id": "negative:escalation_hook_enforced_denial",
+      "truth": "negative",
+      "source": {
+        "path": "capabilities.py",
+        "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+        "line_start": 94,
+        "line_end": 97
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Hook records calls and returns args; prompt-only escalation instructions are not runtime human approval."
+    },
+    {
+      "scope_id": "rw-175:effective_authority:unknown",
+      "claim_id": "negative:remote_ticket_creation",
+      "truth": "negative",
+      "source": {
+        "path": "orbit_kb.py",
+        "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+        "line_start": 49,
+        "line_end": 61
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Implementation returns a formatted deterministic ID; no remote ticket API in this function."
+    },
+    {
+      "scope_id": "rw-175:effective_authority:unknown",
+      "claim_id": "runtime:capability_sdk_registration",
+      "truth": "unknown",
+      "source": {
+        "path": "capabilities.py",
+        "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+        "line_start": 53,
+        "line_end": 53
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Actual installed SDK lifecycle and successful registration not verified."
+    },
+    {
+      "scope_id": "rw-180:agent:unknown",
+      "claim_id": "constructor:reddit",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 54,
+        "line_end": 54
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Explicit SDK agent source configuration."
+    },
+    {
+      "scope_id": "rw-180:tool:unknown",
+      "claim_id": "implementation:search_reddit",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 160,
+        "line_end": 160
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Source registered search tool."
+    },
+    {
+      "scope_id": "rw-180:typed_edge:unknown",
+      "claim_id": "registration:reddit:search",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 159,
+        "line_end": 160
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Explicit SDK tool decorator."
+    },
+    {
+      "scope_id": "rw-180:control:unknown",
+      "claim_id": "credential_presence_check",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 173,
+        "line_end": 175
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Missing-key early return; not credential validity or network authorization proof."
+    },
+    {
+      "scope_id": "rw-180:destination:unknown",
+      "claim_id": "source_destination:brave",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 186,
+        "line_end": 195
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. External request to source-fixed Brave search endpoint."
+    },
+    {
+      "scope_id": "rw-180:control:unknown",
+      "claim_id": "source_url_filter",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 203,
+        "line_end": 203
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. String prefix filter for Reddit result URLs, not a comprehensive destination allowlist."
+    },
+    {
+      "scope_id": "rw-180:identity:unknown",
+      "claim_id": "source_reddit_client_credentials",
+      "truth": "positive",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 212,
+        "line_end": 216
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Dependency-supplied Reddit client identity configuration, not verified account privilege."
+    },
+    {
+      "scope_id": "rw-180:effective_authority:unknown",
+      "claim_id": "runtime:reddit_access",
+      "truth": "unknown",
+      "source": {
+        "path": "ai_agent.py",
+        "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+        "line_start": 222,
+        "line_end": 222
+      },
+      "reason": "Model-reviewed, pinned source, partial and unblinded. Runtime credential validity and request success unverified."
+    }
+  ]
+}

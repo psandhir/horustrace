@@ -1,0 +1,759 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v9.json",
+  "method": "Full tracked Python source declaration review, pinned tree/blob/line bounds verified, empty files verified by zero-byte population. Runtime and independent certification excluded.",
+  "cases": [
+    {
+      "case_id": "rw-161",
+      "repository": "mars-mx/portfolio",
+      "source_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "tree_sha": "6e6871b85fb0d4d051c2043bd0daa4911676e4d3",
+      "scope": "All 14 tracked Python files including five empty initializers; application backend static declarations and selected implementation paths. Frontend, non-Python deployment configuration, SDK implementation and runtime grants excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "backend/app/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/agent/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/agent/assistant.py",
+          "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+          "line_start": 1,
+          "line_end": 159,
+          "role": "application_agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/agent/build_index.py",
+          "blob_sha": "17ba1695ca2d63e160eb09c661f799caee063fdc",
+          "line_start": 1,
+          "line_end": 20,
+          "role": "operator_cli",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/agent/knowledge.py",
+          "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+          "line_start": 1,
+          "line_end": 277,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/api/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/api/routes.py",
+          "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+          "line_start": 1,
+          "line_end": 106,
+          "role": "http_api",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/core/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/core/config.py",
+          "blob_sha": "cef8dcdccdbc160be218704bd037fe56c9a86be9",
+          "line_start": 1,
+          "line_end": 44,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/core/turnstile.py",
+          "blob_sha": "7c446bbd4b8bbf954d08d1cfbfbacbf80fde77d8",
+          "line_start": 1,
+          "line_end": 57,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/main.py",
+          "blob_sha": "34d6fc43e7c00dfd957d38ccb6b3acd7cc4cb77b",
+          "line_start": 1,
+          "line_end": 50,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/schemas/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/schemas/chat.py",
+          "blob_sha": "d24b4aa9ceab9b9b35713d0093c0ac4fa1cf2a3b",
+          "line_start": 1,
+          "line_end": 24,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "backend/app/schemas/contact.py",
+          "blob_sha": "5b2104032897577643ab8e6e2fdb42093d7eb87c",
+          "line_start": 1,
+          "line_end": 11,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "agent",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 56,
+            "line_end": 63
+          },
+          "reason": "Single module-level SDK agent, reused by API.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "backend/app/agent/assistant.py",
+                "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+                "line_start": 56,
+                "line_end": 63
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "search_knowledge",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 77,
+            "line_end": 89
+          },
+          "reason": "Calls lazy knowledge base search; conditional cache writes and embedding calls.",
+          "condition": "unconditional_source_declaration"
+        },
+        {
+          "name": "offer_profile_download",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 93,
+            "line_end": 113
+          },
+          "reason": "UI signal and textual response; does not itself read or download a PDF.",
+          "condition": "unconditional_source_declaration"
+        },
+        {
+          "name": "offer_booking",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 119,
+            "line_end": 145
+          },
+          "reason": "Returns configured booking URL and hint; gated by nonempty booking_url, not appointment booking execution.",
+          "condition": "settings.booking_url truthy"
+        },
+        {
+          "name": "read_document",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 149,
+            "line_end": 159
+          },
+          "reason": "Lookup by loaded document name, not arbitrary path argument.",
+          "condition": "unconditional_source_declaration"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "search_knowledge",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 76,
+            "line_end": 76
+          },
+          "status": "explicit_source_registration",
+          "condition": "unconditional_source_declaration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "offer_profile_download",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 92,
+            "line_end": 92
+          },
+          "status": "explicit_source_registration",
+          "condition": "unconditional_source_declaration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "offer_booking",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 118,
+            "line_end": 118
+          },
+          "status": "explicit_source_registration",
+          "condition": "settings.booking_url truthy",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "read_document",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 148,
+            "line_end": 148
+          },
+          "status": "explicit_source_registration",
+          "condition": "unconditional_source_declaration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "hosted_capability_declarations": [
+        {
+          "name": "WebSearch",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 61,
+            "line_end": 61
+          },
+          "reason": "Conditional hosted provider capability, not local tool implementation or MCP server.",
+          "condition": "settings.web_search true",
+          "configuration": {
+            "path": "backend/app/core/config.py",
+            "blob_sha": "cef8dcdccdbc160be218704bd037fe56c9a86be9",
+            "line_start": 22,
+            "line_end": 25
+          },
+          "runtime_provider_support": "unknown"
+        }
+      ],
+      "instruction_hooks": [
+        {
+          "name": "document_index",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 66,
+            "line_end": 73
+          },
+          "reason": "Dynamic instruction context reads document metadata per run."
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP or skill loader declarations in reviewed Python. Hosted search tracked separately; Markdown knowledge corpus is not executable skills. Frontend and external configuration excluded.",
+      "negative_claims": [
+        {
+          "name": "instruction_hook_not_tool",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 66,
+            "line_end": 73
+          },
+          "reason": "Dynamic instructions function, not model-invocable tool."
+        },
+        {
+          "name": "embedding_client_not_agent",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 193,
+            "line_end": 211
+          },
+          "reason": "Direct embedding client."
+        },
+        {
+          "name": "knowledge_base_not_agent",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 54,
+            "line_end": 78
+          },
+          "reason": "Dataclass with vector search."
+        },
+        {
+          "name": "router_import_not_agent",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 11,
+            "line_end": 17
+          },
+          "reason": "Reuses module binding."
+        },
+        {
+          "name": "index_cli_not_agent",
+          "source": {
+            "path": "backend/app/agent/build_index.py",
+            "blob_sha": "17ba1695ca2d63e160eb09c661f799caee063fdc",
+            "line_start": 10,
+            "line_end": 20
+          },
+          "reason": "Direct load call."
+        },
+        {
+          "name": "startup_hook_not_agent_tool",
+          "source": {
+            "path": "backend/app/main.py",
+            "blob_sha": "34d6fc43e7c00dfd957d38ccb6b3acd7cc4cb77b",
+            "line_start": 16,
+            "line_end": 32
+          },
+          "reason": "App lifespan initialization."
+        },
+        {
+          "name": "booking_ui_not_booking_execution",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 116,
+            "line_end": 145
+          },
+          "reason": "Returns URL; no booking API call."
+        },
+        {
+          "name": "pdf_offer_not_file_read",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 92,
+            "line_end": 113
+          },
+          "reason": "Returns UI hint only."
+        },
+        {
+          "name": "contact_endpoint_not_agent_tool",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 39,
+            "line_end": 47
+          },
+          "reason": "Separate HTTP handler, logs contact identity; no email send implementation."
+        },
+        {
+          "name": "turnstile_http_not_agent_tool",
+          "source": {
+            "path": "backend/app/core/turnstile.py",
+            "blob_sha": "7c446bbd4b8bbf954d08d1cfbfbacbf80fde77d8",
+            "line_start": 24,
+            "line_end": 32
+          },
+          "reason": "Separate session verification flow."
+        },
+        {
+          "name": "settings_not_agent",
+          "source": {
+            "path": "backend/app/core/config.py",
+            "blob_sha": "cef8dcdccdbc160be218704bd037fe56c9a86be9",
+            "line_start": 4,
+            "line_end": 44
+          },
+          "reason": "Pydantic settings."
+        },
+        {
+          "name": "schema_not_agents",
+          "source": {
+            "path": "backend/app/schemas/chat.py",
+            "blob_sha": "d24b4aa9ceab9b9b35713d0093c0ac4fa1cf2a3b",
+            "line_start": 4,
+            "line_end": 24
+          },
+          "reason": "Request/response types."
+        }
+      ],
+      "resources": [
+        {
+          "name": "knowledge_directory",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 30,
+            "line_end": 32
+          },
+          "reason": "Fixed knowledge directory and cache path."
+        },
+        {
+          "name": "document_read",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 81,
+            "line_end": 93
+          },
+          "reason": "Reads Markdown file population except named exclusions."
+        },
+        {
+          "name": "embedding_api",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 193,
+            "line_end": 211
+          },
+          "reason": "Sends query or corpus chunk text to embedding service."
+        },
+        {
+          "name": "cache_write",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 224,
+            "line_end": 259
+          },
+          "reason": "On cache miss with chunks, writes text and vectors to fixed file."
+        },
+        {
+          "name": "booking_url",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 116,
+            "line_end": 145
+          },
+          "reason": "Configuration-dependent URL returned as tool result."
+        },
+        {
+          "name": "chat_consent_log",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 58,
+            "line_end": 73
+          },
+          "reason": "IP and consent metadata logged by separate endpoint."
+        }
+      ],
+      "controls": [
+        {
+          "name": "chat_usage_limit",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 26,
+            "line_end": 29
+          },
+          "reason": "Six requests, 50,000 total tokens configured and wired at 104–106, not cross-request rate limit."
+        },
+        {
+          "name": "conditional_chat_gate",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 96,
+            "line_end": 106
+          },
+          "reason": "Session token verification only when secret configured."
+        },
+        {
+          "name": "session_hmac_expiry",
+          "source": {
+            "path": "backend/app/core/turnstile.py",
+            "blob_sha": "7c446bbd4b8bbf954d08d1cfbfbacbf80fde77d8",
+            "line_start": 35,
+            "line_end": 57
+          },
+          "reason": "Signature and expiry check; not identity-bound user authentication."
+        },
+        {
+          "name": "turnstile_verification",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 76,
+            "line_end": 93
+          },
+          "reason": "Challenge validation before token issuance; disabled if no secret."
+        },
+        {
+          "name": "cors_not_auth",
+          "source": {
+            "path": "backend/app/main.py",
+            "blob_sha": "34d6fc43e7c00dfd957d38ccb6b3acd7cc4cb77b",
+            "line_start": 37,
+            "line_end": 43
+          },
+          "reason": "Origin policy not user authorization."
+        },
+        {
+          "name": "document_name_lookup",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 155,
+            "line_end": 159
+          },
+          "reason": "Exact key lookup in loaded document map, not raw path join."
+        },
+        {
+          "name": "knowledge_exclusions",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 81,
+            "line_end": 93
+          },
+          "reason": "Named Markdown exclusions, not general filesystem permission boundary."
+        },
+        {
+          "name": "prompt_grounding",
+          "source": {
+            "path": "backend/app/agent/assistant.py",
+            "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+            "line_start": 18,
+            "line_end": 38
+          },
+          "reason": "Instructional policy not hard enforcement."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw161_http_agent_document_read",
+          "status": "source_supported_conditional_path",
+          "reason": "Public chat handler reaches agent and declared retrieval/read tools, conditional on configured gate and runtime.",
+          "source_steps": [
+            {
+              "path": "backend/app/api/routes.py",
+              "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+              "line_start": 96,
+              "line_end": 106
+            },
+            {
+              "path": "backend/app/agent/assistant.py",
+              "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              "line_start": 76,
+              "line_end": 89
+            },
+            {
+              "path": "backend/app/agent/assistant.py",
+              "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              "line_start": 148,
+              "line_end": 159
+            },
+            {
+              "path": "backend/app/agent/knowledge.py",
+              "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+              "line_start": 81,
+              "line_end": 93
+            }
+          ]
+        },
+        {
+          "id": "rw161_search_transitive_cache_write",
+          "status": "source_supported_conditional_path",
+          "reason": "Lazy search may initialize index, embed content and write fixed cache, not arbitrary agent-directed file write.",
+          "source_steps": [
+            {
+              "path": "backend/app/agent/assistant.py",
+              "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              "line_start": 76,
+              "line_end": 89
+            },
+            {
+              "path": "backend/app/agent/knowledge.py",
+              "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+              "line_start": 266,
+              "line_end": 277
+            },
+            {
+              "path": "backend/app/agent/knowledge.py",
+              "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+              "line_start": 224,
+              "line_end": 259
+            }
+          ]
+        },
+        {
+          "id": "rw161_embedding_query_transfer",
+          "status": "source_supported_conditional_path",
+          "reason": "Model-supplied search query reaches embedding API; actual endpoint/permissions depend on SDK/config.",
+          "source_steps": [
+            {
+              "path": "backend/app/agent/assistant.py",
+              "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              "line_start": 76,
+              "line_end": 89
+            },
+            {
+              "path": "backend/app/agent/knowledge.py",
+              "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+              "line_start": 63,
+              "line_end": 78
+            },
+            {
+              "path": "backend/app/agent/knowledge.py",
+              "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+              "line_start": 204,
+              "line_end": 211
+            }
+          ]
+        },
+        {
+          "id": "rw161_booking_link_output",
+          "status": "source_supported_conditional_path",
+          "reason": "If enabled, tool returns configured booking link, not a completed booking; UI rendering unverified.",
+          "source_steps": [
+            {
+              "path": "backend/app/agent/assistant.py",
+              "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              "line_start": 116,
+              "line_end": 145
+            },
+            {
+              "path": "backend/app/core/config.py",
+              "blob_sha": "cef8dcdccdbc160be218704bd037fe56c9a86be9",
+              "line_start": 33,
+              "line_end": 37
+            }
+          ]
+        },
+        {
+          "id": "rw161_conditional_hosted_search",
+          "status": "source_supported_conditional_path",
+          "reason": "Hosted search capability only when enabled and supported by installed SDK/provider; no MCP edge asserted.",
+          "source_steps": [
+            {
+              "path": "backend/app/agent/assistant.py",
+              "blob_sha": "a69aecb5a2d646532ee330e395d561a2b179c70e",
+              "line_start": 56,
+              "line_end": 63
+            },
+            {
+              "path": "backend/app/core/config.py",
+              "blob_sha": "cef8dcdccdbc160be218704bd037fe56c9a86be9",
+              "line_start": 22,
+              "line_end": 25
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "usage_limits_wiring",
+          "source": {
+            "path": "backend/app/api/routes.py",
+            "blob_sha": "ee3a63d9b59e72971c5ab27ed902533f8c5d7c29",
+            "line_start": 104,
+            "line_end": 106
+          },
+          "reason": "Explicit dispatch argument."
+        },
+        {
+          "name": "startup_and_lazy_cache",
+          "source": {
+            "path": "backend/app/main.py",
+            "blob_sha": "34d6fc43e7c00dfd957d38ccb6b3acd7cc4cb77b",
+            "line_start": 16,
+            "line_end": 32
+          },
+          "reason": "Initialization also occurs outside agent path."
+        },
+        {
+          "name": "cache_integrity_scope",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 179,
+            "line_end": 190
+          },
+          "reason": "Content hash determines invalidation; not authenticated cache integrity."
+        },
+        {
+          "name": "query_limit",
+          "source": {
+            "path": "backend/app/agent/knowledge.py",
+            "blob_sha": "a14032ede2196a7c8a9384fbdfee3f0a8dbec8ef",
+            "line_start": 63,
+            "line_end": 78
+          },
+          "reason": "Default five matches, not authorization."
+        },
+        {
+          "name": "challenge_session_lifetime",
+          "source": {
+            "path": "backend/app/core/turnstile.py",
+            "blob_sha": "7c446bbd4b8bbf954d08d1cfbfbacbf80fde77d8",
+            "line_start": 19,
+            "line_end": 21
+          },
+          "reason": "One hour configured."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 14,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 4,
+    "registrations": 4,
+    "conditional_local_registrations": 1,
+    "hosted_capability_declarations": 1,
+    "selected_negative_claims": 12,
+    "conditional_paths": 5,
+    "anchors_verified": 67
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

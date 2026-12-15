@@ -1,0 +1,980 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "method": "Full-file model-assisted source review of all nine tracked Python source files in four pinned repositories, using source tree as population. Scope limited to static declarations in tracked Python; completeness not transferred to whole repository or all 510 construct obligations. Source-only, unblinded, not independent certification.",
+  "cases": [
+    {
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "source_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "tree_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "scope": "All tracked executable Python/stub/notebook source declarations at pinned SHA. Documentation examples, dependency source, installed SDK behavior, untracked environment and runtime instances outside this bounded scope.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+          "line_start": 1,
+          "line_end": 293,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "app.py",
+          "blob_sha": "482e3ddfb31b7ec4231b5ced7e2dd7a244b17dee",
+          "line_start": 1,
+          "line_end": 36,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "research_agent_definition",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 105,
+            "line_end": 117
+          },
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+                "line_start": 105,
+                "line_end": 117
+              }
+            }
+          ],
+          "reason": "One imported SDK Agent, one module binding. Gradio calls existing run_agent helper."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "detect_query_type",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 121,
+            "line_end": 129
+          },
+          "reason": "decorated classifier"
+        },
+        {
+          "name": "resolve_ticker",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 133,
+            "line_end": 149
+          },
+          "reason": "decorated research helper"
+        },
+        {
+          "name": "initial_discovery_search",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 153,
+            "line_end": 178
+          },
+          "reason": "decorated query search"
+        },
+        {
+          "name": "deep_dive_search",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 182,
+            "line_end": 205
+          },
+          "reason": "decorated search with page fetch"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "detect_query_type",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 120,
+            "line_end": 120
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "resolve_ticker",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 132,
+            "line_end": 132
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "initial_discovery_search",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 152,
+            "line_end": 152
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "deep_dive_search",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 181,
+            "line_end": 181
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "Full-file review of the enumerated tracked Python sources found no MCP client/provider or skill-loading declarations. No claim of absence in external dependencies or deployed configuration.",
+      "negative_claims": [
+        {
+          "name": "Evidence_is_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 22,
+            "line_end": 27
+          },
+          "reason": "Pydantic BaseModel structured output."
+        },
+        {
+          "name": "search_web_not_independent_registered_tool",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 64,
+            "line_end": 78
+          },
+          "reason": "Plain helper invoked by registered tools."
+        },
+        {
+          "name": "fetch_page_content_not_independent_registered_tool",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 81,
+            "line_end": 101
+          },
+          "reason": "Plain helper called by deep_dive_search."
+        },
+        {
+          "name": "gradio_ui_not_agent",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "482e3ddfb31b7ec4231b5ced7e2dd7a244b17dee",
+            "line_start": 17,
+            "line_end": 33
+          },
+          "reason": "Gradio ChatInterface, not SDK agent."
+        }
+      ],
+      "resources": [
+        {
+          "name": "search_provider",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 57,
+            "line_end": 75
+          },
+          "reason": "External DuckDuckGo search via optional dependency."
+        },
+        {
+          "name": "page_url",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 81,
+            "line_end": 87
+          },
+          "reason": "URL selected from returned search result."
+        }
+      ],
+      "controls": [
+        {
+          "name": "page_timeout_and_truncation",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 81,
+            "line_end": 98
+          },
+          "reason": "Timeout and returned text size limit; not destination authorization."
+        },
+        {
+          "name": "no_source_destination_validation_in_fetch_helper",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+            "line_start": 81,
+            "line_end": 101
+          },
+          "reason": "No host/address allowlist in helper; network policy unknown."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "research_external_content",
+          "status": "source_supported_conditional_path",
+          "reason": "External search data flows into direct HTTP fetch and back to agent through registered deep-dive tool.",
+          "source_steps": [
+            {
+              "path": "app.py",
+              "blob_sha": "482e3ddfb31b7ec4231b5ced7e2dd7a244b17dee",
+              "line_start": 8,
+              "line_end": 12
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+              "line_start": 208,
+              "line_end": 245
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+              "line_start": 181,
+              "line_end": 205
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+              "line_start": 81,
+              "line_end": 101
+            }
+          ],
+          "runtime_unknown": "Search provider results, network reachability and model tool selection unverified. Potential untrusted-content and destination-control risk, no exploit proven."
+        }
+      ],
+      "notes": "docs.md is the large framework documentation corpus previously classified separately; no claim about executable examples embedded in documentation.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "source_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "tree_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "scope": "All tracked executable Python/stub/notebook source declarations at pinned SHA. Documentation examples, dependency source, installed SDK behavior, untracked environment and runtime instances outside this bounded scope.",
+      "source_files_reviewed": [
+        {
+          "path": "research_agent.py",
+          "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+          "line_start": 1,
+          "line_end": 82,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "research_agent_definition",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 30,
+            "line_end": 42
+          },
+          "bindings": [
+            {
+              "name": "research_agent",
+              "source": {
+                "path": "research_agent.py",
+                "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+                "line_start": 30,
+                "line_end": 42
+              }
+            }
+          ],
+          "reason": "One explicit SDK binding."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "search_in_tavily",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 45,
+            "line_end": 54
+          },
+          "reason": "decorated external search"
+        },
+        {
+          "name": "write_to_md_file",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 57,
+            "line_end": 72
+          },
+          "reason": "decorated report output"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "research_agent",
+          "tool": "search_in_tavily",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 44,
+            "line_end": 44
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "research_agent",
+          "tool": "write_to_md_file",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 56,
+            "line_end": 56
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "Full-file review of the enumerated tracked Python sources found no MCP client/provider or skill-loading declarations. No claim of absence in external dependencies or deployed configuration.",
+      "negative_claims": [
+        {
+          "name": "ResearchOutput_not_agent",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 21,
+            "line_end": 27
+          },
+          "reason": "Data/output models."
+        },
+        {
+          "name": "TavilyClient_not_agent",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 50,
+            "line_end": 50
+          },
+          "reason": "External search client, not an MCP server or agent."
+        }
+      ],
+      "resources": [
+        {
+          "name": "tavily_search",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 50,
+            "line_end": 52
+          },
+          "reason": "Dependency-supplied credential, query passed to service."
+        },
+        {
+          "name": "dated_report_file",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 61,
+            "line_end": 70
+          },
+          "reason": "File path generated from dependency date; writes model-supplied report contents."
+        }
+      ],
+      "controls": [
+        {
+          "name": "fixed_cli_date",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 75,
+            "line_end": 81
+          },
+          "reason": "CLI passes generated date; not a general proof of safe path for other callers."
+        },
+        {
+          "name": "prompt_article_count",
+          "source": {
+            "path": "research_agent.py",
+            "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+            "line_start": 34,
+            "line_end": 41
+          },
+          "reason": "Prompt instruction, not enforced output cardinality by source here."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "search_to_report",
+          "status": "source_supported_conditional_path",
+          "reason": "Agent can call search and file writer; external results may be used in generated report, but model selects calls.",
+          "source_steps": [
+            {
+              "path": "research_agent.py",
+              "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+              "line_start": 44,
+              "line_end": 54
+            },
+            {
+              "path": "research_agent.py",
+              "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+              "line_start": 56,
+              "line_end": 72
+            },
+            {
+              "path": "research_agent.py",
+              "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+              "line_start": 75,
+              "line_end": 81
+            }
+          ],
+          "runtime_unknown": "Valid API credentials, working directory, filesystem permissions and actual model call sequence unknown. No arbitrary file path claim."
+        }
+      ],
+      "notes": "pyproject.toml reviewed (declared PydanticAI and Tavily dependencies); installed versions and API behavior not verified.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "source_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "tree_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "scope": "All tracked executable Python/stub/notebook source declarations at pinned SHA. Documentation examples, dependency source, installed SDK behavior, untracked environment and runtime instances outside this bounded scope.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+          "line_start": 1,
+          "line_end": 86,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "convert_pdf.py",
+          "blob_sha": "7b1f9ca7daabf9548a6b37c265a1d31c85aa731f",
+          "line_start": 1,
+          "line_end": 10,
+          "role": "data_preparation",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "explore_data.py",
+          "blob_sha": "763cbd608e39788bc4328693c0c2d9c585fc9f33",
+          "line_start": 1,
+          "line_end": 8,
+          "role": "data_exploration",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "setup_db.py",
+          "blob_sha": "20c45c295ce055021d05f743d048ec8ab19f8965",
+          "line_start": 1,
+          "line_end": 8,
+          "role": "data_preparation",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "store_agent_definition",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 8,
+            "line_end": 23
+          },
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+                "line_start": 8,
+                "line_end": 23
+              }
+            }
+          ],
+          "reason": "One module SDK binding."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "consult_policies",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 27,
+            "line_end": 34
+          },
+          "reason": "decorated file reader"
+        },
+        {
+          "name": "execute_sql",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 38,
+            "line_end": 56
+          },
+          "reason": "decorated SQL executor"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "consult_policies",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 26,
+            "line_end": 26
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "execute_sql",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 37,
+            "line_end": 37
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "Full-file review of the enumerated tracked Python sources found no MCP client/provider or skill-loading declarations. No claim of absence in external dependencies or deployed configuration.",
+      "negative_claims": [
+        {
+          "name": "convert_pdf_not_registered_tool",
+          "source": {
+            "path": "convert_pdf.py",
+            "blob_sha": "7b1f9ca7daabf9548a6b37c265a1d31c85aa731f",
+            "line_start": 1,
+            "line_end": 10
+          },
+          "reason": "Standalone script."
+        },
+        {
+          "name": "setup_db_not_agent_tool",
+          "source": {
+            "path": "setup_db.py",
+            "blob_sha": "20c45c295ce055021d05f743d048ec8ab19f8965",
+            "line_start": 1,
+            "line_end": 8
+          },
+          "reason": "Standalone database initialization."
+        },
+        {
+          "name": "start_chat_not_agent_definition",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 59,
+            "line_end": 86
+          },
+          "reason": "CLI runner."
+        }
+      ],
+      "resources": [
+        {
+          "name": "store_database",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 42,
+            "line_end": 45
+          },
+          "reason": "SQLite query target."
+        },
+        {
+          "name": "policy_file",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 29,
+            "line_end": 34
+          },
+          "reason": "Fixed relative filename."
+        },
+        {
+          "name": "conversation_history",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 65,
+            "line_end": 80
+          },
+          "reason": "In-memory message history."
+        }
+      ],
+      "controls": [
+        {
+          "name": "select_only_prompt",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 17,
+            "line_end": 22
+          },
+          "reason": "Prompt-only restriction."
+        },
+        {
+          "name": "no_programmatic_select_guard",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+            "line_start": 37,
+            "line_end": 56
+          },
+          "reason": "Query directly passed to sqlite execute without SELECT check; no explicit commit in tool."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "sql_authority_mismatch",
+          "status": "source_supported_conditional_path",
+          "reason": "Declared read-only policy is not enforced by this tool source; model-produced query reaches SQLite execution.",
+          "source_steps": [
+            {
+              "path": "agent.py",
+              "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+              "line_start": 69,
+              "line_end": 76
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+              "line_start": 37,
+              "line_end": 56
+            }
+          ],
+          "runtime_unknown": "Database presence, permissions, transactions, actual model tool call and persistent effects unknown. Do not infer successful modification."
+        }
+      ],
+      "notes": "Policy document conversion writes under data/ while tool reads relative filename at current working directory; existence unresolved. No claim of deployed database contents.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    },
+    {
+      "case_id": "rw-170",
+      "repository": "Croups/smart-web-scraper",
+      "source_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "tree_sha": "a157701a22ae1853a00156b2364830130958c82d",
+      "scope": "All tracked executable Python/stub/notebook source declarations at pinned SHA. Documentation examples, dependency source, installed SDK behavior, untracked environment and runtime instances outside this bounded scope.",
+      "source_files_reviewed": [
+        {
+          "path": "app.py",
+          "blob_sha": "39bb5ad4f8db90dcc335c0f26a8e4c119543669d",
+          "line_start": 1,
+          "line_end": 98,
+          "role": "ui",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "line_start": 1,
+          "line_end": 127,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "scraper_factory_definition",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 42,
+            "line_end": 58
+          },
+          "bindings": [
+            {
+              "name": "standard",
+              "source": {
+                "path": "scraping_agent.py",
+                "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+                "line_start": 61,
+                "line_end": 61
+              }
+            },
+            {
+              "name": "custom",
+              "source": {
+                "path": "scraping_agent.py",
+                "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+                "line_start": 62,
+                "line_end": 62
+              }
+            }
+          ],
+          "reason": "One SDK constructor template, two source binding instances with alternative output schemas."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "_scrape_tool",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 67,
+            "line_end": 82
+          },
+          "reason": "one implementation shared by two bindings"
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "standard",
+          "tool": "_scrape_tool",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 85,
+            "line_end": 85
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "custom",
+          "tool": "_scrape_tool",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 86,
+            "line_end": 86
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "Full-file review of the enumerated tracked Python sources found no MCP client/provider or skill-loading declarations. No claim of absence in external dependencies or deployed configuration.",
+      "negative_claims": [
+        {
+          "name": "output_schema_not_agent",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 27,
+            "line_end": 37
+          },
+          "reason": "Pydantic data models."
+        },
+        {
+          "name": "streamlit_not_agent",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "39bb5ad4f8db90dcc335c0f26a8e4c119543669d",
+            "line_start": 11,
+            "line_end": 40
+          },
+          "reason": "UI controls."
+        },
+        {
+          "name": "second_registration_not_second_tool_definition",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 85,
+            "line_end": 86
+          },
+          "reason": "Same callable."
+        }
+      ],
+      "resources": [
+        {
+          "name": "external_unblocker_service",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 69,
+            "line_end": 75
+          },
+          "reason": "Fixed external service destination, user URL carried as request parameter."
+        },
+        {
+          "name": "request_credential",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 15,
+            "line_end": 22
+          },
+          "reason": "Credential supplied through deps, not a proven privileged account."
+        }
+      ],
+      "controls": [
+        {
+          "name": "input_presence",
+          "source": {
+            "path": "app.py",
+            "blob_sha": "39bb5ad4f8db90dcc335c0f26a8e4c119543669d",
+            "line_start": 52,
+            "line_end": 69
+          },
+          "reason": "Presence and custom schema JSON validation; no URL destination validation shown."
+        },
+        {
+          "name": "html_cleanup",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 76,
+            "line_end": 82
+          },
+          "reason": "Removes some HTML tags and limits output; does not establish prompt-injection sanitization."
+        },
+        {
+          "name": "schema_selection",
+          "source": {
+            "path": "scraping_agent.py",
+            "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+            "line_start": 122,
+            "line_end": 125
+          },
+          "reason": "Conditional source binding selection."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "untrusted_page_to_agent",
+          "status": "source_supported_conditional_path",
+          "reason": "User-provided URL and credential flow into external service request; returned page text is a tool response to the selected agent.",
+          "source_steps": [
+            {
+              "path": "app.py",
+              "blob_sha": "39bb5ad4f8db90dcc335c0f26a8e4c119543669d",
+              "line_start": 15,
+              "line_end": 40
+            },
+            {
+              "path": "app.py",
+              "blob_sha": "39bb5ad4f8db90dcc335c0f26a8e4c119543669d",
+              "line_start": 71,
+              "line_end": 79
+            },
+            {
+              "path": "scraping_agent.py",
+              "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+              "line_start": 99,
+              "line_end": 125
+            },
+            {
+              "path": "scraping_agent.py",
+              "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+              "line_start": 67,
+              "line_end": 82
+            }
+          ],
+          "runtime_unknown": "External service destination policy, credentials, network and model tool selection unknown; no proof of SSRF or exfiltration."
+        }
+      ],
+      "notes": "pyproject reviewed. Service credential and downstream access not verified.",
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "repositories": 4,
+    "python_files": 9,
+    "definitions": 4,
+    "bindings": 5,
+    "tools": 9,
+    "registrations": 10,
+    "conditional_paths": 4,
+    "negative_claims": 12
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

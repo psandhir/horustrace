@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "method": "Targeted source review; separate provider definitions, client/transport configuration, explicit bindings, conditional connection candidates and runtime authority. No source execution or external service calls.",
+  "mcp_transition": {
+    "case_id": "rw-163",
+    "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+    "transport_relations": [
+      {
+        "source_agent": "mcp_agent_multi_transport.py",
+        "agent_constructor": {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 63,
+          "end_line": 63,
+          "cell": null
+        },
+        "transport": "stdio",
+        "transport_witness": {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 123,
+          "end_line": 123,
+          "cell": null
+        },
+        "provider_candidate": {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "line": 33,
+          "end_line": 58,
+          "cell": null
+        },
+        "link_kind": "default_local_script",
+        "additional_witnesses": [
+          {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line": 35,
+            "end_line": 51,
+            "cell": null
+          },
+          {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line": 116,
+            "end_line": 123,
+            "cell": null
+          }
+        ],
+        "authority": "unknown_runtime",
+        "reason": "Source default resolves to tracked script; caller override, working directory, process start and runtime catalogue remain unknown."
+      },
+      {
+        "source_agent": "mcp_agent_multi_transport.py",
+        "agent_constructor": {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 63,
+          "end_line": 63,
+          "cell": null
+        },
+        "transport": "sse",
+        "transport_witness": {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 137,
+          "end_line": 137,
+          "cell": null
+        },
+        "provider_candidate": {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        "link_kind": "matching_default_endpoint",
+        "additional_witnesses": [
+          {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line": 35,
+            "end_line": 51,
+            "cell": null
+          },
+          {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line": 359,
+            "end_line": 398,
+            "cell": null
+          }
+        ],
+        "authority": "unknown_runtime",
+        "reason": "Default endpoint agrees with local provider route and host/port; not proof of connection to this process."
+      },
+      {
+        "source_agent": "mcp_agent_sse.py",
+        "agent_constructor": {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        "transport": "sse",
+        "transport_witness": {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "line": 84,
+          "end_line": 84,
+          "cell": null
+        },
+        "provider_candidate": {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        "link_kind": "matching_default_endpoint",
+        "additional_witnesses": [
+          {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line": 36,
+            "end_line": 45,
+            "cell": null
+          },
+          {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line": 359,
+            "end_line": 398,
+            "cell": null
+          }
+        ],
+        "authority": "unknown_runtime",
+        "reason": "Default endpoint agrees with local provider route and host/port; not proof of connection to this process."
+      },
+      {
+        "source_agent": "mcp_agent_streamable.py",
+        "agent_constructor": {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        "transport": "streamable_http",
+        "transport_witness": {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "line": 84,
+          "end_line": 84,
+          "cell": null
+        },
+        "provider_candidate": {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "line": 49,
+          "end_line": 49,
+          "cell": null
+        },
+        "link_kind": "matching_default_endpoint",
+        "additional_witnesses": [
+          {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line": 36,
+            "end_line": 45,
+            "cell": null
+          },
+          {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line": 360,
+            "end_line": 386,
+            "cell": null
+          }
+        ],
+        "authority": "unknown_runtime",
+        "reason": "Default endpoint agrees with local provider route and host/port; not proof of connection to this process."
+      },
+      {
+        "source_agent": "mcp_agent_with_standard_client.py",
+        "agent_constructor": {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "line": 50,
+          "end_line": 50,
+          "cell": null
+        },
+        "transport": "stdio",
+        "transport_witness": {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "line": 87,
+          "end_line": 87,
+          "cell": null
+        },
+        "provider_candidate": {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "line": 33,
+          "end_line": 58,
+          "cell": null
+        },
+        "link_kind": "default_local_script",
+        "additional_witnesses": [
+          {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line": 35,
+            "end_line": 44,
+            "cell": null
+          },
+          {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line": 79,
+            "end_line": 87,
+            "cell": null
+          }
+        ],
+        "authority": "unknown_runtime",
+        "reason": "Source default resolves to tracked script; caller override, working directory, process start and runtime catalogue remain unknown."
+      },
+      {
+        "source_agent": "mcp_agent_with_custom_client.py",
+        "agent_constructor": {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "line": 44,
+          "end_line": 44,
+          "cell": null
+        },
+        "transport": "custom_stdio",
+        "transport_witness": {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "line": 79,
+          "end_line": 79,
+          "cell": null
+        },
+        "provider_candidate": {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "line": 33,
+          "end_line": 58,
+          "cell": null
+        },
+        "link_kind": "default_local_script",
+        "additional_witnesses": [
+          {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line": 23,
+            "end_line": 23,
+            "cell": null
+          },
+          {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line": 30,
+            "end_line": 39,
+            "cell": null
+          },
+          {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line": 111,
+            "end_line": 115,
+            "cell": null
+          }
+        ],
+        "authority": "unknown_runtime",
+        "reason": "Source default resolves to tracked script; caller override, working directory, process start and runtime catalogue remain unknown."
+      }
+    ],
+    "provider_catalogue": [
+      {
+        "provider": {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "line": 33,
+          "end_line": 58,
+          "cell": null
+        },
+        "source_tools": [
+          "date_tool",
+          "web_search"
+        ],
+        "descriptors": [
+          43,
+          57
+        ]
+      },
+      {
+        "provider": {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        "source_tools": [
+          "current_weather",
+          "weather_forecast",
+          "weather_by_coordinates"
+        ],
+        "descriptors": [
+          201,
+          219,
+          237
+        ]
+      },
+      {
+        "provider": {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "line": 49,
+          "end_line": 49,
+          "cell": null
+        },
+        "source_tools": [
+          "current_weather",
+          "weather_forecast",
+          "weather_by_coordinates"
+        ],
+        "descriptors": [
+          199,
+          217,
+          235
+        ]
+      }
+    ],
+    "runtime_catalogue": "unresolved; do not equate provider descriptors to granted agent authority"
+  },
+  "aws": {
+    "case_id": "rw-154",
+    "source_sha": "3013ce28c58c3a6242a8fc8bcfc133a4e3f82e",
+    "bindings": [
+      {
+        "agent": {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "line": 5,
+          "end_line": 8,
+          "cell": 19
+        },
+        "client": {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "line": 26,
+          "end_line": 28,
+          "cell": 18
+        },
+        "provider_candidate": {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "line": 10,
+          "end_line": 87,
+          "cell": null
+        },
+        "status": "declared_client_binding_provider_candidate",
+        "runtime_catalogue": "unverified"
+      },
+      {
+        "agent": {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "line": 31,
+          "end_line": 34,
+          "cell": 4
+        },
+        "client": {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "line": 26,
+          "end_line": 28,
+          "cell": 3
+        },
+        "status": "declared_external_client_binding",
+        "runtime_catalogue": "external package catalogue unknown"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "case_id": "rw-160",
+      "source": {
+        "path": "skills/analyzing-financial-statements/SKILL.md",
+        "blob_sha": "646f77f0662c4d477b0bd5da43401712d48a8159",
+        "line": 1,
+        "end_line": 4,
+        "cell": null
+      },
+      "name": "Analyzing Financial Statements",
+      "classification": "skill_definition",
+      "activation": "conditional_on_loader_configuration"
+    },
+    {
+      "case_id": "rw-160",
+      "source": {
+        "path": "skills/applying-brand-guidelines/SKILL.md",
+        "blob_sha": "ca2cfc95406b6d535cf6a40d7998b59d68ef1152",
+        "line": 1,
+        "end_line": 4,
+        "cell": null
+      },
+      "name": "Applying Brand Guidelines",
+      "classification": "skill_definition",
+      "activation": "conditional_on_loader_configuration"
+    },
+    {
+      "case_id": "rw-160",
+      "source": {
+        "path": "skills/creating-financial-models/SKILL.md",
+        "blob_sha": "d9c185266576584bf8da34d10a34af52c84b96df",
+        "line": 1,
+        "end_line": 4,
+        "cell": null
+      },
+      "name": "Creating Financial Models",
+      "classification": "skill_definition",
+      "activation": "conditional_on_loader_configuration"
+    },
+    {
+      "case_id": "rw-160",
+      "source": {
+        "path": "skills/template-skill/SKILL.md",
+        "blob_sha": "e927c51785ac82bf5c311b6c819dcb6b0187ffd4",
+        "line": 1,
+        "end_line": 4,
+        "cell": null
+      },
+      "name": "template-skill",
+      "classification": "template_placeholder",
+      "activation": "conditional_on_loader_configuration"
+    },
+    {
+      "case_id": "rw-169",
+      "source": {
+        "path": "src/agentc/skills/fibonacci-number/SKILL.md",
+        "blob_sha": "b1381798c2780b67fd87466bd1d0bd219c2dddcc",
+        "line": 1,
+        "end_line": 4,
+        "cell": null
+      },
+      "name": "fibonacci-number",
+      "classification": "skill_definition",
+      "activation": "conditional_on_loader_configuration"
+    }
+  ],
+  "skill_loading": [
+    {
+      "case_id": "rw-160",
+      "agent": {
+        "path": "agent.py",
+        "blob_sha": "53fa5611a34dfa8aa21669af7135cfb6f8060552",
+        "line": 38,
+        "end_line": 51,
+        "cell": null
+      },
+      "loader": {
+        "path": "skill_loader.py",
+        "blob_sha": "1e2c22f2d6793842d29060e10b50fbc094b1b0ed",
+        "line": 90,
+        "end_line": 131,
+        "cell": null
+      },
+      "condition": "skills_path selects valid frontmatter directories; template meets structural frontmatter requirements but contains placeholder instructions"
+    },
+    {
+      "case_id": "rw-169",
+      "agent": {
+        "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+        "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+        "line": 67,
+        "end_line": 75,
+        "cell": null
+      },
+      "loader": {
+        "path": "src/agentc/core/skill_loader.py",
+        "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+        "line": 24,
+        "end_line": 99,
+        "cell": null
+      },
+      "condition": "explicit skill_dirs or defaults, user and repo override directories, bundled skill installation. Actual discovered set unknown."
+    }
+  ],
+  "reference_complete": false
+}

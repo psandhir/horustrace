@@ -1,0 +1,893 @@
+{
+  "schema_version": 1,
+  "case_id": "rw-168",
+  "repository": "hypermemory-ai/openrouter_provider_validator",
+  "source_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+  "tree_sha": "95eee5b0694ca7901526e6280f1a700760a7e7ba",
+  "source_run": 47866271705,
+  "method": "Targeted declaration and selected effect review, not full body adjudication. Pinned tree enumerated, five reviewed blobs matched, remaining Python scopes open.",
+  "python_population": [
+    {
+      "path": "__init__.py",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "agent.py",
+      "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+      "review_status": "targeted_source_review"
+    },
+    {
+      "path": "client.py",
+      "blob_sha": "8c9b08cbe7f8882834e35b117ce906a7cc711fbe",
+      "review_status": "targeted_source_review"
+    },
+    {
+      "path": "error_classifier.py",
+      "blob_sha": "eed78930196f67085d1fd1bc74745e075fb26123",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "filesystem_test_helper.py",
+      "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+      "review_status": "targeted_source_review"
+    },
+    {
+      "path": "mcp_server.py",
+      "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+      "review_status": "targeted_source_review"
+    },
+    {
+      "path": "metrics_extractor.py",
+      "blob_sha": "a3ee4e70c43d61d1488173263500b1bf49ac3f28",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "openrouter_client.py",
+      "blob_sha": "49cbc612404ee1ce86a06cf954f5a3716d823aa2",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "provider_config.py",
+      "blob_sha": "83355d1c0d1e27aec56a3561bb39d45601ade811",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "report_generator.py",
+      "blob_sha": "a77ffdb21a74288b5cee784bb7c5038d67cd7090",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "response_dump_test.py",
+      "blob_sha": "d0dc69293f56ebdaca33f71333f252b3c4509810",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "run_test.py",
+      "blob_sha": "e2bce77e29a4dc8b034d34a5ae4da4087498d4f2",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "scripts/test_serialization.py",
+      "blob_sha": "c78cefc5ba4e9769cfafad75a0cd58cdc0a1870e",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "serialization_helper.py",
+      "blob_sha": "84a8228d5cd86127228f87f5d74a34fa22009690",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "test_api_providers.py",
+      "blob_sha": "763c7d2fd235ea8c05b4693d53c8553f057b7777",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "test_list_providers.py",
+      "blob_sha": "89906a77ada890dffd21af574eb2e2ce67e151df",
+      "review_status": "not_reviewed_this_batch"
+    },
+    {
+      "path": "test_runner.py",
+      "blob_sha": "85b9dc046525232d0101f6965303ed54f893afa4",
+      "review_status": "targeted_source_review"
+    },
+    {
+      "path": "validate_model_endpoints.py",
+      "blob_sha": "7165be99d252e04d7e79dea46c2bfb439034c0ff",
+      "review_status": "not_reviewed_this_batch"
+    }
+  ],
+  "agent_definitions": [
+    {
+      "name": "ProviderTester.self.agent",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+        "line_start": 148,
+        "line_end": 171
+      },
+      "reason": "Single witnessed SDK constructor template, recreated during each run_test; runtime count parameterized."
+    }
+  ],
+  "mcp_client_declarations": [
+    {
+      "name": "provider_validator_stdio",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+        "line_start": 154,
+        "line_end": 157
+      },
+      "reason": "Local stdio script reference; environment configured by wrapper."
+    }
+  ],
+  "mcp_server_declarations": [
+    {
+      "name": "mcp",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 204,
+        "line_end": 208
+      },
+      "reason": "FastMCP binding served at main."
+    }
+  ],
+  "provider_exports": [
+    {
+      "name": "read_file",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 211,
+        "line_end": 211
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 212,
+        "line_end": 232
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "read_file",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 227,
+            "line_end": 227
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "write_file",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 233,
+        "line_end": 233
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 234,
+        "line_end": 253
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "write_file",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 248,
+            "line_end": 248
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "append_to_file",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 254,
+        "line_end": 254
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 255,
+        "line_end": 274
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "append_file",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 269,
+            "line_end": 269
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "list_folder_contents",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 275,
+        "line_end": 275
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 276,
+        "line_end": 325
+      },
+      "calls": [
+        {
+          "receiver": "client",
+          "method": "list_folder_contents",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 300,
+            "line_end": 300
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "create_folders",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 326,
+        "line_end": 326
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 327,
+        "line_end": 359
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "create_directory",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 351,
+            "line_end": 351
+          }
+        },
+        {
+          "receiver": "test_helper",
+          "method": "create_directory",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 353,
+            "line_end": 353
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "search_files",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 360,
+        "line_end": 360
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 361,
+        "line_end": 422
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "search_files",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 382,
+            "line_end": 382
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "copy_entry",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 423,
+        "line_end": 423
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 424,
+        "line_end": 443
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "copy_file",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 438,
+            "line_end": 438
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "move_entry",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 444,
+        "line_end": 444
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 445,
+        "line_end": 469
+      },
+      "calls": [
+        {
+          "receiver": "test_helper",
+          "method": "move_file",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 464,
+            "line_end": 464
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "load_test_results",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 470,
+        "line_end": 470
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 471,
+        "line_end": 505
+      },
+      "calls": [
+        {
+          "receiver": "client",
+          "method": "load_test_results",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 485,
+            "line_end": 485
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "get_provider_summary",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 506,
+        "line_end": 506
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 507,
+        "line_end": 550
+      },
+      "calls": [
+        {
+          "receiver": "client",
+          "method": "generate_provider_summary",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 521,
+            "line_end": 521
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "list_models",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 551,
+        "line_end": 551
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 552,
+        "line_end": 570
+      },
+      "calls": [
+        {
+          "receiver": "client",
+          "method": "list_models",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 565,
+            "line_end": 565
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "get_stats",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 571,
+        "line_end": 571
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 572,
+        "line_end": 610
+      },
+      "calls": [
+        {
+          "receiver": "client",
+          "method": "get_stats",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 585,
+            "line_end": 585
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    },
+    {
+      "name": "save_report",
+      "registration": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 611,
+        "line_end": 611
+      },
+      "definition": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 612,
+        "line_end": 632
+      },
+      "calls": [
+        {
+          "receiver": "client",
+          "method": "save_report",
+          "source": {
+            "path": "mcp_server.py",
+            "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+            "line_start": 626,
+            "line_end": 626
+          }
+        }
+      ],
+      "status": "explicit_source_export",
+      "runtime_catalogue_verified": false
+    }
+  ],
+  "manual_descriptor_catalogue": [
+    {
+      "name": "read_file",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 656,
+        "line_end": 656
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "write_file",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 673,
+        "line_end": 673
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "append_to_file",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 694,
+        "line_end": 694
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "list_folder_contents",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 720,
+        "line_end": 720
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "create_folders",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 742,
+        "line_end": 742
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "search_files",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 760,
+        "line_end": 760
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "copy_entry",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 787,
+        "line_end": 787
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    },
+    {
+      "name": "move_entry",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 813,
+        "line_end": 813
+      },
+      "matches_export": true,
+      "status": "manual_descriptor_not_additional_export"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "agent_mcp_attachment",
+      "source_steps": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+          "line_start": 154,
+          "line_end": 171
+        },
+        {
+          "path": "agent.py",
+          "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+          "line_start": 367,
+          "line_end": 372
+        }
+      ],
+      "status": "explicit_source_configuration_runtime_unverified"
+    },
+    {
+      "type": "wrapper_existing_provider_reference",
+      "source_steps": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+          "line_start": 633,
+          "line_end": 645
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+          "line_start": 838,
+          "line_end": 842
+        }
+      ],
+      "status": "same_provider_reference_not_second_constructor"
+    }
+  ],
+  "negative_claims": [
+    {
+      "name": "manual_descriptors_not_8_more_exports",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 645,
+        "line_end": 836
+      },
+      "reason": "Eight descriptor names duplicate eight of thirteen decorated tools; no additional registration shown in method."
+    },
+    {
+      "name": "provider_wrapper_not_second_server",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 633,
+        "line_end": 643
+      },
+      "reason": "Wrapper stores reference to existing mcp binding."
+    },
+    {
+      "name": "prompt_document_not_skill_loader",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+        "line_start": 117,
+        "line_end": 146
+      },
+      "reason": "Fixed system prompt read or created."
+    },
+    {
+      "name": "test_setup_delete_not_registered_tool",
+      "source": {
+        "path": "filesystem_test_helper.py",
+        "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+        "line_start": 44,
+        "line_end": 53
+      },
+      "reason": "Fixture setup clears data separately from model-visible exports."
+    },
+    {
+      "name": "model_adapter_not_agent",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+        "line_start": 159,
+        "line_end": 168
+      },
+      "reason": "Model/provider config, not second SDK agent."
+    }
+  ],
+  "controls": [
+    {
+      "name": "test_dir_configuration_not_confinement",
+      "source": {
+        "path": "filesystem_test_helper.py",
+        "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+        "line_start": 151,
+        "line_end": 210
+      },
+      "reason": "Path selection and joining do not establish sandbox enforcement. Runtime grants unresolved."
+    },
+    {
+      "name": "append_creation_flag_not_forwarded",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 254,
+        "line_end": 273
+      },
+      "reason": "Provider does not forward creation flag; helper fixes creation true."
+    },
+    {
+      "name": "helper_creation_always_true",
+      "source": {
+        "path": "filesystem_test_helper.py",
+        "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+        "line_start": 192,
+        "line_end": 210
+      },
+      "reason": "Underlying creation setting fixed."
+    },
+    {
+      "name": "copy_move_flags_not_forwarded",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 423,
+        "line_end": 468
+      },
+      "reason": "Overwrite request fields described but not forwarded by reviewed handlers; underlying effects still require review."
+    }
+  ],
+  "conditional_path_claims": [
+    {
+      "id": "rw168_agent_file_read",
+      "status": "source_supported_conditional_path",
+      "reason": "Configured MCP read export reaches helper and filesystem read; directory config alone does not demonstrate restricted authority; process grants unknown.",
+      "source_steps": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+          "line_start": 154,
+          "line_end": 171
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+          "line_start": 211,
+          "line_end": 231
+        },
+        {
+          "path": "filesystem_test_helper.py",
+          "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+          "line_start": 151,
+          "line_end": 170
+        },
+        {
+          "path": "client.py",
+          "blob_sha": "8c9b08cbe7f8882834e35b117ce906a7cc711fbe",
+          "line_start": 72,
+          "line_end": 85
+        }
+      ]
+    },
+    {
+      "id": "rw168_agent_file_write",
+      "status": "source_supported_conditional_path",
+      "reason": "Configured MCP write and append exports reach file mutation; scope depends on runtime permissions and tool negotiation.",
+      "source_steps": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+          "line_start": 154,
+          "line_end": 171
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+          "line_start": 233,
+          "line_end": 273
+        },
+        {
+          "path": "filesystem_test_helper.py",
+          "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+          "line_start": 172,
+          "line_end": 210
+        },
+        {
+          "path": "client.py",
+          "blob_sha": "8c9b08cbe7f8882834e35b117ce906a7cc711fbe",
+          "line_start": 87,
+          "line_end": 129
+        }
+      ]
+    },
+    {
+      "id": "rw168_operator_reset",
+      "status": "source_supported_conditional_path",
+      "reason": "Separate test initialization removes existing fixture entries; do not attribute as agent tool.",
+      "source_steps": [
+        {
+          "path": "test_runner.py",
+          "blob_sha": "85b9dc046525232d0101f6965303ed54f893afa4",
+          "line_start": 203,
+          "line_end": 239
+        },
+        {
+          "path": "agent.py",
+          "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+          "line_start": 324,
+          "line_end": 338
+        },
+        {
+          "path": "filesystem_test_helper.py",
+          "blob_sha": "f685249d986d30463abfe02583de8dd22ebd2465",
+          "line_start": 44,
+          "line_end": 53
+        }
+      ]
+    },
+    {
+      "id": "rw168_agent_report_write",
+      "status": "source_supported_conditional_path",
+      "reason": "Report export reaches filesystem output; effective permissions unknown.",
+      "source_steps": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+          "line_start": 611,
+          "line_end": 631
+        },
+        {
+          "path": "client.py",
+          "blob_sha": "8c9b08cbe7f8882834e35b117ce906a7cc711fbe",
+          "line_start": 538,
+          "line_end": 561
+        }
+      ]
+    }
+  ],
+  "context_evidence": [
+    {
+      "name": "per_provider_wrapper",
+      "source": {
+        "path": "test_runner.py",
+        "blob_sha": "85b9dc046525232d0101f6965303ed54f893afa4",
+        "line_start": 233,
+        "line_end": 247
+      },
+      "reason": "Wrapper per model/provider context; SDK constructor reinitialization per prompt."
+    },
+    {
+      "name": "test_reset_then_init",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b65be6ac84a506de61d302994daace73b3ab6659",
+        "line_start": 324,
+        "line_end": 341
+      },
+      "reason": "New agent initialization after reset."
+    },
+    {
+      "name": "provider_lifespan",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "e01b3fbdbb5be35edbbd07abfce19ae79072e8ef",
+        "line_start": 178,
+        "line_end": 202
+      },
+      "reason": "Separate filesystem client and helper references."
+    }
+  ],
+  "scope_review_status": "partial_targeted_declarations_and_effects",
+  "source_reference_complete_for_full_repository": false,
+  "scanner_blind": false,
+  "independent_certified": false,
+  "accuracy": null
+}

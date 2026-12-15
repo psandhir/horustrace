@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "method": "Pinned source-backed targeted control dispositions; no scanner output, no execution or exploit confirmation. Scope-specific findings, not exhaustive findings baseline.",
+  "rows": [
+    {
+      "case_id": "rw-149",
+      "repo": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "kind": "control",
+      "subject": "read_only_query_filter",
+      "disposition": "source_supported_control",
+      "reason": "execute_query has executable SELECT-prefix and keyword rejection prior to SQLite execute; only exposed at selected demo levels.",
+      "witnesses": [
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+          "line_start": 211,
+          "line_end": 235
+        },
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+          "line_start": 422,
+          "line_end": 433
+        }
+      ],
+      "remaining_unknown": "Actual SDK registration, SQL engine behavior and deployment."
+    },
+    {
+      "case_id": "rw-149",
+      "repo": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "kind": "control",
+      "subject": "database_read_only_mode",
+      "disposition": "negative_specific_claim",
+      "reason": "Connection constructor does not explicitly set read-only mode. Application-level string filtering is not a database-enforced read-only connection.",
+      "witnesses": [
+        {
+          "path": "agent/deps.py",
+          "blob_sha": "e7f5b6b7887cce07596906c3dc6f10b397609e6e",
+          "line_start": 47,
+          "line_end": 57
+        },
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+          "line_start": 211,
+          "line_end": 235
+        }
+      ],
+      "remaining_unknown": "External database authorizer, filesystem permissions and environment configuration unknown."
+    },
+    {
+      "case_id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "kind": "control",
+      "subject": "delegation_prepare:Drafting",
+      "disposition": "declared_visibility_allowed",
+      "reason": "Returns tool definition without plan approval check.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "line_start": 124,
+          "line_end": 145
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "line_start": 58,
+          "line_end": 92
+        }
+      ],
+      "remaining_unknown": "Installed SDK prepare-hook execution and actual state transitions unverified."
+    },
+    {
+      "case_id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "kind": "control",
+      "subject": "delegation_prepare:Non-Drafting, no plan",
+      "disposition": "declared_visibility_denied",
+      "reason": "Returns None when current_plan is None.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "line_start": 124,
+          "line_end": 145
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "line_start": 58,
+          "line_end": 92
+        }
+      ],
+      "remaining_unknown": "Installed SDK prepare-hook execution and actual state transitions unverified."
+    },
+    {
+      "case_id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "kind": "control",
+      "subject": "delegation_prepare:Non-Drafting, pending approval",
+      "disposition": "declared_visibility_denied",
+      "reason": "Returns None while approval is pending.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "line_start": 124,
+          "line_end": 145
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "line_start": 58,
+          "line_end": 92
+        }
+      ],
+      "remaining_unknown": "Installed SDK prepare-hook execution and actual state transitions unverified."
+    },
+    {
+      "case_id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "kind": "control",
+      "subject": "delegation_prepare:Non-Drafting, plan exists and no pending approval",
+      "disposition": "declared_visibility_allowed",
+      "reason": "Returns tool definition after conditions.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "line_start": 124,
+          "line_end": 145
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "line_start": 58,
+          "line_end": 92
+        }
+      ],
+      "remaining_unknown": "Installed SDK prepare-hook execution and actual state transitions unverified."
+    },
+    {
+      "case_id": "rw-155",
+      "repo": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "kind": "relationship",
+      "subject": "router_factory_selection",
+      "disposition": "source_supported_conditional_mapping",
+      "reason": "Five declared delegate tool wrappers correspond to five factory/run entries, distinct from arbitrary runtime delegation.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "line_start": 124,
+          "line_end": 145
+        },
+        {
+          "path": "src/shotgun/agents/router/tools/delegation_tools.py",
+          "blob_sha": "50f4ec103ebe45281506b07de633d8416ae69df7",
+          "line_start": 103,
+          "line_end": 110
+        }
+      ],
+      "remaining_unknown": "Every internal dispatch path and runtime permission not yet reviewed."
+    },
+    {
+      "case_id": "rw-169",
+      "repo": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "kind": "control",
+      "subject": "factory_requires_approval",
+      "disposition": "source_supported_declaration",
+      "reason": "Four Tool constructors declare requires_approval=True; a source declaration alone is not human approval enforcement.",
+      "witnesses": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "line_start": 55,
+          "line_end": 74
+        }
+      ],
+      "remaining_unknown": "Installed SDK semantics, alternate entrypoints, session execution."
+    },
+    {
+      "case_id": "rw-169",
+      "repo": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "kind": "control",
+      "subject": "console_human_confirmation",
+      "disposition": "negative_specific_claim",
+      "reason": "Console demo callback returns approved=True unconditionally; wired as on_approval in console adapter. It does not request human confirmation.",
+      "witnesses": [
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "line_start": 60,
+          "line_end": 81
+        },
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "line_start": 106,
+          "line_end": 131
+        }
+      ],
+      "remaining_unknown": "Whether the callback is invoked for a particular operation and whether other controls block it."
+    },
+    {
+      "case_id": "rw-169",
+      "repo": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "kind": "finding",
+      "subject": "console_demo_approval_mismatch",
+      "disposition": "source_supported_conditional_finding",
+      "reason": "Declared deferred approval and a source-wired auto-approval callback create a context-specific control mismatch. Do not generalize to Textual UI or successful tool execution.",
+      "witnesses": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "line_start": 55,
+          "line_end": 74
+        },
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "line_start": 60,
+          "line_end": 81
+        },
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "line_start": 106,
+          "line_end": 131
+        }
+      ],
+      "remaining_unknown": "Adapter invocation, callback use, execution permissions, other protections and actual side effects require further source/runtime evidence."
+    }
+  ],
+  "reference_complete": false,
+  "accuracy": null
+}

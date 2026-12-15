@@ -1,0 +1,288 @@
+{
+  "revision": "v21",
+  "input_workflow_run": 47866271705,
+  "input_artifact_ids": [
+    16081116139,
+    16080377239,
+    16081495561,
+    16081576608
+  ],
+  "prior_revisions": {
+    "v18": "7a48c21cce58795d329f46f738a52496bce28dbf",
+    "v19": "26544e24adf3db77b1996915904b309d9f49aab7",
+    "v20": "394ca37c41fc8581f1d94a32c5fc15c74019baf8"
+  },
+  "scope": "Whole retained source AST candidate reconciliation; not equivalent to complete full-body semantic adjudication or independently certified scanner truth.",
+  "cases": [
+    {
+      "case_id": "rw-151",
+      "source_files": 167,
+      "parsed_files": 167,
+      "candidate_rows": 935,
+      "configuration_files": 103,
+      "unresolved_inventory_symbol_rows": 0,
+      "import_hint_sdk_constructor_sites": 7
+    },
+    {
+      "case_id": "rw-154",
+      "source_files": 195,
+      "parsed_files": 189,
+      "candidate_rows": 933,
+      "configuration_files": 126,
+      "unresolved_inventory_symbol_rows": 31,
+      "import_hint_sdk_constructor_sites": 8
+    },
+    {
+      "case_id": "rw-155",
+      "source_files": 536,
+      "parsed_files": 536,
+      "candidate_rows": 3136,
+      "configuration_files": 40,
+      "unresolved_inventory_symbol_rows": 13,
+      "import_hint_sdk_constructor_sites": 11
+    },
+    {
+      "case_id": "rw-167",
+      "source_files": 13,
+      "parsed_files": 13,
+      "candidate_rows": 341,
+      "configuration_files": 123,
+      "unresolved_inventory_symbol_rows": 0,
+      "import_hint_sdk_constructor_sites": 1
+    },
+    {
+      "case_id": "rw-174",
+      "source_files": 34,
+      "parsed_files": 34,
+      "candidate_rows": 1074,
+      "configuration_files": 5,
+      "unresolved_inventory_symbol_rows": 0,
+      "import_hint_sdk_constructor_sites": 1
+    },
+    {
+      "case_id": "rw-176",
+      "source_files": 1331,
+      "parsed_files": 1330,
+      "candidate_rows": 4985,
+      "configuration_files": 88,
+      "unresolved_inventory_symbol_rows": 0,
+      "import_hint_sdk_constructor_sites": 1
+    },
+    {
+      "case_id": "rw-177",
+      "source_files": 602,
+      "parsed_files": 602,
+      "candidate_rows": 2096,
+      "configuration_files": 1227,
+      "unresolved_inventory_symbol_rows": 0,
+      "import_hint_sdk_constructor_sites": 2
+    },
+    {
+      "case_id": "rw-178",
+      "source_files": 162,
+      "parsed_files": 162,
+      "candidate_rows": 1247,
+      "configuration_files": 89,
+      "unresolved_inventory_symbol_rows": 0,
+      "import_hint_sdk_constructor_sites": 2
+    }
+  ],
+  "totals": {
+    "source_files": 3040,
+    "parsed_files": 3033,
+    "unresolved_parse_files": 7,
+    "candidate_rows": 14747,
+    "configuration_files": 1801,
+    "configuration_key_facts": 3672,
+    "supplemental_rows": 84,
+    "unresolved_inventory_symbol_rows": 44,
+    "unresolved_registration_compatibility": 8,
+    "unresolved_effect_reachability": 3031,
+    "unresolved_control_or_credential_semantics": 352,
+    "unresolved_invocation_or_dynamic_binding": 194,
+    "unresolved_other": 22,
+    "separate_resource_or_dependency_rows": 7035,
+    "separate_test_rows": 3659
+  },
+  "supplemental_evidence": {
+    "rw154": {
+      "confirmed_prior_review_constructor_sites": 3,
+      "cross_cell_candidate": 1
+    },
+    "rw178": {
+      "command_subclass_candidates": 80
+    }
+  },
+  "candidate_disposition_complete": true,
+  "semantic_adjudication_complete": false,
+  "strict_full_body_bounded_scopes": 26,
+  "certified_precision": null,
+  "certified_recall": null,
+  "unresolved_files": [
+    "labs/module2/notebooks/1_setup.ipynb",
+    "labs/module3/notebooks/2_agent_memory.ipynb",
+    "labs/module3/notebooks/3_agent_tools.ipynb",
+    "labs/module3/notebooks/4_agent_retrieval.ipynb",
+    "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+    "labs/module5/notebooks/4_streaming.ipynb",
+    "backend/app/core/ws_manager.py"
+  ],
+  "local_archive": {
+    "filename": "pydantic-remaining-eight-v21.zip",
+    "sha256": "40fed5f4f5c41e93192f7ac51250125a1f748a45c152f2fbaf82c9e34933c3de",
+    "publication": "Generated in adjudication session; full archive not uploaded to GitHub. Contains per-case source path/blob rows, candidate dispositions, configuration key facts, supplemental evidence, and replay script."
+  },
+  "limitations": [
+    "Role separation is not proof of unreachable dependencies or resources.",
+    "Source import hints and declarations do not certify runtime instances, effective tools or authority.",
+    "Configuration text keys do not establish effective config or credential values.",
+    "No production changes, scoring-policy relaxation, or final precision/recall certification."
+  ],
+  "zero_ichi_source_adjudication": {
+    "case_id": "rw-178",
+    "repo": "MhankBarBar/zero-ichi",
+    "source_sha": "e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6",
+    "source_evidence": [
+      {
+        "path": "src/ai/agent.py",
+        "blob_sha": "9dbf29779774b8fc64c29753530a5ea9796ac207",
+        "facts": [
+          {
+            "line": 80,
+            "kind": "sdk_constructor",
+            "name": "bot agent factory"
+          },
+          {
+            "lines": [
+              87,
+              88
+            ],
+            "kind": "registration_helper_invocations"
+          },
+          {
+            "lines": [
+              96,
+              174
+            ],
+            "kind": "five_registered_tool_decorators",
+            "names": [
+              "reply",
+              "get_commands",
+              "run_command",
+              "toggle_feature",
+              "get_group_info"
+            ]
+          },
+          {
+            "lines": [
+              131,
+              162
+            ],
+            "kind": "conditional_command_dispatch",
+            "assessment": "Canonical command lookup, permission and allow/deny checks; actual dynamic command catalogue is not established by the five tool registrations."
+          },
+          {
+            "lines": [
+              187,
+              192
+            ],
+            "kind": "lazy_singleton_accessor",
+            "assessment": "Not additional SDK constructor."
+          },
+          {
+            "lines": [
+              322,
+              363
+            ],
+            "kind": "conditional_entry_gate",
+            "assessment": "Enabled, credentials, owner restriction and trigger checks."
+          },
+          {
+            "lines": [
+              365,
+              460
+            ],
+            "kind": "conditional_agent_invocation",
+            "assessment": "Separate process method; API-key and usage controls. Entry gate applied by middleware, not intrinsic to all callers."
+          },
+          {
+            "lines": [
+              433,
+              450
+            ],
+            "kind": "memory_and_skill_context",
+            "assessment": "Saved skill content added to actual prompt context; dynamic trigger metadata is not a fixed skill count."
+          }
+        ]
+      },
+      {
+        "path": "src/core/middlewares/ai.py",
+        "blob_sha": "443d10f0cf764f9ee1ff06f082465568eac33390",
+        "lines": [
+          8,
+          22
+        ],
+        "assessment": "Non-command middleware checks should_respond before process."
+      },
+      {
+        "path": "src/core/command.py",
+        "blob_sha": "73e2c9dcb4016f77ea7147e75fd2e46e736eeb18",
+        "lines": [
+          198,
+          395
+        ],
+        "assessment": "Registry aliases and dynamically imported command subclasses; 80 class declarations are candidates, not exposed tools."
+      },
+      {
+        "path": "src/core/permissions.py",
+        "blob_sha": "2148b8d3762d93130a9c54bf63b177242ed05681",
+        "lines": [
+          115,
+          182
+        ],
+        "assessment": "Intrinsic owner restriction, chat type, role and enabled checks."
+      },
+      {
+        "path": "src/commands/owner/addskill.py",
+        "blob_sha": "09c832454e29b964bf991acd50d242f95f07683c",
+        "lines": [
+          55,
+          144
+        ],
+        "assessment": "Owner-only skill ingestion, persistence and addition."
+      },
+      {
+        "path": "src/ai/skills.py",
+        "blob_sha": "ad137a372ec3b3800d74e109e995c155fb09d46f",
+        "lines": [
+          93,
+          160
+        ],
+        "assessment": "Dynamic skill load/store/delete and ordering; deployed content unknown."
+      },
+      {
+        "path": "src/commands/owner/addcommand.py",
+        "blob_sha": "bcbbf598c9abf8d9efff0413b313cceadee27202",
+        "lines": [
+          21,
+          85
+        ],
+        "assessment": "Owner-only dynamic command registration; effective catalogue unresolved."
+      },
+      {
+        "path": "src/commands/utility/_ai_text.py",
+        "blob_sha": "e982771440e982826ea376c11f6f8cecb9c0a297",
+        "lines": [
+          53,
+          61
+        ],
+        "assessment": "Separate SDK constructor; no direct tools declared in that call."
+      }
+    ],
+    "sdk_constructor_sites": 2,
+    "registered_tool_declarations": 5,
+    "dynamic_command_class_candidates": 80,
+    "fixed_skill_count": null,
+    "semantic_adjudication_complete": false
+  }
+}

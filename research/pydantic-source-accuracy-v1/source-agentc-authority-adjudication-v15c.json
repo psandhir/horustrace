@@ -1,0 +1,2348 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-agentc-authority-adjudication-v15b.json",
+  "method": "Cumulative V15-V15c review, fifteen additional Python support/type/package files with pinned blob/line checks and three empty entries verified. All application Python covered; 21 nonempty test files outstanding.",
+  "cases": [
+    {
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "tree_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "scope": "All tracked application Python files (43 including one empty), plus two verified empty test package markers; 21 nonempty test files outstanding. Bundled SKILL.md, provider TOML and pyproject TOML also reviewed. No full tracked Python closure yet.",
+      "scope_review_status": "partial_targeted_source_adjudication",
+      "source_population": [
+        {
+          "path": "src/agentc/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0,
+          "review_status": "empty_tree_entry_verified"
+        },
+        {
+          "path": "src/agentc/adapters/console.py",
+          "blob_sha": "1ec87a35f7e43328b6b3ec30545d65e254ba0f77",
+          "bytes": 6096,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/console_messages.py",
+          "blob_sha": "8c6f18771c2680d4447b073ff1c4bb813724b7ad",
+          "bytes": 1785,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/textual.py",
+          "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+          "bytes": 4687,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/textual_messages.py",
+          "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+          "bytes": 2833,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/__init__.py",
+          "blob_sha": "8a576fd62f87c3243735f13f2a4dac37a1059644",
+          "bytes": 52,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/github_copilot/__init__.py",
+          "blob_sha": "8d5e06ce511a2bf27d2128ad60429400348b8950",
+          "bytes": 201,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/github_copilot/loop.py",
+          "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+          "bytes": 8605,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+          "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+          "bytes": 3232,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/__init__.py",
+          "blob_sha": "095b1c563f69e7b631a9566f341332c44f38cf3e",
+          "bytes": 149,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "bytes": 4572,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+          "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+          "bytes": 12054,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "bytes": 5663,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/session_factory.py",
+          "blob_sha": "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+          "bytes": 1408,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/__init__.py",
+          "blob_sha": "d7a18ad944038b0a567b1189471770cebb68ad90",
+          "bytes": 90,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+          "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+          "bytes": 808,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/ask_user.py",
+          "blob_sha": "fb57a479b18674e5f55c914c62c1a5af34e1b94f",
+          "bytes": 2182,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "bytes": 6527,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+          "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+          "bytes": 1401,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "bytes": 4357,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/types.py",
+          "blob_sha": "61bbae32087b7f758b12bbf00822d99adc6a161c",
+          "bytes": 308,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/command_types.py",
+          "blob_sha": "6265df02909d28adcc6eb9e8ef5d236c336ad650",
+          "bytes": 2393,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/commands.py",
+          "blob_sha": "543848062d2e6ac2613ce84b12f9613752db22a9",
+          "bytes": 6032,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/config.py",
+          "blob_sha": "6277b77ee187134f1e4cc6502f5e04f7ee21062c",
+          "bytes": 961,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/config_types.py",
+          "blob_sha": "40e07d47faa180d8a1e6fecefdfc4dfa27eaca68",
+          "bytes": 1027,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/deps.py",
+          "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+          "bytes": 1472,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/__init__.py",
+          "blob_sha": "828aa999a61f68af76e91bd5c976eab797f1903b",
+          "bytes": 776,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/engine.py",
+          "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+          "bytes": 4208,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/errors.py",
+          "blob_sha": "4b56135fa3787b063a12cc34352ef87bcb31b90c",
+          "bytes": 411,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "bytes": 2798,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/types.py",
+          "blob_sha": "a979b975d26771f85287e07c6baf8426ff9f8f6f",
+          "bytes": 1562,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "bytes": 4748,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/tool_parsing.py",
+          "blob_sha": "82369e202f5e2437216fbb342b5974ff9fe66b97",
+          "bytes": 584,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/core/types.py",
+          "blob_sha": "f5c69cbac734071150fd24dbd1d9bba5fd800a95",
+          "bytes": 4403,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/__init__.py",
+          "blob_sha": "7bd5d6edef09848a6894f30331f2811f8d623675",
+          "bytes": 72,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "bytes": 4211,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/run_textual.py",
+          "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+          "bytes": 1245,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/run_textual_gh.py",
+          "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+          "bytes": 4672,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/middleware/debouncing.py",
+          "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+          "bytes": 2969,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/skills/fibonacci-number/fib.py",
+          "blob_sha": "f35f29392abeb1b9db581c923b3007bd4cf105b4",
+          "bytes": 735,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/ui/__init__.py",
+          "blob_sha": "128aa6da4c001fbf8ba4c5e78bed5c181c1d5809",
+          "bytes": 109,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/ui/textual_app.py",
+          "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+          "bytes": 12985,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "src/agentc/ui/widgets.py",
+          "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+          "bytes": 19463,
+          "review_status": "full_source_review"
+        },
+        {
+          "path": "tests/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0,
+          "review_status": "empty_tree_entry_verified"
+        },
+        {
+          "path": "tests/adapters/test_console.py",
+          "blob_sha": "914625bef606df8cedb960219b110285c506e3e7",
+          "bytes": 9789,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/adapters/test_textual.py",
+          "blob_sha": "6c3cca0b0059c75b1144b48aae49e4aae2281efb",
+          "bytes": 5396,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/adapters/test_widgets.py",
+          "blob_sha": "b40a465c9d0d946a007fbd21c5a5a48859e84b8b",
+          "bytes": 2799,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0,
+          "review_status": "empty_tree_entry_verified"
+        },
+        {
+          "path": "tests/core/test_commands.py",
+          "blob_sha": "ebf1f507aaeecfe1c8ce62fbb46c2f1a881949b7",
+          "bytes": 5230,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_factory.py",
+          "blob_sha": "f9eaa9b7ee9c4585e84f55e703a61c2b4855c351",
+          "bytes": 2245,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_ignore_logic.py",
+          "blob_sha": "b9b7f17fdaa331f4a8af9dafc13b408824ca193f",
+          "bytes": 2691,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_loop.py",
+          "blob_sha": "ab5efd0c40798c413fa4d3e371078bd33d3c8b35",
+          "bytes": 9391,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_loop_github_copilot.py",
+          "blob_sha": "ea7c6b1167c7f3f2f374d38f317cba49c9dbf761",
+          "bytes": 17057,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_patching_engine.py",
+          "blob_sha": "6d4a9f8e5e214dcf60bbdaf34d67c124899d7c11",
+          "bytes": 2388,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_patching_transaction.py",
+          "blob_sha": "801c757a6b0919590c7ed37153d6346527c7305f",
+          "bytes": 1341,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_provider_loader.py",
+          "blob_sha": "6c2cfcfe8d7640139ea787b2d215af317e3c4e37",
+          "bytes": 4719,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_rundeps.py",
+          "blob_sha": "9048f6ac68a0c0150d2dbe550b6ec0e9187f2307",
+          "bytes": 1761,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_session_factory_github_copilot.py",
+          "blob_sha": "5d4ba0088dbfd5ffb550e3c9a5366b0607bb1993",
+          "bytes": 10959,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_session_factory_pydantic.py",
+          "blob_sha": "ea1bcf540af8bb9be54c8795e1621be5849e068b",
+          "bytes": 1549,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_skill_loader.py",
+          "blob_sha": "205e1eb1742592dd00afa9b844396ca0aca4e551",
+          "bytes": 3948,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_tool_parsing.py",
+          "blob_sha": "9404690537dfea2e3a9ddbe1d2746f9adfcc2828",
+          "bytes": 576,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_tool_result.py",
+          "blob_sha": "7ab5778331531310fd18d06a90f64b2edac6acd4",
+          "bytes": 10015,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_tools_editing.py",
+          "blob_sha": "62291b0023cff4827ee7ec40da583c53a045e43f",
+          "bytes": 6319,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_tools_execution.py",
+          "blob_sha": "e7831c2aebd9ae3717e904e8467729d0b1e687b8",
+          "bytes": 1039,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/core/test_tools_filesystem.py",
+          "blob_sha": "0471fc79d9d19198ba6536478b6aad12fbd2a936",
+          "bytes": 2922,
+          "review_status": "pending_full_review"
+        },
+        {
+          "path": "tests/middleware/test_debouncing.py",
+          "blob_sha": "919ce4831039b26ca09cae930ef61f1aadadd66a",
+          "bytes": 3722,
+          "review_status": "pending_full_review"
+        }
+      ],
+      "source_files_reviewed": [
+        {
+          "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+          "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+          "line_start": 1,
+          "line_end": 91,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "line_start": 1,
+          "line_end": 116,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+          "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+          "line_start": 1,
+          "line_end": 327,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/session_factory.py",
+          "blob_sha": "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+          "line_start": 1,
+          "line_end": 49,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+          "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+          "line_start": 1,
+          "line_end": 24,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/ask_user.py",
+          "blob_sha": "fb57a479b18674e5f55c914c62c1a5af34e1b94f",
+          "line_start": 1,
+          "line_end": 64,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+          "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+          "line_start": 1,
+          "line_end": 172,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+          "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+          "line_start": 1,
+          "line_end": 37,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+          "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+          "line_start": 1,
+          "line_end": 121,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/commands.py",
+          "blob_sha": "543848062d2e6ac2613ce84b12f9613752db22a9",
+          "line_start": 1,
+          "line_end": 190,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/config.py",
+          "blob_sha": "6277b77ee187134f1e4cc6502f5e04f7ee21062c",
+          "line_start": 1,
+          "line_end": 41,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/deps.py",
+          "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+          "line_start": 1,
+          "line_end": 44,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/skill_loader.py",
+          "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+          "line_start": 1,
+          "line_end": 131,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/run_console.py",
+          "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+          "line_start": 1,
+          "line_end": 139,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/run_textual_gh.py",
+          "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+          "line_start": 1,
+          "line_end": 136,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/skills/fibonacci-number/fib.py",
+          "blob_sha": "f35f29392abeb1b9db581c923b3007bd4cf105b4",
+          "line_start": 1,
+          "line_end": 32,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/textual.py",
+          "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+          "line_start": 1,
+          "line_end": 129,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/console.py",
+          "blob_sha": "1ec87a35f7e43328b6b3ec30545d65e254ba0f77",
+          "line_start": 1,
+          "line_end": 159,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/textual_messages.py",
+          "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+          "line_start": 1,
+          "line_end": 105,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/ui/textual_app.py",
+          "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+          "line_start": 1,
+          "line_end": 376,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/ui/widgets.py",
+          "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+          "line_start": 1,
+          "line_end": 602,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/github_copilot/loop.py",
+          "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+          "line_start": 1,
+          "line_end": 216,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+          "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+          "line_start": 1,
+          "line_end": 177,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/transaction.py",
+          "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+          "line_start": 1,
+          "line_end": 81,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/engine.py",
+          "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+          "line_start": 1,
+          "line_end": 124,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/run_textual.py",
+          "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+          "line_start": 1,
+          "line_end": 41,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/middleware/debouncing.py",
+          "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+          "line_start": 1,
+          "line_end": 97,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/adapters/console_messages.py",
+          "blob_sha": "8c6f18771c2680d4447b073ff1c4bb813724b7ad",
+          "line_start": 1,
+          "line_end": 92,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/__init__.py",
+          "blob_sha": "8a576fd62f87c3243735f13f2a4dac37a1059644",
+          "line_start": 1,
+          "line_end": 1,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/github_copilot/__init__.py",
+          "blob_sha": "8d5e06ce511a2bf27d2128ad60429400348b8950",
+          "line_start": 1,
+          "line_end": 6,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/__init__.py",
+          "blob_sha": "095b1c563f69e7b631a9566f341332c44f38cf3e",
+          "line_start": 1,
+          "line_end": 5,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/tools/__init__.py",
+          "blob_sha": "d7a18ad944038b0a567b1189471770cebb68ad90",
+          "line_start": 1,
+          "line_end": 5,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/types.py",
+          "blob_sha": "61bbae32087b7f758b12bbf00822d99adc6a161c",
+          "line_start": 1,
+          "line_end": 13,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/command_types.py",
+          "blob_sha": "6265df02909d28adcc6eb9e8ef5d236c336ad650",
+          "line_start": 1,
+          "line_end": 78,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/config_types.py",
+          "blob_sha": "40e07d47faa180d8a1e6fecefdfc4dfa27eaca68",
+          "line_start": 1,
+          "line_end": 38,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/__init__.py",
+          "blob_sha": "828aa999a61f68af76e91bd5c976eab797f1903b",
+          "line_start": 1,
+          "line_end": 32,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/errors.py",
+          "blob_sha": "4b56135fa3787b063a12cc34352ef87bcb31b90c",
+          "line_start": 1,
+          "line_end": 17,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/patching/types.py",
+          "blob_sha": "a979b975d26771f85287e07c6baf8426ff9f8f6f",
+          "line_start": 1,
+          "line_end": 67,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/tool_parsing.py",
+          "blob_sha": "82369e202f5e2437216fbb342b5974ff9fe66b97",
+          "line_start": 1,
+          "line_end": 23,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/core/types.py",
+          "blob_sha": "f5c69cbac734071150fd24dbd1d9bba5fd800a95",
+          "line_start": 1,
+          "line_end": 198,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/entrypoints/__init__.py",
+          "blob_sha": "7bd5d6edef09848a6894f30331f2811f8d623675",
+          "line_start": 1,
+          "line_end": 3,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/ui/__init__.py",
+          "blob_sha": "128aa6da4c001fbf8ba4c5e78bed5c181c1d5809",
+          "line_start": 1,
+          "line_end": 6,
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "src/agentc/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "review_method": "empty_blob_verified"
+        },
+        {
+          "path": "tests/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "review_method": "empty_blob_verified"
+        },
+        {
+          "path": "tests/core/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "review_method": "empty_blob_verified"
+        }
+      ],
+      "supplementary_source_files": [
+        {
+          "path": "src/agentc/skills/fibonacci-number/SKILL.md",
+          "blob_sha": "b1381798c2780b67fd87466bd1d0bd219c2dddcc",
+          "line_start": 1,
+          "line_end": 27
+        },
+        {
+          "path": "src/agentc/providers.toml",
+          "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+          "line_start": 1,
+          "line_end": 67
+        },
+        {
+          "path": "pyproject.toml",
+          "blob_sha": "5b48b105e81d6e5920284c467fe1f7a2f9de0f85",
+          "line_start": 1,
+          "line_end": 35
+        }
+      ],
+      "construct_status": {
+        "agent_constructor": "targeted_source_supported",
+        "source_agent_binding": "targeted_source_supported",
+        "tool_definition": "targeted_source_supported",
+        "explicit_agent_tool_registration": "targeted_source_supported",
+        "mcp_client_declaration": "not_closed",
+        "mcp_server_declaration": "not_closed",
+        "skill_document_loading_declaration": "targeted_source_supported",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "create_agent return Agent",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 113
+          },
+          "reason": "One Pydantic SDK constructor template; not one fixed runtime instance.",
+          "role": "coding_assistant",
+          "bindings": [
+            {
+              "name": "factory return",
+              "source": {
+                "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+                "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+                "line_start": 70,
+                "line_end": 74
+              }
+            }
+          ],
+          "contexts": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/session_factory.py",
+              "blob_sha": "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+              "line_start": 32,
+              "line_end": 46
+            },
+            {
+              "path": "src/agentc/entrypoints/run_console.py",
+              "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+              "line_start": 110,
+              "line_end": 116
+            },
+            {
+              "path": "src/agentc/entrypoints/run_textual.py",
+              "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+              "line_start": 21,
+              "line_end": 37
+            },
+            {
+              "path": "src/agentc/ui/textual_app.py",
+              "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+              "line_start": 274,
+              "line_end": 292
+            }
+          ]
+        }
+      ],
+      "other_framework_session_definitions": [
+        {
+          "name": "GitHub Copilot session",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+            "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+            "line_start": 62,
+            "line_end": 78
+          },
+          "reason": "Separate SDK session factory, not counted as Pydantic definition; actual internal tool inventory unresolved."
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "list_files",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+            "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+            "line_start": 22,
+            "line_end": 39
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": false
+        },
+        {
+          "name": "glob_paths",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+            "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+            "line_start": 42,
+            "line_end": 75
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": false
+        },
+        {
+          "name": "search_files",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+            "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+            "line_start": 78,
+            "line_end": 121
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": false
+        },
+        {
+          "name": "read_file",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 37,
+            "line_end": 53
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": false
+        },
+        {
+          "name": "ask_user",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/ask_user.py",
+            "blob_sha": "fb57a479b18674e5f55c914c62c1a5af34e1b94f",
+            "line_start": 31,
+            "line_end": 61
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": false
+        },
+        {
+          "name": "create_file",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 56,
+            "line_end": 69
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": true
+        },
+        {
+          "name": "edit_file",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 72,
+            "line_end": 99
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": true
+        },
+        {
+          "name": "apply_hunks",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 102,
+            "line_end": 147
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": true
+        },
+        {
+          "name": "run_command",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+            "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+            "line_start": 25,
+            "line_end": 37
+          },
+          "reason": "Factory-registered function.",
+          "requires_approval_declared": true
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "create_agent return Agent",
+          "tool": "list_files",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 56,
+            "line_end": 56
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": false,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "glob_paths",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 57,
+            "line_end": 57
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": false,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "search_files",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": false,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "read_file",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 59,
+            "line_end": 59
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": false,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "ask_user",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 60,
+            "line_end": 60
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": false,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "create_file",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 61,
+            "line_end": 61
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": true,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "edit_file",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 62,
+            "line_end": 62
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": true,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "apply_hunks",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 63,
+            "line_end": 63
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": true,
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "create_agent return Agent",
+          "tool": "run_command",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 64,
+            "line_end": 64
+          },
+          "attachment_source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 70,
+            "line_end": 74
+          },
+          "status": "explicit_source_registration",
+          "requires_approval_declared": true,
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [
+        {
+          "name": "discover_skills",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 24,
+            "line_end": 41
+          },
+          "reason": "Enumerates configured directory children with SKILL.md."
+        },
+        {
+          "name": "get_default_skill_dirs",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 43,
+            "line_end": 75
+          },
+          "reason": "Repo/user/package roots, may create directories and copy bundled resources."
+        },
+        {
+          "name": "skill_metadata_prompt",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 67,
+            "line_end": 75
+          },
+          "reason": "Summary computed before agent creation."
+        },
+        {
+          "name": "skill_summary_interpolation",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 104,
+            "line_end": 105
+          },
+          "reason": "Summary in system prompt."
+        },
+        {
+          "name": "copilot_skill_directories",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+            "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+            "line_start": 62,
+            "line_end": 68
+          },
+          "reason": "Passes skill paths to external SDK; loader behavior unknown."
+        }
+      ],
+      "skill_documents": [
+        {
+          "name": "fibonacci-number",
+          "source": {
+            "path": "src/agentc/skills/fibonacci-number/SKILL.md",
+            "blob_sha": "b1381798c2780b67fd87466bd1d0bd219c2dddcc",
+            "line_start": 1,
+            "line_end": 27
+          },
+          "script_source": {
+            "path": "src/agentc/skills/fibonacci-number/fib.py",
+            "blob_sha": "f35f29392abeb1b9db581c923b3007bd4cf105b4",
+            "line_start": 1,
+            "line_end": 32
+          },
+          "status": "bundled_source_discoverable",
+          "execution_edge": "document recommends generic run_command; approval and runtime conditional"
+        }
+      ],
+      "absence_boundary": "No MCP declarations in selected sources; remaining tree not adjudicated. External Copilot SDK catalogue unknown. One witnessed Pydantic agent template, nine registered local tools, one bundled skill; not full repository population.",
+      "negative_claims": [
+        {
+          "name": "session_wrapper_not_agent",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+            "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+            "line_start": 70,
+            "line_end": 83
+          },
+          "reason": "Wraps passed agent, no SDK constructor."
+        },
+        {
+          "name": "pydantic_session_factory_not_second_definition",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/session_factory.py",
+            "blob_sha": "205834e63fe3cae0cd1d28eb91ee0f0546bca27f",
+            "line_start": 32,
+            "line_end": 46
+          },
+          "reason": "Reuses create_agent template."
+        },
+        {
+          "name": "copilot_client_not_pydantic_agent",
+          "source": {
+            "path": "src/agentc/entrypoints/run_textual_gh.py",
+            "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+            "line_start": 48,
+            "line_end": 49
+          },
+          "reason": "Other framework client, not Pydantic SDK agent."
+        },
+        {
+          "name": "copilot_session_replacement",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+            "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+            "line_start": 52,
+            "line_end": 78
+          },
+          "reason": "Destroys previous session before creation attempt, failure suppressed; not a fixed population of agents."
+        },
+        {
+          "name": "apply_updates_not_registered",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 150,
+            "line_end": 172
+          },
+          "reason": "Helper not present in nine-tool factory list."
+        },
+        {
+          "name": "skill_script_not_direct_tool",
+          "source": {
+            "path": "src/agentc/skills/fibonacci-number/fib.py",
+            "blob_sha": "f35f29392abeb1b9db581c923b3007bd4cf105b4",
+            "line_start": 1,
+            "line_end": 32
+          },
+          "reason": "CLI helper invoked through generic command capability, not registered separately."
+        },
+        {
+          "name": "skill_metadata_not_agent",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 12,
+            "line_end": 19
+          },
+          "reason": "Metadata record."
+        },
+        {
+          "name": "command_parser_not_model_tool",
+          "source": {
+            "path": "src/agentc/core/commands.py",
+            "blob_sha": "543848062d2e6ac2613ce84b12f9613752db22a9",
+            "line_start": 72,
+            "line_end": 124
+          },
+          "reason": "User slash command parser, not registered tool."
+        },
+        {
+          "name": "approval_resumption_not_agent_creation",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+            "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+            "line_start": 288,
+            "line_end": 308
+          },
+          "reason": "Resumes same SDK object with deferred results."
+        },
+        {
+          "name": "tool_result_not_separate_tool",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+            "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+            "line_start": 131,
+            "line_end": 154
+          },
+          "reason": "Event mapping only."
+        },
+        {
+          "name": "ignore_rules_not_authorization",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+            "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+            "line_start": 13,
+            "line_end": 19
+          },
+          "reason": "Discovery filtering, not a path access policy."
+        },
+        {
+          "name": "console_user_response_not_real_human",
+          "source": {
+            "path": "src/agentc/entrypoints/run_console.py",
+            "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+            "line_start": 84,
+            "line_end": 103
+          },
+          "reason": "Demo chooses first option or empty."
+        },
+        {
+          "name": "skill_install_not_model_tool",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 61,
+            "line_end": 75
+          },
+          "reason": "Factory-side bundled copy."
+        },
+        {
+          "name": "copilot_catalogue_not_inferred",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+            "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+            "line_start": 62,
+            "line_end": 78
+          },
+          "reason": "SDK session configuration, runtime built-in tools unknown."
+        },
+        {
+          "name": "textual_session_reuses_factory",
+          "source": {
+            "path": "src/agentc/entrypoints/run_textual.py",
+            "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+            "line_start": 21,
+            "line_end": 37
+          },
+          "reason": "Same Pydantic constructor template as console."
+        },
+        {
+          "name": "textual_command_replacement_not_definition",
+          "source": {
+            "path": "src/agentc/ui/textual_app.py",
+            "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+            "line_start": 274,
+            "line_end": 292
+          },
+          "reason": "Replaces session via injected factory, not new static definition."
+        },
+        {
+          "name": "console_adapter_not_inherently_auto_approval",
+          "source": {
+            "path": "src/agentc/adapters/console.py",
+            "blob_sha": "1ec87a35f7e43328b6b3ec30545d65e254ba0f77",
+            "line_start": 147,
+            "line_end": 153
+          },
+          "reason": "Calls supplied callback; demo callback is auto approval, not adapter itself."
+        },
+        {
+          "name": "provider_presets_not_agents",
+          "source": {
+            "path": "src/agentc/providers.toml",
+            "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+            "line_start": 33,
+            "line_end": 67
+          },
+          "reason": "Nine model configurations, not nine agent definitions."
+        },
+        {
+          "name": "provider_constructor_not_agent",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+            "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+            "line_start": 136,
+            "line_end": 168
+          },
+          "reason": "Provider and model classes, not Pydantic Agent constructor."
+        },
+        {
+          "name": "copilot_tool_events_not_catalogue",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/loop.py",
+            "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+            "line_start": 192,
+            "line_end": 208
+          },
+          "reason": "Event names/arguments runtime-derived; report_intent excluded from start event only, not proven catalogue."
+        },
+        {
+          "name": "patch_engine_pure_logic",
+          "source": {
+            "path": "src/agentc/core/patching/engine.py",
+            "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+            "line_start": 96,
+            "line_end": 124
+          },
+          "reason": "Pure string transformation, separate from file effects."
+        },
+        {
+          "name": "transaction_helper_not_registered_tool",
+          "source": {
+            "path": "src/agentc/core/patching/transaction.py",
+            "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+            "line_start": 46,
+            "line_end": 81
+          },
+          "reason": "Helper, no independent model registration."
+        },
+        {
+          "name": "generic_agent_alias_not_constructor",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/types.py",
+            "blob_sha": "61bbae32087b7f758b12bbf00822d99adc6a161c",
+            "line_start": 5,
+            "line_end": 13
+          },
+          "reason": "Agent type subscript defines NextAgent alias, not constructor or binding."
+        },
+        {
+          "name": "session_protocol_not_agent",
+          "source": {
+            "path": "src/agentc/core/types.py",
+            "blob_sha": "f5c69cbac734071150fd24dbd1d9bba5fd800a95",
+            "line_start": 151,
+            "line_end": 183
+          },
+          "reason": "Structural interfaces, no agent creation."
+        },
+        {
+          "name": "approval_request_data_not_enforcement",
+          "source": {
+            "path": "src/agentc/core/types.py",
+            "blob_sha": "f5c69cbac734071150fd24dbd1d9bba5fd800a95",
+            "line_start": 71,
+            "line_end": 83
+          },
+          "reason": "Dataclass carries requested calls and decision; enforcement lies in loop and SDK."
+        },
+        {
+          "name": "provider_config_data_not_instance",
+          "source": {
+            "path": "src/agentc/core/config_types.py",
+            "blob_sha": "40e07d47faa180d8a1e6fecefdfc4dfa27eaca68",
+            "line_start": 13,
+            "line_end": 35
+          },
+          "reason": "Declarative config dataclasses."
+        },
+        {
+          "name": "patch_updates_field_not_registered_operation",
+          "source": {
+            "path": "src/agentc/core/patching/types.py",
+            "blob_sha": "a979b975d26771f85287e07c6baf8426ff9f8f6f",
+            "line_start": 35,
+            "line_end": 40
+          },
+          "reason": "Plan contains files and updates; registered apply_hunks reads files, unregistered apply_updates reads updates."
+        },
+        {
+          "name": "package_exports_not_tool_registrations",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/__init__.py",
+            "blob_sha": "d7a18ad944038b0a567b1189471770cebb68ad90",
+            "line_start": 1,
+            "line_end": 5
+          },
+          "reason": "Python export only, registration separately in factory."
+        }
+      ],
+      "controls": [
+        {
+          "name": "root_resolution",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+            "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+            "line_start": 11,
+            "line_end": 21
+          },
+          "reason": "Canonical path checks against roots for direct calls."
+        },
+        {
+          "name": "skill_roots_added",
+          "source": {
+            "path": "src/agentc/core/deps.py",
+            "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+            "line_start": 20,
+            "line_end": 41
+          },
+          "reason": "Skill roots merged into file authority, no read-only distinction."
+        },
+        {
+          "name": "approval_flags",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 55,
+            "line_end": 65
+          },
+          "reason": "Four mutating/execution tools declare SDK approval."
+        },
+        {
+          "name": "deferred_approval_mapping",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+            "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+            "line_start": 179,
+            "line_end": 196
+          },
+          "reason": "One response applied to every approval in batch."
+        },
+        {
+          "name": "approval_resume",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+            "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+            "line_start": 288,
+            "line_end": 308
+          },
+          "reason": "No response returns without resume, actual SDK contract untested."
+        },
+        {
+          "name": "console_auto_approval",
+          "source": {
+            "path": "src/agentc/entrypoints/run_console.py",
+            "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+            "line_start": 60,
+            "line_end": 81
+          },
+          "reason": "Demo approves every request automatically."
+        },
+        {
+          "name": "copilot_auto_approval",
+          "source": {
+            "path": "src/agentc/entrypoints/run_textual_gh.py",
+            "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+            "line_start": 29,
+            "line_end": 33
+          },
+          "reason": "Permission callback unconditionally approved."
+        },
+        {
+          "name": "search_nested_path_not_revalidated",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+            "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+            "line_start": 88,
+            "line_end": 105
+          },
+          "reason": "Only base canonicalized; per-file target not resolved before reading. Conditional symlink escape if present."
+        },
+        {
+          "name": "shell_cwd_not_sandbox",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+            "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+            "line_start": 11,
+            "line_end": 29
+          },
+          "reason": "Optional cwd validated only when supplied, shell not confined by cwd."
+        },
+        {
+          "name": "patch_retry_rollback_gap",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 108,
+            "line_end": 147
+          },
+          "reason": "ModelRetry re-raised without rolling back already written earlier files; other exception branches roll back."
+        },
+        {
+          "name": "skill_discovery_no_dedup",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 29,
+            "line_end": 41
+          },
+          "reason": "All parsed skills appended; documented precedence not enforced by dedup here."
+        },
+        {
+          "name": "skill_frontmatter_parser",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 101,
+            "line_end": 131
+          },
+          "reason": "Simple metadata parse; no trust validation."
+        },
+        {
+          "name": "discovery_output_line_limit",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+            "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+            "line_start": 63,
+            "line_end": 70
+          },
+          "reason": "Limits returned lines, not traversal work."
+        },
+        {
+          "name": "textual_human_batch_decision",
+          "source": {
+            "path": "src/agentc/ui/widgets.py",
+            "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+            "line_start": 172,
+            "line_end": 205
+          },
+          "reason": "Displays each call name and args; one approve/deny for batch, approve receives initial focus."
+        },
+        {
+          "name": "textual_approval_future",
+          "source": {
+            "path": "src/agentc/adapters/textual_messages.py",
+            "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+            "line_start": 51,
+            "line_end": 62
+          },
+          "reason": "Single resolution per future."
+        },
+        {
+          "name": "textual_approval_wait",
+          "source": {
+            "path": "src/agentc/adapters/textual.py",
+            "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+            "line_start": 114,
+            "line_end": 121
+          },
+          "reason": "Awaits UI decision before returning response."
+        },
+        {
+          "name": "debounce_preserves_decision",
+          "source": {
+            "path": "src/agentc/middleware/debouncing.py",
+            "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+            "line_start": 59,
+            "line_end": 81
+          },
+          "reason": "Forwards approval/user-input response into stream."
+        },
+        {
+          "name": "provider_override_priority",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+            "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+            "line_start": 68,
+            "line_end": 111
+          },
+          "reason": "Repo configuration precedes user and bundled by reversed merge."
+        },
+        {
+          "name": "provider_dynamic_class_resolution",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+            "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+            "line_start": 114,
+            "line_end": 168
+          },
+          "reason": "Dynamic module import and constructor calls; no explicit class allowlist in reviewed function."
+        },
+        {
+          "name": "credential_env_selection",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+            "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+            "line_start": 139,
+            "line_end": 161
+          },
+          "reason": "Config selects environment variable and endpoint; missing configured key fails."
+        },
+        {
+          "name": "atomic_temp_path_fixed",
+          "source": {
+            "path": "src/agentc/core/patching/transaction.py",
+            "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+            "line_start": 12,
+            "line_end": 27
+          },
+          "reason": "Predictable sibling temp file, no exclusive creation or explicit symlink check in helper."
+        },
+        {
+          "name": "transaction_rollback_helper",
+          "source": {
+            "path": "src/agentc/core/patching/transaction.py",
+            "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+            "line_start": 46,
+            "line_end": 81
+          },
+          "reason": "Separate helper backs up all targets first and restores written targets on exception; not equivalent to registered apply_hunks flow."
+        },
+        {
+          "name": "hunk_match_validation",
+          "source": {
+            "path": "src/agentc/core/patching/engine.py",
+            "blob_sha": "be43cfaf9f19c6d84814bf9f4fb8aff3fbca6642",
+            "line_start": 37,
+            "line_end": 93
+          },
+          "reason": "Rejects ambiguous/no match unless unique nearest hint; not authorization."
+        },
+        {
+          "name": "copilot_cancellation_scope",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/loop.py",
+            "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+            "line_start": 143,
+            "line_end": 161
+          },
+          "reason": "Checks event before waiting; finally cancels local tasks, no SDK abort in reviewed run."
+        },
+        {
+          "name": "textual_cancellation_wait",
+          "source": {
+            "path": "src/agentc/adapters/textual.py",
+            "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+            "line_start": 76,
+            "line_end": 82
+          },
+          "reason": "Checks cancellation before advancing stream; approval future wait has no explicit cancel race."
+        },
+        {
+          "name": "approval_response_batch_schema",
+          "source": {
+            "path": "src/agentc/core/types.py",
+            "blob_sha": "f5c69cbac734071150fd24dbd1d9bba5fd800a95",
+            "line_start": 71,
+            "line_end": 83
+          },
+          "reason": "Single boolean, no per-call choice in source protocol."
+        },
+        {
+          "name": "tool_arg_parse_not_validation",
+          "source": {
+            "path": "src/agentc/core/tool_parsing.py",
+            "blob_sha": "82369e202f5e2437216fbb342b5974ff9fe66b97",
+            "line_start": 7,
+            "line_end": 23
+          },
+          "reason": "Normalizes event args for display, preserves non-dict as value; not tool schema validation."
+        }
+      ],
+      "resources": [
+        {
+          "name": "workspace_roots",
+          "source": {
+            "path": "src/agentc/core/deps.py",
+            "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+            "line_start": 16,
+            "line_end": 30
+          },
+          "reason": "Configured roots plus skills."
+        },
+        {
+          "name": "skill_install_files",
+          "source": {
+            "path": "src/agentc/core/skill_loader.py",
+            "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+            "line_start": 55,
+            "line_end": 75
+          },
+          "reason": "User and package skill directories created/copied."
+        },
+        {
+          "name": "process_shell",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+            "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+            "line_start": 11,
+            "line_end": 22
+          },
+          "reason": "Process execution inherits runtime environment/permissions, actual sandbox unknown."
+        },
+        {
+          "name": "file_create",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 59,
+            "line_end": 65
+          },
+          "reason": "File and parent directory creation."
+        },
+        {
+          "name": "file_backup_edit",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 79,
+            "line_end": 95
+          },
+          "reason": "Backup and replacement writes."
+        },
+        {
+          "name": "file_patch",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+            "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+            "line_start": 108,
+            "line_end": 135
+          },
+          "reason": "Multiple target files and backup writes."
+        },
+        {
+          "name": "copilot_cli",
+          "source": {
+            "path": "src/agentc/entrypoints/run_textual_gh.py",
+            "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+            "line_start": 35,
+            "line_end": 49
+          },
+          "reason": "Configured executable resolved on PATH."
+        },
+        {
+          "name": "history",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+            "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+            "line_start": 215,
+            "line_end": 220
+          },
+          "reason": "In-memory history passed to SDK."
+        },
+        {
+          "name": "provider_toml",
+          "source": {
+            "path": "src/agentc/providers.toml",
+            "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+            "line_start": 1,
+            "line_end": 67
+          },
+          "reason": "Six backend declarations, nine model presets; runtime overrides unresolved."
+        },
+        {
+          "name": "packaging_entrypoints",
+          "source": {
+            "path": "pyproject.toml",
+            "blob_sha": "5b48b105e81d6e5920284c467fe1f7a2f9de0f85",
+            "line_start": 31,
+            "line_end": 35
+          },
+          "reason": "Default agent-c entrypoint is Textual Pydantic; console demo and Copilot separate."
+        },
+        {
+          "name": "provider_env_and_endpoint",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+            "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+            "line_start": 139,
+            "line_end": 168
+          },
+          "reason": "Credential value read from named env var and passed with selected URL to configured provider constructor."
+        },
+        {
+          "name": "patch_temp_backup",
+          "source": {
+            "path": "src/agentc/core/patching/transaction.py",
+            "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+            "line_start": 12,
+            "line_end": 43
+          },
+          "reason": "Sibling temporary file and timestamped backup."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw169_skill_to_prompt",
+          "status": "source_supported_conditional_path",
+          "reason": "Discovered skill metadata enters system prompt; paths supplied to read_file, document recommends generic command execution.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/skill_loader.py",
+              "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+              "line_start": 24,
+              "line_end": 41
+            },
+            {
+              "path": "src/agentc/core/skill_loader.py",
+              "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+              "line_start": 77,
+              "line_end": 99
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 67,
+              "line_end": 75
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 104,
+              "line_end": 105
+            },
+            {
+              "path": "src/agentc/skills/fibonacci-number/SKILL.md",
+              "blob_sha": "b1381798c2780b67fd87466bd1d0bd219c2dddcc",
+              "line_start": 13,
+              "line_end": 19
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 64,
+              "line_end": 64
+            }
+          ]
+        },
+        {
+          "id": "rw169_console_approval",
+          "status": "source_supported_conditional_path",
+          "reason": "Four approval-marked tools resume via deferred results; console demo auto-approves, so no human confirmation in this entrypoint.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 61,
+              "line_end": 65
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+              "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+              "line_start": 179,
+              "line_end": 196
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+              "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+              "line_start": 288,
+              "line_end": 308
+            },
+            {
+              "path": "src/agentc/entrypoints/run_console.py",
+              "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+              "line_start": 60,
+              "line_end": 81
+            },
+            {
+              "path": "src/agentc/entrypoints/run_console.py",
+              "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+              "line_start": 123,
+              "line_end": 129
+            }
+          ]
+        },
+        {
+          "id": "rw169_shell_scope",
+          "status": "source_supported_conditional_path",
+          "reason": "Approved command string reaches subprocess shell; cwd validation only when supplied and does not constrain command effects. Runtime grants unknown.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 64,
+              "line_end": 64
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/execution.py",
+              "blob_sha": "b5d7943c67ceb2625adc2008ec80ce62e342ed86",
+              "line_start": 11,
+              "line_end": 29
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+              "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+              "line_start": 11,
+              "line_end": 21
+            }
+          ]
+        },
+        {
+          "id": "rw169_search_symlink_boundary",
+          "status": "source_supported_conditional_path",
+          "reason": "Search resolves base but reads nested file paths without canonical per-file validation; possible symlink target outside roots conditional on filesystem and permissions.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/filesystem.py",
+              "blob_sha": "1d58936a9e5bb7cafc366fb7787628c890d45b4f",
+              "line_start": 78,
+              "line_end": 105
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+              "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+              "line_start": 11,
+              "line_end": 21
+            }
+          ]
+        },
+        {
+          "id": "rw169_skill_scope_write",
+          "status": "source_supported_conditional_path",
+          "reason": "Skill roots merged into root_dirs, same resolver used for read and approved writes; no read-only distinction in reviewed sources.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/deps.py",
+              "blob_sha": "d14782a2641c7855d2fe0b7830c0d7d0f98d9499",
+              "line_start": 20,
+              "line_end": 41
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/_shared.py",
+              "blob_sha": "37b3ec8ee48dfa6bf6f88f095957c2600d96276d",
+              "line_start": 11,
+              "line_end": 21
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+              "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+              "line_start": 56,
+              "line_end": 69
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 61,
+              "line_end": 61
+            }
+          ]
+        },
+        {
+          "id": "rw169_partial_patch_retry",
+          "status": "source_supported_conditional_path",
+          "reason": "After earlier successful writes, later ModelRetry exits without rollback; conditional partial change despite atomicity claim.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+              "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+              "line_start": 108,
+              "line_end": 129
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/editing.py",
+              "blob_sha": "b35fd60ae9bc9fb7ab6494f966f21dd1320222fa",
+              "line_start": 136,
+              "line_end": 147
+            }
+          ]
+        },
+        {
+          "id": "rw169_copilot_permission",
+          "status": "source_supported_conditional_path",
+          "reason": "Other framework session passes unconditional permission callback; external SDK tool effects not inferred.",
+          "source_steps": [
+            {
+              "path": "src/agentc/entrypoints/run_textual_gh.py",
+              "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+              "line_start": 29,
+              "line_end": 33
+            },
+            {
+              "path": "src/agentc/entrypoints/run_textual_gh.py",
+              "blob_sha": "023f6fc66b73b5c90ae821477aad81e5f36a3cd1",
+              "line_start": 99,
+              "line_end": 106
+            },
+            {
+              "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+              "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+              "line_start": 62,
+              "line_end": 78
+            }
+          ]
+        },
+        {
+          "id": "rw169_skill_install",
+          "status": "source_supported_conditional_path",
+          "reason": "Default discovery creates user dir and copies bundled resources before agent invocation; operator/application lifecycle.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+              "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+              "line_start": 28,
+              "line_end": 30
+            },
+            {
+              "path": "src/agentc/core/skill_loader.py",
+              "blob_sha": "1a8f99f5721e45f8dcdf69dd6f65c3de9129e44c",
+              "line_start": 43,
+              "line_end": 75
+            }
+          ]
+        },
+        {
+          "id": "rw169_user_input",
+          "status": "source_supported_conditional_path",
+          "reason": "ask_user returns UI response to model; demo response synthesized rather than real human.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/tools/ask_user.py",
+              "blob_sha": "fb57a479b18674e5f55c914c62c1a5af34e1b94f",
+              "line_start": 39,
+              "line_end": 61
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/loop.py",
+              "blob_sha": "a9d0fbbd69382cd98b153d477f5967edc6e42563",
+              "line_start": 247,
+              "line_end": 259
+            },
+            {
+              "path": "src/agentc/entrypoints/run_console.py",
+              "blob_sha": "b836c7dc7d2cbfd20318616f1b76e9213db59848",
+              "line_start": 84,
+              "line_end": 103
+            }
+          ]
+        },
+        {
+          "id": "rw169_textual_human_approval",
+          "status": "source_supported_conditional_path",
+          "reason": "Default packaged Pydantic UI displays tool call details and waits for explicit batch decision. Actual SDK enforcement remains dependency-dependent.",
+          "source_steps": [
+            {
+              "path": "pyproject.toml",
+              "blob_sha": "5b48b105e81d6e5920284c467fe1f7a2f9de0f85",
+              "line_start": 31,
+              "line_end": 35
+            },
+            {
+              "path": "src/agentc/entrypoints/run_textual.py",
+              "blob_sha": "1f8aa86826df4e9eabeeb328d1b67caefbbc3a85",
+              "line_start": 28,
+              "line_end": 37
+            },
+            {
+              "path": "src/agentc/ui/textual_app.py",
+              "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+              "line_start": 240,
+              "line_end": 258
+            },
+            {
+              "path": "src/agentc/ui/widgets.py",
+              "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+              "line_start": 175,
+              "line_end": 205
+            },
+            {
+              "path": "src/agentc/adapters/textual_messages.py",
+              "blob_sha": "cb345d1a39c50716bc5a45e1147b81b0380e4fe3",
+              "line_start": 51,
+              "line_end": 62
+            },
+            {
+              "path": "src/agentc/adapters/textual.py",
+              "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+              "line_start": 114,
+              "line_end": 121
+            },
+            {
+              "path": "src/agentc/middleware/debouncing.py",
+              "blob_sha": "8fbdde1813806475f8c086cabb8454fb1f98b74c",
+              "line_start": 77,
+              "line_end": 81
+            }
+          ]
+        },
+        {
+          "id": "rw169_provider_config_trust",
+          "status": "source_supported_conditional_path",
+          "reason": "Repo-local configuration can override provider/model class and endpoint selection before dynamic import and construction. Requires config write/control and importable code, not a verified arbitrary module execution from agent input.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+              "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+              "line_start": 27,
+              "line_end": 65
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+              "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+              "line_start": 68,
+              "line_end": 111
+            },
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+              "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+              "line_start": 114,
+              "line_end": 168
+            }
+          ]
+        },
+        {
+          "id": "rw169_provider_credential_boundary",
+          "status": "source_supported_conditional_path",
+          "reason": "Config-selected env credential and destination passed to provider; actual transmission depends on selected provider behavior and subsequent invocation.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/pydantic_ai/provider_loader.py",
+              "blob_sha": "eb04b83f0c3443424b9d9eb64e8e4fc943b97c35",
+              "line_start": 139,
+              "line_end": 168
+            },
+            {
+              "path": "src/agentc/providers.toml",
+              "blob_sha": "3b7030037282d5ecd0f54ef5ce9cec84d87c0b9a",
+              "line_start": 11,
+              "line_end": 15
+            }
+          ]
+        },
+        {
+          "id": "rw169_patch_sibling_temp",
+          "status": "source_supported_conditional_path",
+          "reason": "Registered patch uses helper with predictable sibling temporary path and no explicit pre-write symlink rejection; conditional filesystem hazard if preexisting link, permissions, and platform behavior permit.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/patching/transaction.py",
+              "blob_sha": "a174a6116d99bc823762c628b4fe671bf7eed995",
+              "line_start": 12,
+              "line_end": 27
+            }
+          ]
+        },
+        {
+          "id": "rw169_copilot_local_cancellation",
+          "status": "source_supported_conditional_path",
+          "reason": "Local event loop may stop without explicit SDK abort; no conclusion about remote cancellation guarantees.",
+          "source_steps": [
+            {
+              "path": "src/agentc/core/backends/github_copilot/loop.py",
+              "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+              "line_start": 125,
+              "line_end": 161
+            },
+            {
+              "path": "src/agentc/core/backends/github_copilot/loop.py",
+              "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+              "line_start": 209,
+              "line_end": 216
+            }
+          ]
+        },
+        {
+          "id": "rw169_textual_pending_approval_cancel",
+          "status": "source_supported_conditional_path",
+          "reason": "UI sets cancellation event but adapter awaits approval future directly; cancellation may not resolve pending approval until user acts or external worker cancellation occurs.",
+          "source_steps": [
+            {
+              "path": "src/agentc/ui/textual_app.py",
+              "blob_sha": "d02917a5cc01e6c24153c24c8de558d552a53b79",
+              "line_start": 140,
+              "line_end": 146
+            },
+            {
+              "path": "src/agentc/adapters/textual.py",
+              "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+              "line_start": 76,
+              "line_end": 82
+            },
+            {
+              "path": "src/agentc/adapters/textual.py",
+              "blob_sha": "481680d798e4de876a386c4e96095ab3ed13441c",
+              "line_start": 114,
+              "line_end": 121
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "factory_model_configuration",
+          "source": {
+            "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+            "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+            "line_start": 32,
+            "line_end": 53
+          },
+          "reason": "Model selection and override, not new agent identity per preset."
+        },
+        {
+          "name": "session_history_reset",
+          "source": {
+            "path": "src/agentc/core/commands.py",
+            "blob_sha": "543848062d2e6ac2613ce84b12f9613752db22a9",
+            "line_start": 147,
+            "line_end": 170
+          },
+          "reason": "Slash commands request replacement session, clear history."
+        },
+        {
+          "name": "copilot_root_scope_not_forwarded",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/session_factory.py",
+            "blob_sha": "ffcbf936dfeef64fd436ea19e0b01e6a76117535",
+            "line_start": 62,
+            "line_end": 78
+          },
+          "reason": "Root deps not sent in SDK config shown; runtime Copilot workspace behavior unresolved."
+        },
+        {
+          "name": "default_repo_skill_roots",
+          "source": {
+            "path": "src/agentc/core/config.py",
+            "blob_sha": "6277b77ee187134f1e4cc6502f5e04f7ee21062c",
+            "line_start": 21,
+            "line_end": 24
+          },
+          "reason": "Two repo skill directories declared."
+        },
+        {
+          "name": "pydantic_version_floor",
+          "source": {
+            "path": "pyproject.toml",
+            "blob_sha": "5b48b105e81d6e5920284c467fe1f7a2f9de0f85",
+            "line_start": 7,
+            "line_end": 13
+          },
+          "reason": "Declared minimum SDK versions only, installed versions not verified."
+        },
+        {
+          "name": "default_textual_not_demo",
+          "source": {
+            "path": "pyproject.toml",
+            "blob_sha": "5b48b105e81d6e5920284c467fe1f7a2f9de0f85",
+            "line_start": 31,
+            "line_end": 35
+          },
+          "reason": "Default CLI is actual approval widget path, not console demo."
+        },
+        {
+          "name": "copilot_user_input_distinct_from_permissions",
+          "source": {
+            "path": "src/agentc/core/backends/github_copilot/loop.py",
+            "blob_sha": "27a35f9ceeadf84ca846919881798331890232b7",
+            "line_start": 163,
+            "line_end": 178
+          },
+          "reason": "User input broker is separate from unconditional permission callback."
+        },
+        {
+          "name": "history_buffer_ui",
+          "source": {
+            "path": "src/agentc/ui/widgets.py",
+            "blob_sha": "7055c049125ab9d2a9d5f09659707037c9a3141c",
+            "line_start": 503,
+            "line_end": 508
+          },
+          "reason": "In-memory UI command history distinct from SDK message history."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases_targeted": 1,
+    "tracked_python_population": 66,
+    "full_files_reviewed": 45,
+    "skill_documents": 1,
+    "application_agents": 1,
+    "other_framework_session_templates": 1,
+    "tool_definitions": 9,
+    "registrations": 9,
+    "approval_marked_registrations": 4,
+    "selected_negative_claims": 28,
+    "conditional_paths": 15,
+    "anchors_verified": 209,
+    "supplementary_files": 3,
+    "empty_files": 3
+  },
+  "accuracy": null,
+  "full_reference_complete": false,
+  "supersedes": "source-agentc-authority-adjudication-v15b.json"
+}

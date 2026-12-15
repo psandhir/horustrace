@@ -1,0 +1,1822 @@
+{
+  "schema_version": 1,
+  "study": "pydantic-source-accuracy-v1",
+  "prior_index_commit": "3b5c5e0ed72dd87ee28e0b38bc3ebe51719777ca",
+  "source_run": 47866271705,
+  "method": "Targeted model-assisted source reconciliation of prior named ownership/definition gaps; source-only unblinded, no scanner output or historic labels. All 47 original queue rows have a disposition. Source truth completeness and runtime authority are not inferred.",
+  "rows": [
+    {
+      "case_id": "rw-149",
+      "repository": "LeonieFreisinger/pydanticai-base-agent",
+      "source_sha": "0cf88a4caf2b5da29ff7af8364d4db14ac9e50b4",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "tool",
+      "source": {
+        "path": "agent/base_agent.py",
+        "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+        "line": 135,
+        "end_line": 135,
+        "cell": null
+      },
+      "disposition": "conditional_set_resolved",
+      "reason": "Loop registers the selected list. Source selector is empty for level 1, two symbols for level 2, five otherwise. Actual configured level and installed SDK enforcement remain unknown.",
+      "witnesses": [
+        {
+          "path": "agent/base_agent.py",
+          "blob_sha": "17f586aad5f64ad228ec774dc368e8b068dc55f3",
+          "line": 131,
+          "end_line": 135,
+          "cell": null
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "a91f05c4bc4ba7476e2d73692d1211fee72dec53",
+          "line": 83,
+          "end_line": 100,
+          "cell": null
+        },
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "4dc2632448c29ec347cd95d60e0555bdbd4d8cf4",
+          "line": 422,
+          "end_line": 433,
+          "cell": null
+        }
+      ],
+      "conditional_sets": [
+        {
+          "condition": "level == 1",
+          "tools": []
+        },
+        {
+          "condition": "level == 2",
+          "tools": [
+            "list_tables",
+            "describe_table"
+          ]
+        },
+        {
+          "condition": "otherwise",
+          "tools": [
+            "list_tables",
+            "describe_table",
+            "execute_query",
+            "get_current_date",
+            "get_stock_query_template"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "rw-151",
+      "repository": "harshalmore31/phoenix-os",
+      "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+      "prior_kind": "declared_tools_binding",
+      "subject": "tools",
+      "source": {
+        "path": "phoenix/core/factory.py",
+        "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+        "line": 87,
+        "end_line": 87,
+        "cell": null
+      },
+      "disposition": "config_dependent_set_unresolved",
+      "reason": "List constructed from registry abilities wrapped by interceptor, plus optional extra_tools. Config references can be missing due to env/dependency conditions; no unconditional fixed roster established.",
+      "witnesses": [
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "line": 59,
+          "end_line": 94,
+          "cell": null
+        },
+        {
+          "path": "phoenix/core/registry.py",
+          "blob_sha": "0a9d39527faf6439bda6299ee6dedfcde7ba043c",
+          "line": 77,
+          "end_line": 97,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "func",
+      "source": {
+        "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+        "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+        "line": 13,
+        "end_line": 13,
+        "cell": 15
+      },
+      "disposition": "literal_set_resolved",
+      "reason": "Comprehension registers exactly two named tool symbols on this notebook agent; implementation linkage and actual calls remain distinct.",
+      "witnesses": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "line": 4,
+          "end_line": 13,
+          "cell": 15
+        }
+      ],
+      "tool_symbols": [
+        "weather_report",
+        "handle_calculation"
+      ]
+    },
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "func",
+      "source": {
+        "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+        "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+        "line": 15,
+        "end_line": 15,
+        "cell": 20
+      },
+      "disposition": "parameterized_set_unresolved",
+      "reason": "Wrapper receives list of callables as argument and registers each. Individual caller lists must be resolved per invocation, not inferred from other notebook cells.",
+      "witnesses": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "line": 6,
+          "end_line": 15,
+          "cell": 20
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "tool",
+      "source": {
+        "path": "src/shotgun/agents/common.py",
+        "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+        "line": 325,
+        "end_line": 325,
+        "cell": null
+      },
+      "disposition": "parameterized_set_unresolved",
+      "reason": "Additional_tools or empty list registered before common tools; actual specialization call arguments required.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/common.py",
+          "blob_sha": "746f5ee61c2831f7d097204591b64b56ac338653",
+          "line": 308,
+          "end_line": 345,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "declared_tools_binding",
+      "subject": "delegation_tools",
+      "source": {
+        "path": "src/shotgun/agents/router/router.py",
+        "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+        "line": 135,
+        "end_line": 135,
+        "cell": null
+      },
+      "disposition": "conditional_set_resolved",
+      "reason": "Five explicitly named Tool wrappers with prepare_delegation_tool, passed to Agent; per-step eligibility is conditional.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/router/router.py",
+          "blob_sha": "22d212c792ea019a47a62d035032ff3db0471d8f",
+          "line": 126,
+          "end_line": 145,
+          "cell": null
+        }
+      ],
+      "tool_symbols": [
+        "delegate_to_research",
+        "delegate_to_specification",
+        "delegate_to_plan",
+        "delegate_to_tasks",
+        "delegate_to_export"
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "query_graph",
+      "source": {
+        "path": "test/integration/codebase/tools/conftest.py",
+        "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+        "line": 276,
+        "end_line": 276,
+        "cell": null
+      },
+      "disposition": "definition_link_resolved_test_only",
+      "reason": "Fixture imports function from package re-export and registers it on local test Agent; not an additional application agent.",
+      "witnesses": [
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 18,
+          "end_line": 24,
+          "cell": null
+        },
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 267,
+          "end_line": 280,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/__init__.py",
+          "blob_sha": "a7309bc2ddf5db91033653f297e8b9ab1cd4c982",
+          "line": 3,
+          "end_line": 14,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/query_graph.py",
+          "blob_sha": "6a1229635a4a8ad126e73689b44122adc0068d22",
+          "line": 21,
+          "end_line": 21,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "retrieve_code",
+      "source": {
+        "path": "test/integration/codebase/tools/conftest.py",
+        "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+        "line": 277,
+        "end_line": 277,
+        "cell": null
+      },
+      "disposition": "definition_link_resolved_test_only",
+      "reason": "Fixture imports function from package re-export and registers it on local test Agent; not an additional application agent.",
+      "witnesses": [
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 18,
+          "end_line": 24,
+          "cell": null
+        },
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 267,
+          "end_line": 280,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/__init__.py",
+          "blob_sha": "a7309bc2ddf5db91033653f297e8b9ab1cd4c982",
+          "line": 3,
+          "end_line": 14,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/retrieve_code.py",
+          "blob_sha": "c212b8487158a6218adb6890b52749d8757bc0f5",
+          "line": 24,
+          "end_line": 24,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "file_read",
+      "source": {
+        "path": "test/integration/codebase/tools/conftest.py",
+        "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+        "line": 278,
+        "end_line": 278,
+        "cell": null
+      },
+      "disposition": "definition_link_resolved_test_only",
+      "reason": "Fixture imports function from package re-export and registers it on local test Agent; not an additional application agent.",
+      "witnesses": [
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 18,
+          "end_line": 24,
+          "cell": null
+        },
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 267,
+          "end_line": 280,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/__init__.py",
+          "blob_sha": "a7309bc2ddf5db91033653f297e8b9ab1cd4c982",
+          "line": 3,
+          "end_line": 14,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/file_read.py",
+          "blob_sha": "00e5662d077ca47f554c1163136793c972e9f60e",
+          "line": 23,
+          "end_line": 23,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "directory_lister",
+      "source": {
+        "path": "test/integration/codebase/tools/conftest.py",
+        "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+        "line": 279,
+        "end_line": 279,
+        "cell": null
+      },
+      "disposition": "definition_link_resolved_test_only",
+      "reason": "Fixture imports function from package re-export and registers it on local test Agent; not an additional application agent.",
+      "witnesses": [
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 18,
+          "end_line": 24,
+          "cell": null
+        },
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 267,
+          "end_line": 280,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/__init__.py",
+          "blob_sha": "a7309bc2ddf5db91033653f297e8b9ab1cd4c982",
+          "line": 3,
+          "end_line": 14,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/directory_lister.py",
+          "blob_sha": "dc8f22a37bf298d67041ce72800f183c61669bbf",
+          "line": 21,
+          "end_line": 21,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "codebase_shell",
+      "source": {
+        "path": "test/integration/codebase/tools/conftest.py",
+        "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+        "line": 280,
+        "end_line": 280,
+        "cell": null
+      },
+      "disposition": "definition_link_resolved_test_only",
+      "reason": "Fixture imports function from package re-export and registers it on local test Agent; not an additional application agent.",
+      "witnesses": [
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 18,
+          "end_line": 24,
+          "cell": null
+        },
+        {
+          "path": "test/integration/codebase/tools/conftest.py",
+          "blob_sha": "c9dbdf262cbd9af7a638d7684df29540f71ee823",
+          "line": 267,
+          "end_line": 280,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/__init__.py",
+          "blob_sha": "a7309bc2ddf5db91033653f297e8b9ab1cd4c982",
+          "line": 3,
+          "end_line": 14,
+          "cell": null
+        },
+        {
+          "path": "src/shotgun/agents/tools/codebase/codebase_shell.py",
+          "blob_sha": "4ac2e7e112bc83e293fe0f5314dc11d80389a41c",
+          "line": 57,
+          "end_line": 57,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "test_tool",
+      "source": {
+        "path": "test/unit/agents/tools/test_tool_registry.py",
+        "blob_sha": "52e4d5122feb05baf07cee412671a7d8372bdc92",
+        "line": 15,
+        "end_line": 15,
+        "cell": null
+      },
+      "disposition": "negative_metadata_not_agent_registration",
+      "reason": "Decorator records display/category configuration; test asserts metadata, not SDK binding.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/tools/registry.py",
+          "blob_sha": "fb329da69f84f2f418ff261ec294830a73119762",
+          "line": 144,
+          "end_line": 161,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "hidden_tool",
+      "source": {
+        "path": "test/unit/agents/tools/test_tool_registry.py",
+        "blob_sha": "52e4d5122feb05baf07cee412671a7d8372bdc92",
+        "line": 48,
+        "end_line": 48,
+        "cell": null
+      },
+      "disposition": "negative_metadata_not_agent_registration",
+      "reason": "Decorator records display/category configuration; test asserts metadata, not SDK binding.",
+      "witnesses": [
+        {
+          "path": "src/shotgun/agents/tools/registry.py",
+          "blob_sha": "fb329da69f84f2f418ff261ec294830a73119762",
+          "line": 144,
+          "end_line": 161,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "mcp_tool_wrapper",
+      "source": {
+        "path": "mcp_agent_multi_transport.py",
+        "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+        "line": 221,
+        "end_line": 221,
+        "cell": null
+      },
+      "disposition": "wrapper_definition_resolved_catalogue_unresolved",
+      "reason": "Local closure definition and class-scoped self.agent lifecycle resolved. Tool identity is taken from runtime catalogue entry; cannot enumerate actual remote names or granted callability.",
+      "witnesses": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 190,
+          "end_line": 221,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 63,
+          "end_line": 63,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line": 250,
+          "end_line": 259,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "mcp_tool_wrapper",
+      "source": {
+        "path": "mcp_agent_sse.py",
+        "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+        "line": 187,
+        "end_line": 187,
+        "cell": null
+      },
+      "disposition": "wrapper_definition_resolved_catalogue_unresolved",
+      "reason": "Local closure definition and class-scoped self.agent lifecycle resolved. Tool identity is taken from runtime catalogue entry; cannot enumerate actual remote names or granted callability.",
+      "witnesses": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "line": 155,
+          "end_line": 187,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "line": 209,
+          "end_line": 218,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "mcp_tool_wrapper",
+      "source": {
+        "path": "mcp_agent_streamable.py",
+        "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+        "line": 187,
+        "end_line": 187,
+        "cell": null
+      },
+      "disposition": "wrapper_definition_resolved_catalogue_unresolved",
+      "reason": "Local closure definition and class-scoped self.agent lifecycle resolved. Tool identity is taken from runtime catalogue entry; cannot enumerate actual remote names or granted callability.",
+      "witnesses": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "line": 155,
+          "end_line": 187,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "line": 51,
+          "end_line": 51,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "line": 209,
+          "end_line": 218,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "mcp_tool_wrapper",
+      "source": {
+        "path": "mcp_agent_with_custom_client.py",
+        "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+        "line": 153,
+        "end_line": 153,
+        "cell": null
+      },
+      "disposition": "wrapper_definition_resolved_catalogue_unresolved",
+      "reason": "Local closure definition and class-scoped self.agent lifecycle resolved. Tool identity is taken from runtime catalogue entry; cannot enumerate actual remote names or granted callability.",
+      "witnesses": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "line": 135,
+          "end_line": 153,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "line": 44,
+          "end_line": 44,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "line": 178,
+          "end_line": 187,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "mcp_tool_wrapper",
+      "source": {
+        "path": "mcp_agent_with_standard_client.py",
+        "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+        "line": 189,
+        "end_line": 189,
+        "cell": null
+      },
+      "disposition": "wrapper_definition_resolved_catalogue_unresolved",
+      "reason": "Local closure definition and class-scoped self.agent lifecycle resolved. Tool identity is taken from runtime catalogue entry; cannot enumerate actual remote names or granted callability.",
+      "witnesses": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "line": 157,
+          "end_line": 189,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "line": 50,
+          "end_line": 50,
+          "cell": null
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "line": 211,
+          "end_line": 220,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-169",
+      "repository": "badlydrawnrod/agent-c",
+      "source_sha": "9789e93dab47c4bd38ccc6fe19c3761f611d09e4",
+      "prior_kind": "declared_tools_binding",
+      "subject": "tools",
+      "source": {
+        "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+        "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+        "line": 70,
+        "end_line": 70,
+        "cell": null
+      },
+      "disposition": "literal_set_resolved",
+      "reason": "Nine literal Tool declarations in factory list; four explicit approval flags. Installed SDK enforcement unverified.",
+      "witnesses": [
+        {
+          "path": "src/agentc/core/backends/pydantic_ai/factory.py",
+          "blob_sha": "6f021fdfdcb72c695f88c1d0574b72744d6fe667",
+          "line": 55,
+          "end_line": 74,
+          "cell": null
+        }
+      ],
+      "tool_symbols": [
+        "list_files",
+        "glob_paths",
+        "search_files",
+        "read_file",
+        "ask_user",
+        "create_file",
+        "edit_file",
+        "apply_hunks",
+        "run_command"
+      ]
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "declared_tools_binding",
+      "subject": "tools",
+      "source": {
+        "path": "pydantic_collab/_types.py",
+        "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+        "line": 427,
+        "end_line": 427,
+        "cell": null
+      },
+      "disposition": "parameterized_set_unresolved",
+      "reason": "Only constructs SDK agent when agent is None; tools passed through constructor. Each wrapper invocation needs its own list; existing agent wrapper is not a new SDK agent.",
+      "witnesses": [
+        {
+          "path": "pydantic_collab/_types.py",
+          "blob_sha": "4d2a862ce195a5c155197ed165acd616d0eaad9d",
+          "line": 426,
+          "end_line": 454,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "func_",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line": 1198,
+        "end_line": 1198,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_parameterized_toolset",
+      "reason": "Receiver ts is selected FunctionToolset from _get_ts_by_agents; None uses shared user toolset, explicit names/objects use per-agent toolsets. Callable and selector parameters are invocation dependent.",
+      "witnesses": [
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1193,
+          "end_line": 1213,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "registration_style": "context"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "func_",
+      "source": {
+        "path": "pydantic_collab/collab.py",
+        "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+        "line": 1317,
+        "end_line": 1317,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_parameterized_toolset",
+      "reason": "Receiver ts is selected FunctionToolset from _get_ts_by_agents; None uses shared user toolset, explicit names/objects use per-agent toolsets. Callable and selector parameters are invocation dependent.",
+      "witnesses": [
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1312,
+          "end_line": 1332,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "registration_style": "plain"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "add_numbers",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 38,
+        "end_line": 38,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 36,
+          "end_line": 39,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "add_numbers",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 52,
+        "end_line": 52,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 50,
+          "end_line": 53,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "only_for_a",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 67,
+        "end_line": 67,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 65,
+          "end_line": 68,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "AgentA"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "for_a_and_b",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 86,
+        "end_line": 86,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 84,
+          "end_line": 87,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "AgentA,AgentB"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "tool_one",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 104,
+        "end_line": 104,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 102,
+          "end_line": 105,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "tool_two",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 108,
+        "end_line": 108,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 102,
+          "end_line": 109,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "get_info",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 124,
+        "end_line": 124,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 122,
+          "end_line": 125,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "get_info",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 137,
+        "end_line": 137,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 135,
+          "end_line": 138,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "only_b_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 151,
+        "end_line": 151,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 149,
+          "end_line": 152,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "AgentB"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "increment",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 205,
+        "end_line": 205,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 201,
+          "end_line": 206,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "b_only_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 234,
+        "end_line": 234,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 228,
+          "end_line": 235,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "AgentB"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "a_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 257,
+        "end_line": 257,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 255,
+          "end_line": 258,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "collab_a wraps AgentA"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "async_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 272,
+        "end_line": 272,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 270,
+          "end_line": 273,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "my_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 285,
+        "end_line": 285,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 283,
+          "end_line": 286,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "documented_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 298,
+        "end_line": 298,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 296,
+          "end_line": 299,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "decorator_tool",
+      "source": {
+        "path": "tests/test_decorators.py",
+        "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+        "line": 349,
+        "end_line": 349,
+        "cell": null
+      },
+      "disposition": "receiver_resolved_test_only",
+      "reason": "Collab decorator delegates to shared or selected toolset, with fixture-scoped agent set; source test registration, not application inventory.",
+      "witnesses": [
+        {
+          "path": "tests/test_decorators.py",
+          "blob_sha": "dda4e428e1741a441236c582ee39e0f261fd0d2d",
+          "line": 345,
+          "end_line": 350,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 1091,
+          "end_line": 1110,
+          "cell": null
+        },
+        {
+          "path": "pydantic_collab/collab.py",
+          "blob_sha": "682893a24522e982dbcfb2a29e2b2ab7f3c239de",
+          "line": 751,
+          "end_line": 760,
+          "cell": null
+        }
+      ],
+      "selector": "shared"
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.get_issues",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 35,
+        "end_line": 35,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 35,
+          "end_line": 38,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.create_issue",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 40,
+        "end_line": 40,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 45,
+          "end_line": 48,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.create_branch",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 45,
+        "end_line": 45,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 51,
+          "end_line": 54,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.push_file",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 50,
+        "end_line": 50,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 62,
+          "end_line": 65,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.push_files",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 55,
+        "end_line": 55,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 68,
+          "end_line": 71,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.create_pull_request",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 60,
+        "end_line": 60,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 74,
+          "end_line": 77,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.get_pull_requests",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 65,
+        "end_line": 65,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 80,
+          "end_line": 83,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-176",
+      "repository": "djaboxx/template-ai-chat-stack",
+      "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+      "prior_kind": "agent_registration_declaration",
+      "subject": "GitHubService.get_file_content",
+      "source": {
+        "path": "ai_service.py",
+        "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+        "line": 70,
+        "end_line": 70,
+        "cell": null
+      },
+      "disposition": "definition_candidate_import_unresolved",
+      "reason": "Matching method in backend service confirmed, but root template uses relative .github_service import and that sibling does not exist in pinned tree. Do not infer that root template is executable or that backend mock grants this tool.",
+      "witnesses": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "line": 7,
+          "end_line": 8,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/github_service.py",
+          "blob_sha": "2f555e8d6e18ecba644ba7f7a74a1c0691c5801a",
+          "line": 85,
+          "end_line": 88,
+          "cell": null
+        },
+        {
+          "path": "backend/app/services/ai_service.py",
+          "blob_sha": "066b859e7d9601bc9325bf14e93756ac3b5b1417",
+          "line": 42,
+          "end_line": 87,
+          "cell": null
+        }
+      ]
+    },
+    {
+      "case_id": "rw-177",
+      "repository": "JUN176/exp-agent",
+      "source_sha": "e20250253039d4148ab8caca293a4cfef0f214af",
+      "prior_kind": "unresolved_registration_receiver",
+      "subject": "BinOp",
+      "source": {
+        "path": "opentitan/util/otbn_build.py",
+        "blob_sha": "4308a5a1e687f393d91723f70316086e4cdeae10",
+        "line": 90,
+        "end_line": 90,
+        "cell": null
+      },
+      "disposition": "negative_build_tool_not_agent_registration",
+      "reason": "run_tool invokes build command or callable with output file arguments; not an agent registration.",
+      "witnesses": [
+        {
+          "path": "opentitan/util/otbn_build.py",
+          "blob_sha": "4308a5a1e687f393d91723f70316086e4cdeae10",
+          "line": 71,
+          "end_line": 94,
+          "cell": null
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "conditional_set_resolved": 2,
+    "config_dependent_set_unresolved": 1,
+    "literal_set_resolved": 2,
+    "parameterized_set_unresolved": 3,
+    "definition_link_resolved_test_only": 5,
+    "negative_metadata_not_agent_registration": 2,
+    "wrapper_definition_resolved_catalogue_unresolved": 5,
+    "receiver_resolved_parameterized_toolset": 2,
+    "receiver_resolved_test_only": 16,
+    "definition_candidate_import_unresolved": 8,
+    "negative_build_tool_not_agent_registration": 1
+  },
+  "reference_complete": false,
+  "certified_accuracy": null
+}

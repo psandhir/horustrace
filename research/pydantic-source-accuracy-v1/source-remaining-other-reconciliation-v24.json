@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "revision": "v24",
+  "prior_commit": "a44f04bdc316c45703e39502a3af4bb6ef94f594",
+  "method": "Exact source anchored disposition of remaining V21 miscellaneous constructor-binding / MCP-prompt lexical candidates. Direct source review and original AST records; distinguish custom and other frameworks without asserting absence of their agentic behavior.",
+  "counts": {
+    "prior_other_rows": 22,
+    "source_dispositions": 22,
+    "remaining_unclassified_other_rows": 0,
+    "strict_full_body_bounded_scopes": 26,
+    "source_reference_complete": false,
+    "certified_precision": null,
+    "certified_recall": null
+  },
+  "cases": [
+    {
+      "case_id": "rw-154",
+      "repository": "aws-samples/sample-agentic-platform",
+      "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+      "resolutions": [
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/3_agent_tools.ipynb",
+            "blob_sha": "daa00123ca76e07189429e605ca9c3fead5e88f7",
+            "cell": 10,
+            "line_start": 23,
+            "line_end": 23
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/3_agent_tools.ipynb",
+            "blob_sha": "daa00123ca76e07189429e605ca9c3fead5e88f7",
+            "cell": 13,
+            "line_start": 5,
+            "line_end": 5
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/3_agent_tools.ipynb",
+            "blob_sha": "daa00123ca76e07189429e605ca9c3fead5e88f7",
+            "cell": 19,
+            "line_start": 26,
+            "line_end": 26
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/4_agent_retrieval.ipynb",
+            "blob_sha": "46835bbb3ef1308fcb9f8adc0063118e19fff77d",
+            "cell": 9,
+            "line_start": 41,
+            "line_end": 41
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+            "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+            "cell": 14,
+            "line_start": 35,
+            "line_end": 35
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module4/notebooks/4_agentcore_tool_browser.ipynb",
+            "blob_sha": "9799f536a2c18685a44b1299315f2cea3fc7cc43",
+            "cell": 7,
+            "line_start": 19,
+            "line_end": 19
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+            "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+            "cell": 19,
+            "line_start": 94,
+            "line_end": 94
+          },
+          "symbol": "LLMRequest",
+          "disposition": "protocol_data_model",
+          "reason": "LLMRequest is a BaseModel input record; not an agent constructor. Direct model calls that consume the record remain separate.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/models/llm_models.py",
+              "blob_sha": "93966868b32da705147ccf97ed2af53f3a694ac6",
+              "cell": null,
+              "line_start": 24,
+              "line_end": 30
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/3_agent_tools.ipynb",
+            "blob_sha": "daa00123ca76e07189429e605ca9c3fead5e88f7",
+            "cell": 21,
+            "line_start": 8,
+            "line_end": 8
+          },
+          "symbol": "ToolCallingAgent",
+          "disposition": "custom_agent_wrapper_non_pydantic_sdk",
+          "reason": "Custom agentic tool-loop wrapper with explicit call_llm and execute_tools methods; preserve custom architecture role without adding a Pydantic SDK constructor.",
+          "witnesses": [
+            {
+              "path": "labs/module3/notebooks/3_agent_tools.ipynb",
+              "blob_sha": "daa00123ca76e07189429e605ca9c3fead5e88f7",
+              "cell": 19,
+              "line_start": 16,
+              "line_end": 96
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/4_agent_retrieval.ipynb",
+            "blob_sha": "46835bbb3ef1308fcb9f8adc0063118e19fff77d",
+            "cell": 11,
+            "line_start": 29,
+            "line_end": 29
+          },
+          "symbol": "ToolCallingAgent",
+          "disposition": "custom_agent_wrapper_non_pydantic_sdk",
+          "reason": "Custom retrieval/tool-loop wrapper; not a PydanticAI Agent constructor.",
+          "witnesses": [
+            {
+              "path": "labs/module3/notebooks/4_agent_retrieval.ipynb",
+              "blob_sha": "46835bbb3ef1308fcb9f8adc0063118e19fff77d",
+              "cell": 9,
+              "line_start": 31,
+              "line_end": 111
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module4/notebooks/4_agentcore_tool_browser.ipynb",
+            "blob_sha": "9799f536a2c18685a44b1299315f2cea3fc7cc43",
+            "cell": 16,
+            "line_start": 2,
+            "line_end": 2
+          },
+          "symbol": "ToolCallingAgent",
+          "disposition": "custom_agent_wrapper_non_pydantic_sdk",
+          "reason": "Custom tool-calling wrapper, not PydanticAI SDK constructor.",
+          "witnesses": [
+            {
+              "path": "labs/module4/notebooks/4_agentcore_tool_browser.ipynb",
+              "blob_sha": "9799f536a2c18685a44b1299315f2cea3fc7cc43",
+              "cell": 7,
+              "line_start": 9,
+              "line_end": 92
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+            "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+            "cell": 10,
+            "line_start": 14,
+            "line_end": 14
+          },
+          "symbol": "LangChainAgent",
+          "disposition": "other_framework_wrapper",
+          "reason": "Uses LangGraph create_react_agent; no Pydantic SDK identity.",
+          "witnesses": [
+            {
+              "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+              "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+              "cell": 9,
+              "line_start": 19,
+              "line_end": 47
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+            "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+            "cell": 21,
+            "line_start": 10,
+            "line_end": 10
+          },
+          "symbol": "PydanticAIAgent",
+          "disposition": "pydantic_wrapper_invocation",
+          "reason": "Wrapper instantiation uses existing constructor template in cell 20 line 9. Not additive SDK identity.",
+          "witnesses": [
+            {
+              "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+              "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+              "cell": 20,
+              "line_start": 4,
+              "line_end": 21
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/agentic_platform/core/converter/llm_request_converters.py",
+            "blob_sha": "3764914c7ca02ea3cdfec230579532e8a10c017d",
+            "cell": null,
+            "line_start": 147,
+            "line_end": 147
+          },
+          "symbol": "cls.convert_tool_spec",
+          "disposition": "provider_tool_schema_conversion",
+          "reason": "Builds Bedrock tool config schema and tool-choice mapping; not executable tool implementation or additional registration.",
+          "witnesses": [
+            {
+              "path": "src/agentic_platform/core/converter/llm_request_converters.py",
+              "blob_sha": "3764914c7ca02ea3cdfec230579532e8a10c017d",
+              "cell": null,
+              "line_start": 111,
+              "line_end": 134
+            }
+          ],
+          "runtime_authority_verified": false
+        }
+      ],
+      "reference_complete": false
+    },
+    {
+      "case_id": "rw-155",
+      "repository": "shotgun-sh/shotgun",
+      "source_sha": "4d344d5a46aafc815de441ff670d4131187f33e6",
+      "resolutions": [
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/agents/tools/web_search/openai.py",
+            "blob_sha": "535ce1c0d5f9e2fee30bab171ae01208b32fa23d",
+            "cell": null,
+            "line_start": 91,
+            "line_end": 91
+          },
+          "symbol": "client.responses.create",
+          "disposition": "conditional_provider_hosted_tool_call",
+          "reason": "Direct OpenAI Responses request with hosted web_search; provider/model/proxy conditions and agent binding must remain distinct. Not new Agent.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/tools/web_search/openai.py",
+              "blob_sha": "535ce1c0d5f9e2fee30bab171ae01208b32fa23d",
+              "cell": null,
+              "line_start": 75,
+              "line_end": 111
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/agents/tools/web_search/openai_compatible.py",
+            "blob_sha": "5b0b381ef1b100bd8847c95f42ec451b3e36debd",
+            "cell": null,
+            "line_start": 85,
+            "line_end": 85
+          },
+          "symbol": "client.responses.create",
+          "disposition": "conditional_provider_hosted_tool_call",
+          "reason": "Direct OpenAI-compatible Responses request with hosted web_search. Destination/model configuration conditional, not extra Agent.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/agents/tools/web_search/openai_compatible.py",
+              "blob_sha": "5b0b381ef1b100bd8847c95f42ec451b3e36debd",
+              "cell": null,
+              "line_start": 70,
+              "line_end": 104
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/cli/config.py",
+            "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+            "cell": null,
+            "line_start": 73,
+            "line_end": 73
+          },
+          "symbol": "typer.prompt",
+          "disposition": "operator_credential_ingress",
+          "reason": "Interactive operator credential entry with hide_input; not MCP prompt declaration. Storage/runtime credential handling remains separate.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/cli/config.py",
+              "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+              "cell": null,
+              "line_start": 70,
+              "line_end": 81
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/cli/config.py",
+            "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+            "cell": null,
+            "line_start": 109,
+            "line_end": 109
+          },
+          "symbol": "typer.prompt",
+          "disposition": "operator_credential_ingress",
+          "reason": "Interactive operator credential entry with hide_input; not MCP prompt declaration. Storage/runtime credential handling remains separate.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/cli/config.py",
+              "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+              "cell": null,
+              "line_start": 93,
+              "line_end": 114
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/cli/config.py",
+            "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+            "cell": null,
+            "line_start": 331,
+            "line_end": 331
+          },
+          "symbol": "typer.prompt",
+          "disposition": "operator_credential_ingress",
+          "reason": "Interactive operator credential entry with hide_input; not MCP prompt declaration. Storage/runtime credential handling remains separate.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/cli/config.py",
+              "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+              "cell": null,
+              "line_start": 320,
+              "line_end": 339
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/cli/config.py",
+            "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+            "cell": null,
+            "line_start": 59,
+            "line_end": 59
+          },
+          "symbol": "typer.prompt",
+          "disposition": "operator_input",
+          "reason": "Provider selection input; not MCP prompt.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/cli/config.py",
+              "blob_sha": "8ac9d8179d706f1e059376ebf652598c70a5a642",
+              "cell": null,
+              "line_start": 51,
+              "line_end": 68
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "src/shotgun/tui/services/ollama.py",
+            "blob_sha": "298b4c62737c17b61ea8a7d182eb71ab0e067111",
+            "cell": null,
+            "line_start": 175,
+            "line_end": 175
+          },
+          "symbol": "OllamaModel",
+          "disposition": "model_metadata_schema",
+          "reason": "Pydantic BaseModel metadata record for discovered Ollama model; not agent or model execution.",
+          "witnesses": [
+            {
+              "path": "src/shotgun/tui/services/ollama.py",
+              "blob_sha": "298b4c62737c17b61ea8a7d182eb71ab0e067111",
+              "cell": null,
+              "line_start": 30,
+              "line_end": 46
+            },
+            {
+              "path": "src/shotgun/tui/services/ollama.py",
+              "blob_sha": "298b4c62737c17b61ea8a7d182eb71ab0e067111",
+              "cell": null,
+              "line_start": 161,
+              "line_end": 186
+            }
+          ],
+          "runtime_authority_verified": false
+        }
+      ],
+      "reference_complete": false
+    },
+    {
+      "case_id": "rw-174",
+      "repository": "Unfold-Security/pydantic-collab",
+      "source_sha": "b35097cb7cb5f39cc3d098f51d819c1cfe3a0266",
+      "resolutions": [
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "pydantic_collab/custom_collabs.py",
+            "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+            "cell": null,
+            "line_start": 35,
+            "line_end": 35
+          },
+          "symbol": ".__init__",
+          "disposition": "collab_base_initializer",
+          "reason": "Superclass Collab initialization, not extra SDK constructor. Topology and authority remain per configuration.",
+          "witnesses": [
+            {
+              "path": "pydantic_collab/custom_collabs.py",
+              "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+              "cell": null,
+              "line_start": 35,
+              "line_end": 35
+            }
+          ],
+          "runtime_authority_verified": false
+        },
+        {
+          "prior_disposition": "unresolved_other",
+          "source": {
+            "path": "pydantic_collab/custom_collabs.py",
+            "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+            "cell": null,
+            "line_start": 145,
+            "line_end": 145
+          },
+          "symbol": ".__init__",
+          "disposition": "collab_base_initializer",
+          "reason": "Superclass Collab initialization, not extra SDK constructor. Topology and authority remain per configuration.",
+          "witnesses": [
+            {
+              "path": "pydantic_collab/custom_collabs.py",
+              "blob_sha": "9c80afae85693438484200d56a3d65d3cebf8322",
+              "cell": null,
+              "line_start": 145,
+              "line_end": 145
+            }
+          ],
+          "runtime_authority_verified": false
+        }
+      ],
+      "reference_complete": false
+    }
+  ],
+  "limitations": [
+    "Custom wrappers retained as distinct architecture; not silently excluded from repository.",
+    "Provider hosted-tool availability, operator credential storage and runtime authority remain unverified.",
+    "No scanner accuracy, attack path completeness or full semantic closure claim."
+  ]
+}

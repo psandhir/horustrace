@@ -1,0 +1,1128 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v9b.json",
+  "method": "Full tracked Python review with fixed prompt supplementary evidence; exact pinned tree and blob/line bounds validated, independent/runtime verification not performed.",
+  "cases": [
+    {
+      "case_id": "rw-165",
+      "repository": "abuiles/ramon",
+      "source_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "tree_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+      "scope": "All 12 tracked Python files and active fixed prompt v2.txt; source declarations and selected implementation effects; installed SDK, deployment grants and other config excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "ramon/__init__.py",
+          "blob_sha": "344e06fc6e23439978d3c5816433137497550d34",
+          "line_start": 1,
+          "line_end": 14,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/__main__.py",
+          "blob_sha": "98dcca0c2836ae53d67260be8a5431b855e461bb",
+          "line_start": 1,
+          "line_end": 4,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "line_start": 1,
+          "line_end": 189,
+          "role": "application_agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/cli.py",
+          "blob_sha": "6e08e4b00272bc69ccc5a69ef7ea4f36ca782a51",
+          "line_start": 1,
+          "line_end": 54,
+          "role": "cli",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "line_start": 1,
+          "line_end": 111,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "line_start": 1,
+          "line_end": 118,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/repositories/file_task_repository.py",
+          "blob_sha": "f61d2ed9db0b097e1ff779a2c76af85adbc72d72",
+          "line_start": 1,
+          "line_end": 31,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ramon/repositories/task_repository.py",
+          "blob_sha": "7a90964eebc72e98d6b86bdb5d2b40778128bc6a",
+          "line_start": 1,
+          "line_end": 21,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/__init__.py",
+          "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "line_count": 0,
+          "empty": true,
+          "role": "test",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/test_agent.py",
+          "blob_sha": "c82f6ae88e3652544b6a6155c41bf40865451df5",
+          "line_start": 1,
+          "line_end": 83,
+          "role": "test",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/test_jira.py",
+          "blob_sha": "cacf6e7aedfd0aea02b7e64a36798aa9829b6bcf",
+          "line_start": 1,
+          "line_end": 95,
+          "role": "test",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/test_models.py",
+          "blob_sha": "1644c746b22d9cb618d7ef32633ecca5600dc702",
+          "line_start": 1,
+          "line_end": 234,
+          "role": "test",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "agent",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 39,
+            "line_end": 43
+          },
+          "reason": "Single module-level SDK constructor.",
+          "bindings": [
+            {
+              "name": "agent",
+              "source": {
+                "path": "ramon/agent.py",
+                "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+                "line_start": 40,
+                "line_end": 43
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "get_jira_task_assignee",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 51,
+            "line_end": 61
+          },
+          "reason": "Jira issue assignee read",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 15,
+              "line_end": 19
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 64,
+              "line_end": 77
+            }
+          ]
+        },
+        {
+          "name": "get_jira_task_status",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 64,
+            "line_end": 74
+          },
+          "reason": "Jira status read",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 15,
+              "line_end": 16
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 14,
+              "line_end": 17
+            }
+          ]
+        },
+        {
+          "name": "create_jira_ticket",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 77,
+            "line_end": 84
+          },
+          "reason": "Jira issue creation",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 12,
+              "line_end": 13
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 19,
+              "line_end": 62
+            }
+          ]
+        },
+        {
+          "name": "open_jira_issue_in_browser",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 87,
+            "line_end": 94
+          },
+          "reason": "Browser navigation through local browser API",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 21,
+              "line_end": 22
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 107,
+              "line_end": 118
+            }
+          ]
+        },
+        {
+          "name": "load_all_comments_for_jira_issue",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 97,
+            "line_end": 104
+          },
+          "reason": "Jira comment read",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 24,
+              "line_end": 25
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 93,
+              "line_end": 105
+            }
+          ]
+        },
+        {
+          "name": "add_comment_to_jira_issue",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 107,
+            "line_end": 115
+          },
+          "reason": "Jira comment write",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 27,
+              "line_end": 28
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 79,
+              "line_end": 91
+            }
+          ]
+        },
+        {
+          "name": "archive_task",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 118,
+            "line_end": 125
+          },
+          "reason": "Local task archive",
+          "implementation_sources": [
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 100,
+              "line_end": 111
+            }
+          ]
+        },
+        {
+          "name": "get_task_by_id",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 128,
+            "line_end": 136
+          },
+          "reason": "Task read, may initialize files",
+          "implementation_sources": [
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 79,
+              "line_end": 87
+            }
+          ]
+        },
+        {
+          "name": "get_tasks",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 139,
+            "line_end": 163
+          },
+          "reason": "Task read with status and logical database selection",
+          "implementation_sources": [
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 79,
+              "line_end": 87
+            }
+          ]
+        },
+        {
+          "name": "update_or_create_task",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 166,
+            "line_end": 174
+          },
+          "reason": "Upsert into default tasks store",
+          "implementation_sources": [
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 89,
+              "line_end": 98
+            }
+          ]
+        },
+        {
+          "name": "current_date_time",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 177,
+            "line_end": 183
+          },
+          "reason": "Local clock",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 177,
+              "line_end": 183
+            }
+          ]
+        },
+        {
+          "name": "generate_task_id",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 186,
+            "line_end": 189
+          },
+          "reason": "ID generation",
+          "implementation_sources": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 186,
+              "line_end": 189
+            }
+          ]
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "agent",
+          "tool": "get_jira_task_assignee",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 50,
+            "line_end": 50
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "get_jira_task_status",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 63,
+            "line_end": 63
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "create_jira_ticket",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 76,
+            "line_end": 76
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "open_jira_issue_in_browser",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 86,
+            "line_end": 86
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "load_all_comments_for_jira_issue",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 96,
+            "line_end": 96
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "add_comment_to_jira_issue",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 106,
+            "line_end": 106
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "archive_task",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 117,
+            "line_end": 117
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "get_task_by_id",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 127,
+            "line_end": 127
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "get_tasks",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 138,
+            "line_end": 138
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "update_or_create_task",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 165,
+            "line_end": 165
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "current_date_time",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 176,
+            "line_end": 176
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "agent",
+          "tool": "generate_task_id",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 185,
+            "line_end": 185
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "prompt_loading_declarations": [
+        {
+          "name": "fixed_prompt",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 31,
+            "line_end": 32
+          },
+          "reason": "Fixed text prompt.",
+          "document": {
+            "path": "ramon/prompts/v2.txt",
+            "blob_sha": "ba44fde709e0dd47f4590fc886090f08fa1d6dad",
+            "line_start": 1,
+            "line_end": 36
+          }
+        },
+        {
+          "name": "dynamic_prompt",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 45,
+            "line_end": 48
+          },
+          "reason": "Task summary and environment extension inserted into system instructions."
+        }
+      ],
+      "absence_boundary": "No MCP or executable skill loader in tracked Python; Jira is direct SDK integration, prompt is not a skill.",
+      "negative_claims": [
+        {
+          "name": "jira_wrapper_not_agent",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 10,
+            "line_end": 28
+          },
+          "reason": "Dependency wrapper, not SDK Agent or MCP."
+        },
+        {
+          "name": "deps_not_agent",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 34,
+            "line_end": 37
+          },
+          "reason": "Dataclass."
+        },
+        {
+          "name": "system_prompt_hook_not_tool",
+          "source": {
+            "path": "ramon/agent.py",
+            "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+            "line_start": 45,
+            "line_end": 48
+          },
+          "reason": "Dynamic system prompt callback."
+        },
+        {
+          "name": "cli_reuses_agent",
+          "source": {
+            "path": "ramon/cli.py",
+            "blob_sha": "6e08e4b00272bc69ccc5a69ef7ea4f36ca782a51",
+            "line_start": 19,
+            "line_end": 35
+          },
+          "reason": "Calls imported agent; not new definition."
+        },
+        {
+          "name": "operator_archive_not_registration",
+          "source": {
+            "path": "ramon/cli.py",
+            "blob_sha": "6e08e4b00272bc69ccc5a69ef7ea4f36ca782a51",
+            "line_start": 38,
+            "line_end": 46
+          },
+          "reason": "Separate command."
+        },
+        {
+          "name": "operator_summary_not_registration",
+          "source": {
+            "path": "ramon/cli.py",
+            "blob_sha": "6e08e4b00272bc69ccc5a69ef7ea4f36ca782a51",
+            "line_start": 48,
+            "line_end": 54
+          },
+          "reason": "Separate command."
+        },
+        {
+          "name": "task_model_not_agent",
+          "source": {
+            "path": "ramon/models.py",
+            "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+            "line_start": 17,
+            "line_end": 26
+          },
+          "reason": "Data schema."
+        },
+        {
+          "name": "file_repository_not_bound",
+          "source": {
+            "path": "ramon/repositories/file_task_repository.py",
+            "blob_sha": "f61d2ed9db0b097e1ff779a2c76af85adbc72d72",
+            "line_start": 8,
+            "line_end": 31
+          },
+          "reason": "Alternative repository implementation not used by reviewed agent or CLI."
+        },
+        {
+          "name": "abstract_repository_not_tool",
+          "source": {
+            "path": "ramon/repositories/task_repository.py",
+            "blob_sha": "7a90964eebc72e98d6b86bdb5d2b40778128bc6a",
+            "line_start": 6,
+            "line_end": 21
+          },
+          "reason": "Abstract interface."
+        },
+        {
+          "name": "commented_test_not_execution",
+          "source": {
+            "path": "tests/test_agent.py",
+            "blob_sha": "c82f6ae88e3652544b6a6155c41bf40865451df5",
+            "line_start": 41,
+            "line_end": 83
+          },
+          "reason": "Commented-out test model calls."
+        },
+        {
+          "name": "mock_jira_not_real_provider",
+          "source": {
+            "path": "tests/test_jira.py",
+            "blob_sha": "cacf6e7aedfd0aea02b7e64a36798aa9829b6bcf",
+            "line_start": 13,
+            "line_end": 32
+          },
+          "reason": "Mocked test client."
+        },
+        {
+          "name": "test_wrapper_not_agent",
+          "source": {
+            "path": "tests/test_models.py",
+            "blob_sha": "1644c746b22d9cb618d7ef32633ecca5600dc702",
+            "line_start": 139,
+            "line_end": 148
+          },
+          "reason": "Wrapper and mocked method."
+        },
+        {
+          "name": "reexport_not_new_agent",
+          "source": {
+            "path": "ramon/__init__.py",
+            "blob_sha": "344e06fc6e23439978d3c5816433137497550d34",
+            "line_start": 1,
+            "line_end": 14
+          },
+          "reason": "Reexports existing binding."
+        }
+      ],
+      "resources": [
+        {
+          "name": "task_database_files",
+          "source": {
+            "path": "ramon/models.py",
+            "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+            "line_start": 59,
+            "line_end": 77
+          },
+          "reason": "Two environment-rooted fixed files; initialization may create both."
+        },
+        {
+          "name": "jira_client",
+          "source": {
+            "path": "ramon/plugins/jira.py",
+            "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+            "line_start": 6,
+            "line_end": 10
+          },
+          "reason": "Environment-configured server and basic authentication; grants unknown."
+        },
+        {
+          "name": "jira_create",
+          "source": {
+            "path": "ramon/plugins/jira.py",
+            "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+            "line_start": 50,
+            "line_end": 62
+          },
+          "reason": "External issue creation."
+        },
+        {
+          "name": "jira_comment_read",
+          "source": {
+            "path": "ramon/plugins/jira.py",
+            "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+            "line_start": 93,
+            "line_end": 105
+          },
+          "reason": "Reads author and body."
+        },
+        {
+          "name": "jira_comment_write",
+          "source": {
+            "path": "ramon/plugins/jira.py",
+            "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+            "line_start": 79,
+            "line_end": 91
+          },
+          "reason": "External issue comment mutation."
+        },
+        {
+          "name": "browser",
+          "source": {
+            "path": "ramon/plugins/jira.py",
+            "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+            "line_start": 107,
+            "line_end": 118
+          },
+          "reason": "Local browser opening; no general shell execution established."
+        }
+      ],
+      "controls": [
+        {
+          "name": "jira_required_fields",
+          "source": {
+            "path": "ramon/plugins/jira.py",
+            "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+            "line_start": 33,
+            "line_end": 40
+          },
+          "reason": "Required nonempty fields, not project authorization."
+        },
+        {
+          "name": "prompt_removal_confirmation",
+          "source": {
+            "path": "ramon/prompts/v2.txt",
+            "blob_sha": "ba44fde709e0dd47f4590fc886090f08fa1d6dad",
+            "line_start": 28,
+            "line_end": 32
+          },
+          "reason": "Instruction only; not programmatic approval."
+        },
+        {
+          "name": "prompt_ticket_duplicate_policy",
+          "source": {
+            "path": "ramon/prompts/v2.txt",
+            "blob_sha": "ba44fde709e0dd47f4590fc886090f08fa1d6dad",
+            "line_start": 19,
+            "line_end": 26
+          },
+          "reason": "Instruction only, no duplicate check in create_issue implementation."
+        },
+        {
+          "name": "logical_database_selection",
+          "source": {
+            "path": "ramon/models.py",
+            "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+            "line_start": 79,
+            "line_end": 87
+          },
+          "reason": "Two fixed names, invalid values can leave data uninitialized."
+        },
+        {
+          "name": "test_only_model_requests_disabled",
+          "source": {
+            "path": "tests/test_agent.py",
+            "blob_sha": "c82f6ae88e3652544b6a6155c41bf40865451df5",
+            "line_start": 11,
+            "line_end": 12
+          },
+          "reason": "Test-only control not production gate."
+        }
+      ],
+      "compatibility_candidates": [
+        {
+          "name": "db_argument_ignored",
+          "status": "source_supported_parameter_mismatch",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 165,
+              "line_end": 174
+            },
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 89,
+              "line_end": 98
+            }
+          ],
+          "reason": "Tool declares db but never passes it; always default tasks."
+        },
+        {
+          "name": "get_tasks_default_status_not_enforced",
+          "status": "source_supported_parameter_mismatch",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 138,
+              "line_end": 163
+            }
+          ],
+          "reason": "Docstring says to_do by default; absent status returns all."
+        },
+        {
+          "name": "jira_return_annotation_mismatch",
+          "status": "source_supported_runtime_unverified",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 76,
+              "line_end": 84
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 12,
+              "line_end": 13
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 19,
+              "line_end": 29
+            }
+          ],
+          "reason": "Tool return annotation str but wrapper returns tuple."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw165_jira_comment_to_model",
+          "status": "source_supported_conditional_path",
+          "reason": "External issue comments return through registered tool to agent; content and provider runtime conditional.",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 96,
+              "line_end": 104
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 24,
+              "line_end": 25
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 93,
+              "line_end": 105
+            }
+          ]
+        },
+        {
+          "id": "rw165_jira_create",
+          "status": "source_supported_conditional_path",
+          "reason": "Model-selected project/task reaches authenticated Jira issue creation; actual grants unknown.",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 76,
+              "line_end": 84
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 12,
+              "line_end": 13
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 6,
+              "line_end": 10
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 50,
+              "line_end": 62
+            }
+          ]
+        },
+        {
+          "id": "rw165_jira_comment_write",
+          "status": "source_supported_conditional_path",
+          "reason": "Model-selected issue and comment reach external mutation.",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 106,
+              "line_end": 115
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 27,
+              "line_end": 28
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 79,
+              "line_end": 91
+            }
+          ]
+        },
+        {
+          "id": "rw165_local_task_mutation",
+          "status": "source_supported_conditional_path",
+          "reason": "Registered upsert and archive reach fixed local files; archive rewrites active list and appends archived task, not general deletion.",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 117,
+              "line_end": 125
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 165,
+              "line_end": 174
+            },
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 89,
+              "line_end": 111
+            }
+          ]
+        },
+        {
+          "id": "rw165_task_read_conditional_write",
+          "status": "source_supported_conditional_path",
+          "reason": "Read and system prompt paths may initialize missing task files.",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 45,
+              "line_end": 48
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 127,
+              "line_end": 163
+            },
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 71,
+              "line_end": 87
+            }
+          ]
+        },
+        {
+          "id": "rw165_local_task_to_prompt",
+          "status": "source_supported_conditional_path",
+          "reason": "Task summary inserted into dynamic system prompt; trust boundary depends on task data provenance.",
+          "source_steps": [
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 79,
+              "line_end": 87
+            },
+            {
+              "path": "ramon/models.py",
+              "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+              "line_start": 52,
+              "line_end": 56
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 45,
+              "line_end": 48
+            }
+          ]
+        },
+        {
+          "id": "rw165_browser_navigation",
+          "status": "source_supported_conditional_path",
+          "reason": "Registered tool calls configured Jira browser URL via webbrowser.open; no arbitrary command authority established.",
+          "source_steps": [
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 86,
+              "line_end": 94
+            },
+            {
+              "path": "ramon/agent.py",
+              "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+              "line_start": 21,
+              "line_end": 22
+            },
+            {
+              "path": "ramon/plugins/jira.py",
+              "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+              "line_start": 107,
+              "line_end": 118
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "cli_dependency_wiring",
+          "source": {
+            "path": "ramon/cli.py",
+            "blob_sha": "6e08e4b00272bc69ccc5a69ef7ea4f36ca782a51",
+            "line_start": 24,
+            "line_end": 35
+          },
+          "reason": "Concrete database and Jira wrapper supplied to agent."
+        },
+        {
+          "name": "cli_telemetry",
+          "source": {
+            "path": "ramon/cli.py",
+            "blob_sha": "6e08e4b00272bc69ccc5a69ef7ea4f36ca782a51",
+            "line_start": 12,
+            "line_end": 13
+          },
+          "reason": "Logfire configured conditionally by token; actual data export unknown."
+        },
+        {
+          "name": "db_environment_required",
+          "source": {
+            "path": "ramon/models.py",
+            "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+            "line_start": 59,
+            "line_end": 59
+          },
+          "reason": "Path constructed from environment at import, missing value may fail."
+        },
+        {
+          "name": "test_archive_fixture",
+          "source": {
+            "path": "tests/test_models.py",
+            "blob_sha": "1644c746b22d9cb618d7ef32633ecca5600dc702",
+            "line_start": 159,
+            "line_end": 179
+          },
+          "reason": "Test expectation, not executed in adjudication."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 12,
+    "agent_definitions": 1,
+    "source_agent_bindings": 1,
+    "tool_definitions": 12,
+    "registrations": 12,
+    "selected_negative_claims": 13,
+    "conditional_paths": 7,
+    "anchors_verified": 114
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

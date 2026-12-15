@@ -1,0 +1,2031 @@
+{
+  "schema_version": 1,
+  "scopes": [
+    {
+      "scope_id": "rw-147:agent:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-147:agent_instance:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-147:tool:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-147:typed_edge:unknown",
+      "case_id": "rw-147",
+      "repository": "hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent",
+      "commit_sha": "0369d0675851071e9f2da850951144e2bb022b3f",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-153:agent:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-153:agent_instance:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-153:tool:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-153:typed_edge:unknown",
+      "case_id": "rw-153",
+      "repository": "abhaybhargav/pydanticai-sec-research-assistant",
+      "commit_sha": "26cb40a164787fb2b1b59f9630964f964a7ee64f",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-156:agent:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-156:agent_instance:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "commit_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-157:agent:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-157:agent_instance:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-157:tool:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-157:typed_edge:unknown",
+      "case_id": "rw-157",
+      "repository": "LuizaRubim/chatbot_agent_music",
+      "commit_sha": "54f135d00726cb8d91d8692498ebd03e214b4199",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-152:agent:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-152:agent_instance:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-152:workflow:unknown",
+      "case_id": "rw-152",
+      "repository": "kumarvipu1/agentic-ppt-slide",
+      "commit_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+      "construct": "workflow",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:agent:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "agent",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:agent_instance:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "agent_instance",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:mcp_client:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "mcp_client",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:mcp_server:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "mcp_server",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "typed_edge",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:effective_authority:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "effective_authority",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "case_id": "rw-158",
+      "repository": "newsbubbles/matplotlib_mcp",
+      "commit_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+      "construct": "tool",
+      "source_role": "unknown",
+      "positive_complete": false,
+      "negative_complete": false,
+      "review_method": "model_reviewed",
+      "review_ref": "20261207_pydantic_source_only_first_pass_unblinded",
+      "scanner_blind": false,
+      "negative_method": "Selected local hard negatives only; full repository and negative universe not yet reviewed."
+    }
+  ],
+  "labels": [
+    {
+      "scope_id": "rw-147:agent:unknown",
+      "claim_id": "constructor:agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 105,
+        "line_end": 105
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit SDK Agent constructor assigned to agent; source site, not deployed instance count."
+    },
+    {
+      "scope_id": "rw-147:agent_instance:unknown",
+      "claim_id": "binding:agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 105,
+        "line_end": 105
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding agent. Runtime multiplicity not verified."
+    },
+    {
+      "scope_id": "rw-147:agent:unknown",
+      "claim_id": "nonagent:22",
+      "truth": "negative",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 22,
+        "line_end": 22
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Evidence is a Pydantic BaseModel, not a framework agent."
+    },
+    {
+      "scope_id": "rw-147:tool:unknown",
+      "claim_id": "definition:detect_query_type",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 120,
+        "line_end": 121
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function detect_query_type with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-147:typed_edge:unknown",
+      "claim_id": "register:agent:detect_query_type",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 120,
+        "line_end": 121
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit agent tool decorator registers detect_query_type; source registration only."
+    },
+    {
+      "scope_id": "rw-147:tool:unknown",
+      "claim_id": "definition:resolve_ticker",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 132,
+        "line_end": 133
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function resolve_ticker with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-147:typed_edge:unknown",
+      "claim_id": "register:agent:resolve_ticker",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 132,
+        "line_end": 133
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit agent tool decorator registers resolve_ticker; source registration only."
+    },
+    {
+      "scope_id": "rw-147:tool:unknown",
+      "claim_id": "definition:initial_discovery_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 152,
+        "line_end": 153
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function initial_discovery_search with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-147:typed_edge:unknown",
+      "claim_id": "register:agent:initial_discovery_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 152,
+        "line_end": 153
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit agent tool decorator registers initial_discovery_search; source registration only."
+    },
+    {
+      "scope_id": "rw-147:tool:unknown",
+      "claim_id": "definition:deep_dive_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 181,
+        "line_end": 182
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function deep_dive_search with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-147:typed_edge:unknown",
+      "claim_id": "register:agent:deep_dive_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d1de1785ee6697f5aed20bca5ff3831c0e910ac8",
+        "line_start": 181,
+        "line_end": 182
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit agent tool decorator registers deep_dive_search; source registration only."
+    },
+    {
+      "scope_id": "rw-153:agent:unknown",
+      "claim_id": "constructor:research_agent",
+      "truth": "positive",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 30,
+        "line_end": 30
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit SDK Agent constructor assigned to research_agent; source site, not deployed instance count."
+    },
+    {
+      "scope_id": "rw-153:agent_instance:unknown",
+      "claim_id": "binding:research_agent",
+      "truth": "positive",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 30,
+        "line_end": 30
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding research_agent. Runtime multiplicity not verified."
+    },
+    {
+      "scope_id": "rw-153:agent:unknown",
+      "claim_id": "nonagent:21",
+      "truth": "negative",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 21,
+        "line_end": 21
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. ResearchOutput is a Pydantic BaseModel, not a framework agent."
+    },
+    {
+      "scope_id": "rw-153:tool:unknown",
+      "claim_id": "definition:search_in_tavily",
+      "truth": "positive",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 44,
+        "line_end": 45
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function search_in_tavily with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-153:typed_edge:unknown",
+      "claim_id": "register:research_agent:search_in_tavily",
+      "truth": "positive",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 44,
+        "line_end": 45
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit research_agent tool decorator registers search_in_tavily; source registration only."
+    },
+    {
+      "scope_id": "rw-153:tool:unknown",
+      "claim_id": "definition:write_to_md_file",
+      "truth": "positive",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 56,
+        "line_end": 57
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function write_to_md_file with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-153:typed_edge:unknown",
+      "claim_id": "register:research_agent:write_to_md_file",
+      "truth": "positive",
+      "source": {
+        "path": "research_agent.py",
+        "blob_sha": "7d790bc31c31b79d7e945c62f0bb89c594ed1173",
+        "line_start": 56,
+        "line_end": 57
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit research_agent tool decorator registers write_to_md_file; source registration only."
+    },
+    {
+      "scope_id": "rw-156:agent:unknown",
+      "claim_id": "constructor:rag_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 55,
+        "line_end": 55
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit SDK Agent constructor assigned to rag_agent; source site, not deployed instance count."
+    },
+    {
+      "scope_id": "rw-156:agent_instance:unknown",
+      "claim_id": "binding:rag_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 55,
+        "line_end": 55
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding rag_agent. Runtime multiplicity not verified."
+    },
+    {
+      "scope_id": "rw-156:agent:unknown",
+      "claim_id": "nonagent:39",
+      "truth": "negative",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 39,
+        "line_end": 39
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. AgentDependencies is a dependency class, not an Agent constructor."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:vector_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 63,
+        "line_end": 64
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function vector_search with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:vector_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 63,
+        "line_end": 64
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers vector_search; source registration only."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:graph_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 103,
+        "line_end": 104
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function graph_search with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:graph_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 103,
+        "line_end": 104
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers graph_search; source registration only."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:hybrid_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 138,
+        "line_end": 139
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function hybrid_search with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:hybrid_search",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 138,
+        "line_end": 139
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers hybrid_search; source registration only."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:get_document",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 181,
+        "line_end": 182
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function get_document with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:get_document",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 181,
+        "line_end": 182
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers get_document; source registration only."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:list_documents",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 217,
+        "line_end": 218
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function list_documents with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:list_documents",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 217,
+        "line_end": 218
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers list_documents; source registration only."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:get_entity_relationships",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 254,
+        "line_end": 255
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function get_entity_relationships with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:get_entity_relationships",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 254,
+        "line_end": 255
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers get_entity_relationships; source registration only."
+    },
+    {
+      "scope_id": "rw-156:tool:unknown",
+      "claim_id": "definition:get_entity_timeline",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 282,
+        "line_end": 283
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function get_entity_timeline with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-156:typed_edge:unknown",
+      "claim_id": "register:rag_agent:get_entity_timeline",
+      "truth": "positive",
+      "source": {
+        "path": "agent/agent.py",
+        "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+        "line_start": 282,
+        "line_end": 283
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit rag_agent tool decorator registers get_entity_timeline; source registration only."
+    },
+    {
+      "scope_id": "rw-157:agent:unknown",
+      "claim_id": "constructor:agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 8,
+        "line_end": 8
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit SDK Agent constructor assigned to agent; source site, not deployed instance count."
+    },
+    {
+      "scope_id": "rw-157:agent_instance:unknown",
+      "claim_id": "binding:agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 8,
+        "line_end": 8
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding agent. Runtime multiplicity not verified."
+    },
+    {
+      "scope_id": "rw-157:agent:unknown",
+      "claim_id": "nonagent:59",
+      "truth": "negative",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 59,
+        "line_end": 59
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. start_chat is a function, not an Agent constructor."
+    },
+    {
+      "scope_id": "rw-157:tool:unknown",
+      "claim_id": "definition:consult_policies",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 26,
+        "line_end": 27
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function consult_policies with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-157:typed_edge:unknown",
+      "claim_id": "register:agent:consult_policies",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 26,
+        "line_end": 27
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit agent tool decorator registers consult_policies; source registration only."
+    },
+    {
+      "scope_id": "rw-157:tool:unknown",
+      "claim_id": "definition:execute_sql",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 37,
+        "line_end": 38
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Function execute_sql with SDK tool registration decorator."
+    },
+    {
+      "scope_id": "rw-157:typed_edge:unknown",
+      "claim_id": "register:agent:execute_sql",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "437c40273c44b1a0b5ed29f2a2d4a40dc5f5a8f9",
+        "line_start": 37,
+        "line_end": 38
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit agent tool decorator registers execute_sql; source registration only."
+    },
+    {
+      "scope_id": "rw-152:agent:unknown",
+      "claim_id": "constructor:planner_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 64,
+        "line_end": 64
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit PydanticAI Agent constructor planner_agent."
+    },
+    {
+      "scope_id": "rw-152:agent_instance:unknown",
+      "claim_id": "binding:planner_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 64,
+        "line_end": 64
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding planner_agent; graph may invoke it repeatedly."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:planner_agent:get_column_list",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 68,
+        "line_end": 68
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(get_column_list) included in planner_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:planner_agent:get_column_description",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 68,
+        "line_end": 68
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(get_column_description) included in planner_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:agent:unknown",
+      "claim_id": "constructor:slide_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 109,
+        "line_end": 109
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit PydanticAI Agent constructor slide_agent."
+    },
+    {
+      "scope_id": "rw-152:agent_instance:unknown",
+      "claim_id": "binding:slide_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 109,
+        "line_end": 109
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding slide_agent; graph may invoke it repeatedly."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:get_source_url",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 111,
+        "line_end": 111
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(get_source_url) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:web_scraper",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 112,
+        "line_end": 112
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(web_scraper) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:python_execution_tool",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 113,
+        "line_end": 113
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(python_execution_tool) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:generate_and_save_image",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 114,
+        "line_end": 114
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(generate_and_save_image) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:graph_generator",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 115,
+        "line_end": 115
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(graph_generator) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:get_column_list",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 116,
+        "line_end": 116
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(get_column_list) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:slide_agent:get_column_description",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 117,
+        "line_end": 117
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(get_column_description) included in slide_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:agent:unknown",
+      "claim_id": "constructor:presentation_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 165,
+        "line_end": 165
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit PydanticAI Agent constructor presentation_agent."
+    },
+    {
+      "scope_id": "rw-152:agent_instance:unknown",
+      "claim_id": "binding:presentation_agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 165,
+        "line_end": 165
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Distinct source binding presentation_agent; graph may invoke it repeatedly."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "register:presentation_agent:generate_powerpoint_slides",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 169,
+        "line_end": 169
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Tool(generate_powerpoint_slides) included in presentation_agent constructor tools list, not proof of runtime call success."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:get_source_url",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 32,
+        "line_end": 32
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool get_source_url."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:web_scraper",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 44,
+        "line_end": 44
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool web_scraper."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:generate_and_save_image",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 88,
+        "line_end": 88
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool generate_and_save_image."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:graph_generator",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 149,
+        "line_end": 149
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool graph_generator."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:python_execution_tool",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 180,
+        "line_end": 180
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool python_execution_tool."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:generate_powerpoint_slides",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 210,
+        "line_end": 210
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool generate_powerpoint_slides."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:get_column_list",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 240,
+        "line_end": 240
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool get_column_list."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "definition:get_column_description",
+      "truth": "positive",
+      "source": {
+        "path": "agent_tools.py",
+        "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+        "line_start": 254,
+        "line_end": 254
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Imported source implementation of registered tool get_column_description."
+    },
+    {
+      "scope_id": "rw-152:agent:unknown",
+      "claim_id": "nonagent:PlannerAgentNode",
+      "truth": "negative",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 225,
+        "line_end": 225
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Pydantic Graph BaseNode orchestration class, not an additional PydanticAI agent."
+    },
+    {
+      "scope_id": "rw-152:tool:unknown",
+      "claim_id": "non_tool:planner_system_prompt",
+      "truth": "negative",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 72,
+        "line_end": 73
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. System prompt callback, not an SDK tool registration."
+    },
+    {
+      "scope_id": "rw-152:workflow:unknown",
+      "claim_id": "graph:planner-slide-presentation",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 282,
+        "line_end": 298
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Graph orchestrates three node classes, each invokes the corresponding underlying agent."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "workflow_transition:planner:slide",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 234,
+        "line_end": 241
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Planner node invokes planner agent and returns SlideAgentNode, graph-mediated transition not model-selected delegation."
+    },
+    {
+      "scope_id": "rw-152:typed_edge:unknown",
+      "claim_id": "workflow_transition:slide:presentation",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+        "line_start": 253,
+        "line_end": 263
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Slide node invokes slide agent in loop, then returns PresentationAgentNode, graph-mediated transition."
+    },
+    {
+      "scope_id": "rw-158:agent:unknown",
+      "claim_id": "constructor:main.agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line_start": 76,
+        "line_end": 76
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit Agent constructor within main."
+    },
+    {
+      "scope_id": "rw-158:agent_instance:unknown",
+      "claim_id": "binding:main.agent",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line_start": 76,
+        "line_end": 76
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. One lexical source agent binding; invocation count unknown."
+    },
+    {
+      "scope_id": "rw-158:mcp_client:unknown",
+      "claim_id": "client:main.mcp_server",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line_start": 68,
+        "line_end": 68
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. SDK MCPServerStdio client config launches local relative mcp_server.py under compatible working directory."
+    },
+    {
+      "scope_id": "rw-158:mcp_server:unknown",
+      "claim_id": "constructor:mcp.initial",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 58,
+        "line_end": 58
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Initial FastMCP construction site, superseded by later assignment before reviewed exports."
+    },
+    {
+      "scope_id": "rw-158:mcp_server:unknown",
+      "claim_id": "constructor:mcp.final",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 77,
+        "line_end": 77
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Second FastMCP construction, receiver of later exported tool declarations."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "bind:main.agent:main.mcp_server",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line_start": 76,
+        "line_end": 76
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Explicit mcp_servers list binds client config to source agent."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "connect:main.mcp_server:local_script",
+      "truth": "positive",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line_start": 68,
+        "line_end": 68
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local script command target is source-visible, successful connection and working directory unverified."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "nonedge:initial_mcp:later_exports",
+      "truth": "negative",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 58,
+        "line_end": 77
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Initial binding is replaced before decorated tools, so later decorators must not be attributed to the first object."
+    },
+    {
+      "scope_id": "rw-158:effective_authority:unknown",
+      "claim_id": "runtime:catalogue_callability",
+      "truth": "unknown",
+      "source": {
+        "path": "agent.py",
+        "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+        "line_start": 76,
+        "line_end": 93
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Installed SDK, successful MCP connection, runtime catalog and actual callability unverified."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:create_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 322,
+        "line_end": 323
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation create_figure."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:create_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 322,
+        "line_end": 323
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of create_figure on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:create_subplots",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 344,
+        "line_end": 345
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation create_subplots."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:create_subplots",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 344,
+        "line_end": 345
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of create_subplots on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:create_subplot_mosaic",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 382,
+        "line_end": 383
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation create_subplot_mosaic."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:create_subplot_mosaic",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 382,
+        "line_end": 383
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of create_subplot_mosaic on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_line",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 407,
+        "line_end": 408
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_line."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_line",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 407,
+        "line_end": 408
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_line on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_scatter",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 430,
+        "line_end": 431
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_scatter."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_scatter",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 430,
+        "line_end": 431
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_scatter on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_bar",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 453,
+        "line_end": 454
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_bar."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_bar",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 453,
+        "line_end": 454
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_bar on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_histogram",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 476,
+        "line_end": 477
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_histogram."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_histogram",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 476,
+        "line_end": 477
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_histogram on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_contour",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 501,
+        "line_end": 502
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_contour."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_contour",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 501,
+        "line_end": 502
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_contour on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_imshow",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 524,
+        "line_end": 525
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_imshow."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_imshow",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 524,
+        "line_end": 525
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_imshow on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_pie",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 549,
+        "line_end": 550
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_pie."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_pie",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 549,
+        "line_end": 550
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_pie on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:create_special_axes",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 574,
+        "line_end": 575
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation create_special_axes."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:create_special_axes",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 574,
+        "line_end": 575
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of create_special_axes on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_polar",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 601,
+        "line_end": 602
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_polar."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_polar",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 601,
+        "line_end": 602
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_polar on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_quiver",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 624,
+        "line_end": 625
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_quiver."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_quiver",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 624,
+        "line_end": 625
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_quiver on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_3d",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 647,
+        "line_end": 648
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_3d."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_3d",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 647,
+        "line_end": 648
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_3d on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_surface_3d",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 670,
+        "line_end": 671
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_surface_3d."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_surface_3d",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 670,
+        "line_end": 671
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_surface_3d on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:configure_axes",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 693,
+        "line_end": 694
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation configure_axes."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:configure_axes",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 693,
+        "line_end": 694
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of configure_axes on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:add_legend",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 716,
+        "line_end": 717
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation add_legend."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:add_legend",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 716,
+        "line_end": 717
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of add_legend on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:add_text",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 739,
+        "line_end": 740
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation add_text."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:add_text",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 739,
+        "line_end": 740
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of add_text on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:save_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 762,
+        "line_end": 763
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation save_figure."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:save_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 762,
+        "line_end": 763
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of save_figure on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:set_style",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 797,
+        "line_end": 798
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation set_style."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:set_style",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 797,
+        "line_end": 798
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of set_style on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:apply_tight_layout",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 820,
+        "line_end": 821
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation apply_tight_layout."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:apply_tight_layout",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 820,
+        "line_end": 821
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of apply_tight_layout on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:set_figure_title",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 841,
+        "line_end": 842
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation set_figure_title."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:set_figure_title",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 841,
+        "line_end": 842
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of set_figure_title on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_boxplot",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 866,
+        "line_end": 867
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_boxplot."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_boxplot",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 866,
+        "line_end": 867
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_boxplot on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_heatmap",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 891,
+        "line_end": 892
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_heatmap."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_heatmap",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 891,
+        "line_end": 892
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_heatmap on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_violinplot",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 916,
+        "line_end": 917
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_violinplot."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_violinplot",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 916,
+        "line_end": 917
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_violinplot on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:plot_errorbar",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 939,
+        "line_end": 940
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation plot_errorbar."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:plot_errorbar",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 939,
+        "line_end": 940
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of plot_errorbar on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:clear_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 962,
+        "line_end": 963
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation clear_figure."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:clear_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 962,
+        "line_end": 963
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of clear_figure on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    },
+    {
+      "scope_id": "rw-158:tool:unknown",
+      "claim_id": "definition:close_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 983,
+        "line_end": 984
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Local FastMCP exported tool implementation close_figure."
+    },
+    {
+      "scope_id": "rw-158:typed_edge:unknown",
+      "claim_id": "exposes:mcp.final:close_figure",
+      "truth": "positive",
+      "source": {
+        "path": "mcp_server.py",
+        "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+        "line_start": 983,
+        "line_end": 984
+      },
+      "reason": "Source-only, model-reviewed, unblinded, partial scope. Decorated export of close_figure on final mcp receiver; EXPOSES_TOOL does not establish AGENT_CAN_CALL."
+    }
+  ]
+}

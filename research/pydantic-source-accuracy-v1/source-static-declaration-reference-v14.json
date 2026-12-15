@@ -1,0 +1,1856 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-graph-ingestion-adjudication-v13c.json",
+  "supersedes": "source-graph-ingestion-adjudication-v13c.json",
+  "method": "Complete tracked Python code-body review across V13c/V14; prior eight Python blob and SQL checks retained, remaining fourteen Python blobs matched to pinned tree. Source anchors validated for path/blob/line bounds; no execution or independent certification.",
+  "cases": [
+    {
+      "case_id": "rw-156",
+      "repository": "Alejandro-Candela/agentic-rag-knowledge-graph",
+      "source_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "tree_sha": "53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85",
+      "scope": "All 22 tracked Python files and supplementary complete SQL schema. Source declaration and selected effects; installed SDK and external graph implementation, non-Python deployment and runtime permissions excluded.",
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "source_population": [
+        {
+          "path": "agent/__init__.py",
+          "blob_sha": "1cba7cb5983826a0e088958ed9ac8d3332acbe60",
+          "bytes": 80,
+          "review_status": "full_source_review",
+          "line_count": 3
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+          "bytes": 8687,
+          "review_status": "full_source_review",
+          "line_count": 310
+        },
+        {
+          "path": "agent/api.py",
+          "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+          "bytes": 21490,
+          "review_status": "full_source_review",
+          "line_count": 665
+        },
+        {
+          "path": "agent/db_utils.py",
+          "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+          "bytes": 14009,
+          "review_status": "full_source_review",
+          "line_count": 513
+        },
+        {
+          "path": "agent/graph_utils.py",
+          "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+          "bytes": 14907,
+          "review_status": "full_source_review",
+          "line_count": 448
+        },
+        {
+          "path": "agent/models.py",
+          "blob_sha": "c6b31d2cde93ca5d0525ec655d80bd8ec00f08de",
+          "bytes": 7515,
+          "review_status": "full_source_review",
+          "line_count": 252
+        },
+        {
+          "path": "agent/prompts.py",
+          "blob_sha": "dcc47d2759fb0d02522f8feccedf854768a728b6",
+          "bytes": 1809,
+          "review_status": "full_source_review",
+          "line_count": 32
+        },
+        {
+          "path": "agent/providers.py",
+          "blob_sha": "3cf908dbbf726b2bc9df6ffdd921ef37d3e14e64",
+          "bytes": 3443,
+          "review_status": "full_source_review",
+          "line_count": 128
+        },
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+          "bytes": 10741,
+          "review_status": "full_source_review",
+          "line_count": 384
+        },
+        {
+          "path": "cli.py",
+          "blob_sha": "a6491c6df68a79f1ff24a328ef3ad47823c213e1",
+          "bytes": 11158,
+          "review_status": "full_source_review",
+          "line_count": 291
+        },
+        {
+          "path": "ingestion/__init__.py",
+          "blob_sha": "87a0d25aad7fd40cadef38811a9969bf323d3c4b",
+          "bytes": 107,
+          "review_status": "full_source_review",
+          "line_count": 3
+        },
+        {
+          "path": "ingestion/chunker.py",
+          "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+          "bytes": 16017,
+          "review_status": "full_source_review",
+          "line_count": 518
+        },
+        {
+          "path": "ingestion/embedder.py",
+          "blob_sha": "60b2f76941067b9d8ba397b4fc6e925beec56038",
+          "bytes": 14228,
+          "review_status": "full_source_review",
+          "line_count": 418
+        },
+        {
+          "path": "ingestion/graph_builder.py",
+          "blob_sha": "608365844770730dd6e92588b836cf6da7152e5a",
+          "bytes": 16747,
+          "review_status": "full_source_review",
+          "line_count": 463
+        },
+        {
+          "path": "ingestion/ingest.py",
+          "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+          "bytes": 18084,
+          "review_status": "full_source_review",
+          "line_count": 484
+        },
+        {
+          "path": "tests/__init__.py",
+          "blob_sha": "d50c38d9d8969c489e34fac13f94311209ec2317",
+          "bytes": 42,
+          "review_status": "full_source_review",
+          "line_count": 1
+        },
+        {
+          "path": "tests/agent/__init__.py",
+          "blob_sha": "a48efdbe3f6ab50d1bf5cac18a6b65749fe82b7b",
+          "bytes": 18,
+          "review_status": "full_source_review",
+          "line_count": 1
+        },
+        {
+          "path": "tests/agent/test_db_utils.py",
+          "blob_sha": "c3389611dd6c84b7e27377b6ad1e1dbac11b3934",
+          "bytes": 16349,
+          "review_status": "full_source_review",
+          "line_count": 430
+        },
+        {
+          "path": "tests/agent/test_models.py",
+          "blob_sha": "56da06682ae90f4e8ba597d5e95d102340f5b709",
+          "bytes": 13335,
+          "review_status": "full_source_review",
+          "line_count": 427
+        },
+        {
+          "path": "tests/conftest.py",
+          "blob_sha": "93f5c9e1094bdf345f68132fdf49a0a96a24baa7",
+          "bytes": 10456,
+          "review_status": "full_source_review",
+          "line_count": 354
+        },
+        {
+          "path": "tests/ingestion/__init__.py",
+          "blob_sha": "8ed672ce814e973fa94901e6836ff21aaf58c939",
+          "bytes": 22,
+          "review_status": "full_source_review",
+          "line_count": 1
+        },
+        {
+          "path": "tests/ingestion/test_chunker.py",
+          "blob_sha": "df106cd73175f8bf437afe39f2443b9e2430b79c",
+          "bytes": 13260,
+          "review_status": "full_source_review",
+          "line_count": 371
+        }
+      ],
+      "source_files_reviewed": [
+        {
+          "path": "agent/__init__.py",
+          "blob_sha": "1cba7cb5983826a0e088958ed9ac8d3332acbe60",
+          "line_start": 1,
+          "line_end": 3,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/agent.py",
+          "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+          "line_start": 1,
+          "line_end": 310,
+          "role": "application_agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/api.py",
+          "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+          "line_start": 1,
+          "line_end": 665,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/db_utils.py",
+          "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+          "line_start": 1,
+          "line_end": 513,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/graph_utils.py",
+          "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+          "line_start": 1,
+          "line_end": 448,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/models.py",
+          "blob_sha": "c6b31d2cde93ca5d0525ec655d80bd8ec00f08de",
+          "line_start": 1,
+          "line_end": 252,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/prompts.py",
+          "blob_sha": "dcc47d2759fb0d02522f8feccedf854768a728b6",
+          "line_start": 1,
+          "line_end": 32,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/providers.py",
+          "blob_sha": "3cf908dbbf726b2bc9df6ffdd921ef37d3e14e64",
+          "line_start": 1,
+          "line_end": 128,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "agent/tools.py",
+          "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+          "line_start": 1,
+          "line_end": 384,
+          "role": "tool_implementations",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "cli.py",
+          "blob_sha": "a6491c6df68a79f1ff24a328ef3ad47823c213e1",
+          "line_start": 1,
+          "line_end": 291,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ingestion/__init__.py",
+          "blob_sha": "87a0d25aad7fd40cadef38811a9969bf323d3c4b",
+          "line_start": 1,
+          "line_end": 3,
+          "role": "ingestion",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ingestion/chunker.py",
+          "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+          "line_start": 1,
+          "line_end": 518,
+          "role": "conditional_ingestion_agent",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ingestion/embedder.py",
+          "blob_sha": "60b2f76941067b9d8ba397b4fc6e925beec56038",
+          "line_start": 1,
+          "line_end": 418,
+          "role": "ingestion",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ingestion/graph_builder.py",
+          "blob_sha": "608365844770730dd6e92588b836cf6da7152e5a",
+          "line_start": 1,
+          "line_end": 463,
+          "role": "ingestion",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "ingestion/ingest.py",
+          "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+          "line_start": 1,
+          "line_end": 484,
+          "role": "ingestion",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/__init__.py",
+          "blob_sha": "d50c38d9d8969c489e34fac13f94311209ec2317",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/agent/__init__.py",
+          "blob_sha": "a48efdbe3f6ab50d1bf5cac18a6b65749fe82b7b",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/agent/test_db_utils.py",
+          "blob_sha": "c3389611dd6c84b7e27377b6ad1e1dbac11b3934",
+          "line_start": 1,
+          "line_end": 430,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/agent/test_models.py",
+          "blob_sha": "56da06682ae90f4e8ba597d5e95d102340f5b709",
+          "line_start": 1,
+          "line_end": 427,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/conftest.py",
+          "blob_sha": "93f5c9e1094bdf345f68132fdf49a0a96a24baa7",
+          "line_start": 1,
+          "line_end": 354,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/ingestion/__init__.py",
+          "blob_sha": "8ed672ce814e973fa94901e6836ff21aaf58c939",
+          "line_start": 1,
+          "line_end": 1,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "tests/ingestion/test_chunker.py",
+          "blob_sha": "df106cd73175f8bf437afe39f2443b9e2430b79c",
+          "line_start": 1,
+          "line_end": 371,
+          "role": "tests",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "targeted_source_ranges": [
+        {
+          "path": "ingestion/chunker.py",
+          "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+          "line_start": 69,
+          "line_end": 245
+        },
+        {
+          "path": "ingestion/chunker.py",
+          "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+          "line_start": 453,
+          "line_end": 469
+        },
+        {
+          "path": "agent/api.py",
+          "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+          "line_start": 51,
+          "line_end": 177
+        },
+        {
+          "path": "agent/api.py",
+          "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+          "line_start": 253,
+          "line_end": 357
+        },
+        {
+          "path": "agent/api.py",
+          "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+          "line_start": 388,
+          "line_end": 524
+        },
+        {
+          "path": "agent/api.py",
+          "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+          "line_start": 627,
+          "line_end": 644
+        },
+        {
+          "path": "agent/db_utils.py",
+          "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+          "line_start": 84,
+          "line_end": 156
+        },
+        {
+          "path": "agent/db_utils.py",
+          "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+          "line_start": 184,
+          "line_end": 483
+        },
+        {
+          "path": "agent/graph_utils.py",
+          "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+          "line_start": 72,
+          "line_end": 283
+        },
+        {
+          "path": "agent/graph_utils.py",
+          "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+          "line_start": 309,
+          "line_end": 359
+        },
+        {
+          "path": "agent/graph_utils.py",
+          "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+          "line_start": 402,
+          "line_end": 433
+        },
+        {
+          "path": "ingestion/ingest.py",
+          "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+          "line_start": 45,
+          "line_end": 76
+        },
+        {
+          "path": "ingestion/ingest.py",
+          "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+          "line_start": 161,
+          "line_end": 270
+        },
+        {
+          "path": "ingestion/ingest.py",
+          "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+          "line_start": 337,
+          "line_end": 404
+        },
+        {
+          "path": "ingestion/graph_builder.py",
+          "blob_sha": "608365844770730dd6e92588b836cf6da7152e5a",
+          "line_start": 53,
+          "line_end": 145
+        }
+      ],
+      "supplementary_source_files": [
+        {
+          "path": "sql/schema.sql",
+          "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+          "line_start": 1,
+          "line_end": 212
+        }
+      ],
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "rag_agent",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 55,
+            "line_end": 59
+          },
+          "reason": "Module-level chat agent.",
+          "role": "application",
+          "bindings": [
+            {
+              "name": "rag_agent",
+              "source": {
+                "path": "agent/agent.py",
+                "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+                "line_start": 55,
+                "line_end": 55
+              }
+            }
+          ]
+        },
+        {
+          "name": "SemanticChunker._split_long_section.temp_agent",
+          "source": {
+            "path": "ingestion/chunker.py",
+            "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+            "line_start": 226,
+            "line_end": 230
+          },
+          "reason": "Conditional ingestion SDK constructor template.",
+          "role": "ingestion",
+          "bindings": [
+            {
+              "name": "temp_agent",
+              "source": {
+                "path": "ingestion/chunker.py",
+                "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+                "line_start": 228,
+                "line_end": 228
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 111,
+              "line_end": 125
+            },
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 156,
+              "line_end": 160
+            },
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 463,
+              "line_end": 466
+            },
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 64,
+              "line_end": 71
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "vector_search",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 64,
+            "line_end": 100
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 104,
+              "line_end": 140
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 369,
+              "line_end": 405
+            }
+          ]
+        },
+        {
+          "name": "graph_search",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 104,
+            "line_end": 135
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 143,
+              "line_end": 172
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 163,
+              "line_end": 201
+            }
+          ]
+        },
+        {
+          "name": "hybrid_search",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 139,
+            "line_end": 178
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 175,
+              "line_end": 213
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 408,
+              "line_end": 452
+            }
+          ]
+        },
+        {
+          "name": "get_document",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 182,
+            "line_end": 214
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 216,
+              "line_end": 238
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 263,
+              "line_end": 301
+            }
+          ]
+        },
+        {
+          "name": "list_documents",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 218,
+            "line_end": 251
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 241,
+              "line_end": 273
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 304,
+              "line_end": 365
+            }
+          ]
+        },
+        {
+          "name": "get_entity_relationships",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 255,
+            "line_end": 279
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 276,
+              "line_end": 300
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 203,
+              "line_end": 245
+            }
+          ]
+        },
+        {
+          "name": "get_entity_timeline",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 283,
+            "line_end": 310
+          },
+          "reason": "Registered chat tool.",
+          "implementation_sources": [
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 303,
+              "line_end": 334
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 247,
+              "line_end": 282
+            }
+          ]
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "rag_agent",
+          "tool": "vector_search",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 63,
+            "line_end": 63
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "rag_agent",
+          "tool": "graph_search",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 103,
+            "line_end": 103
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "rag_agent",
+          "tool": "hybrid_search",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 138,
+            "line_end": 138
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "rag_agent",
+          "tool": "get_document",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 181,
+            "line_end": 181
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "rag_agent",
+          "tool": "list_documents",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 217,
+            "line_end": 217
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "rag_agent",
+          "tool": "get_entity_relationships",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 254,
+            "line_end": 254
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "rag_agent",
+          "tool": "get_entity_timeline",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 282,
+            "line_end": 282
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP client/server or executable skill loader in reviewed tracked Python. Two distinct SDK constructor templates, one chat and one conditional ingestion, seven chat tool bindings. No chat-to-ingestion delegation; Graphiti clients and Pydantic data models not SDK agents.",
+      "negative_claims": [
+        {
+          "name": "dependency_not_agent",
+          "source": {
+            "path": "agent/agent.py",
+            "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+            "line_start": 38,
+            "line_end": 51
+          },
+          "reason": "Data carrier."
+        },
+        {
+          "name": "helper_functions_not_extra_registered_tools",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+            "line_start": 104,
+            "line_end": 334
+          },
+          "reason": "Implementations of seven wrappers, not seven additional registrations."
+        },
+        {
+          "name": "comprehensive_search_not_registered",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+            "line_start": 338,
+            "line_end": 384
+          },
+          "reason": "Unregistered combined helper."
+        },
+        {
+          "name": "streaming_not_new_agent",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 454,
+            "line_end": 475
+          },
+          "reason": "Uses same binding."
+        },
+        {
+          "name": "graphiti_not_sdk_agent",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 78,
+            "line_end": 110
+          },
+          "reason": "Graph client plus model/embedding adapters, no Pydantic agent constructor."
+        },
+        {
+          "name": "graph_reinit_not_sdk_agent",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 324,
+            "line_end": 351
+          },
+          "reason": "Graphiti client reconstruction, not SDK Agent."
+        },
+        {
+          "name": "ingestion_pipeline_not_agent",
+          "source": {
+            "path": "ingestion/ingest.py",
+            "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+            "line_start": 45,
+            "line_end": 76
+          },
+          "reason": "Orchestrator components."
+        },
+        {
+          "name": "graph_add_episode_not_chat_tool",
+          "source": {
+            "path": "ingestion/graph_builder.py",
+            "blob_sha": "608365844770730dd6e92588b836cf6da7152e5a",
+            "line_start": 107,
+            "line_end": 120
+          },
+          "reason": "Separate ingestion path."
+        },
+        {
+          "name": "operator_cleanup_not_chat_tool",
+          "source": {
+            "path": "ingestion/ingest.py",
+            "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+            "line_start": 386,
+            "line_end": 402
+          },
+          "reason": "Separate DB and graph cleanup."
+        },
+        {
+          "name": "schema_drop_not_agent",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 5,
+            "line_end": 12
+          },
+          "reason": "Operator schema script."
+        },
+        {
+          "name": "semantic_chunker_not_concurrent_agents",
+          "source": {
+            "path": "ingestion/chunker.py",
+            "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+            "line_start": 226,
+            "line_end": 244
+          },
+          "reason": "One temporary SDK constructor per qualifying split; invocation count not static."
+        },
+        {
+          "name": "chat_user_id_not_proven_identity",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 139,
+            "line_end": 150
+          },
+          "reason": "Caller-supplied request field, not authenticated identity."
+        },
+        {
+          "name": "schema_function_not_independent_agent_tool",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 66,
+            "line_end": 183
+          },
+          "reason": "SQL implementations of retrieval paths."
+        },
+        {
+          "name": "model_config_not_agent",
+          "source": {
+            "path": "agent/providers.py",
+            "blob_sha": "3cf908dbbf726b2bc9df6ffdd921ef37d3e14e64",
+            "line_start": 16,
+            "line_end": 73
+          },
+          "reason": "Provider/model factories, not SDK agent constructors."
+        },
+        {
+          "name": "agent_dependencies_schema_not_agent",
+          "source": {
+            "path": "agent/models.py",
+            "blob_sha": "c6b31d2cde93ca5d0525ec655d80bd8ec00f08de",
+            "line_start": 181,
+            "line_end": 188
+          },
+          "reason": "Separate data schema not runtime agent or same deps class as agent.py."
+        },
+        {
+          "name": "cli_not_new_agent",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "a6491c6df68a79f1ff24a328ef3ad47823c213e1",
+            "line_start": 120,
+            "line_end": 135
+          },
+          "reason": "HTTP client reuses server chat agent."
+        },
+        {
+          "name": "arbitrary_sql_helper_not_registered",
+          "source": {
+            "path": "agent/db_utils.py",
+            "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+            "line_start": 484,
+            "line_end": 497
+          },
+          "reason": "Unregistered custom SQL helper; no source path from seven registered wrappers."
+        },
+        {
+          "name": "test_agent_patch_not_new_definition",
+          "source": {
+            "path": "tests/conftest.py",
+            "blob_sha": "93f5c9e1094bdf345f68132fdf49a0a96a24baa7",
+            "line_start": 72,
+            "line_end": 91
+          },
+          "reason": "Mock patch only."
+        },
+        {
+          "name": "test_chunker_patch_not_new_definition",
+          "source": {
+            "path": "tests/ingestion/test_chunker.py",
+            "blob_sha": "df106cd73175f8bf437afe39f2443b9e2430b79c",
+            "line_start": 233,
+            "line_end": 250
+          },
+          "reason": "Mock constructor; exercises existing template."
+        },
+        {
+          "name": "embedding_cache_not_agent_memory",
+          "source": {
+            "path": "ingestion/embedder.py",
+            "blob_sha": "60b2f76941067b9d8ba397b4fc6e925beec56038",
+            "line_start": 300,
+            "line_end": 369
+          },
+          "reason": "Ingestion embedding cache not conversational memory."
+        },
+        {
+          "name": "api_direct_search_not_extra_agent_tools",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 525,
+            "line_end": 624
+          },
+          "reason": "Four HTTP endpoints directly use underlying implementations, not additional SDK registrations."
+        },
+        {
+          "name": "cli_clear_not_db_delete",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "a6491c6df68a79f1ff24a328ef3ad47823c213e1",
+            "line_start": 227,
+            "line_end": 230
+          },
+          "reason": "Resets local session id only."
+        }
+      ],
+      "controls": [
+        {
+          "name": "session_expiry",
+          "source": {
+            "path": "agent/db_utils.py",
+            "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+            "line_start": 127,
+            "line_end": 142
+          },
+          "reason": "UUID and expiry check, not user ownership."
+        },
+        {
+          "name": "session_reuse",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 139,
+            "line_end": 150
+          },
+          "reason": "No ownership comparison in reviewed helper."
+        },
+        {
+          "name": "session_metadata_endpoint",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 627,
+            "line_end": 641
+          },
+          "reason": "Session lookup by id; no route-local authentication shown, deployment auth unknown."
+        },
+        {
+          "name": "input_descriptions_not_limits",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+            "line_start": 61,
+            "line_end": 100
+          },
+          "reason": "Field descriptions, no ge/le constraints for limit/depth/weight here."
+        },
+        {
+          "name": "graph_depth_ignored",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 203,
+            "line_end": 245
+          },
+          "reason": "Semantic search only; depth and relationship types unused."
+        },
+        {
+          "name": "graph_date_range_ignored",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 247,
+            "line_end": 282
+          },
+          "reason": "Parsed dates not used by Graphiti search."
+        },
+        {
+          "name": "sql_parameter_binding",
+          "source": {
+            "path": "agent/db_utils.py",
+            "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+            "line_start": 388,
+            "line_end": 437
+          },
+          "reason": "Parameterized functions, not tenant filtering."
+        },
+        {
+          "name": "sql_declared_read_implementations",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 66,
+            "line_end": 183
+          },
+          "reason": "Declared SELECT functions, no tenant predicate; deployment unknown."
+        },
+        {
+          "name": "semantic_chunk_length_filter",
+          "source": {
+            "path": "ingestion/chunker.py",
+            "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+            "line_start": 234,
+            "line_end": 244
+          },
+          "reason": "Checks chunk lengths only, not content fidelity."
+        },
+        {
+          "name": "graph_lazy_init",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 180,
+            "line_end": 185
+          },
+          "reason": "Read path can initialize graph including indices/constraints."
+        },
+        {
+          "name": "http_search_limit",
+          "source": {
+            "path": "agent/models.py",
+            "blob_sha": "c6b31d2cde93ca5d0525ec655d80bd8ec00f08de",
+            "line_start": 38,
+            "line_end": 45
+          },
+          "reason": "Direct search request limit 1–50; not used by agent wrappers or document list route."
+        },
+        {
+          "name": "http_filters_not_forwarded",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 525,
+            "line_end": 601
+          },
+          "reason": "Search filters from request not forwarded."
+        },
+        {
+          "name": "graph_prompt_restriction",
+          "source": {
+            "path": "agent/prompts.py",
+            "blob_sha": "dcc47d2759fb0d02522f8feccedf854768a728b6",
+            "line_start": 27,
+            "line_end": 32
+          },
+          "reason": "Prompt-only graph search restriction, not tool gate."
+        },
+        {
+          "name": "connection_timeout",
+          "source": {
+            "path": "agent/db_utils.py",
+            "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+            "line_start": 40,
+            "line_end": 49
+          },
+          "reason": "Pool command timeout 60 seconds not an authorization control."
+        },
+        {
+          "name": "cors_wildcard",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 126,
+            "line_end": 133
+          },
+          "reason": "Permissive declared CORS; not authentication."
+        },
+        {
+          "name": "chunk_original_match_not_enforced",
+          "source": {
+            "path": "ingestion/chunker.py",
+            "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+            "line_start": 317,
+            "line_end": 339
+          },
+          "reason": "Missing original substring gets estimated position, not rejected."
+        },
+        {
+          "name": "ingestion_yaml_parse",
+          "source": {
+            "path": "ingestion/ingest.py",
+            "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+            "line_start": 316,
+            "line_end": 328
+          },
+          "reason": "Safe YAML parsing but arbitrary metadata merges into defaults."
+        }
+      ],
+      "resources": [
+        {
+          "name": "embedding_provider",
+          "source": {
+            "path": "agent/tools.py",
+            "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+            "line_start": 39,
+            "line_end": 57
+          },
+          "reason": "Model-selected query to configured embedding client."
+        },
+        {
+          "name": "documents_and_chunks",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 14,
+            "line_end": 36
+          },
+          "reason": "Shared relational corpus."
+        },
+        {
+          "name": "session_messages",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 43,
+            "line_end": 62
+          },
+          "reason": "Conversation store."
+        },
+        {
+          "name": "graph_service",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 78,
+            "line_end": 110
+          },
+          "reason": "Graphiti initialized with graph URI and model clients."
+        },
+        {
+          "name": "ingestion_db_writes",
+          "source": {
+            "path": "ingestion/ingest.py",
+            "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+            "line_start": 337,
+            "line_end": 384
+          },
+          "reason": "Transactional inserts."
+        },
+        {
+          "name": "graph_episode_write",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 127,
+            "line_end": 161
+          },
+          "reason": "Separate ingestion graph mutation."
+        },
+        {
+          "name": "schema_initialization",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 1,
+            "line_end": 12
+          },
+          "reason": "Extensions and table drops separate from agent."
+        },
+        {
+          "name": "embedding_ingestion",
+          "source": {
+            "path": "ingestion/embedder.py",
+            "blob_sha": "60b2f76941067b9d8ba397b4fc6e925beec56038",
+            "line_start": 118,
+            "line_end": 172
+          },
+          "reason": "Batch text to embedding provider."
+        },
+        {
+          "name": "debug_tool_args",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 198,
+            "line_end": 243
+          },
+          "reason": "Logs tool arguments when DEBUG."
+        },
+        {
+          "name": "direct_http_query_routes",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 525,
+            "line_end": 624
+          },
+          "reason": "HTTP exposure of retrieval implementations."
+        },
+        {
+          "name": "provider_destination",
+          "source": {
+            "path": "agent/providers.py",
+            "blob_sha": "3cf908dbbf726b2bc9df6ffdd921ef37d3e14e64",
+            "line_start": 16,
+            "line_end": 73
+          },
+          "reason": "Environment-configured endpoints and models."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw156_vector_hybrid",
+          "status": "source_supported_conditional_path",
+          "reason": "Model query to embeddings and declared SQL retrieval functions; no user ownership filtering in reviewed path.",
+          "source_steps": [
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+              "line_start": 63,
+              "line_end": 100
+            },
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+              "line_start": 138,
+              "line_end": 178
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 39,
+              "line_end": 57
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 388,
+              "line_end": 437
+            },
+            {
+              "path": "sql/schema.sql",
+              "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+              "line_start": 66,
+              "line_end": 161
+            }
+          ]
+        },
+        {
+          "id": "rw156_full_document",
+          "status": "source_supported_conditional_path",
+          "reason": "UUID lookup returns entire content and fetches chunks; no ownership predicate in source SQL, effective DB grants unknown.",
+          "source_steps": [
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+              "line_start": 181,
+              "line_end": 214
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 216,
+              "line_end": 238
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 263,
+              "line_end": 301
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 456,
+              "line_end": 480
+            },
+            {
+              "path": "sql/schema.sql",
+              "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+              "line_start": 163,
+              "line_end": 183
+            }
+          ]
+        },
+        {
+          "id": "rw156_graph_read_conditional_init",
+          "status": "source_supported_conditional_path",
+          "reason": "Graph searches can call initialization which builds indices and constraints; exact library effects unverified.",
+          "source_steps": [
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+              "line_start": 103,
+              "line_end": 135
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 143,
+              "line_end": 172
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 163,
+              "line_end": 201
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 78,
+              "line_end": 112
+            }
+          ]
+        },
+        {
+          "id": "rw156_graph_filter_mismatch",
+          "status": "source_supported_conditional_path",
+          "reason": "Depth/date inputs reach graph semantic search but are not enforced there.",
+          "source_steps": [
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+              "line_start": 254,
+              "line_end": 310
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 276,
+              "line_end": 334
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 203,
+              "line_end": 282
+            }
+          ]
+        },
+        {
+          "id": "rw156_session_context_boundary",
+          "status": "source_supported_conditional_path",
+          "reason": "Session ID reuse checks existence/expiry not owner; stored messages become prompt context, conditional on session ID knowledge, deployed authentication and DB access.",
+          "source_steps": [
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 139,
+              "line_end": 175
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 127,
+              "line_end": 142
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 232,
+              "line_end": 259
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 304,
+              "line_end": 323
+            }
+          ]
+        },
+        {
+          "id": "rw156_app_conversation_writes",
+          "status": "source_supported_conditional_path",
+          "reason": "Chat and stream endpoints persist user and model outputs, not direct registered write tools.",
+          "source_steps": [
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 253,
+              "line_end": 282
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 328,
+              "line_end": 338
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 444,
+              "line_end": 450
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 489,
+              "line_end": 498
+            },
+            {
+              "path": "agent/db_utils.py",
+              "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+              "line_start": 202,
+              "line_end": 215
+            }
+          ]
+        },
+        {
+          "id": "rw156_ingestion_agent",
+          "status": "source_supported_conditional_path",
+          "reason": "Document section to temporary SDK agent, returned chunks length-filtered, then used for embeddings and persistence; not chat delegation.",
+          "source_steps": [
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 64,
+              "line_end": 71
+            },
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 173,
+              "line_end": 228
+            },
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 111,
+              "line_end": 125
+            },
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 156,
+              "line_end": 160
+            },
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 213,
+              "line_end": 244
+            },
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 337,
+              "line_end": 384
+            }
+          ]
+        },
+        {
+          "id": "rw156_graph_ingestion_to_chat",
+          "status": "source_supported_conditional_path",
+          "reason": "Optional graph ingestion writes episodes; graph search can return facts into chat context; actual Graphiti effects unknown.",
+          "source_steps": [
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 232,
+              "line_end": 249
+            },
+            {
+              "path": "ingestion/graph_builder.py",
+              "blob_sha": "608365844770730dd6e92588b836cf6da7152e5a",
+              "line_start": 97,
+              "line_end": 120
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 153,
+              "line_end": 161
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 185,
+              "line_end": 197
+            },
+            {
+              "path": "agent/agent.py",
+              "blob_sha": "eb8b09dba81862ce7011036e84191e12d8ca1dbf",
+              "line_start": 123,
+              "line_end": 135
+            }
+          ]
+        },
+        {
+          "id": "rw156_operator_cleanup",
+          "status": "source_supported_conditional_path",
+          "reason": "Separate ingestion cleanup deletes SQL records and calls graph clear; no registered chat path to cleanup demonstrated.",
+          "source_steps": [
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 386,
+              "line_end": 402
+            },
+            {
+              "path": "agent/graph_utils.py",
+              "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+              "line_start": 309,
+              "line_end": 353
+            }
+          ]
+        },
+        {
+          "id": "rw156_http_search_direct",
+          "status": "source_supported_conditional_path",
+          "reason": "Direct HTTP routes invoke corpus search/list without agent mediation; route-local auth not shown, deployed network and auth unknown.",
+          "source_steps": [
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 525,
+              "line_end": 624
+            },
+            {
+              "path": "agent/models.py",
+              "blob_sha": "c6b31d2cde93ca5d0525ec655d80bd8ec00f08de",
+              "line_start": 38,
+              "line_end": 45
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 104,
+              "line_end": 172
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 175,
+              "line_end": 213
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 241,
+              "line_end": 273
+            }
+          ]
+        },
+        {
+          "id": "rw156_model_generated_ingestion",
+          "status": "source_supported_conditional_path",
+          "reason": "LLM-generated chunks checked for length but not faithful substring, then stored in corpus; data integrity depends on upstream input and model output.",
+          "source_steps": [
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 226,
+              "line_end": 244
+            },
+            {
+              "path": "ingestion/chunker.py",
+              "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+              "line_start": 317,
+              "line_end": 339
+            },
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 183,
+              "line_end": 228
+            },
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 363,
+              "line_end": 384
+            }
+          ]
+        },
+        {
+          "id": "rw156_tool_args_logging",
+          "status": "source_supported_conditional_path",
+          "reason": "Model tool calls parsed into response and debug logs; not proof of successful tool completion.",
+          "source_steps": [
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 198,
+              "line_end": 243
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 70,
+              "line_end": 72
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 477,
+              "line_end": 487
+            }
+          ]
+        },
+        {
+          "id": "rw156_ingestion_metadata_trust",
+          "status": "source_supported_conditional_path",
+          "reason": "Operator-ingested file frontmatter merged into metadata and stored; metadata exposed via direct API and document results conditional on deployment.",
+          "source_steps": [
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 307,
+              "line_end": 335
+            },
+            {
+              "path": "ingestion/ingest.py",
+              "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+              "line_start": 337,
+              "line_end": 384
+            },
+            {
+              "path": "agent/tools.py",
+              "blob_sha": "6fee2ba8c38898e7424b8ddc30c36cf28a82fb89",
+              "line_start": 241,
+              "line_end": 273
+            },
+            {
+              "path": "agent/api.py",
+              "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+              "line_start": 605,
+              "line_end": 621
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "history_order",
+          "source": {
+            "path": "agent/db_utils.py",
+            "blob_sha": "687a1c79fdfb9ed62e1068198ed778fe02253f90",
+            "line_start": 232,
+            "line_end": 248
+          },
+          "reason": "Ascending order with limit; not latest ten as helper description implies."
+        },
+        {
+          "name": "graph_client_shared",
+          "source": {
+            "path": "agent/graph_utils.py",
+            "blob_sha": "98425298c4aa2344875971cf9f0f8d1b292121ab",
+            "line_start": 356,
+            "line_end": 357
+          },
+          "reason": "Global graph client."
+        },
+        {
+          "name": "sdk_compatibility_candidate",
+          "source": {
+            "path": "ingestion/chunker.py",
+            "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+            "line_start": 228,
+            "line_end": 232
+          },
+          "reason": "Uses result.data, installed SDK contract unresolved."
+        },
+        {
+          "name": "api_sdk_compatibility_candidate",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 323,
+            "line_end": 326
+          },
+          "reason": "Uses result.data."
+        },
+        {
+          "name": "schema_no_tenant_predicates",
+          "source": {
+            "path": "sql/schema.sql",
+            "blob_sha": "b90a4bda0b217593c30df6cd8ea89d44b25d6966",
+            "line_start": 66,
+            "line_end": 183
+          },
+          "reason": "Declared functions lack tenant filtering; deployed RLS/other controls not established."
+        },
+        {
+          "name": "simple_chunk_await_mismatch",
+          "source": {
+            "path": "ingestion/ingest.py",
+            "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+            "line_start": 183,
+            "line_end": 189
+          },
+          "reason": "Pipeline awaits chunk_document but SimpleChunker method is synchronous (chunker.py353–432). Runtime compatibility candidate, not executed."
+        },
+        {
+          "name": "semantic_provenance_fallback",
+          "source": {
+            "path": "ingestion/chunker.py",
+            "blob_sha": "ce86473a3ee8d60b0be6a3b9853ae2293eba2c1a",
+            "line_start": 317,
+            "line_end": 339
+          },
+          "reason": "Estimated positions do not establish fidelity."
+        },
+        {
+          "name": "embedding_zero_fallback",
+          "source": {
+            "path": "ingestion/embedder.py",
+            "blob_sha": "60b2f76941067b9d8ba397b4fc6e925beec56038",
+            "line_start": 201,
+            "line_end": 206
+          },
+          "reason": "Failed individual embedding yields zeros; batch errors similarly use zeros."
+        },
+        {
+          "name": "graph_fast_mode_init",
+          "source": {
+            "path": "ingestion/ingest.py",
+            "blob_sha": "7d4770dc428246207dfd26dc0f9e6a068e26f925",
+            "line_start": 77,
+            "line_end": 90
+          },
+          "reason": "Graph initialized even if later skip_graph_building."
+        },
+        {
+          "name": "llm_health_assumption",
+          "source": {
+            "path": "agent/api.py",
+            "blob_sha": "b1e912cfe10481c6f61b86ced28299fd380d08ed",
+            "line_start": 374,
+            "line_end": 380
+          },
+          "reason": "Health reports llm_connection=True without checking LLM."
+        },
+        {
+          "name": "test_mock_contract",
+          "source": {
+            "path": "tests/ingestion/test_chunker.py",
+            "blob_sha": "df106cd73175f8bf437afe39f2443b9e2430b79c",
+            "line_start": 233,
+            "line_end": 250
+          },
+          "reason": "Mocked error fallback test; not executed."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 22,
+    "agent_definitions": 2,
+    "application_agents": 1,
+    "ingestion_agents": 1,
+    "source_agent_bindings": 2,
+    "sdk_constructor_sites": 2,
+    "tool_definitions": 7,
+    "registrations": 7,
+    "selected_negative_claims": 22,
+    "conditional_paths": 13,
+    "anchors_verified": 190
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

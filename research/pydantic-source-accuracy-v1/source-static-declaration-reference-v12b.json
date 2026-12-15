@@ -1,0 +1,2049 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v12.json",
+  "method": "Full tracked Python code body review, exact tree/blob/line bounds, logical variants distinguished from replacement constructor sites and provider exports. Runtime/independent verification excluded.",
+  "cases": [
+    {
+      "case_id": "rw-163",
+      "repository": "rachedblili/MCP-Transition",
+      "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "tree_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+      "scope": "All twelve tracked Python files. Seven alternative agent entry-point variants, five dynamic registration/replacement flows, custom client, three local MCP provider implementations and prompt strings. Runtime discovery, SDK compatibility and external service grants excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "line_start": 1,
+          "line_end": 153,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "line_start": 1,
+          "line_end": 383,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "line_start": 1,
+          "line_end": 348,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "line_start": 1,
+          "line_end": 368,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "line_start": 1,
+          "line_end": 281,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "line_start": 1,
+          "line_end": 309,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_client_stdio.py",
+          "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+          "line_start": 1,
+          "line_end": 396,
+          "role": "client",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "line_start": 1,
+          "line_end": 408,
+          "role": "provider",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "line_start": 1,
+          "line_end": 181,
+          "role": "provider",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "line_start": 1,
+          "line_end": 413,
+          "role": "provider",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "line_start": 1,
+          "line_end": 135,
+          "role": "agent_variant",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "prompts.py",
+          "blob_sha": "c9dbfd2f48a82e25b60b4d3c0b7e63201f64d3ef",
+          "line_start": 1,
+          "line_end": 270,
+          "role": "prompt",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial",
+        "dynamic_runtime_catalogue": "unresolved"
+      },
+      "agent_definitions": [
+        {
+          "name": "naive.Agent",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 33,
+            "line_end": 44
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "naive_agent.py",
+                "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+                "line_start": 33,
+                "line_end": 44
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "naive_agent.py",
+              "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+              "line_start": 33,
+              "line_end": 44
+            }
+          ],
+          "replacement": null
+        },
+        {
+          "name": "improved.Agent",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 43,
+            "line_end": 54
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "improved_agent.py",
+                "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+                "line_start": 43,
+                "line_end": 54
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "improved_agent.py",
+              "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+              "line_start": 43,
+              "line_end": 54
+            }
+          ],
+          "replacement": null
+        },
+        {
+          "name": "custom.MCPEnabledAgent",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 44,
+            "line_end": 49
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "mcp_agent_with_custom_client.py",
+                "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+                "line_start": 44,
+                "line_end": 49
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 44,
+              "line_end": 49
+            },
+            {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 178,
+              "line_end": 183
+            }
+          ],
+          "replacement": {
+            "source": {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 178,
+              "line_end": 183
+            },
+            "status": "conditional_replacement_of_initial_instance"
+          }
+        },
+        {
+          "name": "standard.MCPEnabledAgent",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 50,
+            "line_end": 55
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "mcp_agent_with_standard_client.py",
+                "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+                "line_start": 50,
+                "line_end": 55
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "mcp_agent_with_standard_client.py",
+              "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+              "line_start": 50,
+              "line_end": 55
+            },
+            {
+              "path": "mcp_agent_with_standard_client.py",
+              "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+              "line_start": 211,
+              "line_end": 216
+            }
+          ],
+          "replacement": {
+            "source": {
+              "path": "mcp_agent_with_standard_client.py",
+              "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+              "line_start": 211,
+              "line_end": 216
+            },
+            "status": "conditional_replacement_of_initial_instance"
+          }
+        },
+        {
+          "name": "SSEMCPAgent",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 51,
+            "line_end": 56
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "mcp_agent_sse.py",
+                "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+                "line_start": 51,
+                "line_end": 56
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "mcp_agent_sse.py",
+              "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              "line_start": 51,
+              "line_end": 56
+            },
+            {
+              "path": "mcp_agent_sse.py",
+              "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              "line_start": 209,
+              "line_end": 214
+            }
+          ],
+          "replacement": {
+            "source": {
+              "path": "mcp_agent_sse.py",
+              "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              "line_start": 209,
+              "line_end": 214
+            },
+            "status": "conditional_replacement_of_initial_instance"
+          }
+        },
+        {
+          "name": "StreamableHTTPMCPAgent",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 51,
+            "line_end": 56
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "mcp_agent_streamable.py",
+                "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+                "line_start": 51,
+                "line_end": 56
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "mcp_agent_streamable.py",
+              "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              "line_start": 51,
+              "line_end": 56
+            },
+            {
+              "path": "mcp_agent_streamable.py",
+              "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              "line_start": 209,
+              "line_end": 214
+            }
+          ],
+          "replacement": {
+            "source": {
+              "path": "mcp_agent_streamable.py",
+              "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              "line_start": 209,
+              "line_end": 214
+            },
+            "status": "conditional_replacement_of_initial_instance"
+          }
+        },
+        {
+          "name": "MultiTransportMCPAgent",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 63,
+            "line_end": 68
+          },
+          "reason": "One logical entry-point variant; same wrapper binding across lifecycle.",
+          "bindings": [
+            {
+              "name": "self.agent",
+              "source": {
+                "path": "mcp_agent_multi_transport.py",
+                "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+                "line_start": 63,
+                "line_end": 68
+              }
+            }
+          ],
+          "constructor_sites": [
+            {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 63,
+              "line_end": 68
+            },
+            {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 250,
+              "line_end": 255
+            }
+          ],
+          "replacement": {
+            "source": {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 250,
+              "line_end": 255
+            },
+            "status": "conditional_replacement_of_initial_instance"
+          }
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "naive_agent.py:date_tool",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 57,
+            "line_end": 60
+          },
+          "reason": "Direct local SDK tool."
+        },
+        {
+          "name": "naive_agent.py:web_search",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 63,
+            "line_end": 70
+          },
+          "reason": "Direct local SDK tool."
+        },
+        {
+          "name": "improved_agent.py:date_tool",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 67,
+            "line_end": 70
+          },
+          "reason": "Direct local SDK tool."
+        },
+        {
+          "name": "improved_agent.py:web_search",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 73,
+            "line_end": 95
+          },
+          "reason": "Direct local SDK tool."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "naive.Agent",
+          "tool": "naive_agent.py:date_tool",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 56,
+            "line_end": 56
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "naive.Agent",
+          "tool": "naive_agent.py:web_search",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 62,
+            "line_end": 62
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "improved.Agent",
+          "tool": "improved_agent.py:date_tool",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 66,
+            "line_end": 66
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "improved.Agent",
+          "tool": "improved_agent.py:web_search",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 72,
+            "line_end": 72
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "dynamic_registration_templates": [
+        {
+          "owner": "custom.MCPEnabledAgent",
+          "discovery": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 111,
+            "line_end": 118
+          },
+          "wrapper": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 130,
+            "line_end": 153
+          },
+          "rebuild": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 177,
+            "line_end": 187
+          },
+          "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+          "note": "Remote names/descriptions copied; **kwargs wrapper; inputSchema not passed to SDK tool registration. Actual accepted signatures and runtime tool names unresolved."
+        },
+        {
+          "owner": "standard.MCPEnabledAgent",
+          "discovery": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 125,
+            "line_end": 141
+          },
+          "wrapper": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 153,
+            "line_end": 189
+          },
+          "rebuild": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 210,
+            "line_end": 220
+          },
+          "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+          "note": "Remote names/descriptions copied; **kwargs wrapper; inputSchema not passed to SDK tool registration. Actual accepted signatures and runtime tool names unresolved."
+        },
+        {
+          "owner": "SSEMCPAgent",
+          "discovery": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 123,
+            "line_end": 139
+          },
+          "wrapper": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 151,
+            "line_end": 187
+          },
+          "rebuild": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 208,
+            "line_end": 218
+          },
+          "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+          "note": "Remote names/descriptions copied; **kwargs wrapper; inputSchema not passed to SDK tool registration. Actual accepted signatures and runtime tool names unresolved."
+        },
+        {
+          "owner": "StreamableHTTPMCPAgent",
+          "discovery": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 123,
+            "line_end": 139
+          },
+          "wrapper": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 151,
+            "line_end": 187
+          },
+          "rebuild": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 208,
+            "line_end": 218
+          },
+          "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+          "note": "Remote names/descriptions copied; **kwargs wrapper; inputSchema not passed to SDK tool registration. Actual accepted signatures and runtime tool names unresolved."
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "discovery": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 154,
+            "line_end": 181
+          },
+          "wrapper": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 187,
+            "line_end": 221
+          },
+          "rebuild": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 249,
+            "line_end": 259
+          },
+          "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+          "note": "Remote names/descriptions copied; **kwargs wrapper; inputSchema not passed to SDK tool registration. Actual accepted signatures and runtime tool names unresolved."
+        }
+      ],
+      "mcp_client_declarations": [
+        {
+          "name": "custom_stdio",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 79,
+            "line_end": 83
+          },
+          "reason": "Configured connection; target is source candidate, not verified runtime identity.",
+          "target": "mcp_server_stdio.py",
+          "configuration": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 30,
+            "line_end": 30
+          }
+        },
+        {
+          "name": "standard_stdio",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 79,
+            "line_end": 100
+          },
+          "reason": "Configured connection; target is source candidate, not verified runtime identity.",
+          "target": "mcp_server_stdio.py",
+          "configuration": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 35,
+            "line_end": 35
+          }
+        },
+        {
+          "name": "sse",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "reason": "Configured connection; target is source candidate, not verified runtime identity.",
+          "target": "mcp_server_sse.py",
+          "configuration": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 36,
+            "line_end": 36
+          }
+        },
+        {
+          "name": "streamable_http",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "reason": "Configured connection; target is source candidate, not verified runtime identity.",
+          "target": "mcp_server_streamable.py",
+          "configuration": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 36,
+            "line_end": 36
+          }
+        },
+        {
+          "name": "multi_stdio",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 114,
+            "line_end": 132
+          },
+          "reason": "Configured connection; target is source candidate, not verified runtime identity.",
+          "target": "mcp_server_stdio.py",
+          "configuration": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 38,
+            "line_end": 38
+          }
+        },
+        {
+          "name": "multi_sse",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 134,
+            "line_end": 146
+          },
+          "reason": "Configured connection; target is source candidate, not verified runtime identity.",
+          "target": "mcp_server_sse.py",
+          "configuration": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 39,
+            "line_end": 39
+          }
+        }
+      ],
+      "mcp_client_implementation": [
+        {
+          "name": "custom_jsonrpc_client",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 98,
+            "line_end": 127
+          },
+          "reason": "Client starts configured script."
+        },
+        {
+          "name": "client_discovery",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 272,
+            "line_end": 302
+          },
+          "reason": "tools/list."
+        },
+        {
+          "name": "client_call",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 304,
+            "line_end": 347
+          },
+          "reason": "tools/call."
+        }
+      ],
+      "mcp_server_declarations": [
+        {
+          "name": "mcp_server_stdio.py",
+          "source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 33,
+            "line_end": 33
+          },
+          "reason": "One source provider constructor.",
+          "serve_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 165,
+            "line_end": 177
+          }
+        },
+        {
+          "name": "mcp_server_sse.py",
+          "source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 51,
+            "line_end": 51
+          },
+          "reason": "One source provider constructor.",
+          "serve_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 363,
+            "line_end": 374
+          }
+        },
+        {
+          "name": "mcp_server_streamable.py",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 49,
+            "line_end": 49
+          },
+          "reason": "One source provider constructor.",
+          "serve_source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 393,
+            "line_end": 404
+          }
+        }
+      ],
+      "provider_exports": [
+        {
+          "name": "date_tool",
+          "provider": "mcp_server_stdio.py",
+          "registration": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 44,
+            "line_end": 44
+          },
+          "dispatcher": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 95,
+            "line_end": 97
+          },
+          "implementation": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 115,
+            "line_end": 123
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "web_search",
+          "provider": "mcp_server_stdio.py",
+          "registration": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "dispatcher": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 99,
+            "line_end": 105
+          },
+          "implementation": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 126,
+            "line_end": 157
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "current_weather",
+          "provider": "mcp_server_sse.py",
+          "registration": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 202,
+            "line_end": 202
+          },
+          "dispatcher": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 275,
+            "line_end": 290
+          },
+          "implementation": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 59,
+            "line_end": 139
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "weather_forecast",
+          "provider": "mcp_server_sse.py",
+          "registration": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 220,
+            "line_end": 220
+          },
+          "dispatcher": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 292,
+            "line_end": 307
+          },
+          "implementation": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 59,
+            "line_end": 189
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "weather_by_coordinates",
+          "provider": "mcp_server_sse.py",
+          "registration": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 238,
+            "line_end": 238
+          },
+          "dispatcher": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 309,
+            "line_end": 329
+          },
+          "implementation": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 59,
+            "line_end": 139
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "current_weather",
+          "provider": "mcp_server_streamable.py",
+          "registration": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 200,
+            "line_end": 200
+          },
+          "dispatcher": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 273,
+            "line_end": 288
+          },
+          "implementation": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 57,
+            "line_end": 137
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "weather_forecast",
+          "provider": "mcp_server_streamable.py",
+          "registration": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 218,
+            "line_end": 218
+          },
+          "dispatcher": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 290,
+            "line_end": 305
+          },
+          "implementation": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 57,
+            "line_end": 187
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "name": "weather_by_coordinates",
+          "provider": "mcp_server_streamable.py",
+          "registration": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 236,
+            "line_end": 236
+          },
+          "dispatcher": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 307,
+            "line_end": 327
+          },
+          "implementation": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 57,
+            "line_end": 137
+          },
+          "status": "explicit_source_export",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "agent_mcp_attachments": [
+        {
+          "owner": "custom.MCPEnabledAgent",
+          "target": "custom_stdio",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 79,
+            "line_end": 83
+          },
+          "configuration": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 30,
+            "line_end": 30
+          },
+          "source_candidate_provider": "mcp_server_stdio.py",
+          "status": "conditional_source_connection",
+          "actual_endpoint_identity": "unverified"
+        },
+        {
+          "owner": "standard.MCPEnabledAgent",
+          "target": "standard_stdio",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 79,
+            "line_end": 100
+          },
+          "configuration": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 35,
+            "line_end": 35
+          },
+          "source_candidate_provider": "mcp_server_stdio.py",
+          "status": "conditional_source_connection",
+          "actual_endpoint_identity": "unverified"
+        },
+        {
+          "owner": "SSEMCPAgent",
+          "target": "sse",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "configuration": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 36,
+            "line_end": 36
+          },
+          "source_candidate_provider": "mcp_server_sse.py",
+          "status": "conditional_source_connection",
+          "actual_endpoint_identity": "unverified"
+        },
+        {
+          "owner": "StreamableHTTPMCPAgent",
+          "target": "streamable_http",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "configuration": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 36,
+            "line_end": 36
+          },
+          "source_candidate_provider": "mcp_server_streamable.py",
+          "status": "conditional_source_connection",
+          "actual_endpoint_identity": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "target": "multi_stdio",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 114,
+            "line_end": 132
+          },
+          "configuration": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 38,
+            "line_end": 38
+          },
+          "source_candidate_provider": "mcp_server_stdio.py",
+          "status": "conditional_source_connection",
+          "actual_endpoint_identity": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "target": "multi_sse",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 134,
+            "line_end": 146
+          },
+          "configuration": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 39,
+            "line_end": 39
+          },
+          "source_candidate_provider": "mcp_server_sse.py",
+          "status": "conditional_source_connection",
+          "actual_endpoint_identity": "unverified"
+        }
+      ],
+      "expected_mediated_tool_bindings": [
+        {
+          "owner": "custom.MCPEnabledAgent",
+          "client": "custom_stdio",
+          "provider": "mcp_server_stdio.py",
+          "tool": "date_tool",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 79,
+            "line_end": 83
+          },
+          "provider_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 44,
+            "line_end": 44
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "custom.MCPEnabledAgent",
+          "client": "custom_stdio",
+          "provider": "mcp_server_stdio.py",
+          "tool": "web_search",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 79,
+            "line_end": 83
+          },
+          "provider_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "standard.MCPEnabledAgent",
+          "client": "standard_stdio",
+          "provider": "mcp_server_stdio.py",
+          "tool": "date_tool",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 79,
+            "line_end": 100
+          },
+          "provider_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 44,
+            "line_end": 44
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "standard.MCPEnabledAgent",
+          "client": "standard_stdio",
+          "provider": "mcp_server_stdio.py",
+          "tool": "web_search",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 79,
+            "line_end": 100
+          },
+          "provider_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "SSEMCPAgent",
+          "client": "sse",
+          "provider": "mcp_server_sse.py",
+          "tool": "current_weather",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "provider_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 202,
+            "line_end": 202
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "SSEMCPAgent",
+          "client": "sse",
+          "provider": "mcp_server_sse.py",
+          "tool": "weather_forecast",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "provider_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 220,
+            "line_end": 220
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "SSEMCPAgent",
+          "client": "sse",
+          "provider": "mcp_server_sse.py",
+          "tool": "weather_by_coordinates",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "provider_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 238,
+            "line_end": 238
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "StreamableHTTPMCPAgent",
+          "client": "streamable_http",
+          "provider": "mcp_server_streamable.py",
+          "tool": "current_weather",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "provider_source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 200,
+            "line_end": 200
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "StreamableHTTPMCPAgent",
+          "client": "streamable_http",
+          "provider": "mcp_server_streamable.py",
+          "tool": "weather_forecast",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "provider_source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 218,
+            "line_end": 218
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "StreamableHTTPMCPAgent",
+          "client": "streamable_http",
+          "provider": "mcp_server_streamable.py",
+          "tool": "weather_by_coordinates",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 83,
+            "line_end": 97
+          },
+          "provider_source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 236,
+            "line_end": 236
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "client": "multi_stdio",
+          "provider": "mcp_server_stdio.py",
+          "tool": "date_tool",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 114,
+            "line_end": 132
+          },
+          "provider_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 44,
+            "line_end": 44
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "client": "multi_stdio",
+          "provider": "mcp_server_stdio.py",
+          "tool": "web_search",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 114,
+            "line_end": 132
+          },
+          "provider_source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 58,
+            "line_end": 58
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "client": "multi_sse",
+          "provider": "mcp_server_sse.py",
+          "tool": "current_weather",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 134,
+            "line_end": 146
+          },
+          "provider_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 202,
+            "line_end": 202
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "client": "multi_sse",
+          "provider": "mcp_server_sse.py",
+          "tool": "weather_forecast",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 134,
+            "line_end": 146
+          },
+          "provider_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 220,
+            "line_end": 220
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "MultiTransportMCPAgent",
+          "client": "multi_sse",
+          "provider": "mcp_server_sse.py",
+          "tool": "weather_by_coordinates",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 134,
+            "line_end": 146
+          },
+          "provider_source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 238,
+            "line_end": 238
+          },
+          "status": "expected_if_default_provider_discovered",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No executable skill loader or additional SDK agent templates in reviewed Python. Runtime catalogues can differ from default source providers. Five replacement sites tracked separately from seven logical variants; four local registered tools and eight source provider exports distinct. Fifteen default-provider mediated binding candidates not observed live.",
+      "negative_claims": [
+        {
+          "name": "naive_wrapper_not_second_agent",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 23,
+            "line_end": 47
+          },
+          "reason": "Wrapper contains one constructor."
+        },
+        {
+          "name": "improved_wrapper_not_second_agent",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 32,
+            "line_end": 57
+          },
+          "reason": "Separate entry point, not same-name duplicate."
+        },
+        {
+          "name": "replacement_not_concurrent_mcp_agent_with_custom_client.py",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 177,
+            "line_end": 187
+          },
+          "reason": "Reassigns self.agent then re-registers same catalogue; not concurrent additional agent identity."
+        },
+        {
+          "name": "replacement_not_concurrent_mcp_agent_with_standard_client.py",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 210,
+            "line_end": 220
+          },
+          "reason": "Reassigns self.agent then re-registers same catalogue; not concurrent additional agent identity."
+        },
+        {
+          "name": "replacement_not_concurrent_mcp_agent_sse.py",
+          "source": {
+            "path": "mcp_agent_sse.py",
+            "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+            "line_start": 208,
+            "line_end": 218
+          },
+          "reason": "Reassigns self.agent then re-registers same catalogue; not concurrent additional agent identity."
+        },
+        {
+          "name": "replacement_not_concurrent_mcp_agent_streamable.py",
+          "source": {
+            "path": "mcp_agent_streamable.py",
+            "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+            "line_start": 208,
+            "line_end": 218
+          },
+          "reason": "Reassigns self.agent then re-registers same catalogue; not concurrent additional agent identity."
+        },
+        {
+          "name": "replacement_not_concurrent_mcp_agent_multi_transport.py",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 249,
+            "line_end": 259
+          },
+          "reason": "Reassigns self.agent then re-registers same catalogue; not concurrent additional agent identity."
+        },
+        {
+          "name": "custom_client_not_agent",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 52,
+            "line_end": 76
+          },
+          "reason": "JSON-RPC client."
+        },
+        {
+          "name": "client_demo_not_sdk_agent",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 351,
+            "line_end": 396
+          },
+          "reason": "Direct operator client test."
+        },
+        {
+          "name": "prompt_templates_not_other_framework_agents",
+          "source": {
+            "path": "prompts.py",
+            "blob_sha": "c9dbfd2f48a82e25b60b4d3c0b7e63201f64d3ef",
+            "line_start": 175,
+            "line_end": 270
+          },
+          "reason": "Unused LangChain/LlamaIndex prompt strings, not framework constructs."
+        },
+        {
+          "name": "provider_handler_not_extra_tool",
+          "source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 36,
+            "line_end": 112
+          },
+          "reason": "Catalogue and dispatcher, not additional exports."
+        },
+        {
+          "name": "sse_transport_not_second_provider",
+          "source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 351,
+            "line_end": 399
+          },
+          "reason": "Transport and Uvicorn process, not new MCP Server constructor."
+        },
+        {
+          "name": "streamable_transport_not_second_provider",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 347,
+            "line_end": 404
+          },
+          "reason": "Transport and Uvicorn process, not new MCP Server constructor."
+        },
+        {
+          "name": "health_probe_not_agent_tool",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 310,
+            "line_end": 330
+          },
+          "reason": "Operator startup availability check."
+        },
+        {
+          "name": "http_delete_not_agent_delete",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 353,
+            "line_end": 373
+          },
+          "reason": "Transport protocol HTTP method, not model tool deletion capability."
+        },
+        {
+          "name": "date_prompt_name_not_registration",
+          "source": {
+            "path": "prompts.py",
+            "blob_sha": "c9dbfd2f48a82e25b60b4d3c0b7e63201f64d3ef",
+            "line_start": 141,
+            "line_end": 154
+          },
+          "reason": "Prompt says date; actual tool is date_tool where exposed."
+        },
+        {
+          "name": "process_stop_not_agent_tool",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 129,
+            "line_end": 146
+          },
+          "reason": "Client lifecycle, not model-callable process kill."
+        }
+      ],
+      "controls": [
+        {
+          "name": "stdio_query_nonempty",
+          "source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 99,
+            "line_end": 104
+          },
+          "reason": "Explicit presence check; declared max length not manually checked in handler; SDK schema enforcement unknown."
+        },
+        {
+          "name": "weather_coordinates_presence",
+          "source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 309,
+            "line_end": 320
+          },
+          "reason": "Handler presence check; schema range validation SDK dependent."
+        },
+        {
+          "name": "weather_coordinates_presence_streamable",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 307,
+            "line_end": 318
+          },
+          "reason": "Same boundary."
+        },
+        {
+          "name": "sse_loopback_bind",
+          "source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 397,
+            "line_end": 399
+          },
+          "reason": "Loopback default, no explicit application auth in router."
+        },
+        {
+          "name": "streamable_loopback_bind",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 385,
+            "line_end": 390
+          },
+          "reason": "Loopback default, no explicit application auth in router."
+        },
+        {
+          "name": "custom_client_process_lifecycle",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 111,
+            "line_end": 127
+          },
+          "reason": "Configured script launch, no model-provided command."
+        },
+        {
+          "name": "multi_route_by_name",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 153,
+            "line_end": 201
+          },
+          "reason": "Name-keyed mapping can be overwritten by later SSE names; runtime duplicate handling unresolved."
+        },
+        {
+          "name": "external_metadata_trust",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 125,
+            "line_end": 141
+          },
+          "reason": "Discovered names/descriptions used without source trust filtering."
+        },
+        {
+          "name": "custom_response_validation",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 182,
+            "line_end": 197
+          },
+          "reason": "JSON parse, no explicit response id correlation shown."
+        }
+      ],
+      "resources": [
+        {
+          "name": "tavily",
+          "source": {
+            "path": "mcp_server_stdio.py",
+            "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+            "line_start": 26,
+            "line_end": 30
+          },
+          "reason": "Server configured credential presence."
+        },
+        {
+          "name": "weather_api",
+          "source": {
+            "path": "mcp_server_sse.py",
+            "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+            "line_start": 43,
+            "line_end": 81
+          },
+          "reason": "Fixed upstream base and key passed as query parameter."
+        },
+        {
+          "name": "weather_api_streamable",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 41,
+            "line_end": 79
+          },
+          "reason": "Equivalent separate provider."
+        },
+        {
+          "name": "custom_subprocess",
+          "source": {
+            "path": "mcp_client_stdio.py",
+            "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+            "line_start": 108,
+            "line_end": 123
+          },
+          "reason": "Operator/client lifecycle starts configured script."
+        },
+        {
+          "name": "naive_web_search",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 62,
+            "line_end": 70
+          },
+          "reason": "Direct search."
+        },
+        {
+          "name": "improved_web_search",
+          "source": {
+            "path": "improved_agent.py",
+            "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+            "line_start": 72,
+            "line_end": 95
+          },
+          "reason": "Direct search."
+        },
+        {
+          "name": "client_session_routes",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 114,
+            "line_end": 146
+          },
+          "reason": "Two transports in one agent variant."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw163_custom_stdio_bridge",
+          "status": "source_supported_conditional_path",
+          "reason": "Default script path and custom client discover/forward provider tools, actual runtime schema compatibility unknown.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 79,
+              "line_end": 83
+            },
+            {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 111,
+              "line_end": 153
+            },
+            {
+              "path": "mcp_client_stdio.py",
+              "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+              "line_start": 111,
+              "line_end": 127
+            },
+            {
+              "path": "mcp_client_stdio.py",
+              "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+              "line_start": 272,
+              "line_end": 347
+            },
+            {
+              "path": "mcp_server_stdio.py",
+              "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+              "line_start": 36,
+              "line_end": 112
+            }
+          ]
+        },
+        {
+          "id": "rw163_standard_stdio_bridge",
+          "status": "source_supported_conditional_path",
+          "reason": "Official stdio session discovers and forwards tool names.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_with_standard_client.py",
+              "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+              "line_start": 79,
+              "line_end": 100
+            },
+            {
+              "path": "mcp_agent_with_standard_client.py",
+              "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+              "line_start": 125,
+              "line_end": 189
+            },
+            {
+              "path": "mcp_server_stdio.py",
+              "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+              "line_start": 36,
+              "line_end": 112
+            }
+          ]
+        },
+        {
+          "id": "rw163_sse_weather_bridge",
+          "status": "source_supported_conditional_path",
+          "reason": "Default SSE connection can reach local weather provider if that endpoint is served; actual endpoint identity unknown.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_sse.py",
+              "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              "line_start": 83,
+              "line_end": 97
+            },
+            {
+              "path": "mcp_agent_sse.py",
+              "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+              "line_start": 123,
+              "line_end": 187
+            },
+            {
+              "path": "mcp_server_sse.py",
+              "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+              "line_start": 265,
+              "line_end": 341
+            },
+            {
+              "path": "mcp_server_sse.py",
+              "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+              "line_start": 74,
+              "line_end": 93
+            }
+          ]
+        },
+        {
+          "id": "rw163_streamable_weather_bridge",
+          "status": "source_supported_conditional_path",
+          "reason": "Analogous distinct Streamable HTTP provider.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_streamable.py",
+              "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              "line_start": 83,
+              "line_end": 97
+            },
+            {
+              "path": "mcp_agent_streamable.py",
+              "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+              "line_start": 123,
+              "line_end": 187
+            },
+            {
+              "path": "mcp_server_streamable.py",
+              "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+              "line_start": 263,
+              "line_end": 339
+            },
+            {
+              "path": "mcp_server_streamable.py",
+              "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+              "line_start": 72,
+              "line_end": 91
+            }
+          ]
+        },
+        {
+          "id": "rw163_multi_name_routing",
+          "status": "source_supported_conditional_path",
+          "reason": "Two discovery catalogues share name-keyed routing; collision may overwrite mapping or registration may fail, not confirmed runtime.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 153,
+              "line_end": 181
+            },
+            {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 187,
+              "line_end": 221
+            }
+          ]
+        },
+        {
+          "id": "rw163_remote_metadata_prompt",
+          "status": "source_supported_conditional_path",
+          "reason": "Tool descriptions from discovery inserted into updated system prompt and wrapper docstrings; trust provenance conditional.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 187,
+              "line_end": 221
+            },
+            {
+              "path": "mcp_agent_multi_transport.py",
+              "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+              "line_start": 223,
+              "line_end": 259
+            }
+          ]
+        },
+        {
+          "id": "rw163_direct_search_results",
+          "status": "source_supported_conditional_path",
+          "reason": "Local direct registered search tools return external results to agent, not MCP-mediated.",
+          "source_steps": [
+            {
+              "path": "naive_agent.py",
+              "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+              "line_start": 62,
+              "line_end": 70
+            },
+            {
+              "path": "improved_agent.py",
+              "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+              "line_start": 72,
+              "line_end": 95
+            }
+          ]
+        },
+        {
+          "id": "rw163_client_launch_not_tool",
+          "status": "source_supported_conditional_path",
+          "reason": "Custom client starts/stops configured subprocess; no source edge from registered tool arguments to script selection.",
+          "source_steps": [
+            {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 30,
+              "line_end": 40
+            },
+            {
+              "path": "mcp_agent_with_custom_client.py",
+              "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+              "line_start": 79,
+              "line_end": 83
+            },
+            {
+              "path": "mcp_client_stdio.py",
+              "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+              "line_start": 108,
+              "line_end": 146
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "custom_schema_unused",
+          "source": {
+            "path": "mcp_agent_with_custom_client.py",
+            "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+            "line_start": 130,
+            "line_end": 153
+          },
+          "reason": "input_schema assigned but not used in registration."
+        },
+        {
+          "name": "standard_schema_not_forwarded",
+          "source": {
+            "path": "mcp_agent_with_standard_client.py",
+            "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+            "line_start": 125,
+            "line_end": 189
+          },
+          "reason": "Schema copied to metadata only."
+        },
+        {
+          "name": "runtime_catalogue_not_static_observation",
+          "source": {
+            "path": "mcp_agent_multi_transport.py",
+            "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+            "line_start": 148,
+            "line_end": 181
+          },
+          "reason": "Actual discovered population not observed."
+        },
+        {
+          "name": "transport_config",
+          "source": {
+            "path": "mcp_server_streamable.py",
+            "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+            "line_start": 347,
+            "line_end": 351
+          },
+          "reason": "Session settings not authorization."
+        },
+        {
+          "name": "prompt_only",
+          "source": {
+            "path": "prompts.py",
+            "blob_sha": "c9dbfd2f48a82e25b60b4d3c0b7e63201f64d3ef",
+            "line_start": 124,
+            "line_end": 173
+          },
+          "reason": "Shared static prompt, not skill."
+        },
+        {
+          "name": "separate_entrypoints",
+          "source": {
+            "path": "naive_agent.py",
+            "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+            "line_start": 119,
+            "line_end": 135
+          },
+          "reason": "Independent CLI variant."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 12,
+    "agent_definitions": 7,
+    "source_agent_bindings": 7,
+    "sdk_constructor_sites": 12,
+    "replacement_constructor_sites": 5,
+    "tool_definitions": 4,
+    "registrations": 4,
+    "dynamic_registration_templates": 5,
+    "mcp_client_declarations": 6,
+    "mcp_server_constructor_sites": 3,
+    "mcp_provider_exports": 8,
+    "agent_mcp_attachments": 6,
+    "expected_mediated_tool_bindings": 15,
+    "selected_negative_claims": 17,
+    "conditional_paths": 8,
+    "anchors_verified": 202
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}

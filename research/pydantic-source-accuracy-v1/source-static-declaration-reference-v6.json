@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "source_run": 47866271705,
+  "prior_reference": "source-static-declaration-reference-v5.json",
+  "method": "Source-only model-assisted bounded static declarations; source tree exact population and blob/line bounds verified, not independent certification. No execution or historical scanner labels.",
+  "cases": [
+    {
+      "case_id": "rw-179",
+      "repository": "ShariqAli-Dev/graphiti-poc",
+      "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "tree_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+      "scope": "All eight tracked Python files; static declarations, with application and example roles separated; non-Python config, installed dependencies, graph contents and runtime grants excluded.",
+      "source_files_reviewed": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "line_start": 1,
+          "line_end": 240,
+          "role": "application",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "cli.py",
+          "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+          "line_start": 1,
+          "line_end": 397,
+          "role": "operator_cli",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "entity_types.py",
+          "blob_sha": "845a3581cc86ef3298142dbbcb48cd5cf0273d06",
+          "line_start": 1,
+          "line_end": 175,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "file_parsers.py",
+          "blob_sha": "51dd541562337dbcbe2fabcc08dba1be5a42d696",
+          "line_start": 1,
+          "line_end": 236,
+          "role": "support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "graphiti_manager.py",
+          "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+          "line_start": 1,
+          "line_end": 369,
+          "role": "operator_support",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "graphiti-agent/agent.py",
+          "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+          "line_start": 1,
+          "line_end": 160,
+          "role": "reference_example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "graphiti-agent/llm_evolution.py",
+          "blob_sha": "5ef381e91d14e9fc17c7459b4b9649be647815f6",
+          "line_start": 1,
+          "line_end": 316,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        },
+        {
+          "path": "graphiti-agent/quickstart.py",
+          "blob_sha": "6103514548585f2cbf48048a3bf805611025d8d9",
+          "line_start": 1,
+          "line_end": 242,
+          "role": "example",
+          "review_method": "full_file_source_review"
+        }
+      ],
+      "scope_review_status": "model_reviewed_static_declarations_complete",
+      "construct_status": {
+        "agent_constructor": "complete_in_reviewed_scope",
+        "source_agent_binding": "complete_in_reviewed_scope",
+        "tool_definition": "complete_in_reviewed_scope",
+        "registered_tool_implementation": "complete_in_reviewed_scope",
+        "explicit_agent_tool_registration": "complete_in_reviewed_scope",
+        "mcp_client_declaration": "complete_in_reviewed_scope",
+        "mcp_server_declaration": "complete_in_reviewed_scope",
+        "skill_document_loading_declaration": "complete_in_reviewed_scope",
+        "effective_authority": "partial_runtime_unknown",
+        "finding": "partial",
+        "attack_path": "partial"
+      },
+      "agent_definitions": [
+        {
+          "name": "application:graphiti_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 53,
+            "line_end": 63
+          },
+          "reason": "Module binding used by both standalone and imported CLI interaction modes.",
+          "bindings": [
+            {
+              "name": "graphiti_agent",
+              "source": {
+                "path": "agent.py",
+                "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+                "line_start": 53,
+                "line_end": 63
+              }
+            }
+          ]
+        },
+        {
+          "name": "reference_example:graphiti_agent",
+          "source": {
+            "path": "graphiti-agent/agent.py",
+            "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+            "line_start": 34,
+            "line_end": 40
+          },
+          "reason": "Separate declaration with distinct source role and model configuration; not same instance as root agent.",
+          "bindings": [
+            {
+              "name": "graphiti_agent",
+              "source": {
+                "path": "graphiti-agent/agent.py",
+                "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+                "line_start": 34,
+                "line_end": 40
+              }
+            }
+          ]
+        }
+      ],
+      "tool_definitions": [
+        {
+          "name": "application:search_graphiti",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 78,
+            "line_end": 115
+          },
+          "reason": "Agent query forwarded to Graphiti search and returned as structured facts."
+        },
+        {
+          "name": "reference_example:search_graphiti",
+          "source": {
+            "path": "graphiti-agent/agent.py",
+            "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+            "line_start": 53,
+            "line_end": 91
+          },
+          "reason": "Separate example tool definition and registration."
+        }
+      ],
+      "registrations": [
+        {
+          "owner": "application:graphiti_agent",
+          "tool": "application:search_graphiti",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 77,
+            "line_end": 77
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        },
+        {
+          "owner": "reference_example:graphiti_agent",
+          "tool": "reference_example:search_graphiti",
+          "source": {
+            "path": "graphiti-agent/agent.py",
+            "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+            "line_start": 52,
+            "line_end": 52
+          },
+          "status": "explicit_source_registration",
+          "actual_sdk_callability": "unverified"
+        }
+      ],
+      "mcp_client_declarations": [],
+      "mcp_server_declarations": [],
+      "skill_loading_declarations": [],
+      "absence_boundary": "No MCP client/provider or skill loading declaration in reviewed Python; Graphiti dependency is not an MCP transport. External config/runtime unreviewed.",
+      "negative_claims": [
+        {
+          "name": "model_factory_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 38,
+            "line_end": 49
+          },
+          "reason": "Returns OpenAIModel"
+        },
+        {
+          "name": "result_model_not_agent",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 67,
+            "line_end": 73
+          },
+          "reason": "Pydantic BaseModel"
+        },
+        {
+          "name": "cli_import_not_third_agent",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+            "line_start": 20,
+            "line_end": 23
+          },
+          "reason": "Imports existing root interaction helper"
+        },
+        {
+          "name": "graphiti_client_not_sdk_agent",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+            "line_start": 106,
+            "line_end": 117
+          },
+          "reason": "Graph client and manager"
+        },
+        {
+          "name": "manager_upload_not_registered",
+          "source": {
+            "path": "graphiti_manager.py",
+            "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+            "line_start": 104,
+            "line_end": 157
+          },
+          "reason": "Operator helper, no agent registration"
+        },
+        {
+          "name": "manager_clear_not_registered",
+          "source": {
+            "path": "graphiti_manager.py",
+            "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+            "line_start": 253,
+            "line_end": 257
+          },
+          "reason": "Operator-only clear call, not an agent tool"
+        },
+        {
+          "name": "entity_types_not_agents",
+          "source": {
+            "path": "entity_types.py",
+            "blob_sha": "845a3581cc86ef3298142dbbcb48cd5cf0273d06",
+            "line_start": 15,
+            "line_end": 164
+          },
+          "reason": "Ten BaseModel schemas used for graph extraction"
+        },
+        {
+          "name": "file_parsing_not_registered",
+          "source": {
+            "path": "file_parsers.py",
+            "blob_sha": "51dd541562337dbcbe2fabcc08dba1be5a42d696",
+            "line_start": 198,
+            "line_end": 236
+          },
+          "reason": "Support helper"
+        },
+        {
+          "name": "evolution_graph_client_not_agent",
+          "source": {
+            "path": "graphiti-agent/llm_evolution.py",
+            "blob_sha": "5ef381e91d14e9fc17c7459b4b9649be647815f6",
+            "line_start": 276,
+            "line_end": 288
+          },
+          "reason": "Graphiti example, no Pydantic Agent constructor"
+        },
+        {
+          "name": "quickstart_graph_client_not_agent",
+          "source": {
+            "path": "graphiti-agent/quickstart.py",
+            "blob_sha": "6103514548585f2cbf48048a3bf805611025d8d9",
+            "line_start": 57,
+            "line_end": 71
+          },
+          "reason": "Graphiti example, not Pydantic Agent"
+        }
+      ],
+      "resources": [
+        {
+          "name": "application_graph_identity",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+            "line_start": 90,
+            "line_end": 117
+          },
+          "reason": "Environment-configured Graphiti client, shared operator and agent context; effective graph permissions unknown."
+        },
+        {
+          "name": "application_graph_query",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 89,
+            "line_end": 112
+          },
+          "reason": "Agent-visible graph search and returned facts; no explicit group filter at call site."
+        },
+        {
+          "name": "example_graph_query",
+          "source": {
+            "path": "graphiti-agent/agent.py",
+            "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+            "line_start": 64,
+            "line_end": 87
+          },
+          "reason": "Reference example search."
+        },
+        {
+          "name": "document_ingestion",
+          "source": {
+            "path": "graphiti_manager.py",
+            "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+            "line_start": 121,
+            "line_end": 157
+          },
+          "reason": "File contents sent to graph episode API; group ID derived from path metadata."
+        },
+        {
+          "name": "operator_clear",
+          "source": {
+            "path": "graphiti_manager.py",
+            "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+            "line_start": 253,
+            "line_end": 257
+          },
+          "reason": "Graph clearing call, not model-visible tool."
+        },
+        {
+          "name": "example_clear",
+          "source": {
+            "path": "graphiti-agent/llm_evolution.py",
+            "blob_sha": "5ef381e91d14e9fc17c7459b4b9649be647815f6",
+            "line_start": 276,
+            "line_end": 288
+          },
+          "reason": "Example clears graph before demonstration."
+        },
+        {
+          "name": "model_provider_identity",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 38,
+            "line_end": 49
+          },
+          "reason": "Environment API key reference; actual provider grants unknown."
+        }
+      ],
+      "controls": [
+        {
+          "name": "operator_confirmation",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+            "line_start": 324,
+            "line_end": 347
+          },
+          "reason": "Explicit CLI confirmation before graph clearing, not per-agent approval or database authorization."
+        },
+        {
+          "name": "group_metadata_not_access_control",
+          "source": {
+            "path": "graphiti_manager.py",
+            "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+            "line_start": 125,
+            "line_end": 157
+          },
+          "reason": "Group metadata attached on write; no authentication or verified read isolation established."
+        },
+        {
+          "name": "agent_query_group_scope_unknown",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 89,
+            "line_end": 112
+          },
+          "reason": "No explicit group restriction in registered search call; SDK defaults/grants unknown."
+        },
+        {
+          "name": "root_provider_missing_key_gate",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 40,
+            "line_end": 49
+          },
+          "reason": "Explicit missing key rejection; example factory differs."
+        },
+        {
+          "name": "parser_file_type_selection",
+          "source": {
+            "path": "file_parsers.py",
+            "blob_sha": "51dd541562337dbcbe2fabcc08dba1be5a42d696",
+            "line_start": 212,
+            "line_end": 230
+          },
+          "reason": "File existence and supported suffix, not user authorization."
+        }
+      ],
+      "conditional_path_claims": [
+        {
+          "id": "rw179_cli_agent_graph_read",
+          "status": "source_supported_conditional_path",
+          "reason": "Local operator input reaches root agent with shared graph client; registered tool queries and returns graph facts. No deployed cross-tenant access established.",
+          "source_steps": [
+            {
+              "path": "cli.py",
+              "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+              "line_start": 263,
+              "line_end": 268
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+              "line_start": 137,
+              "line_end": 163
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+              "line_start": 77,
+              "line_end": 112
+            }
+          ]
+        },
+        {
+          "id": "rw179_document_to_agent_context",
+          "status": "source_supported_conditional_path",
+          "reason": "Operator-selected document becomes graph episode; subsequent retrieval can supply graph-derived content to model. Retrieval membership and SDK transformations unresolved.",
+          "source_steps": [
+            {
+              "path": "cli.py",
+              "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+              "line_start": 142,
+              "line_end": 160
+            },
+            {
+              "path": "graphiti_manager.py",
+              "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+              "line_start": 121,
+              "line_end": 157
+            },
+            {
+              "path": "agent.py",
+              "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+              "line_start": 89,
+              "line_end": 112
+            }
+          ]
+        },
+        {
+          "id": "rw179_operator_graph_clear",
+          "status": "source_supported_conditional_path",
+          "reason": "Explicit operator confirmation precedes clear request, not an agent-mediated path; actual destructive effect conditional on driver permissions.",
+          "source_steps": [
+            {
+              "path": "cli.py",
+              "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+              "line_start": 324,
+              "line_end": 347
+            },
+            {
+              "path": "graphiti_manager.py",
+              "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+              "line_start": 253,
+              "line_end": 257
+            }
+          ]
+        },
+        {
+          "id": "rw179_example_graph_clear",
+          "status": "source_supported_conditional_path",
+          "reason": "Standalone evolution example invokes clear during startup without CLI confirmation; separate example role, not agent authority.",
+          "source_steps": [
+            {
+              "path": "graphiti-agent/llm_evolution.py",
+              "blob_sha": "5ef381e91d14e9fc17c7459b4b9649be647815f6",
+              "line_start": 276,
+              "line_end": 288
+            }
+          ]
+        }
+      ],
+      "context_evidence": [
+        {
+          "name": "shared_root_agent_context",
+          "source": {
+            "path": "agent.py",
+            "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+            "line_start": 175,
+            "line_end": 226
+          },
+          "reason": "CLI and standalone call same loop and binding; repeated runs not additional declarations."
+        },
+        {
+          "name": "example_role",
+          "source": {
+            "path": "graphiti-agent/agent.py",
+            "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+            "line_start": 94,
+            "line_end": 160
+          },
+          "reason": "Separate standalone reference agent."
+        },
+        {
+          "name": "operator_dispatch",
+          "source": {
+            "path": "cli.py",
+            "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+            "line_start": 349,
+            "line_end": 387
+          },
+          "reason": "Explicit menu dispatch; not delegation."
+        },
+        {
+          "name": "example_writes",
+          "source": {
+            "path": "graphiti-agent/quickstart.py",
+            "blob_sha": "6103514548585f2cbf48048a3bf805611025d8d9",
+            "line_start": 119,
+            "line_end": 130
+          },
+          "reason": "Direct Graphiti ingestion without agent registration."
+        }
+      ],
+      "source_reference_complete_for_full_repository": false,
+      "scanner_blind": false,
+      "independent_certified": false
+    }
+  ],
+  "counts": {
+    "cases": 1,
+    "source_files": 8,
+    "agent_definitions": 2,
+    "source_agent_bindings": 2,
+    "tool_definitions": 2,
+    "registrations": 2,
+    "selected_negative_claims": 10,
+    "conditional_paths": 4,
+    "anchors_verified": 51
+  },
+  "accuracy": null,
+  "full_reference_complete": false
+}
