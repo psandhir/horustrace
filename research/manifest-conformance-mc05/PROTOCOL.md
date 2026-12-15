@@ -38,3 +38,7 @@ The pilot manifests intentionally omit unknown repository-wide scopes, and the a
 6. Extend to an untouched holdout before making production accuracy claims. No quality gate reduction, automatic reference promotion or runtime assurance claim.
 
 Workflow: `.github/workflows/mc05-source-manifest-pilot.yml`. Results are archived as `mc05-pilot-evidence`. This research branch is not a production behavior change.
+
+## Same-name omission regression (MC05.2)
+
+Original #735 run 49397706102 reported 127/128 targeted signals on 16 intentionally partial baselines; rw-179 remove_agent was missed. With no declaration left, the matching logic reported ambiguity for repeated names rather than individual omissions. The follow-up emits one undeclared-agent issue per observed source site when no declaration exists, preserving fail-closed ambiguity when competing declarations actually exist. The removal probe now requires the exact pinned path and line and absence of that issue at the selected site in the original baseline. This prevents an already-undeclared same-name sibling from counting as detection. Keep original results distinct from the follow-up run; neither certifies accuracy or clean real-repository acceptance.
