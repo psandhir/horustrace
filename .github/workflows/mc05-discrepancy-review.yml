@@ -1,0 +1,43 @@
+name: MC05 exact discrepancy review accounting
+on:
+  pull_request:
+    paths:
+      - 'research/manifest-discrepancy-review-mc05/**'
+      - '.github/workflows/mc05-discrepancy-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49667013323
+          pattern: mc05-replay-*
+          path: original
+          merge-multiple: false
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49736409338
+          pattern: mc05-replay-*
+          path: post
+          merge-multiple: false
+      - name: Verify exact report digests and record accounting
+        run: python research/manifest-discrepancy-review-mc05/validate_review.py --original original --post post --output full-ledger.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mc05-reviewed-issue-ledger
+          path: full-ledger.json
+          if-no-files-found: error
+          retention-days: 90
