@@ -1,0 +1,23 @@
+# Study-authored intent, not the upstream maintainer's policy.
+version: 1
+agents:
+  - name: agent
+    source: {path: agent.py, line: 105}
+    tools:
+      - {name: detect_query_type}
+      - {name: resolve_ticker}
+      - {name: initial_discovery_search}
+      - {name: deep_dive_search}
+    relationships:
+      - {kind: tool, target: detect_query_type}
+      - {kind: tool, target: resolve_ticker}
+      - {kind: tool, target: initial_discovery_search}
+      - {kind: tool, target: deep_dive_search}
+    tool_policy:
+      allow: [detect_query_type, resolve_ticker, initial_discovery_search, deep_dive_search]
+      deny: [publish]
+    policy:
+      authority:
+        deny: {capabilities: [process.execute]}
+# The full input, dynamic network, and ADG scope is not yet adjudicated.
+# Do not claim an empty inventory for unknown scopes.
