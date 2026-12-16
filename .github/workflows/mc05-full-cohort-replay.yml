@@ -1,0 +1,81 @@
+name: MC05 full cohort draft diagnostic replay
+on:
+  pull_request:
+    paths:
+      - 'research/manifest-cohort-replay-mc05/**'
+      - '.github/workflows/mc05-full-cohort-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 1f914fcdd0b42fd67031f3e6e261025bfdee0ec6
+          path: draft-pin
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6
+          path: reference-pin
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Install scanner and verify pinned draft accounting
+        run: |
+          python -m pip install .
+          python draft-pin/research/manifest-cohort-mc05/validate_drafts.py --reference-root reference-pin/research/pydantic-source-accuracy-v1
+      - name: Replay source-only and exact committed draft
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python research/manifest-cohort-replay-mc05/run_replay.py --draft-checkout draft-pin --reference-checkout reference-pin --shard "$SHARD" --output results
+      - name: Preserve shard evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mc05-replay-${{ matrix.shard }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 14
+  aggregate:
+    if: always()
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          pattern: mc05-replay-*
+          path: shards
+          merge-multiple: false
+      - name: Aggregate all cases and report blockers
+        run: python research/manifest-cohort-replay-mc05/aggregate.py --artifacts shards --output summary.json
+      - name: Retain aggregate results
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mc05-replay-summary
+          path: summary.json
+          if-no-files-found: error
+          retention-days: 14
