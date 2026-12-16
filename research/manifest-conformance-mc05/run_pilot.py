@@ -236,9 +236,20 @@ def _assess(case: dict, reports: dict) -> dict:
             for issue in report["issues"]
         )
 
+    def exact_missing_agent(report: dict) -> bool:
+        return any(
+            issue["reason"] == "agent_not_declared"
+            and issue.get("agent") == agent
+            and isinstance(issue.get("observed"), dict)
+            and issue["observed"].get("path") == case["path"]
+            and issue["observed"].get("line") == case["agent"]["line"]
+            for issue in report["issues"]
+        )
+
     probes = [
         ("missing_manifest", True, _reason(reports["missing_manifest"], "manifest_missing")),
-        ("remove_agent", matched, _reason(reports["remove_agent"], "agent_not_declared", agent=agent)),
+        ("remove_agent", matched, exact_missing_agent(reports["remove_agent"])
+         and not exact_missing_agent(base)),
         ("stale_selector", matched, _reason(reports["stale_selector"],
                                              "declared_agent_not_observed", agent=agent)),
         ("invent_agent", True, _reason(reports["invent_agent"],
