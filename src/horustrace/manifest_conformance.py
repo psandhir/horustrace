@@ -223,8 +223,17 @@ def build_manifest_conformance(
     for name in sorted(actual.keys() | declared.keys()):
         source = actual.get(name, [])
         intent = declared.get(name, [])
+        # Without any declarations there is no matching ambiguity: every
+        # observed source instance is undeclared, including repeated names.
+        if not intent:
+            for a in source:
+                issue(
+                    "agent_not_declared", agent=name,
+                    observed=_location(a.location, root),
+                )
+            continue
         selectors = [d.metadata.get("manifest_source_selector") for d in intent]
-        qualified = bool(intent) and all(isinstance(s, dict) for s in selectors)
+        qualified = all(isinstance(s, dict) for s in selectors)
         if not qualified:
             if len(source) > 1 or len(intent) > 1:
                 issue(
@@ -236,11 +245,6 @@ def build_manifest_conformance(
                 issue(
                     "declared_agent_not_observed", agent=name,
                     declared=_location(intent[0].location, root),
-                )
-            elif not intent:
-                issue(
-                    "agent_not_declared", agent=name,
-                    observed=_location(source[0].location, root),
                 )
             else:
                 pairs.append((source[0], intent[0], "unique_logical_name"))
