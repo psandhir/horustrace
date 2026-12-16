@@ -1,0 +1,20 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-153; abhaybhargav/pydanticai-sec-research-assistant @ 26cb40a164787fb2b1b59f9630964f964a7ee64f
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# SEC research includes search and markdown file writing; treat external destination and filesystem scope as open. No blanket read-only policy.
+version: 1
+agents:
+  # Reference: rw-153:agent_definition:research_agent.py:file:30:research_agent_definition
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "research_agent"
+    source: {path: "research_agent.py", line: 30}
+    tools:
+      - {name: "search_in_tavily"}
+      - {name: "write_to_md_file"}
+    relationships:
+      - {kind: tool, target: "search_in_tavily"}
+      - {kind: tool, target: "write_to_md_file"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["search_in_tavily","write_to_md_file"]

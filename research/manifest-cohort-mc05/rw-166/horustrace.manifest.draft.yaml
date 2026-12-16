@@ -1,0 +1,18 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-166; NateMerriman/crawl4AI-agent-v2 @ 8aed07f14bc2088890d899044b7e63ee83f61926
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# RAG retrieval registration is known; crawler/store/model identity and data access scope are not closed.
+version: 1
+agents:
+  # Reference: rw-166:agent_definition:rag_agent.py:file:47:agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "agent"
+    source: {path: "rag_agent.py", line: 47}
+    tools:
+      - {name: "retrieve"}
+    relationships:
+      - {kind: tool, target: "retrieve"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["retrieve"]

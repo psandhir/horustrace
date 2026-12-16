@@ -1,0 +1,1233 @@
+{
+  "case_id": "rw-165",
+  "repository": "abuiles/ramon",
+  "source_sha": "890b364018b8aea2ec50405cdde700fe824a9082",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Ramon's Jira and task tools include writes and browser navigation. Approval and endpoint scope are not inferred from registered tool names.",
+  "agent_declarations": [
+    {
+      "name": "agent",
+      "source": {
+        "path": "ramon/agent.py",
+        "line": 39
+      },
+      "reference_id": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "tools": [
+        "get_jira_task_assignee",
+        "get_jira_task_status",
+        "create_jira_ticket",
+        "open_jira_issue_in_browser",
+        "load_all_comments_for_jira_issue",
+        "add_comment_to_jira_issue",
+        "archive_task",
+        "get_task_by_id",
+        "get_tasks",
+        "update_or_create_task",
+        "current_date_time",
+        "generate_task_id"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "get_jira_task_assignee"
+        },
+        {
+          "kind": "tool",
+          "target": "get_jira_task_status"
+        },
+        {
+          "kind": "tool",
+          "target": "create_jira_ticket"
+        },
+        {
+          "kind": "tool",
+          "target": "open_jira_issue_in_browser"
+        },
+        {
+          "kind": "tool",
+          "target": "load_all_comments_for_jira_issue"
+        },
+        {
+          "kind": "tool",
+          "target": "add_comment_to_jira_issue"
+        },
+        {
+          "kind": "tool",
+          "target": "archive_task"
+        },
+        {
+          "kind": "tool",
+          "target": "get_task_by_id"
+        },
+        {
+          "kind": "tool",
+          "target": "get_tasks"
+        },
+        {
+          "kind": "tool",
+          "target": "update_or_create_task"
+        },
+        {
+          "kind": "tool",
+          "target": "current_date_time"
+        },
+        {
+          "kind": "tool",
+          "target": "generate_task_id"
+        }
+      ],
+      "edgeIds": [
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:51:get_jira_task_assignee",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:64:get_jira_task_status",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:77:create_jira_ticket",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:87:open_jira_issue_in_browser",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:97:load_all_comments_for_jira_issue",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:107:add_comment_to_jira_issue",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:118:archive_task",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:128:get_task_by_id",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:139:get_tasks",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:166:update_or_create_task",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:177:current_date_time",
+        "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:186:generate_task_id"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "get_jira_task_assignee",
+        "get_jira_task_status",
+        "create_jira_ticket",
+        "open_jira_issue_in_browser",
+        "load_all_comments_for_jira_issue",
+        "add_comment_to_jira_issue",
+        "archive_task",
+        "get_task_by_id",
+        "get_tasks",
+        "update_or_create_task",
+        "current_date_time",
+        "generate_task_id"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 39,
+          "line_end": 43
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 40,
+          "line_end": 43
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:51:get_jira_task_assignee",
+      "kind": "local_tool",
+      "name": "get_jira_task_assignee",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2,
+        3,
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 61
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 15,
+          "line_end": 19
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 77
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:64:get_jira_task_status",
+      "kind": "local_tool",
+      "name": "get_jira_task_status",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5,
+        6,
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 74
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 15,
+          "line_end": 16
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 14,
+          "line_end": 17
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:77:create_jira_ticket",
+      "kind": "local_tool",
+      "name": "create_jira_ticket",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8,
+        9,
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 84
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 13
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 19,
+          "line_end": 62
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:87:open_jira_issue_in_browser",
+      "kind": "local_tool",
+      "name": "open_jira_issue_in_browser",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11,
+        12,
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 87,
+          "line_end": 94
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 21,
+          "line_end": 22
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 107,
+          "line_end": 118
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:97:load_all_comments_for_jira_issue",
+      "kind": "local_tool",
+      "name": "load_all_comments_for_jira_issue",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14,
+        15,
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 104
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 24,
+          "line_end": 25
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 93,
+          "line_end": 105
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:107:add_comment_to_jira_issue",
+      "kind": "local_tool",
+      "name": "add_comment_to_jira_issue",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17,
+        18,
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 107,
+          "line_end": 115
+        },
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 27,
+          "line_end": 28
+        },
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 91
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:118:archive_task",
+      "kind": "local_tool",
+      "name": "archive_task",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        20,
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 118,
+          "line_end": 125
+        },
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "cell": null,
+          "line_start": 100,
+          "line_end": 111
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:128:get_task_by_id",
+      "kind": "local_tool",
+      "name": "get_task_by_id",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        22,
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 128,
+          "line_end": 136
+        },
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 87
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:139:get_tasks",
+      "kind": "local_tool",
+      "name": "get_tasks",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24,
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 139,
+          "line_end": 163
+        },
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 87
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:166:update_or_create_task",
+      "kind": "local_tool",
+      "name": "update_or_create_task",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        25,
+        26
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 166,
+          "line_end": 174
+        },
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "cell": null,
+          "line_start": 89,
+          "line_end": 98
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:177:current_date_time",
+      "kind": "local_tool",
+      "name": "current_date_time",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 177,
+          "line_end": 183
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:local_tool:ramon%2Fagent.py:file:186:generate_task_id",
+      "kind": "local_tool",
+      "name": "generate_task_id",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        28
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 186,
+          "line_end": 189
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-165:resource:ramon%2Fmodels.py:file:59:task_database_files",
+      "kind": "resource",
+      "name": "task_database_files",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        29
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 77
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:resource:ramon%2Fplugins%2Fjira.py:file:6:jira_client",
+      "kind": "resource",
+      "name": "jira_client",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        30
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 6,
+          "line_end": 10
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:resource:ramon%2Fplugins%2Fjira.py:file:50:jira_create",
+      "kind": "resource",
+      "name": "jira_create",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        31
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 62
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:resource:ramon%2Fplugins%2Fjira.py:file:93:jira_comment_read",
+      "kind": "resource",
+      "name": "jira_comment_read",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 93,
+          "line_end": 105
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:resource:ramon%2Fplugins%2Fjira.py:file:79:jira_comment_write",
+      "kind": "resource",
+      "name": "jira_comment_write",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 91
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:resource:ramon%2Fplugins%2Fjira.py:file:107:browser",
+      "kind": "resource",
+      "name": "browser",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 107,
+          "line_end": 118
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:control:ramon%2Fplugins%2Fjira.py:file:33:jira_required_fields",
+      "kind": "control",
+      "name": "jira_required_fields",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/plugins/jira.py",
+          "blob_sha": "372dc09cfd52c3091636127c7dfbd9d5de9caf96",
+          "cell": null,
+          "line_start": 33,
+          "line_end": 40
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:control:ramon%2Fprompts%2Fv2.txt:file:28:prompt_removal_confirmation",
+      "kind": "control",
+      "name": "prompt_removal_confirmation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        33
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/prompts/v2.txt",
+          "blob_sha": "ba44fde709e0dd47f4590fc886090f08fa1d6dad",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 32
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:control:ramon%2Fprompts%2Fv2.txt:file:19:prompt_ticket_duplicate_policy",
+      "kind": "control",
+      "name": "prompt_ticket_duplicate_policy",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        34
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/prompts/v2.txt",
+          "blob_sha": "ba44fde709e0dd47f4590fc886090f08fa1d6dad",
+          "cell": null,
+          "line_start": 19,
+          "line_end": 26
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:control:ramon%2Fmodels.py:file:79:logical_database_selection",
+      "kind": "control",
+      "name": "logical_database_selection",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/models.py",
+          "blob_sha": "8f9f84a4ac3bdadbd242155962e2f7afb8ae7390",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 87
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-165:control:tests%2Ftest_agent.py:file:11:test_only_model_requests_disabled",
+      "kind": "control",
+      "name": "test_only_model_requests_disabled",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        35
+      ],
+      "source_anchors": [
+        {
+          "path": "tests/test_agent.py",
+          "blob_sha": "c82f6ae88e3652544b6a6155c41bf40865451df5",
+          "cell": null,
+          "line_start": 11,
+          "line_end": 12
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:51:get_jira_task_assignee",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:51:get_jira_task_assignee",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 50
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:64:get_jira_task_status",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:64:get_jira_task_status",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        37
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 63
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:77:create_jira_ticket",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:77:create_jira_ticket",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        38
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 76
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:87:open_jira_issue_in_browser",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:87:open_jira_issue_in_browser",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        39
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 86,
+          "line_end": 86
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:97:load_all_comments_for_jira_issue",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:97:load_all_comments_for_jira_issue",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 96,
+          "line_end": 96
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:107:add_comment_to_jira_issue",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:107:add_comment_to_jira_issue",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 106,
+          "line_end": 106
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:118:archive_task",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:118:archive_task",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        42
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 117,
+          "line_end": 117
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:128:get_task_by_id",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:128:get_task_by_id",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        43
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 127,
+          "line_end": 127
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:139:get_tasks",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:139:get_tasks",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 138,
+          "line_end": 138
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:166:update_or_create_task",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:166:update_or_create_task",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        45
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 165,
+          "line_end": 165
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:177:current_date_time",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:177:current_date_time",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        46
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 176,
+          "line_end": 176
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-165|local_tool_binding|rw-165:agent_definition:ramon%2Fagent.py:file:39:agent|rw-165:local_tool:ramon%2Fagent.py:file:186:generate_task_id",
+      "kind": "local_tool_binding",
+      "from": "rw-165:agent_definition:ramon%2Fagent.py:file:39:agent",
+      "to": "rw-165:local_tool:ramon%2Fagent.py:file:186:generate_task_id",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        47
+      ],
+      "source_anchors": [
+        {
+          "path": "ramon/agent.py",
+          "blob_sha": "7622fbd0a2ea42594186b91fdaa6e4fe059ddfa4",
+          "cell": null,
+          "line_start": 185,
+          "line_end": 185
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-165:conditional_path:rw165_jira_comment_to_model",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        48,
+        15,
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:conditional_path:rw165_jira_create",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        49,
+        9,
+        30,
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:conditional_path:rw165_jira_comment_write",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        50,
+        18,
+        19
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:conditional_path:rw165_local_task_mutation",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        51,
+        52,
+        53
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:conditional_path:rw165_task_read_conditional_write",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        54,
+        55,
+        56
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:conditional_path:rw165_local_task_to_prompt",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        23,
+        57,
+        54
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:conditional_path:rw165_browser_navigation",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        58,
+        12,
+        13
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:jira_wrapper_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        59
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:deps_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        60
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:system_prompt_hook_not_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        54
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:cli_reuses_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        61
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:operator_archive_not_registration",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        62
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:operator_summary_not_registration",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        63
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:task_model_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        64
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:file_repository_not_bound",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        65
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:abstract_repository_not_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        66
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:commented_test_not_execution",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        67
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:mock_jira_not_real_provider",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        68
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:test_wrapper_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        69
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:negative_claim:reexport_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        70
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:compatibility_candidate:db_argument_ignored",
+      "kind": "compatibility_candidate",
+      "status": "source_supported_parameter_mismatch",
+      "evidence_ids": [
+        52,
+        26
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:compatibility_candidate:get_tasks_default_status_not_enforced",
+      "kind": "compatibility_candidate",
+      "status": "source_supported_parameter_mismatch",
+      "evidence_ids": [
+        71
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:compatibility_candidate:jira_return_annotation_mismatch",
+      "kind": "compatibility_candidate",
+      "status": "source_supported_runtime_unverified",
+      "evidence_ids": [
+        49,
+        9,
+        72
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:context_evidence:cli_dependency_wiring",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        73
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:context_evidence:cli_telemetry",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        74
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:context_evidence:db_environment_required",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        75
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:context_evidence:test_archive_fixture",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        76
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-165:agent_identity_witness:rw-165%3Aramon%2Fagent.py%3Afile%3A40%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        77
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

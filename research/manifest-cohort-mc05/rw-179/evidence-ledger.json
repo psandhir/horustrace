@@ -1,0 +1,611 @@
+{
+  "case_id": "rw-179",
+  "repository": "ShariqAli-Dev/graphiti-poc",
+  "source_sha": "edc355130f7eec9ae6baa3c989d722d8735d298d",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Application and reference-example agents are separate; source-qualified selectors distinguish them even when names match. Graph store/resource scope remains open.",
+  "agent_declarations": [
+    {
+      "name": "graphiti_agent",
+      "source": {
+        "path": "agent.py",
+        "line": 53
+      },
+      "reference_id": "rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent",
+      "tools": [
+        "search_graphiti"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_graphiti"
+        }
+      ],
+      "edgeIds": [
+        "rw-179|local_tool_binding|rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent|rw-179:local_tool:agent.py:file:78:application%3Asearch_graphiti"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_graphiti"
+      ]
+    },
+    {
+      "name": "graphiti_agent",
+      "source": {
+        "path": "graphiti-agent/agent.py",
+        "line": 34
+      },
+      "reference_id": "rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent",
+      "tools": [
+        "search_graphiti"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_graphiti"
+        }
+      ],
+      "edgeIds": [
+        "rw-179|local_tool_binding|rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent|rw-179:local_tool:graphiti-agent%2Fagent.py:file:53:reference_example%3Asearch_graphiti"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_graphiti"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 2,
+    "representable_draft_definitions": 2,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent",
+      "kind": "agent_definition",
+      "name": "application:graphiti_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 53,
+          "line_end": 63
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent",
+      "kind": "agent_definition",
+      "name": "reference_example:graphiti_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti-agent/agent.py",
+          "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+          "cell": null,
+          "line_start": 34,
+          "line_end": 40
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-179:local_tool:agent.py:file:78:application%3Asearch_graphiti",
+      "kind": "local_tool",
+      "name": "application:search_graphiti",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 78,
+          "line_end": 115
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-179:local_tool:graphiti-agent%2Fagent.py:file:53:reference_example%3Asearch_graphiti",
+      "kind": "local_tool",
+      "name": "reference_example:search_graphiti",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti-agent/agent.py",
+          "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+          "cell": null,
+          "line_start": 53,
+          "line_end": 91
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-179:resource:cli.py:file:90:application_graph_identity",
+      "kind": "resource",
+      "name": "application_graph_identity",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "cli.py",
+          "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+          "cell": null,
+          "line_start": 90,
+          "line_end": 117
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:resource:agent.py:file:89:application_graph_query",
+      "kind": "resource",
+      "name": "application_graph_query",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 89,
+          "line_end": 112
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:resource:graphiti-agent%2Fagent.py:file:64:example_graph_query",
+      "kind": "resource",
+      "name": "example_graph_query",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti-agent/agent.py",
+          "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 87
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:resource:graphiti_manager.py:file:121:document_ingestion",
+      "kind": "resource",
+      "name": "document_ingestion",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti_manager.py",
+          "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+          "cell": null,
+          "line_start": 121,
+          "line_end": 157
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:resource:graphiti_manager.py:file:253:operator_clear",
+      "kind": "resource",
+      "name": "operator_clear",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti_manager.py",
+          "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+          "cell": null,
+          "line_start": 253,
+          "line_end": 257
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:resource:graphiti-agent%2Fllm_evolution.py:file:276:example_clear",
+      "kind": "resource",
+      "name": "example_clear",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti-agent/llm_evolution.py",
+          "blob_sha": "5ef381e91d14e9fc17c7459b4b9649be647815f6",
+          "cell": null,
+          "line_start": 276,
+          "line_end": 288
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:resource:agent.py:file:38:model_provider_identity",
+      "kind": "resource",
+      "name": "model_provider_identity",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 38,
+          "line_end": 49
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:control:cli.py:file:324:operator_confirmation",
+      "kind": "control",
+      "name": "operator_confirmation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "cli.py",
+          "blob_sha": "d1c5a045d124d0c70e47a56c5f01ccf733b79bd7",
+          "cell": null,
+          "line_start": 324,
+          "line_end": 347
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:control:graphiti_manager.py:file:125:group_metadata_not_access_control",
+      "kind": "control",
+      "name": "group_metadata_not_access_control",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti_manager.py",
+          "blob_sha": "ee18feb6c595765a7b6ae41d0c0933d85ca27472",
+          "cell": null,
+          "line_start": 125,
+          "line_end": 157
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:control:agent.py:file:89:agent_query_group_scope_unknown",
+      "kind": "control",
+      "name": "agent_query_group_scope_unknown",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 89,
+          "line_end": 112
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:control:agent.py:file:40:root_provider_missing_key_gate",
+      "kind": "control",
+      "name": "root_provider_missing_key_gate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 40,
+          "line_end": 49
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-179:control:file_parsers.py:file:212:parser_file_type_selection",
+      "kind": "control",
+      "name": "parser_file_type_selection",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "file_parsers.py",
+          "blob_sha": "51dd541562337dbcbe2fabcc08dba1be5a42d696",
+          "cell": null,
+          "line_start": 212,
+          "line_end": 230
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-179|local_tool_binding|rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent|rw-179:local_tool:agent.py:file:78:application%3Asearch_graphiti",
+      "kind": "local_tool_binding",
+      "from": "rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent",
+      "to": "rw-179:local_tool:agent.py:file:78:application%3Asearch_graphiti",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "5bd98897491930b918da30465d140ee025994923",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 77
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-179|local_tool_binding|rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent|rw-179:local_tool:graphiti-agent%2Fagent.py:file:53:reference_example%3Asearch_graphiti",
+      "kind": "local_tool_binding",
+      "from": "rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent",
+      "to": "rw-179:local_tool:graphiti-agent%2Fagent.py:file:53:reference_example%3Asearch_graphiti",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "graphiti-agent/agent.py",
+          "blob_sha": "163fc23f964843643d7127222e073efa83c7d4b6",
+          "cell": null,
+          "line_start": 52,
+          "line_end": 52
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-179:conditional_path:rw179_cli_agent_graph_read",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        17,
+        18,
+        19
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:conditional_path:rw179_document_to_agent_context",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        20,
+        7,
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:conditional_path:rw179_operator_graph_clear",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        11,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:conditional_path:rw179_example_graph_clear",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:model_factory_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        10
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:result_model_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        21
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:cli_import_not_third_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:graphiti_client_not_sdk_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        23
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:manager_upload_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        24
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:manager_clear_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:entity_types_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        25
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:file_parsing_not_registered",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        26
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:evolution_graph_client_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:negative_claim:quickstart_graph_client_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        27
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:context_evidence:shared_root_agent_context",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        28
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:context_evidence:example_role",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        29
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:context_evidence:operator_dispatch",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        30
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:context_evidence:example_writes",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:agent_identity_witness:rw-179%3Aagent.py%3Afile%3A53%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-179:agent_identity_witness:rw-179%3Agraphiti-agent%2Fagent.py%3Afile%3A34%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        33
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

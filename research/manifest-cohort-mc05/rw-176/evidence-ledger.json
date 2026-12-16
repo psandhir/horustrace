@@ -1,0 +1,572 @@
+{
+  "case_id": "rw-176",
+  "repository": "djaboxx/template-ai-chat-stack",
+  "source_sha": "d8f54cc067f387b4f6f1cb685266adca4111aadc",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Eight attempted GitHub tool registrations have unresolved import/SDK compatibility; do not turn attempted tools into granted authority.",
+  "agent_declarations": [
+    {
+      "name": "AIAgentService.self.agent",
+      "source": {
+        "path": "ai_service.py",
+        "line": 23
+      },
+      "reference_id": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "integration_example"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "kind": "agent_definition",
+      "name": "AIAgentService.self.agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 23
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:35:get_issues",
+      "kind": "unresolved_tool_reference",
+      "name": "get_issues",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 39
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:40:create_issue",
+      "kind": "unresolved_tool_reference",
+      "name": "create_issue",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 40,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:45:create_branch",
+      "kind": "unresolved_tool_reference",
+      "name": "create_branch",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 49
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:50:push_file",
+      "kind": "unresolved_tool_reference",
+      "name": "push_file",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 54
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:55:push_files",
+      "kind": "unresolved_tool_reference",
+      "name": "push_files",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 59
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:60:create_pull_request",
+      "kind": "unresolved_tool_reference",
+      "name": "create_pull_request",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 64
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:65:get_pull_requests",
+      "kind": "unresolved_tool_reference",
+      "name": "get_pull_requests",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 65,
+          "line_end": 69
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_tool_reference:ai_service.py:file:70:get_file_content",
+      "kind": "unresolved_tool_reference",
+      "name": "get_file_content",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:35:get_issues",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:35:get_issues",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 39
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:40:create_issue",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:40:create_issue",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 40,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:45:create_branch",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:45:create_branch",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 45,
+          "line_end": 49
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:50:push_file",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:50:push_file",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 54
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:55:push_files",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:55:push_files",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 55,
+          "line_end": 59
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:60:create_pull_request",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:60:create_pull_request",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 64
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:65:get_pull_requests",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:65:get_pull_requests",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 65,
+          "line_end": 69
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-176|attempted_tool_binding|rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent|rw-176:unresolved_tool_reference:ai_service.py:file:70:get_file_content",
+      "kind": "attempted_tool_binding",
+      "from": "rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent",
+      "to": "rw-176:unresolved_tool_reference:ai_service.py:file:70:get_file_content",
+      "status": "unresolved_import_and_sdk_compatibility",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_service.py",
+          "blob_sha": "debbfad6d7aa9cdf57c011ce066d0125f70f2418",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 74
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-176:negative_claim:inventory_negatives%3A0",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_boundary:dynamic_boundaries%3A0",
+      "kind": "unresolved_boundary",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        10
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:unresolved_boundary:dynamic_boundaries%3A1",
+      "kind": "unresolved_boundary",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        11
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:prior_source_disposition:v17%3A0%3Aintegration_example_agent",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        12
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:prior_source_disposition:v17%3A1%3Anegative_mock_service",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        13
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:prior_source_disposition:v17%3A2%3Anegative_mock_service",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:prior_source_disposition:v17%3A3%3Aunresolved_malformed_source",
+      "kind": "prior_source_disposition",
+      "status": "unresolved",
+      "evidence_ids": [
+        14
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:prior_source_disposition:v17%3A4%3Aunresolved_malformed_source",
+      "kind": "prior_source_disposition",
+      "status": "unresolved",
+      "evidence_ids": [
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:agent_identity_witness:rw-176%3Aai_service.py%3Afile%3A23%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:authority_source_disposition:milestone5:attempted_registration_boundary",
+      "kind": "authority_source_disposition",
+      "status": "unresolved",
+      "evidence_ids": [
+        10,
+        16,
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:authority_source_disposition:milestone5:backend_mock_and_parse_boundary",
+      "kind": "authority_source_disposition",
+      "status": "source_supported",
+      "evidence_ids": [
+        18,
+        19
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-38",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        20,
+        10,
+        21,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-39",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        23,
+        10,
+        24,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-40",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        25,
+        10,
+        26,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-41",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        27,
+        10,
+        28,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-42",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        29,
+        10,
+        30,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-43",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        31,
+        10,
+        32,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-44",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        33,
+        10,
+        34,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-176:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-45",
+      "kind": "supplemental_source_disposition",
+      "status": "definition_candidate_import_unresolved",
+      "evidence_ids": [
+        35,
+        10,
+        36,
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

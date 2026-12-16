@@ -1,0 +1,691 @@
+{
+  "case_id": "rw-175",
+  "repository": "coleam00/orbit-support-agent",
+  "source_sha": "d03e6fabf801e3fb6aec9e2533064408ca24706c",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Legacy support, current support and FAQ agents have distinct tool sets; FAQ is not granted ticket creation. Source role and exact tool naming require review.",
+  "agent_declarations": [
+    {
+      "name": "legacy_support",
+      "source": {
+        "path": "agent_v1_style.py",
+        "line": 101
+      },
+      "reference_id": "rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support",
+      "tools": [
+        "search_kb",
+        "create_ticket"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_kb"
+        },
+        {
+          "kind": "tool",
+          "target": "create_ticket"
+        }
+      ],
+      "edgeIds": [
+        "rw-175|local_tool_binding|rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support|rw-175:local_tool:agent_v1_style.py:file:64:legacy.search_kb",
+        "rw-175|local_tool_binding|rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support|rw-175:local_tool:agent_v1_style.py:file:80:legacy.create_ticket"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_kb",
+        "create_ticket"
+      ]
+    },
+    {
+      "name": "support",
+      "source": {
+        "path": "main.py",
+        "line": 51
+      },
+      "reference_id": "rw-175:agent_definition:main.py:file:51:support",
+      "tools": [
+        "search_kb",
+        "create_ticket"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_kb"
+        },
+        {
+          "kind": "tool",
+          "target": "create_ticket"
+        }
+      ],
+      "edgeIds": [
+        "rw-175|local_tool_binding|rw-175:agent_definition:main.py:file:51:support|rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb",
+        "rw-175|local_tool_binding|rw-175:agent_definition:main.py:file:51:support|rw-175:local_tool:orbit_kb.py:file:49:kb.create_ticket"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_kb",
+        "create_ticket"
+      ]
+    },
+    {
+      "name": "faq",
+      "source": {
+        "path": "main.py",
+        "line": 64
+      },
+      "reference_id": "rw-175:agent_definition:main.py:file:64:faq",
+      "tools": [
+        "search_kb"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_kb"
+        }
+      ],
+      "edgeIds": [
+        "rw-175|local_tool_binding|rw-175:agent_definition:main.py:file:64:faq|rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_kb"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 3,
+    "representable_draft_definitions": 3,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support",
+      "kind": "agent_definition",
+      "name": "legacy_support",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 101,
+          "line_end": 125
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-175:agent_definition:main.py:file:51:support",
+      "kind": "agent_definition",
+      "name": "support",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 61
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-175:agent_definition:main.py:file:64:faq",
+      "kind": "agent_definition",
+      "name": "faq",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "301d3c6e07600b114d4d197ea2ee666b1ff6ef27",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 70
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-175:local_tool:agent_v1_style.py:file:64:legacy.search_kb",
+      "kind": "local_tool",
+      "name": "legacy.search_kb",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 77
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-175:local_tool:agent_v1_style.py:file:80:legacy.create_ticket",
+      "kind": "local_tool",
+      "name": "legacy.create_ticket",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 80,
+          "line_end": 94
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb",
+      "kind": "local_tool",
+      "name": "kb.search_kb",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "orbit_kb.py",
+          "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+          "cell": null,
+          "line_start": 32,
+          "line_end": 46
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-175:local_tool:orbit_kb.py:file:49:kb.create_ticket",
+      "kind": "local_tool",
+      "name": "kb.create_ticket",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "orbit_kb.py",
+          "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 61
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-175:resource:orbit_kb.py:file:12:in_memory_kb",
+      "kind": "resource",
+      "name": "in_memory_kb",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "orbit_kb.py",
+          "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+          "cell": null,
+          "line_start": 12,
+          "line_end": 29
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:resource:capabilities.py:file:59:audit_arguments",
+      "kind": "resource",
+      "name": "audit_arguments",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 64
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:resource:cli.py:file:86:cli_history",
+      "kind": "resource",
+      "name": "cli_history",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "cli.py",
+          "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+          "cell": null,
+          "line_start": 86,
+          "line_end": 107
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:control:agent_v1_style.py:file:70:legacy_pattern_redaction",
+      "kind": "control",
+      "name": "legacy_pattern_redaction",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:control:capabilities.py:file:59:composed_search_hook",
+      "kind": "control",
+      "name": "composed_search_hook",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 64
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:control:capabilities.py:file:93:escalation_hook",
+      "kind": "control",
+      "name": "escalation_hook",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "cell": null,
+          "line_start": 93,
+          "line_end": 97
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:control:orbit_kb.py:file:57:severity_normalization",
+      "kind": "control",
+      "name": "severity_normalization",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "orbit_kb.py",
+          "blob_sha": "820043d4ce1c3165a23983c9fa77b73ce119923c",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 61
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:control:cli.py:file:110:cli_key_presence",
+      "kind": "control",
+      "name": "cli_key_presence",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "cli.py",
+          "blob_sha": "0db55db9c451b178d4b59411006ebdea9e0b06ec",
+          "cell": null,
+          "line_start": 110,
+          "line_end": 121
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-175:control:agent_v1_style.py:file:159:legacy_retry",
+      "kind": "control",
+      "name": "legacy_retry",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 159,
+          "line_end": 171
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-175|local_tool_binding|rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support|rw-175:local_tool:agent_v1_style.py:file:64:legacy.search_kb",
+      "kind": "local_tool_binding",
+      "from": "rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support",
+      "to": "rw-175:local_tool:agent_v1_style.py:file:64:legacy.search_kb",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 116,
+          "line_end": 116
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-175|local_tool_binding|rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support|rw-175:local_tool:agent_v1_style.py:file:80:legacy.create_ticket",
+      "kind": "local_tool_binding",
+      "from": "rw-175:agent_definition:agent_v1_style.py:file:101:legacy_support",
+      "to": "rw-175:local_tool:agent_v1_style.py:file:80:legacy.create_ticket",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_v1_style.py",
+          "blob_sha": "0b1ecf80d1f6979445f2f75fee773d9050878b20",
+          "cell": null,
+          "line_start": 116,
+          "line_end": 116
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-175|local_tool_binding|rw-175:agent_definition:main.py:file:51:support|rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb",
+      "kind": "local_tool_binding",
+      "from": "rw-175:agent_definition:main.py:file:51:support",
+      "to": "rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "cell": null,
+          "line_start": 52,
+          "line_end": 53
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-175|local_tool_binding|rw-175:agent_definition:main.py:file:51:support|rw-175:local_tool:orbit_kb.py:file:49:kb.create_ticket",
+      "kind": "local_tool_binding",
+      "from": "rw-175:agent_definition:main.py:file:51:support",
+      "to": "rw-175:local_tool:orbit_kb.py:file:49:kb.create_ticket",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "cell": null,
+          "line_start": 90,
+          "line_end": 91
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-175|local_tool_binding|rw-175:agent_definition:main.py:file:64:faq|rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb",
+      "kind": "local_tool_binding",
+      "from": "rw-175:agent_definition:main.py:file:64:faq",
+      "to": "rw-175:local_tool:orbit_kb.py:file:32:kb.search_kb",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "capabilities.py",
+          "blob_sha": "a91853ec393f262e01f67ce38bfce7e17e94f03e",
+          "cell": null,
+          "line_start": 52,
+          "line_end": 53
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-175:conditional_path:arguments_to_audit",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        8,
+        18
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:negative_claim:instructions_not_tools",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        19
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:negative_claim:capability_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        20
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:negative_claim:ticket_not_remote_side_effect",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        6
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:negative_claim:faq_not_escalation",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        2
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:negative_claim:session_not_new_agent_definition",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        21
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:negative_claim:ui_mapping_not_registration",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        22
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:KnowledgeBaseCapability",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        20
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:EscalationCapability",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        23
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:audit_hooks",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        24
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:support_attachments",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        25
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:faq_attachment",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        26
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:cli_instances",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        27
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:demo_calls",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        28
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:context_evidence:test_calls",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        29
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:agent_identity_witness:rw-175%3Aagent_v1_style.py%3Afile%3A101%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        30
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:agent_identity_witness:rw-175%3Amain.py%3Afile%3A53%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-175:agent_identity_witness:rw-175%3Amain.py%3Afile%3A66%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

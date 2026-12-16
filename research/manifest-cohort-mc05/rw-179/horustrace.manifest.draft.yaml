@@ -1,0 +1,29 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-179; ShariqAli-Dev/graphiti-poc @ edc355130f7eec9ae6baa3c989d722d8735d298d
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Application and reference-example agents are separate; source-qualified selectors distinguish them even when names match. Graph store/resource scope remains open.
+version: 1
+agents:
+  # Reference: rw-179:agent_definition:agent.py:file:53:application%3Agraphiti_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "graphiti_agent"
+    source: {path: "agent.py", line: 53}
+    tools:
+      - {name: "search_graphiti"}
+    relationships:
+      - {kind: tool, target: "search_graphiti"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["search_graphiti"]
+  # Reference: rw-179:agent_definition:graphiti-agent%2Fagent.py:file:34:reference_example%3Agraphiti_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "graphiti_agent"
+    source: {path: "graphiti-agent/agent.py", line: 34}
+    tools:
+      - {name: "search_graphiti"}
+    relationships:
+      - {kind: tool, target: "search_graphiti"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["search_graphiti"]

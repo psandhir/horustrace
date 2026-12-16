@@ -1,0 +1,11 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-176; djaboxx/template-ai-chat-stack @ d8f54cc067f387b4f6f1cb685266adca4111aadc
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Eight attempted GitHub tool registrations have unresolved import/SDK compatibility; do not turn attempted tools into granted authority.
+version: 1
+agents:
+  # Reference: rw-176:agent_definition:ai_service.py:file:23:AIAgentService.self.agent
+  # Source role: integration_example; reference-derived selector/name; source recheck pending
+  - name: "AIAgentService.self.agent"
+    source: {path: "ai_service.py", line: 23}

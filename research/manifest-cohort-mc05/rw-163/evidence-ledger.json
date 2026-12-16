@@ -1,0 +1,3246 @@
+{
+  "case_id": "rw-163",
+  "repository": "rachedblili/MCP-Transition",
+  "source_sha": "7c1941f6b592787622b91a321d031c1cd77a688d",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Separate naive/improved and five MCP-enabled agent definitions; transport bindings are conditional. Preserve provider exports without promoting candidate client-provider links or individual tool calls.",
+  "agent_declarations": [
+    {
+      "name": "naive.Agent",
+      "source": {
+        "path": "naive_agent.py",
+        "line": 33
+      },
+      "reference_id": "rw-163:agent_definition:naive_agent.py:file:33:naive.Agent",
+      "tools": [
+        "date_tool",
+        "web_search"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "date_tool"
+        },
+        {
+          "kind": "tool",
+          "target": "web_search"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|local_tool_binding|rw-163:agent_definition:naive_agent.py:file:33:naive.Agent|rw-163:local_tool:naive_agent.py:file:57:naive_agent.py%3Adate_tool",
+        "rw-163|local_tool_binding|rw-163:agent_definition:naive_agent.py:file:33:naive.Agent|rw-163:local_tool:naive_agent.py:file:63:naive_agent.py%3Aweb_search"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "date_tool",
+        "web_search"
+      ]
+    },
+    {
+      "name": "improved.Agent",
+      "source": {
+        "path": "improved_agent.py",
+        "line": 43
+      },
+      "reference_id": "rw-163:agent_definition:improved_agent.py:file:43:improved.Agent",
+      "tools": [
+        "date_tool",
+        "web_search"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "date_tool"
+        },
+        {
+          "kind": "tool",
+          "target": "web_search"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|local_tool_binding|rw-163:agent_definition:improved_agent.py:file:43:improved.Agent|rw-163:local_tool:improved_agent.py:file:67:improved_agent.py%3Adate_tool",
+        "rw-163|local_tool_binding|rw-163:agent_definition:improved_agent.py:file:43:improved.Agent|rw-163:local_tool:improved_agent.py:file:73:improved_agent.py%3Aweb_search"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "date_tool",
+        "web_search"
+      ]
+    },
+    {
+      "name": "custom.MCPEnabledAgent",
+      "source": {
+        "path": "mcp_agent_with_custom_client.py",
+        "line": 44
+      },
+      "reference_id": "rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent",
+      "tools": [],
+      "mcp": [
+        {
+          "name": "custom_stdio",
+          "transport": "stdio"
+        }
+      ],
+      "bindings": [
+        {
+          "kind": "mcp_server",
+          "target": "custom_stdio"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent|rw-163:mcp_client:mcp_agent_with_custom_client.py:file:79:custom_stdio"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "standard.MCPEnabledAgent",
+      "source": {
+        "path": "mcp_agent_with_standard_client.py",
+        "line": 50
+      },
+      "reference_id": "rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent",
+      "tools": [],
+      "mcp": [
+        {
+          "name": "standard_stdio",
+          "transport": "stdio"
+        }
+      ],
+      "bindings": [
+        {
+          "kind": "mcp_server",
+          "target": "standard_stdio"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent|rw-163:mcp_client:mcp_agent_with_standard_client.py:file:79:standard_stdio"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "SSEMCPAgent",
+      "source": {
+        "path": "mcp_agent_sse.py",
+        "line": 51
+      },
+      "reference_id": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "tools": [],
+      "mcp": [
+        {
+          "name": "sse",
+          "transport": "sse"
+        }
+      ],
+      "bindings": [
+        {
+          "kind": "mcp_server",
+          "target": "sse"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent|rw-163:mcp_client:mcp_agent_sse.py:file:83:sse"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "StreamableHTTPMCPAgent",
+      "source": {
+        "path": "mcp_agent_streamable.py",
+        "line": 51
+      },
+      "reference_id": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "tools": [],
+      "mcp": [
+        {
+          "name": "streamable_http",
+          "transport": "streamable_http"
+        }
+      ],
+      "bindings": [
+        {
+          "kind": "mcp_server",
+          "target": "streamable_http"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent|rw-163:mcp_client:mcp_agent_streamable.py:file:83:streamable_http"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "MultiTransportMCPAgent",
+      "source": {
+        "path": "mcp_agent_multi_transport.py",
+        "line": 63
+      },
+      "reference_id": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "tools": [],
+      "mcp": [
+        {
+          "name": "multi_stdio",
+          "transport": "stdio"
+        },
+        {
+          "name": "multi_sse",
+          "transport": "sse"
+        }
+      ],
+      "bindings": [
+        {
+          "kind": "mcp_server",
+          "target": "multi_stdio"
+        },
+        {
+          "kind": "mcp_server",
+          "target": "multi_sse"
+        }
+      ],
+      "edgeIds": [
+        "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_client:mcp_agent_multi_transport.py:file:114:multi_stdio",
+        "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_client:mcp_agent_multi_transport.py:file:134:multi_sse"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    }
+  ],
+  "repository_components": [
+    {
+      "kind": "mcp_provider",
+      "name": "mcp_server_stdio.py",
+      "source": {
+        "path": "mcp_server_stdio.py",
+        "line": 33
+      },
+      "ref": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "date_tool",
+      "source": {
+        "path": "mcp_server_stdio.py",
+        "line": 44
+      },
+      "ref": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "web_search",
+      "source": {
+        "path": "mcp_server_stdio.py",
+        "line": 58
+      },
+      "ref": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search"
+    },
+    {
+      "kind": "mcp_provider",
+      "name": "mcp_server_sse.py",
+      "source": {
+        "path": "mcp_server_sse.py",
+        "line": 51
+      },
+      "ref": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "current_weather",
+      "source": {
+        "path": "mcp_server_sse.py",
+        "line": 202
+      },
+      "ref": "rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "weather_forecast",
+      "source": {
+        "path": "mcp_server_sse.py",
+        "line": 220
+      },
+      "ref": "rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "weather_by_coordinates",
+      "source": {
+        "path": "mcp_server_sse.py",
+        "line": 238
+      },
+      "ref": "rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates"
+    },
+    {
+      "kind": "mcp_provider",
+      "name": "mcp_server_streamable.py",
+      "source": {
+        "path": "mcp_server_streamable.py",
+        "line": 49
+      },
+      "ref": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "current_weather",
+      "source": {
+        "path": "mcp_server_streamable.py",
+        "line": 200
+      },
+      "ref": "rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "weather_forecast",
+      "source": {
+        "path": "mcp_server_streamable.py",
+        "line": 218
+      },
+      "ref": "rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "weather_by_coordinates",
+      "source": {
+        "path": "mcp_server_streamable.py",
+        "line": 236
+      },
+      "ref": "rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates"
+    }
+  ],
+  "mcp_links": [
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_stdio.py",
+        "source": {
+          "path": "mcp_server_stdio.py",
+          "line": 33
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "date_tool",
+        "source": {
+          "path": "mcp_server_stdio.py",
+          "line": 44
+        },
+        "ref": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py|rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_stdio.py",
+        "source": {
+          "path": "mcp_server_stdio.py",
+          "line": 33
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "web_search",
+        "source": {
+          "path": "mcp_server_stdio.py",
+          "line": 58
+        },
+        "ref": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py|rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_sse.py",
+        "source": {
+          "path": "mcp_server_sse.py",
+          "line": 51
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "current_weather",
+        "source": {
+          "path": "mcp_server_sse.py",
+          "line": 202
+        },
+        "ref": "rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py|rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_sse.py",
+        "source": {
+          "path": "mcp_server_sse.py",
+          "line": 51
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "weather_forecast",
+        "source": {
+          "path": "mcp_server_sse.py",
+          "line": 220
+        },
+        "ref": "rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py|rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_sse.py",
+        "source": {
+          "path": "mcp_server_sse.py",
+          "line": 51
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "weather_by_coordinates",
+        "source": {
+          "path": "mcp_server_sse.py",
+          "line": 238
+        },
+        "ref": "rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py|rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_streamable.py",
+        "source": {
+          "path": "mcp_server_streamable.py",
+          "line": 49
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "current_weather",
+        "source": {
+          "path": "mcp_server_streamable.py",
+          "line": 200
+        },
+        "ref": "rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py|rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_streamable.py",
+        "source": {
+          "path": "mcp_server_streamable.py",
+          "line": 49
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "weather_forecast",
+        "source": {
+          "path": "mcp_server_streamable.py",
+          "line": 218
+        },
+        "ref": "rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py|rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server_streamable.py",
+        "source": {
+          "path": "mcp_server_streamable.py",
+          "line": 49
+        },
+        "ref": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "weather_by_coordinates",
+        "source": {
+          "path": "mcp_server_streamable.py",
+          "line": 236
+        },
+        "ref": "rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates"
+      },
+      "reference_id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py|rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates"
+    }
+  ],
+  "coverage": {
+    "all_source_definitions": 7,
+    "representable_draft_definitions": 7,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-163:agent_definition:naive_agent.py:file:33:naive.Agent",
+      "kind": "agent_definition",
+      "name": "naive.Agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "cell": null,
+          "line_start": 33,
+          "line_end": 44
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:agent_definition:improved_agent.py:file:43:improved.Agent",
+      "kind": "agent_definition",
+      "name": "improved.Agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 54
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent",
+      "kind": "agent_definition",
+      "name": "custom.MCPEnabledAgent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2,
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 49
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 178,
+          "line_end": 183
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent",
+      "kind": "agent_definition",
+      "name": "standard.MCPEnabledAgent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4,
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 55
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 211,
+          "line_end": 216
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "kind": "agent_definition",
+      "name": "SSEMCPAgent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6,
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 56
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 209,
+          "line_end": 214
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "kind": "agent_definition",
+      "name": "StreamableHTTPMCPAgent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8,
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 56
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 209,
+          "line_end": 214
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "kind": "agent_definition",
+      "name": "MultiTransportMCPAgent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10,
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 68
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 250,
+          "line_end": 255
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-163:local_tool:naive_agent.py:file:57:naive_agent.py%3Adate_tool",
+      "kind": "local_tool",
+      "name": "naive_agent.py:date_tool",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 60
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-163:local_tool:naive_agent.py:file:63:naive_agent.py%3Aweb_search",
+      "kind": "local_tool",
+      "name": "naive_agent.py:web_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 70
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-163:local_tool:improved_agent.py:file:67:improved_agent.py%3Adate_tool",
+      "kind": "local_tool",
+      "name": "improved_agent.py:date_tool",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 70
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-163:local_tool:improved_agent.py:file:73:improved_agent.py%3Aweb_search",
+      "kind": "local_tool",
+      "name": "improved_agent.py:web_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "cell": null,
+          "line_start": 73,
+          "line_end": 95
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-163:mcp_client:mcp_agent_with_custom_client.py:file:79:custom_stdio",
+      "kind": "mcp_client",
+      "name": "custom_stdio",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16,
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 83
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 30
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-163:mcp_client:mcp_agent_with_standard_client.py:file:79:standard_stdio",
+      "kind": "mcp_client",
+      "name": "standard_stdio",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        18,
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 100
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 35
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-163:mcp_client:mcp_agent_sse.py:file:83:sse",
+      "kind": "mcp_client",
+      "name": "sse",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        20,
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-163:mcp_client:mcp_agent_streamable.py:file:83:streamable_http",
+      "kind": "mcp_client",
+      "name": "streamable_http",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        22,
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-163:mcp_client:mcp_agent_multi_transport.py:file:114:multi_stdio",
+      "kind": "mcp_client",
+      "name": "multi_stdio",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24,
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 132
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 38,
+          "line_end": 38
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-163:mcp_client:mcp_agent_multi_transport.py:file:134:multi_sse",
+      "kind": "mcp_client",
+      "name": "multi_sse",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        26,
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 134,
+          "line_end": 146
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 39,
+          "line_end": 39
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "kind": "mcp_provider_site",
+      "name": "mcp_server_stdio.py",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        28,
+        29
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 33,
+          "line_end": 33
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 165,
+          "line_end": 177
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "kind": "mcp_provider_site",
+      "name": "mcp_server_sse.py",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        30,
+        31
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 51
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 363,
+          "line_end": 374
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py",
+      "kind": "mcp_provider_site",
+      "name": "mcp_server_streamable.py",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        32,
+        33
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 49
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 393,
+          "line_end": 404
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-163:resource:mcp_server_stdio.py:file:26:tavily",
+      "kind": "resource",
+      "name": "tavily",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        34
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 26,
+          "line_end": 30
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:resource:mcp_server_sse.py:file:43:weather_api",
+      "kind": "resource",
+      "name": "weather_api",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        35
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 81
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:resource:mcp_server_streamable.py:file:41:weather_api_streamable",
+      "kind": "resource",
+      "name": "weather_api_streamable",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 41,
+          "line_end": 79
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:resource:mcp_client_stdio.py:file:108:custom_subprocess",
+      "kind": "resource",
+      "name": "custom_subprocess",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        37
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_client_stdio.py",
+          "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+          "cell": null,
+          "line_start": 108,
+          "line_end": 123
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:resource:naive_agent.py:file:62:naive_web_search",
+      "kind": "resource",
+      "name": "naive_web_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        38
+      ],
+      "source_anchors": [
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 70
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:resource:improved_agent.py:file:72:improved_web_search",
+      "kind": "resource",
+      "name": "improved_web_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        39
+      ],
+      "source_anchors": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "cell": null,
+          "line_start": 72,
+          "line_end": 95
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:resource:mcp_agent_multi_transport.py:file:114:client_session_routes",
+      "kind": "resource",
+      "name": "client_session_routes",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 146
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_server_stdio.py:file:99:stdio_query_nonempty",
+      "kind": "control",
+      "name": "stdio_query_nonempty",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 99,
+          "line_end": 104
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_server_sse.py:file:309:weather_coordinates_presence",
+      "kind": "control",
+      "name": "weather_coordinates_presence",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        42
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 309,
+          "line_end": 320
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_server_streamable.py:file:307:weather_coordinates_presence_streamable",
+      "kind": "control",
+      "name": "weather_coordinates_presence_streamable",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        43
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 307,
+          "line_end": 318
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_server_sse.py:file:397:sse_loopback_bind",
+      "kind": "control",
+      "name": "sse_loopback_bind",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 397,
+          "line_end": 399
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_server_streamable.py:file:385:streamable_loopback_bind",
+      "kind": "control",
+      "name": "streamable_loopback_bind",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        45
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 385,
+          "line_end": 390
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_client_stdio.py:file:111:custom_client_process_lifecycle",
+      "kind": "control",
+      "name": "custom_client_process_lifecycle",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        46
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_client_stdio.py",
+          "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+          "cell": null,
+          "line_start": 111,
+          "line_end": 127
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_agent_multi_transport.py:file:153:multi_route_by_name",
+      "kind": "control",
+      "name": "multi_route_by_name",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        47
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 153,
+          "line_end": 201
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_agent_with_standard_client.py:file:125:external_metadata_trust",
+      "kind": "control",
+      "name": "external_metadata_trust",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        48
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 125,
+          "line_end": 141
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:control:mcp_client_stdio.py:file:182:custom_response_validation",
+      "kind": "control",
+      "name": "custom_response_validation",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        49
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_client_stdio.py",
+          "blob_sha": "38d2c0401b5716e298c11a382b25a696b3f21c11",
+          "cell": null,
+          "line_start": 182,
+          "line_end": 197
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "kind": "mcp_export",
+      "name": "mcp_server_stdio.py:date_tool",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        50,
+        51,
+        52
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 95,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 115,
+          "line_end": 123
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "kind": "mcp_export",
+      "name": "mcp_server_stdio.py:web_search",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        53,
+        54,
+        55
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 99,
+          "line_end": 105
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 126,
+          "line_end": 157
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "kind": "mcp_export",
+      "name": "mcp_server_sse.py:current_weather",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        56,
+        57,
+        58
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 202,
+          "line_end": 202
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 275,
+          "line_end": 290
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 139
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "kind": "mcp_export",
+      "name": "mcp_server_sse.py:weather_forecast",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        59,
+        60,
+        61
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 220,
+          "line_end": 220
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 292,
+          "line_end": 307
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 189
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "kind": "mcp_export",
+      "name": "mcp_server_sse.py:weather_by_coordinates",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        62,
+        63,
+        58
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 238,
+          "line_end": 238
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 309,
+          "line_end": 329
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 139
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather",
+      "kind": "mcp_export",
+      "name": "mcp_server_streamable.py:current_weather",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        64,
+        65,
+        66
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 200,
+          "line_end": 200
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 273,
+          "line_end": 288
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 137
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast",
+      "kind": "mcp_export",
+      "name": "mcp_server_streamable.py:weather_forecast",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        67,
+        68,
+        69
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 218,
+          "line_end": 218
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 290,
+          "line_end": 305
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 187
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates",
+      "kind": "mcp_export",
+      "name": "mcp_server_streamable.py:weather_by_coordinates",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        70,
+        71,
+        66
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 236,
+          "line_end": 236
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 307,
+          "line_end": 327
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 137
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-163|local_tool_binding|rw-163:agent_definition:naive_agent.py:file:33:naive.Agent|rw-163:local_tool:naive_agent.py:file:57:naive_agent.py%3Adate_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-163:agent_definition:naive_agent.py:file:33:naive.Agent",
+      "to": "rw-163:local_tool:naive_agent.py:file:57:naive_agent.py%3Adate_tool",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        72
+      ],
+      "source_anchors": [
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 56
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-163|local_tool_binding|rw-163:agent_definition:naive_agent.py:file:33:naive.Agent|rw-163:local_tool:naive_agent.py:file:63:naive_agent.py%3Aweb_search",
+      "kind": "local_tool_binding",
+      "from": "rw-163:agent_definition:naive_agent.py:file:33:naive.Agent",
+      "to": "rw-163:local_tool:naive_agent.py:file:63:naive_agent.py%3Aweb_search",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        73
+      ],
+      "source_anchors": [
+        {
+          "path": "naive_agent.py",
+          "blob_sha": "2f1034811b393cf7e997fd917f11224043cc0bf9",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 62
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-163|local_tool_binding|rw-163:agent_definition:improved_agent.py:file:43:improved.Agent|rw-163:local_tool:improved_agent.py:file:67:improved_agent.py%3Adate_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-163:agent_definition:improved_agent.py:file:43:improved.Agent",
+      "to": "rw-163:local_tool:improved_agent.py:file:67:improved_agent.py%3Adate_tool",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        74
+      ],
+      "source_anchors": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "cell": null,
+          "line_start": 66,
+          "line_end": 66
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-163|local_tool_binding|rw-163:agent_definition:improved_agent.py:file:43:improved.Agent|rw-163:local_tool:improved_agent.py:file:73:improved_agent.py%3Aweb_search",
+      "kind": "local_tool_binding",
+      "from": "rw-163:agent_definition:improved_agent.py:file:43:improved.Agent",
+      "to": "rw-163:local_tool:improved_agent.py:file:73:improved_agent.py%3Aweb_search",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        75
+      ],
+      "source_anchors": [
+        {
+          "path": "improved_agent.py",
+          "blob_sha": "7bc3df1285add85a5a560a664a03cff64280f989",
+          "cell": null,
+          "line_start": 72,
+          "line_end": 72
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py|rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        50,
+        51,
+        52
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 95,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 115,
+          "line_end": 123
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py|rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        53,
+        54,
+        55
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 99,
+          "line_end": 105
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 126,
+          "line_end": 157
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py|rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        56,
+        57,
+        58
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 202,
+          "line_end": 202
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 275,
+          "line_end": 290
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 139
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py|rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        59,
+        60,
+        61
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 220,
+          "line_end": 220
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 292,
+          "line_end": 307
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 189
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py|rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        62,
+        63,
+        58
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 238,
+          "line_end": 238
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 309,
+          "line_end": 329
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 139
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py|rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py",
+      "to": "rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        64,
+        65,
+        66
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 200,
+          "line_end": 200
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 273,
+          "line_end": 288
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 137
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py|rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py",
+      "to": "rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        67,
+        68,
+        69
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 218,
+          "line_end": 218
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 290,
+          "line_end": 305
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 187
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|provider_exports_tool|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py|rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates",
+      "kind": "provider_exports_tool",
+      "from": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py",
+      "to": "rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        70,
+        71,
+        66
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 236,
+          "line_end": 236
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 307,
+          "line_end": 327
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 137
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent|rw-163:mcp_client:mcp_agent_with_custom_client.py:file:79:custom_stdio",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent",
+      "to": "rw-163:mcp_client:mcp_agent_with_custom_client.py:file:79:custom_stdio",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        16,
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 83
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 30
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    },
+    {
+      "id": "rw-163|mcp_client_provider_candidate|rw-163:mcp_client:mcp_agent_with_custom_client.py:file:79:custom_stdio|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-163:mcp_client:mcp_agent_with_custom_client.py:file:79:custom_stdio",
+      "to": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        16,
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 83
+        },
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 30
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent|rw-163:mcp_client:mcp_agent_with_standard_client.py:file:79:standard_stdio",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent",
+      "to": "rw-163:mcp_client:mcp_agent_with_standard_client.py:file:79:standard_stdio",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        18,
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 100
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 35
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    },
+    {
+      "id": "rw-163|mcp_client_provider_candidate|rw-163:mcp_client:mcp_agent_with_standard_client.py:file:79:standard_stdio|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-163:mcp_client:mcp_agent_with_standard_client.py:file:79:standard_stdio",
+      "to": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        18,
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 100
+        },
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 35
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent|rw-163:mcp_client:mcp_agent_sse.py:file:83:sse",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "to": "rw-163:mcp_client:mcp_agent_sse.py:file:83:sse",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        20,
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    },
+    {
+      "id": "rw-163|mcp_client_provider_candidate|rw-163:mcp_client:mcp_agent_sse.py:file:83:sse|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-163:mcp_client:mcp_agent_sse.py:file:83:sse",
+      "to": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        20,
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent|rw-163:mcp_client:mcp_agent_streamable.py:file:83:streamable_http",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "to": "rw-163:mcp_client:mcp_agent_streamable.py:file:83:streamable_http",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        22,
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    },
+    {
+      "id": "rw-163|mcp_client_provider_candidate|rw-163:mcp_client:mcp_agent_streamable.py:file:83:streamable_http|rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-163:mcp_client:mcp_agent_streamable.py:file:83:streamable_http",
+      "to": "rw-163:mcp_provider_site:mcp_server_streamable.py:file:49:mcp_server_streamable.py",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        22,
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_client:mcp_agent_multi_transport.py:file:114:multi_stdio",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_client:mcp_agent_multi_transport.py:file:114:multi_stdio",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        24,
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 132
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 38,
+          "line_end": 38
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    },
+    {
+      "id": "rw-163|mcp_client_provider_candidate|rw-163:mcp_client:mcp_agent_multi_transport.py:file:114:multi_stdio|rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-163:mcp_client:mcp_agent_multi_transport.py:file:114:multi_stdio",
+      "to": "rw-163:mcp_provider_site:mcp_server_stdio.py:file:33:mcp_server_stdio.py",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        24,
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 132
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 38,
+          "line_end": 38
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|agent_mcp_client_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_client:mcp_agent_multi_transport.py:file:134:multi_sse",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_client:mcp_agent_multi_transport.py:file:134:multi_sse",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        26,
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 134,
+          "line_end": 146
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 39,
+          "line_end": 39
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    },
+    {
+      "id": "rw-163|mcp_client_provider_candidate|rw-163:mcp_client:mcp_agent_multi_transport.py:file:134:multi_sse|rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-163:mcp_client:mcp_agent_multi_transport.py:file:134:multi_sse",
+      "to": "rw-163:mcp_provider_site:mcp_server_sse.py:file:51:mcp_server_sse.py",
+      "status": "conditional_source_connection",
+      "evidence_ids": [
+        26,
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 134,
+          "line_end": 146
+        },
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 39,
+          "line_end": 39
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent|rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        16,
+        50
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 83
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent|rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_with_custom_client.py:file:44:custom.MCPEnabledAgent",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        16,
+        53
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_custom_client.py",
+          "blob_sha": "bf3516d77b85241fd29c8f73f0bde9a17d0a1d30",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 83
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent|rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        18,
+        50
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 100
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent|rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_with_standard_client.py:file:50:standard.MCPEnabledAgent",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        18,
+        53
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_with_standard_client.py",
+          "blob_sha": "aff31b25aa63ef144531839eca97c298d495040c",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 100
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent|rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        20,
+        56
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 202,
+          "line_end": 202
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent|rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        20,
+        59
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 220,
+          "line_end": 220
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent|rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_sse.py:file:51:SSEMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        20,
+        62
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_sse.py",
+          "blob_sha": "dfc5490b39230b8bf4bd548d432967c27e29f6fe",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 238,
+          "line_end": 238
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent|rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_streamable.py:file:200:mcp_server_streamable.py%3Acurrent_weather",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        22,
+        64
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 200,
+          "line_end": 200
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent|rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_streamable.py:file:218:mcp_server_streamable.py%3Aweather_forecast",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        22,
+        67
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 218,
+          "line_end": 218
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent|rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_streamable.py:file:51:StreamableHTTPMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_streamable.py:file:236:mcp_server_streamable.py%3Aweather_by_coordinates",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        22,
+        70
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_streamable.py",
+          "blob_sha": "d18339eb8616c29cb17b545e2bebe7ff7241c2bb",
+          "cell": null,
+          "line_start": 83,
+          "line_end": 97
+        },
+        {
+          "path": "mcp_server_streamable.py",
+          "blob_sha": "8a60841dcdc09f7b5d81c21e4ebea2aa7b510684",
+          "cell": null,
+          "line_start": 236,
+          "line_end": 236
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:44:mcp_server_stdio.py%3Adate_tool",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        24,
+        50
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 132
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_stdio.py:file:58:mcp_server_stdio.py%3Aweb_search",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        24,
+        53
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 132
+        },
+        {
+          "path": "mcp_server_stdio.py",
+          "blob_sha": "2afb8f535d3ab98870917dcc4dbcd801f0166cf5",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:202:mcp_server_sse.py%3Acurrent_weather",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        26,
+        56
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 134,
+          "line_end": 146
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 202,
+          "line_end": 202
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:220:mcp_server_sse.py%3Aweather_forecast",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        26,
+        59
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 134,
+          "line_end": 146
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 220,
+          "line_end": 220
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-163|conditional_mcp_tool_binding|rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent|rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "kind": "conditional_mcp_tool_binding",
+      "from": "rw-163:agent_definition:mcp_agent_multi_transport.py:file:63:MultiTransportMCPAgent",
+      "to": "rw-163:mcp_export:mcp_server_sse.py:file:238:mcp_server_sse.py%3Aweather_by_coordinates",
+      "status": "expected_if_default_provider_discovered",
+      "evidence_ids": [
+        26,
+        62
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_agent_multi_transport.py",
+          "blob_sha": "76433ab49bb2ba2d4759bcd1fed87cf70f744dae",
+          "cell": null,
+          "line_start": 134,
+          "line_end": 146
+        },
+        {
+          "path": "mcp_server_sse.py",
+          "blob_sha": "8ff23c93560b8f2a6b6c3a0574cca2b8176dd786",
+          "cell": null,
+          "line_start": 238,
+          "line_end": 238
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-163:conditional_path:rw163_custom_stdio_bridge",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        16,
+        76,
+        46,
+        77,
+        78
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_standard_stdio_bridge",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        18,
+        79,
+        78
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_sse_weather_bridge",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        20,
+        80,
+        81,
+        82
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_streamable_weather_bridge",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        22,
+        83,
+        84,
+        85
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_multi_name_routing",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        86,
+        87
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_remote_metadata_prompt",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        87,
+        88
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_direct_search_results",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        38,
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:conditional_path:rw163_client_launch_not_tool",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        89,
+        16,
+        90
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:naive_wrapper_not_second_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        91
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:improved_wrapper_not_second_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        92
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:replacement_not_concurrent_mcp_agent_with_custom_client.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        93
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:replacement_not_concurrent_mcp_agent_with_standard_client.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        94
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:replacement_not_concurrent_mcp_agent_sse.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        95
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:replacement_not_concurrent_mcp_agent_streamable.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        96
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:replacement_not_concurrent_mcp_agent_multi_transport.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        97
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:custom_client_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        98
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:client_demo_not_sdk_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        99
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:prompt_templates_not_other_framework_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        100
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:provider_handler_not_extra_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        78
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:sse_transport_not_second_provider",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        101
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:streamable_transport_not_second_provider",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        102
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:health_probe_not_agent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        103
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:http_delete_not_agent_delete",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        104
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:date_prompt_name_not_registration",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        105
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:negative_claim:process_stop_not_agent_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        106
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:dynamic_registration_template:%2Fcases%2F0%2Fdynamic_registration_templates%2F0",
+      "kind": "dynamic_registration_template",
+      "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+      "evidence_ids": [
+        107,
+        108,
+        93
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:dynamic_registration_template:%2Fcases%2F0%2Fdynamic_registration_templates%2F1",
+      "kind": "dynamic_registration_template",
+      "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+      "evidence_ids": [
+        48,
+        109,
+        94
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:dynamic_registration_template:%2Fcases%2F0%2Fdynamic_registration_templates%2F2",
+      "kind": "dynamic_registration_template",
+      "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+      "evidence_ids": [
+        110,
+        111,
+        95
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:dynamic_registration_template:%2Fcases%2F0%2Fdynamic_registration_templates%2F3",
+      "kind": "dynamic_registration_template",
+      "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+      "evidence_ids": [
+        112,
+        113,
+        96
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:dynamic_registration_template:%2Fcases%2F0%2Fdynamic_registration_templates%2F4",
+      "kind": "dynamic_registration_template",
+      "status": "source_resolved_registration_pattern_runtime_catalogue_unknown",
+      "evidence_ids": [
+        114,
+        87,
+        97
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:context_evidence:custom_schema_unused",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        108
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:context_evidence:standard_schema_not_forwarded",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        79
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:context_evidence:runtime_catalogue_not_static_observation",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        115
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:context_evidence:transport_config",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        116
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:context_evidence:prompt_only",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        117
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:context_evidence:separate_entrypoints",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        118
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Aimproved_agent.py%3Afile%3A43%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        119
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_multi_transport.py%3Afile%3A63%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        120
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_multi_transport.py%3Afile%3A250%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        121
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_sse.py%3Afile%3A51%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        122
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_sse.py%3Afile%3A209%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        123
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_streamable.py%3Afile%3A51%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        124
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_streamable.py%3Afile%3A209%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        125
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_custom_client.py%3Afile%3A44%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        126
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_custom_client.py%3Afile%3A178%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        127
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_standard_client.py%3Afile%3A50%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        128
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Amcp_agent_with_standard_client.py%3Afile%3A211%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        129
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:agent_identity_witness:rw-163%3Anaive_agent.py%3Afile%3A33%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        130
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-13",
+      "kind": "supplemental_source_disposition",
+      "status": "wrapper_definition_resolved_catalogue_unresolved",
+      "evidence_ids": [
+        131,
+        132,
+        120,
+        133
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-14",
+      "kind": "supplemental_source_disposition",
+      "status": "wrapper_definition_resolved_catalogue_unresolved",
+      "evidence_ids": [
+        134,
+        135,
+        122,
+        136
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-15",
+      "kind": "supplemental_source_disposition",
+      "status": "wrapper_definition_resolved_catalogue_unresolved",
+      "evidence_ids": [
+        137,
+        138,
+        124,
+        139
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-16",
+      "kind": "supplemental_source_disposition",
+      "status": "wrapper_definition_resolved_catalogue_unresolved",
+      "evidence_ids": [
+        140,
+        141,
+        126,
+        142
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-163:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-17",
+      "kind": "supplemental_source_disposition",
+      "status": "wrapper_definition_resolved_catalogue_unresolved",
+      "evidence_ids": [
+        143,
+        144,
+        128,
+        145
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

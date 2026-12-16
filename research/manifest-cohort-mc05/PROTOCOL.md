@@ -1,0 +1,56 @@
+# MC05: LLM-assisted cohort manifest drafts
+
+All 34 pinned Pydantic cases. Reference commit `3b5584fa1a0ff461e8d1e7010231be57ce4d90b6`, blob `5b3b5dfd369f14b0c42775e32baedaeef41ee1f7`; manifest schema commit `4c7c2797e96b57551504ac9058afdb971ec71310`. The canonical reference is consolidated, NOT frozen or score-eligible. No scanner output is used to generate these files. ChatGPT authored semantic mapping rules and per-case intent notes, reviewed ten ordinary-file source excerpts against pinned blob identities, selected two explicit synthetic test policies, and used deterministic serialization of the candidate reference. This is not a fresh independent full-repository LLM review. No target code executed; no upstream repo modified.
+
+## Scope and safety
+
+- 34 v1 YAML draft files, per-case evidence ledgers, aggregate index. All 775 node records, 514 edge records and 980 claim references accounted for. 65 ordinary-file agent definition candidates projected, 12 notebook definitions ledger-only (v1 has no cell coordinate). Templates are not runtime instance counts; names and selectors remain provisional.
+- Tool policies are *study-proposed bounded allowlists*, not original maintainer intent and not approval. Synthetic deny clauses only in rw-147/rw-150. No inferred IAM grants, data classifications, destination closure, approval controls, ADG completeness, individual MCP calls or runtime authority. Missing scopes deliberately remain missing, not empty or certified safe.
+- Configured/conditional variants, ambiguous registrations, dynamic catalogues and attempted/incompatible Collab edges stay in the ledger. Conditional MCP connection declarations do not establish runtime providers or calls. Provider export declarations are source-level candidates. Do not add manifest records to the original reference or treat the draft as independent ground truth.
+- The files use the agreed v1 syntax. Schema validation is distinct from full loader acceptance, strict conformance and source identity closure. The AWS notebook draft deliberately contains zero representable agent declarations; do not treat it as an accepted governed scan.
+- Stage only in isolated, pinned cohort worktrees after reviewing name/selector and closure decisions. Do not run enforcement as a clean positive control; report-only diagnostic replay can identify discrepancies, which must be adjudicated against source, never resolved simply by changing expected data to match the scanner.
+
+## Draft storage and activation boundary
+
+All research manifests are stored as `horustrace.manifest.draft.yaml`, rather than either active manifest filename. They are YAML with the same v1 content and are validated explicitly by the dedicated draft validator. The research collection is not an application and its source selectors refer to 34 different pinned external repositories. Never apply these declarations to the HorusTrace repository itself. Only during an explicit, source-pin-verified cohort study, copy an individually reviewed draft to the target checkout as `horustrace.manifest.yaml`; do not activate it in the research tree. The notebook-only draft is not eligible for deployment.
+
+## Next acceptance gates
+
+1. Run the schema and reference-accounting validator on the committed draft. 2. Independently review each pinned source declaration, scope and exact name/line, including notebook identity extension, conditional variants and authority. 3. Author and label approved/synthetic intent separately; resolve or explicitly retain unknown scopes. 4. Create dedicated manifest-enabled cohort commits without changing original source, retain hashes and run baseline report/enforce plus seeded source-only and manifest-only mutations. 5. Freeze a separate independently adjudicated reference before computing accuracy or false-acceptance rates.
+
+## Case-specific decisions
+
+- **rw-147** (hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent): Research-only agent. The four tools classify, resolve ticker and perform initial/deep discovery. Study policy denies process execution and publishing; no claim of a closed egress catalogue.
+- **rw-148** (FaustoS88/Pydantic-AI-Pinescript-Expert): Pinescript retrieval and the separate diagnostic constructor must remain distinct. Capability-mediated retrieve is a candidate binding, not proof of SDK callable scope; same-line diagnostic alternatives need column review.
+- **rw-149** (LeonieFreisinger/pydanticai-base-agent): Shared BaseAgent SQL tool registration is a template, not a runtime multiplicity count. Review per-caller configuration, database authority and exact constructor position before enforcing.
+- **rw-150** (Amar-Ag/project-ideation-tool): Project ideation and curriculum research: research_domain and fetch_curriculum are the bounded registered tools. Study policy denies process execution; dynamic Tavily/Groq access remains unverified.
+- **rw-151** (harshalmore31/phoenix-os): Phoenix uses seven constructor definitions and six YAML-configured variants. Do not merge configured variant authority into the factory; the registry-conditioned delegation and configuration bindings are retained in the ledger.
+- **rw-152** (kumarvipu1/agentic-ppt-slide): Planner, slide generator and presentation assembler are separate. Python execution and file/image/slide creation are deliberately not denied by default; deployment and approval constraints need owner review.
+- **rw-153** (abhaybhargav/pydanticai-sec-research-assistant): SEC research includes search and markdown file writing; treat external destination and filesystem scope as open. No blanket read-only policy.
+- **rw-154** (aws-samples/sample-agentic-platform): Notebook cells have cell-local coordinates that cannot be represented by v1 source selectors. Preserve all 12 definitions, two variants and notebook MCP evidence in the ledger; only ordinary-file MCP provider/export declarations are representable. Not a deployable manifest.
+- **rw-155** (shotgun-sh/shotgun): Shotgun factory and five contextual variants must stay separate; router delegation and dynamic user-configured MCP catalogue remain conditional. Do not combine variant-specific tool authority into the shared constructor.
+- **rw-156** (Alejandro-Candela/agentic-rag-knowledge-graph): RAG tools and ingestion chunker temporary agent differ; do not assign application tools to the ingestion helper. Database and model-provider permissions are open.
+- **rw-157** (LuizaRubim/chatbot_agent_music): Music store agent consults policies and executes SQL; SQL access is not assumed read-only. Verify query controls and DB identity.
+- **rw-158** (newsbubbles/matplotlib_mcp): Matplotlib agent has a local stdio client. Preserve active and superseded providers separately; only active provider exports become draft MCP links, not proof of individual agent calls.
+- **rw-159** (GB153/AlpacaAgent): Trading tools include create_order and close_position. Do not infer read-only authority or approval; broker account scope and transaction guardrails need review.
+- **rw-160** (lladdy/progressive-disclosure-ai-assistant): Skill discovery depends on loader configuration and an external stdio Python MCP package. Keep conditional skill membership separate and do not treat package exports as verified.
+- **rw-161** (mars-mx/portfolio): Portfolio assistant searches knowledge, offers profile downloads and booking, reads documents; review service identity and resource boundaries rather than guessing.
+- **rw-162** (SadeepaNHerath/risk-management-learning-agent): Risk prediction and incident logging are different effects; logging is not read-only. Dataset, destination and role scope are open.
+- **rw-163** (rachedblili/MCP-Transition): Separate naive/improved and five MCP-enabled agent definitions; transport bindings are conditional. Preserve provider exports without promoting candidate client-provider links or individual tool calls.
+- **rw-164** (amscotti/local-LLM-with-RAG): Local LLM RAG search is a registered tool; deployment-specific local model, retrieval store and file scopes remain unverified.
+- **rw-165** (abuiles/ramon): Ramon's Jira and task tools include writes and browser navigation. Approval and endpoint scope are not inferred from registered tool names.
+- **rw-166** (NateMerriman/crawl4AI-agent-v2): RAG retrieval registration is known; crawler/store/model identity and data access scope are not closed.
+- **rw-167** (coleam00/second-brain-research-dashboard): Research dashboard agent has three source-declared tools; markdown content and generated components need file/destination and trust-boundary review.
+- **rw-168** (hypermemory-ai/openrouter_provider_validator): Provider validator has local stdio MCP and file-oriented exports. Provider export is not evidence that the agent can call every exported tool; filesystem and provider IAM remain open.
+- **rw-169** (badlydrawnrod/agent-c): Agent-C is a coding agent; shell/file-write tools are intentional candidates. Conditional bundled skill, user overrides, approval and resource restrictions are unresolved; do not add a generic shell denial.
+- **rw-170** (Croups/smart-web-scraper): Shared scraper factory has standard and custom variants. Keep variant-specific tool binding separate rather than giving the factory their union.
+- **rw-171** (Rehaan-2006/Virtual_Clinical_Assistant): Clinical assistant and generic assistant are distinct. Medical data classification and access controls are not inferred merely from tool names; no patient records inspected.
+- **rw-172** (Krishnanand2517/rag-doc-agent): RAG document search/listing are registered; one additional local definition is not a verified binding. Keep it unbound candidate and review full inventory.
+- **rw-173** (xxLizXxx/AI-AgentTools-1): Coding agent has file read/create/edit/rename tools. Authority over paths, approvals and filesystem scope remains unverified.
+- **rw-174** (Unfold-Security/pydantic-collab): Collab shared SDK-construction branch is a template; 45 incompatible wrapper attempts and four topology-only configurations are not executable agents or positive bindings. All 128 edges retained as attempted/topology-only reference evidence.
+- **rw-175** (coleam00/orbit-support-agent): Legacy support, current support and FAQ agents have distinct tool sets; FAQ is not granted ticket creation. Source role and exact tool naming require review.
+- **rw-176** (djaboxx/template-ai-chat-stack): Eight attempted GitHub tool registrations have unresolved import/SDK compatibility; do not turn attempted tools into granted authority.
+- **rw-177** (JUN176/exp-agent): Module and fresh-agent constructor sites are separate even with identical declared tools. Tool effects and deployment controls require review; no authority expansion inferred.
+- **rw-178** (MhankBarBar/zero-ichi): Bot and text utility agents differ; dynamic command dispatch and markdown skills are unresolved. Do not enumerate dynamic catalogues from assumptions.
+- **rw-179** (ShariqAli-Dev/graphiti-poc): Application and reference-example agents are separate; source-qualified selectors distinguish them even when names match. Graph store/resource scope remains open.
+- **rw-180** (kai-feinberg/reddit-agent): Reddit search is the bounded registration; external data trust, API endpoint and credential scope need review.

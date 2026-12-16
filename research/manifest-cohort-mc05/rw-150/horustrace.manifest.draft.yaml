@@ -1,0 +1,24 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-150; Amar-Ag/project-ideation-tool @ 169a9d50841de7cf05bfd5240f9509e0eccd5167
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Project ideation and curriculum research: research_domain and fetch_curriculum are the bounded registered tools. Study policy denies process execution; dynamic Tavily/Groq access remains unverified.
+version: 1
+agents:
+  # Reference: rw-150:agent_definition:src%2Fagent.py:file:360:agent
+  # Source role: application_or_support; source excerpt rechecked; selector/name still candidate
+  - name: "agent"
+    source: {path: "src/agent.py", line: 360}
+    tools:
+      - {name: "research_domain"}
+      - {name: "fetch_curriculum"}
+    relationships:
+      - {kind: tool, target: "research_domain"}
+      - {kind: tool, target: "fetch_curriculum"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["research_domain","fetch_curriculum"]
+    # Synthetic study intent, not a source observation.
+    policy:
+      authority:
+        deny: {capabilities: ["process.execute"]}

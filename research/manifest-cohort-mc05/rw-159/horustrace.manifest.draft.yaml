@@ -1,0 +1,28 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-159; GB153/AlpacaAgent @ 56e1156a7ab7afee072deef9a6a950c2ea469711
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Trading tools include create_order and close_position. Do not infer read-only authority or approval; broker account scope and transaction guardrails need review.
+version: 1
+agents:
+  # Reference: rw-159:agent_definition:core%2Fagent.py:file:18:agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "agent"
+    source: {path: "core/agent.py", line: 18}
+    tools:
+      - {name: "web_search"}
+      - {name: "get_account"}
+      - {name: "get_crypto_assets"}
+      - {name: "get_positions"}
+      - {name: "create_order"}
+      - {name: "close_position"}
+    relationships:
+      - {kind: tool, target: "web_search"}
+      - {kind: tool, target: "get_account"}
+      - {kind: tool, target: "get_crypto_assets"}
+      - {kind: tool, target: "get_positions"}
+      - {kind: tool, target: "create_order"}
+      - {kind: tool, target: "close_position"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["web_search","get_account","get_crypto_assets","get_positions","create_order","close_position"]

@@ -1,0 +1,2758 @@
+{
+  "case_id": "rw-154",
+  "repository": "aws-samples/sample-agentic-platform",
+  "source_sha": "3013ce28c58c3a6242a8fc8bcfcfc133a4e3f82e",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Notebook cells have cell-local coordinates that cannot be represented by v1 source selectors. Preserve all 12 definitions, two variants and notebook MCP evidence in the ledger; only ordinary-file MCP provider/export declarations are representable. Not a deployable manifest.",
+  "agent_declarations": [],
+  "repository_components": [
+    {
+      "kind": "mcp_provider",
+      "name": "weather_script",
+      "source": {
+        "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+        "line": 10
+      },
+      "ref": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "get_alerts",
+      "source": {
+        "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+        "line": 30
+      },
+      "ref": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:30:weather_script%3Aget_alerts"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "get_forecast",
+      "source": {
+        "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+        "line": 49
+      },
+      "ref": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:49:weather_script%3Aget_forecast"
+    },
+    {
+      "kind": "mcp_provider",
+      "name": "bedrock_kb",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+        "line": 25
+      },
+      "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:25:bedrock_kb"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "query_knowledge_base",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+        "line": 44
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:44:bedrock_kb%3Aquery_knowledge_base"
+    },
+    {
+      "kind": "mcp_provider",
+      "name": "code_graph",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 59
+      },
+      "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "trace_impact",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 148
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:148:code_graph%3Atrace_impact"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "find_callers",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 175
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:175:code_graph%3Afind_callers"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "find_dependencies",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 190
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:190:code_graph%3Afind_dependencies"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "find_importers",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 215
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:215:code_graph%3Afind_importers"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "graph_stats",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 232
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:232:code_graph%3Agraph_stats"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "rebuild",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 239
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:239:code_graph%3Arebuild"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "run_query",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 292
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:292:code_graph%3Arun_query"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "get_branches",
+      "source": {
+        "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+        "line": 352
+      },
+      "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:352:code_graph%3Aget_branches"
+    }
+  ],
+  "mcp_links": [
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "weather_script",
+        "source": {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "line": 10
+        },
+        "ref": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "get_alerts",
+        "source": {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "line": 30
+        },
+        "ref": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:30:weather_script%3Aget_alerts"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script|rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:30:weather_script%3Aget_alerts"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "weather_script",
+        "source": {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "line": 10
+        },
+        "ref": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "get_forecast",
+        "source": {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "line": 49
+        },
+        "ref": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:49:weather_script%3Aget_forecast"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script|rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:49:weather_script%3Aget_forecast"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "bedrock_kb",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "line": 25
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:25:bedrock_kb"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "query_knowledge_base",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "line": 44
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:44:bedrock_kb%3Aquery_knowledge_base"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:25:bedrock_kb|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:44:bedrock_kb%3Aquery_knowledge_base"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "trace_impact",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 148
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:148:code_graph%3Atrace_impact"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:148:code_graph%3Atrace_impact"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "find_callers",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 175
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:175:code_graph%3Afind_callers"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:175:code_graph%3Afind_callers"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "find_dependencies",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 190
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:190:code_graph%3Afind_dependencies"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:190:code_graph%3Afind_dependencies"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "find_importers",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 215
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:215:code_graph%3Afind_importers"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:215:code_graph%3Afind_importers"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "graph_stats",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 232
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:232:code_graph%3Agraph_stats"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:232:code_graph%3Agraph_stats"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "rebuild",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 239
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:239:code_graph%3Arebuild"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:239:code_graph%3Arebuild"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "run_query",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 292
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:292:code_graph%3Arun_query"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:292:code_graph%3Arun_query"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "code_graph",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 59
+        },
+        "ref": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "get_branches",
+        "source": {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "line": 352
+        },
+        "ref": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:352:code_graph%3Aget_branches"
+      },
+      "reference_id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:352:code_graph%3Aget_branches"
+    }
+  ],
+  "coverage": {
+    "all_source_definitions": 12,
+    "representable_draft_definitions": 0,
+    "unrepresentable_notebook_definitions": 12,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:15:5:pyai_agent",
+      "kind": "agent_definition",
+      "name": "pyai_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 15,
+          "line_start": 5,
+          "line_end": 5
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__",
+      "kind": "agent_definition",
+      "name": "PydanticAIAgent.__init__",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 20,
+          "line_start": 9,
+          "line_end": 9
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:19:5:weather_agent",
+      "kind": "agent_definition",
+      "name": "weather_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 19,
+          "line_start": 5,
+          "line_end": 5
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:9:29:research_agent",
+      "kind": "agent_definition",
+      "name": "research_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 9,
+          "line_start": 29,
+          "line_end": 29
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:12:39:writer_agent",
+      "kind": "agent_definition",
+      "name": "writer_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 12,
+          "line_start": 39,
+          "line_end": 39
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent",
+      "kind": "agent_definition",
+      "name": "supervisor_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 15,
+          "line_start": 38,
+          "line_end": 38
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:4:31:researcher_agent",
+      "kind": "agent_definition",
+      "name": "researcher_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "cell": 4,
+          "line_start": 31,
+          "line_end": 31
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:8:36:writer_agent",
+      "kind": "agent_definition",
+      "name": "writer_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "cell": 8,
+          "line_start": 36,
+          "line_end": 36
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:21:PyAIAgent.__init__",
+      "kind": "agent_definition",
+      "name": "PyAIAgent.__init__",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/1_otel_telemetry.ipynb",
+          "blob_sha": "e3fbfef2ac907ebe5374e23aff7ca2715d77be5e",
+          "cell": 16,
+          "line_start": 21,
+          "line_end": 21
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F2_llm_gateway.ipynb:36:19:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/2_llm_gateway.ipynb",
+          "blob_sha": "82dbd986402f7c5c9d1fdcd283830fbb7f41901a",
+          "cell": 36,
+          "line_start": 19,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:4:25:researcher_agent",
+      "kind": "agent_definition",
+      "name": "researcher_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+          "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+          "cell": 4,
+          "line_start": 25,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:7:10:agent",
+      "kind": "agent_definition",
+      "name": "agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/4_streaming.ipynb",
+          "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+          "cell": 7,
+          "line_start": 10,
+          "line_end": 10
+        }
+      ],
+      "disposition": "ledger_only_notebook_cell_selector_unsupported"
+    },
+    {
+      "id": "rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:19:weather_report",
+      "kind": "local_tool",
+      "name": "weather_report",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/core/tool/sample_tools.py",
+          "blob_sha": "3833e691419a349fda823ebea72836f254e03a29",
+          "cell": null,
+          "line_start": 19,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:25:handle_calculation",
+      "kind": "local_tool",
+      "name": "handle_calculation",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/core/tool/sample_tools.py",
+          "blob_sha": "3833e691419a349fda823ebea72836f254e03a29",
+          "cell": null,
+          "line_start": 25,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:6:11:search_web",
+      "kind": "local_tool",
+      "name": "search_web",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 6,
+          "line_start": 11,
+          "line_end": 11
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:17:4:research_agent_tool",
+      "kind": "local_tool",
+      "name": "research_agent_tool",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 4,
+          "line_end": 11
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:17:18:writer_agent_tool",
+      "kind": "local_tool",
+      "name": "writer_agent_tool",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 18,
+          "line_end": 34
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:local_tool:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:3:27:search_web",
+      "kind": "local_tool",
+      "name": "search_web",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+          "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+          "cell": 3,
+          "line_start": 27,
+          "line_end": 31
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:local_tool:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:11:1:get_weather",
+      "kind": "local_tool",
+      "name": "get_weather",
+      "status": "source_definition_witness",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/4_streaming.ipynb",
+          "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+          "cell": 11,
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:10:weather_notebook",
+      "kind": "mcp_provider_site",
+      "name": "weather_notebook",
+      "status": "provider_declaration_runtime_unverified",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 2,
+          "line_start": 10,
+          "line_end": 10
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:30:weather_notebook%3Aget_alerts",
+      "kind": "mcp_export",
+      "name": "weather_notebook:get_alerts",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 2,
+          "line_start": 30,
+          "line_end": 31
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:49:weather_notebook%3Aget_forecast",
+      "kind": "mcp_export",
+      "name": "weather_notebook:get_forecast",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 2,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script",
+      "kind": "mcp_provider_site",
+      "name": "weather_script",
+      "status": "provider_declaration_runtime_unverified",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 10,
+          "line_end": 10
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:30:weather_script%3Aget_alerts",
+      "kind": "mcp_export",
+      "name": "weather_script:get_alerts",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 31
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:49:weather_script%3Aget_forecast",
+      "kind": "mcp_export",
+      "name": "weather_script:get_forecast",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_provider_site:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:3:25:evaluation_unused_server",
+      "kind": "mcp_provider_site",
+      "name": "evaluation_unused_server",
+      "status": "provider_declaration_runtime_unverified",
+      "evidence_ids": [
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+          "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+          "cell": 3,
+          "line_start": 25,
+          "line_end": 25
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:25:bedrock_kb",
+      "kind": "mcp_provider_site",
+      "name": "bedrock_kb",
+      "status": "provider_declaration_runtime_unverified",
+      "evidence_ids": [
+        26
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+          "cell": null,
+          "line_start": 25,
+          "line_end": 25
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:44:bedrock_kb%3Aquery_knowledge_base",
+      "kind": "mcp_export",
+      "name": "bedrock_kb:query_knowledge_base",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 45
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "kind": "mcp_provider_site",
+      "name": "code_graph",
+      "status": "provider_declaration_runtime_unverified",
+      "evidence_ids": [
+        28
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 59
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:148:code_graph%3Atrace_impact",
+      "kind": "mcp_export",
+      "name": "code_graph:trace_impact",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        29
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 148,
+          "line_end": 149
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:175:code_graph%3Afind_callers",
+      "kind": "mcp_export",
+      "name": "code_graph:find_callers",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        30
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 175,
+          "line_end": 176
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:190:code_graph%3Afind_dependencies",
+      "kind": "mcp_export",
+      "name": "code_graph:find_dependencies",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        31
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 190,
+          "line_end": 191
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:215:code_graph%3Afind_importers",
+      "kind": "mcp_export",
+      "name": "code_graph:find_importers",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 215,
+          "line_end": 216
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:232:code_graph%3Agraph_stats",
+      "kind": "mcp_export",
+      "name": "code_graph:graph_stats",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        33
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 232,
+          "line_end": 233
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:239:code_graph%3Arebuild",
+      "kind": "mcp_export",
+      "name": "code_graph:rebuild",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        34
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 239,
+          "line_end": 240
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:292:code_graph%3Arun_query",
+      "kind": "mcp_export",
+      "name": "code_graph:run_query",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        35
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 292,
+          "line_end": 293
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:352:code_graph%3Aget_branches",
+      "kind": "mcp_export",
+      "name": "code_graph:get_branches",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 352,
+          "line_end": 353
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:18:26:custom_weather_mcp_server",
+      "kind": "mcp_client",
+      "name": "custom_weather_mcp_server",
+      "status": "conditional_catalogue_unknown",
+      "evidence_ids": [
+        37
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 18,
+          "line_start": 26,
+          "line_end": 28
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:3:26:graph_external_mcp",
+      "kind": "mcp_client",
+      "name": "graph_external_mcp",
+      "status": "conditional_catalogue_unknown",
+      "evidence_ids": [
+        38
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "cell": 3,
+          "line_start": 26,
+          "line_end": 28
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_variant:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:21:10:my_agent",
+      "kind": "agent_variant",
+      "name": "my_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        39
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 21,
+          "line_start": 10,
+          "line_end": 10
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_variant:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:90:telemetry_wrapper_invocation",
+      "kind": "agent_variant",
+      "name": "telemetry_wrapper_invocation",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/1_otel_telemetry.ipynb",
+          "blob_sha": "e3fbfef2ac907ebe5374e23aff7ca2715d77be5e",
+          "cell": 16,
+          "line_start": 90,
+          "line_end": 90
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:15:5:pyai_agent|rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:19:weather_report",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:15:5:pyai_agent",
+      "to": "rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:19:weather_report",
+      "status": "declared",
+      "evidence_ids": [
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 15,
+          "line_start": 13,
+          "line_end": 13
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:15:5:pyai_agent|rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:25:handle_calculation",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:15:5:pyai_agent",
+      "to": "rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:25:handle_calculation",
+      "status": "declared",
+      "evidence_ids": [
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 15,
+          "line_start": 13,
+          "line_end": 13
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__|rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:19:weather_report",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__",
+      "to": "rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:19:weather_report",
+      "status": "conditional_on_notebook_order_and_registration_return_contract",
+      "evidence_ids": [
+        42,
+        39,
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 20,
+          "line_start": 15,
+          "line_end": 15
+        },
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 21,
+          "line_start": 10,
+          "line_end": 10
+        },
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 15,
+          "line_start": 13,
+          "line_end": 13
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__|rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:25:handle_calculation",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__",
+      "to": "rw-154:local_tool:src%2Fagentic_platform%2Fcore%2Ftool%2Fsample_tools.py:file:25:handle_calculation",
+      "status": "conditional_on_notebook_order_and_registration_return_contract",
+      "evidence_ids": [
+        42,
+        39,
+        41
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 20,
+          "line_start": 15,
+          "line_end": 15
+        },
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 21,
+          "line_start": 10,
+          "line_end": 10
+        },
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 15,
+          "line_start": 13,
+          "line_end": 13
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:9:29:research_agent|rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:6:11:search_web",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:9:29:research_agent",
+      "to": "rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:6:11:search_web",
+      "status": "declared",
+      "evidence_ids": [
+        43
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 9,
+          "line_start": 35,
+          "line_end": 35
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent|rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:17:4:research_agent_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent",
+      "to": "rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:17:4:research_agent_tool",
+      "status": "declared",
+      "evidence_ids": [
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 3,
+          "line_end": 11
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|agent_delegation|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:9:29:research_agent",
+      "kind": "agent_delegation",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent",
+      "to": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:9:29:research_agent",
+      "status": "declared",
+      "evidence_ids": [
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 3,
+          "line_end": 11
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent|rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:17:18:writer_agent_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent",
+      "to": "rw-154:local_tool:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:17:18:writer_agent_tool",
+      "status": "declared",
+      "evidence_ids": [
+        45
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 17,
+          "line_end": 34
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|agent_delegation|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:12:39:writer_agent",
+      "kind": "agent_delegation",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:15:38:supervisor_agent",
+      "to": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb:12:39:writer_agent",
+      "status": "declared",
+      "evidence_ids": [
+        45
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/2_multi-agent-delegation.ipynb",
+          "blob_sha": "56c86cd0935a770da00cf4d607550af94791b913",
+          "cell": 17,
+          "line_start": 17,
+          "line_end": 34
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:4:25:researcher_agent|rw-154:local_tool:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:3:27:search_web",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:4:25:researcher_agent",
+      "to": "rw-154:local_tool:labs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb:3:27:search_web",
+      "status": "declared",
+      "evidence_ids": [
+        46,
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+          "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+          "cell": 4,
+          "line_start": 31,
+          "line_end": 31
+        },
+        {
+          "path": "labs/module5/notebooks/3_agent_evaluation.ipynb",
+          "blob_sha": "4dc01ffd9c47445aa9af46d6cd182b3c40e8d294",
+          "cell": 3,
+          "line_start": 27,
+          "line_end": 31
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|local_tool_binding|rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:7:10:agent|rw-154:local_tool:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:11:1:get_weather",
+      "kind": "local_tool_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:7:10:agent",
+      "to": "rw-154:local_tool:labs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb:11:1:get_weather",
+      "status": "declared_simulated_output",
+      "evidence_ids": [
+        47,
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/4_streaming.ipynb",
+          "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+          "cell": 12,
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "labs/module5/notebooks/4_streaming.ipynb",
+          "blob_sha": "9c5c65bf3ff920666d5d65961dff25be6124a16b",
+          "cell": 11,
+          "line_start": 1,
+          "line_end": 3
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:10:weather_notebook|rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:30:weather_notebook%3Aget_alerts",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:10:weather_notebook",
+      "to": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:30:weather_notebook%3Aget_alerts",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 2,
+          "line_start": 30,
+          "line_end": 31
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:10:weather_notebook|rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:49:weather_notebook%3Aget_forecast",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:10:weather_notebook",
+      "to": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:2:49:weather_notebook%3Aget_forecast",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 2,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script|rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:30:weather_script%3Aget_alerts",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script",
+      "to": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:30:weather_script%3Aget_alerts",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 31
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script|rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:49:weather_script%3Aget_forecast",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script",
+      "to": "rw-154:mcp_export:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:49:weather_script%3Aget_forecast",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:25:bedrock_kb|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:44:bedrock_kb%3Aquery_knowledge_base",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:25:bedrock_kb",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fbedrock_kb_mcp_server%2Fserver.py:file:44:bedrock_kb%3Aquery_knowledge_base",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        27
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/bedrock_kb_mcp_server/server.py",
+          "blob_sha": "42babe0180b3b72fed818acb5c17ea595be1e1cc",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 45
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:148:code_graph%3Atrace_impact",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:148:code_graph%3Atrace_impact",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        29
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 148,
+          "line_end": 149
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:175:code_graph%3Afind_callers",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:175:code_graph%3Afind_callers",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        30
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 175,
+          "line_end": 176
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:190:code_graph%3Afind_dependencies",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:190:code_graph%3Afind_dependencies",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        31
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 190,
+          "line_end": 191
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:215:code_graph%3Afind_importers",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:215:code_graph%3Afind_importers",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 215,
+          "line_end": 216
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:232:code_graph%3Agraph_stats",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:232:code_graph%3Agraph_stats",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        33
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 232,
+          "line_end": 233
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:239:code_graph%3Arebuild",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:239:code_graph%3Arebuild",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        34
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 239,
+          "line_end": 240
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:292:code_graph%3Arun_query",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:292:code_graph%3Arun_query",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        35
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 292,
+          "line_end": 293
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|provider_exports_tool|rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph|rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:352:code_graph%3Aget_branches",
+      "kind": "provider_exports_tool",
+      "from": "rw-154:mcp_provider_site:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:59:code_graph",
+      "to": "rw-154:mcp_export:src%2Fagentic_platform%2Fmcp_server%2Fcode_graph_mcp_server%2Fserver.py:file:352:code_graph%3Aget_branches",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "src/agentic_platform/mcp_server/code_graph_mcp_server/server.py",
+          "blob_sha": "b55757986a27469a99dfdaa15de1575d0946f548",
+          "cell": null,
+          "line_start": 352,
+          "line_end": 353
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-154|agent_mcp_client_binding|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:19:5:weather_agent|rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:18:26:custom_weather_mcp_server",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:19:5:weather_agent",
+      "to": "rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:18:26:custom_weather_mcp_server",
+      "status": "declared_client_binding_provider_candidate",
+      "evidence_ids": [
+        48,
+        37,
+        49
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 19,
+          "line_start": 5,
+          "line_end": 8
+        },
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 18,
+          "line_start": 26,
+          "line_end": 28
+        },
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 10,
+          "line_end": 87
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|mcp_client_provider_candidate|rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:18:26:custom_weather_mcp_server|rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script",
+      "kind": "mcp_client_provider_candidate",
+      "from": "rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb:18:26:custom_weather_mcp_server",
+      "to": "rw-154:mcp_provider_site:labs%2Fmodule4%2Fnotebooks%2Fmcp_servers%2Fweather_server%2Fweather_server.py:file:10:weather_script",
+      "status": "declared_client_binding_provider_candidate",
+      "evidence_ids": [
+        48,
+        37,
+        49
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 19,
+          "line_start": 5,
+          "line_end": 8
+        },
+        {
+          "path": "labs/module4/notebooks/1_mcp.ipynb",
+          "blob_sha": "13b40a3dcfcdaca794c9f571744e2afe3c1f61f7",
+          "cell": 18,
+          "line_start": 26,
+          "line_end": 28
+        },
+        {
+          "path": "labs/module4/notebooks/mcp_servers/weather_server/weather_server.py",
+          "blob_sha": "a7bf464037f7791ace9d5d047fd97097fc1ba2c0",
+          "cell": null,
+          "line_start": 10,
+          "line_end": 87
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|agent_mcp_client_binding|rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:4:31:researcher_agent|rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:3:26:graph_external_mcp",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-154:agent_definition:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:4:31:researcher_agent",
+      "to": "rw-154:mcp_client:labs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb:3:26:graph_external_mcp",
+      "status": "declared_external_client_binding",
+      "evidence_ids": [
+        50,
+        38
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "cell": 4,
+          "line_start": 31,
+          "line_end": 34
+        },
+        {
+          "path": "labs/module4/notebooks/3_multi-agent-graph.ipynb",
+          "blob_sha": "e847cfb699ed546d1ed47ab961892ed99e6f4d31",
+          "cell": 3,
+          "line_start": 26,
+          "line_end": 28
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|variant_of|rw-154:agent_variant:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:21:10:my_agent|rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__",
+      "kind": "variant_of",
+      "from": "rw-154:agent_variant:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:21:10:my_agent",
+      "to": "rw-154:agent_definition:labs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb:20:9:PydanticAIAgent.__init__",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        39
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module3/notebooks/5_agent_frameworks.ipynb",
+          "blob_sha": "e70cff165777f288ee102cbeab7c1ebf429222e4",
+          "cell": 21,
+          "line_start": 10,
+          "line_end": 10
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-154|variant_of|rw-154:agent_variant:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:90:telemetry_wrapper_invocation|rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:21:PyAIAgent.__init__",
+      "kind": "variant_of",
+      "from": "rw-154:agent_variant:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:90:telemetry_wrapper_invocation",
+      "to": "rw-154:agent_definition:labs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb:16:21:PyAIAgent.__init__",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "labs/module5/notebooks/1_otel_telemetry.ipynb",
+          "blob_sha": "e3fbfef2ac907ebe5374e23aff7ca2715d77be5e",
+          "cell": 16,
+          "line_start": 90,
+          "line_end": 90
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-154:instantiation_context:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A21%3A10%3Aunspecified",
+      "kind": "instantiation_context",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:instantiation_context:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb%3A16%3A90%3Aunspecified",
+      "kind": "instantiation_context",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        40
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:negative_claim:identity_negatives%3A0",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        51
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:negative_claim:identity_negatives%3A1",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        52
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:unresolved_boundary:dynamic_boundaries%3A0",
+      "kind": "unresolved_boundary",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        53
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:unresolved_boundary:dynamic_boundaries%3A1",
+      "kind": "unresolved_boundary",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        54
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:unresolved_boundary:dynamic_boundaries%3A2",
+      "kind": "unresolved_boundary",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        38
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:rooted_security_witness:conditional_delegation%3A2",
+      "kind": "rooted_security_witness",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        55
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:rooted_security_witness:provider_cache_delete%3A3",
+      "kind": "rooted_security_witness",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        56
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A0%3Anotebook_agent_and_registration",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        57
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A1%3Anotebook_agent",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        58
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A2%3Anotebook_agent",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        59
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A3%3Anotebook_delegation",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        44
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A4%3Anotebook_delegation",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        45
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A5%3Amcp_provider_constructor",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        60
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A6%3Amcp_export",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        23
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A7%3Amcp_export",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        24
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:prior_source_disposition:v17%3A8%3Amcp_provider_entrypoint",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        61
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A15%3A5%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A20%3A9%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        1
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F1_mcp.ipynb%3A19%3A5%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        2
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb%3A9%3A29%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        3
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb%3A12%3A39%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F2_multi-agent-delegation.ipynb%3A15%3A38%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb%3A4%3A31%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        6
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule4%2Fnotebooks%2F3_multi-agent-graph.ipynb%3A8%3A36%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        7
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb%3A16%3A21%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F2_llm_gateway.ipynb%3A36%3A19%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F3_agent_evaluation.ipynb%3A4%3A25%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        10
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F4_streaming.ipynb%3A7%3A10%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        11
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule3%2Fnotebooks%2F5_agent_frameworks.ipynb%3A21%3A10%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:agent_identity_witness:rw-154%3Alabs%2Fmodule5%2Fnotebooks%2F1_otel_telemetry.ipynb%3A16%3A90%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        40
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:authority_source_disposition:milestone5:provider_graph_lazy_effect",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        62,
+        63,
+        64
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:authority_source_disposition:milestone5:provider_rebuild_state",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        65,
+        62
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:authority_source_disposition:milestone5:provider_query_execution_boundary",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        66,
+        67
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:authority_source_disposition:milestone5:provider_bedrock_retrieve",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        68,
+        69,
+        70
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:authority_source_disposition:milestone5:notebook_supervisor_delegation",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        59,
+        71
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-2",
+      "kind": "supplemental_source_disposition",
+      "status": "literal_set_resolved",
+      "evidence_ids": [
+        41,
+        72
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-3",
+      "kind": "supplemental_source_disposition",
+      "status": "parameterized_set_unresolved",
+      "evidence_ids": [
+        42,
+        73
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-0",
+      "kind": "supplemental_source_disposition",
+      "status": "conditional_registration",
+      "evidence_ids": [
+        41,
+        74
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-1",
+      "kind": "supplemental_source_disposition",
+      "status": "conditional_registration",
+      "evidence_ids": [
+        42,
+        75,
+        39
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-2",
+      "kind": "supplemental_source_disposition",
+      "status": "conditional_registration",
+      "evidence_ids": [
+        46,
+        17,
+        76
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-3",
+      "kind": "supplemental_source_disposition",
+      "status": "conditional_registration",
+      "evidence_ids": [
+        47,
+        77,
+        18
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-4",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_invocation",
+      "evidence_ids": [
+        78,
+        79
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-5",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_invocation",
+      "evidence_ids": [
+        80,
+        81,
+        82
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-6",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_invocation",
+      "evidence_ids": [
+        83,
+        84,
+        85
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-7",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_invocation",
+      "evidence_ids": [
+        86,
+        87,
+        88
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-8",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_factory_reference",
+      "evidence_ids": [
+        89,
+        90,
+        91
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-9",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_invocation",
+      "evidence_ids": [
+        92,
+        93,
+        94
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-10",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_schema_or_helper",
+      "evidence_ids": [
+        95,
+        96
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-11",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_schema_or_helper",
+      "evidence_ids": [
+        97,
+        98
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-12",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_schema_or_helper",
+      "evidence_ids": [
+        99,
+        98
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-13",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_schema_or_helper",
+      "evidence_ids": [
+        100,
+        98
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-14",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_provider_wrapper_instance",
+      "evidence_ids": [
+        101,
+        102
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-15",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_provider_wrapper_instance",
+      "evidence_ids": [
+        103,
+        104
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-16",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        105,
+        106
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-17",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        107,
+        108
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-18",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        109,
+        110
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-19",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        111,
+        112
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-20",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        113,
+        114
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-21",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        115,
+        116
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-22",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        117,
+        118
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-23",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        119,
+        120
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-24",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        121,
+        122
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-25",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        123,
+        124
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-26",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        125,
+        124
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-27",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        126,
+        124
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-28",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        127,
+        110
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-29",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        128,
+        110
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-resolutions-30",
+      "kind": "supplemental_source_disposition",
+      "status": "mcp_implementation_helper",
+      "evidence_ids": [
+        129,
+        122
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-0",
+      "kind": "supplemental_source_disposition",
+      "status": "shell_setup_cell",
+      "evidence_ids": [
+        130
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-1",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        131
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-2",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        132
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-3",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        133
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-4",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        134
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-5",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        135
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-6",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        136
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-7",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        137
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-8",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        138
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-9",
+      "kind": "supplemental_source_disposition",
+      "status": "ipython_help",
+      "evidence_ids": [
+        139
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-10",
+      "kind": "supplemental_source_disposition",
+      "status": "malformed_python_unresolved",
+      "evidence_ids": [
+        53
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-symbol-resolution-v22.json:-cases-0-notebook_parse_review-11",
+      "kind": "supplemental_source_disposition",
+      "status": "malformed_python_unresolved",
+      "evidence_ids": [
+        54
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-0",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        140,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-1",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        142,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-2",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        143,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-3",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        144,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-4",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        145,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-5",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        146,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-6",
+      "kind": "supplemental_source_disposition",
+      "status": "protocol_data_model",
+      "evidence_ids": [
+        147,
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-7",
+      "kind": "supplemental_source_disposition",
+      "status": "custom_agent_wrapper_non_pydantic_sdk",
+      "evidence_ids": [
+        148,
+        149
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-8",
+      "kind": "supplemental_source_disposition",
+      "status": "custom_agent_wrapper_non_pydantic_sdk",
+      "evidence_ids": [
+        150,
+        151
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-9",
+      "kind": "supplemental_source_disposition",
+      "status": "custom_agent_wrapper_non_pydantic_sdk",
+      "evidence_ids": [
+        152,
+        153
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-10",
+      "kind": "supplemental_source_disposition",
+      "status": "other_framework_wrapper",
+      "evidence_ids": [
+        154,
+        155
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-11",
+      "kind": "supplemental_source_disposition",
+      "status": "pydantic_wrapper_invocation",
+      "evidence_ids": [
+        39,
+        156
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-154:supplemental_source_disposition:source-remaining-other-reconciliation-v24.json:-cases-0-resolutions-12",
+      "kind": "supplemental_source_disposition",
+      "status": "provider_tool_schema_conversion",
+      "evidence_ids": [
+        157,
+        158
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

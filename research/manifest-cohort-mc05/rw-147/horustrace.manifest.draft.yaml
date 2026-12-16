@@ -1,0 +1,29 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-147; hope-tatenda-mutema/Pedantic-AI-Deep-Research-Agent @ 0369d0675851071e9f2da850951144e2bb022b3f
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Research-only agent. The four tools classify, resolve ticker and perform initial/deep discovery. Study policy denies process execution and publishing; no claim of a closed egress catalogue.
+version: 1
+agents:
+  # Reference: rw-147:agent_definition:agent.py:file:105:research_agent_definition
+  # Source role: application_or_support; source excerpt rechecked; selector/name still candidate
+  - name: "agent"
+    source: {path: "agent.py", line: 105}
+    tools:
+      - {name: "detect_query_type"}
+      - {name: "resolve_ticker"}
+      - {name: "initial_discovery_search"}
+      - {name: "deep_dive_search"}
+    relationships:
+      - {kind: tool, target: "detect_query_type"}
+      - {kind: tool, target: "resolve_ticker"}
+      - {kind: tool, target: "initial_discovery_search"}
+      - {kind: tool, target: "deep_dive_search"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["detect_query_type","resolve_ticker","initial_discovery_search","deep_dive_search"]
+      deny: ["publish"]
+    # Synthetic study intent, not a source observation.
+    policy:
+      authority:
+        deny: {capabilities: ["process.execute"]}

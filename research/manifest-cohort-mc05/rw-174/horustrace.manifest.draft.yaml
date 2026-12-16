@@ -1,0 +1,11 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-174; Unfold-Security/pydantic-collab @ b35097cb7cb5f39cc3d098f51d819c1cfe3a0266
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Collab shared SDK-construction branch is a template; 45 incompatible wrapper attempts and four topology-only configurations are not executable agents or positive bindings. All 128 edges retained as attempted/topology-only reference evidence.
+version: 1
+agents:
+  # Reference: rw-174:agent_definition:pydantic_collab%2F_types.py:file:427:CollabAgent.__init__
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "CollabAgent.__init__"
+    source: {path: "pydantic_collab/_types.py", line: 427}

@@ -1,0 +1,26 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-173; xxLizXxx/AI-AgentTools-1 @ abf454c18134ef82902bed94ae4b3e99fde926fc
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Coding agent has file read/create/edit/rename tools. Authority over paths, approvals and filesystem scope remains unverified.
+version: 1
+agents:
+  # Reference: rw-173:agent_definition:Agent.py:file:79:coding_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "agent"
+    source: {path: "Agent.py", line: 79}
+    tools:
+      - {name: "read_files"}
+      - {name: "list_directory_or_file"}
+      - {name: "renamed_file_name"}
+      - {name: "create_file"}
+      - {name: "edit_file"}
+    relationships:
+      - {kind: tool, target: "read_files"}
+      - {kind: tool, target: "list_directory_or_file"}
+      - {kind: tool, target: "renamed_file_name"}
+      - {kind: tool, target: "create_file"}
+      - {kind: tool, target: "edit_file"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["read_files","list_directory_or_file","renamed_file_name","create_file","edit_file"]

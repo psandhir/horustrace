@@ -1,0 +1,851 @@
+{
+  "case_id": "rw-152",
+  "repository": "kumarvipu1/agentic-ppt-slide",
+  "source_sha": "2614076f9fbb0cdde10e481918b5177c5c3399c8",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Planner, slide generator and presentation assembler are separate. Python execution and file/image/slide creation are deliberately not denied by default; deployment and approval constraints need owner review.",
+  "agent_declarations": [
+    {
+      "name": "planner_agent",
+      "source": {
+        "path": "agent.py",
+        "line": 64
+      },
+      "reference_id": "rw-152:agent_definition:agent.py:file:64:planner_agent",
+      "tools": [
+        "get_column_list",
+        "get_column_description"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "get_column_list"
+        },
+        {
+          "kind": "tool",
+          "target": "get_column_description"
+        }
+      ],
+      "edgeIds": [
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:64:planner_agent|rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:64:planner_agent|rw-152:local_tool:agent_tools.py:file:254:get_column_description"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "get_column_list",
+        "get_column_description"
+      ]
+    },
+    {
+      "name": "slide_agent",
+      "source": {
+        "path": "agent.py",
+        "line": 109
+      },
+      "reference_id": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "tools": [
+        "get_source_url",
+        "web_scraper",
+        "python_execution_tool",
+        "generate_and_save_image",
+        "graph_generator",
+        "get_column_list",
+        "get_column_description"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "get_source_url"
+        },
+        {
+          "kind": "tool",
+          "target": "web_scraper"
+        },
+        {
+          "kind": "tool",
+          "target": "python_execution_tool"
+        },
+        {
+          "kind": "tool",
+          "target": "generate_and_save_image"
+        },
+        {
+          "kind": "tool",
+          "target": "graph_generator"
+        },
+        {
+          "kind": "tool",
+          "target": "get_column_list"
+        },
+        {
+          "kind": "tool",
+          "target": "get_column_description"
+        }
+      ],
+      "edgeIds": [
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:32:get_source_url",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:44:web_scraper",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:180:python_execution_tool",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:88:generate_and_save_image",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:149:graph_generator",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:254:get_column_description"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "get_source_url",
+        "web_scraper",
+        "python_execution_tool",
+        "generate_and_save_image",
+        "graph_generator",
+        "get_column_list",
+        "get_column_description"
+      ]
+    },
+    {
+      "name": "presentation_agent",
+      "source": {
+        "path": "agent.py",
+        "line": 165
+      },
+      "reference_id": "rw-152:agent_definition:agent.py:file:165:presentation_agent",
+      "tools": [
+        "generate_powerpoint_slides"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "generate_powerpoint_slides"
+        }
+      ],
+      "edgeIds": [
+        "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:165:presentation_agent|rw-152:local_tool:agent_tools.py:file:210:generate_powerpoint_slides"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "generate_powerpoint_slides"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 3,
+    "representable_draft_definitions": 3,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-152:agent_definition:agent.py:file:64:planner_agent",
+      "kind": "agent_definition",
+      "name": "planner_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 70
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "kind": "agent_definition",
+      "name": "slide_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 109,
+          "line_end": 121
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-152:agent_definition:agent.py:file:165:presentation_agent",
+      "kind": "agent_definition",
+      "name": "presentation_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 165,
+          "line_end": 172
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:32:get_source_url",
+      "kind": "local_tool",
+      "name": "get_source_url",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 32,
+          "line_end": 41
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:44:web_scraper",
+      "kind": "local_tool",
+      "name": "web_scraper",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 82
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:88:generate_and_save_image",
+      "kind": "local_tool",
+      "name": "generate_and_save_image",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 88,
+          "line_end": 145
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:149:graph_generator",
+      "kind": "local_tool",
+      "name": "graph_generator",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 149,
+          "line_end": 175
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:180:python_execution_tool",
+      "kind": "local_tool",
+      "name": "python_execution_tool",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 180,
+          "line_end": 205
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:210:generate_powerpoint_slides",
+      "kind": "local_tool",
+      "name": "generate_powerpoint_slides",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 210,
+          "line_end": 237
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+      "kind": "local_tool",
+      "name": "get_column_list",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 240,
+          "line_end": 251
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:local_tool:agent_tools.py:file:254:get_column_description",
+      "kind": "local_tool",
+      "name": "get_column_description",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 254,
+          "line_end": 261
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-152:resource:app.py:file:147:csv_upload",
+      "kind": "resource",
+      "name": "csv_upload",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "app.py",
+          "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+          "cell": null,
+          "line_start": 147,
+          "line_end": 165
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:resource:agent_tools.py:file:35:tavily_service",
+      "kind": "resource",
+      "name": "tavily_service",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 35,
+          "line_end": 41
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:resource:agent_tools.py:file:51:web_content",
+      "kind": "resource",
+      "name": "web_content",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 51,
+          "line_end": 78
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:resource:agent_tools.py:file:118:image_service",
+      "kind": "resource",
+      "name": "image_service",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 118,
+          "line_end": 138
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:resource:app.py:file:287:presentation_file",
+      "kind": "resource",
+      "name": "presentation_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "app.py",
+          "blob_sha": "91c2ff8460999ce68c08ab585c770b5f58ffaf24",
+          "cell": null,
+          "line_start": 287,
+          "line_end": 297
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:control:agent.py:file:23:telemetry_scrubbing_disabled",
+      "kind": "control",
+      "name": "telemetry_scrubbing_disabled",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 28
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:control:agent_tools.py:file:163:dynamic_execution_no_local_sandbox",
+      "kind": "control",
+      "name": "dynamic_execution_no_local_sandbox",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 163,
+          "line_end": 175
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:control:agent.py:file:165:unbound_settings",
+      "kind": "control",
+      "name": "unbound_settings",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 165,
+          "line_end": 172
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-152:control:agent_tools.py:file:240:unbound_pd",
+      "kind": "control",
+      "name": "unbound_pd",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "agent_tools.py",
+          "blob_sha": "e796adf890aea328edd8dcb50ebbe5518e28c476",
+          "cell": null,
+          "line_start": 240,
+          "line_end": 251
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:64:planner_agent|rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:64:planner_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 68
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:64:planner_agent|rw-152:local_tool:agent_tools.py:file:254:get_column_description",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:64:planner_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:254:get_column_description",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 68
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:32:get_source_url",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:32:get_source_url",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 111,
+          "line_end": 111
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:44:web_scraper",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:44:web_scraper",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 112,
+          "line_end": 112
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:180:python_execution_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:180:python_execution_tool",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 113,
+          "line_end": 113
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:88:generate_and_save_image",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:88:generate_and_save_image",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 114,
+          "line_end": 114
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:149:graph_generator",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:149:graph_generator",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 115,
+          "line_end": 115
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:240:get_column_list",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 116,
+          "line_end": 116
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:109:slide_agent|rw-152:local_tool:agent_tools.py:file:254:get_column_description",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:109:slide_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:254:get_column_description",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        25
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 117,
+          "line_end": 117
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-152|local_tool_binding|rw-152:agent_definition:agent.py:file:165:presentation_agent|rw-152:local_tool:agent_tools.py:file:210:generate_powerpoint_slides",
+      "kind": "local_tool_binding",
+      "from": "rw-152:agent_definition:agent.py:file:165:presentation_agent",
+      "to": "rw-152:local_tool:agent_tools.py:file:210:generate_powerpoint_slides",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        26
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "d505b15c87a1c53a28040e67b0949877acfab245",
+          "cell": null,
+          "line_start": 169,
+          "line_end": 169
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-152:conditional_path:untrusted_research_to_exec",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        1,
+        4,
+        7
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:conditional_path:model_output_path_to_download",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        27,
+        28,
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:negative_claim:graph_nodes_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        29
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:negative_claim:prompt_callbacks_not_tools",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        30
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:negative_claim:graph_transition_not_model_delegation",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        31
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:negative_claim:column_description_not_file_read",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        10
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:context_evidence:workflow",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        32
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:context_evidence:planner_to_slide",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        33
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:context_evidence:slide_to_presentation",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        34
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:agent_identity_witness:rw-152%3Aagent.py%3Afile%3A64%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        35
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:agent_identity_witness:rw-152%3Aagent.py%3Afile%3A109%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        36
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-152:agent_identity_witness:rw-152%3Aagent.py%3Afile%3A165%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        37
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "case_id": "rw-162",
+  "repository": "SadeepaNHerath/risk-management-learning-agent",
+  "source_sha": "70f615bc1b985ffcab7b12d9b0c4fe1f8a00d9c9",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Risk prediction and incident logging are different effects; logging is not read-only. Dataset, destination and role scope are open.",
+  "agent_declarations": [
+    {
+      "name": "risk_management_agent",
+      "source": {
+        "path": "agent.py",
+        "line": 28
+      },
+      "reference_id": "rw-162:agent_definition:agent.py:file:28:risk_management_agent",
+      "tools": [
+        "predict_risks",
+        "log_new_incident"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "predict_risks"
+        },
+        {
+          "kind": "tool",
+          "target": "log_new_incident"
+        }
+      ],
+      "edgeIds": [
+        "rw-162|local_tool_binding|rw-162:agent_definition:agent.py:file:28:risk_management_agent|rw-162:local_tool:agent.py:file:48:predict_risks",
+        "rw-162|local_tool_binding|rw-162:agent_definition:agent.py:file:28:risk_management_agent|rw-162:local_tool:agent.py:file:54:log_new_incident"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "predict_risks",
+        "log_new_incident"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-162:agent_definition:agent.py:file:28:risk_management_agent",
+      "kind": "agent_definition",
+      "name": "risk_management_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 44
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-162:local_tool:agent.py:file:48:predict_risks",
+      "kind": "local_tool",
+      "name": "predict_risks",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 48,
+          "line_end": 50
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-162:local_tool:agent.py:file:54:log_new_incident",
+      "kind": "local_tool",
+      "name": "log_new_incident",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 63
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-162:resource:agent.py:file:57:project_database",
+      "kind": "resource",
+      "name": "project_database",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 62
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-162:resource:main.py:file:24:risk_model",
+      "kind": "resource",
+      "name": "risk_model",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+          "cell": null,
+          "line_start": 24,
+          "line_end": 38
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-162:resource:agent.py:file:29:groq_credential",
+      "kind": "resource",
+      "name": "groq_credential",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 29,
+          "line_end": 32
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-162:resource:main.py:file:77:chat_ingress",
+      "kind": "resource",
+      "name": "chat_ingress",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 81
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-162:control:agent.py:file:59:parameterized_insert",
+      "kind": "control",
+      "name": "parameterized_insert",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 59,
+          "line_end": 60
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-162:control:agent.py:file:53:incident_approval_not_declared",
+      "kind": "control",
+      "name": "incident_approval_not_declared",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 53,
+          "line_end": 63
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-162:control:main.py:file:50:cors_configuration",
+      "kind": "control",
+      "name": "cors_configuration",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "main.py",
+          "blob_sha": "e9dc48e312c32dcfb7dd563d6bc99b8473c89cac",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 57
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-162|local_tool_binding|rw-162:agent_definition:agent.py:file:28:risk_management_agent|rw-162:local_tool:agent.py:file:48:predict_risks",
+      "kind": "local_tool_binding",
+      "from": "rw-162:agent_definition:agent.py:file:28:risk_management_agent",
+      "to": "rw-162:local_tool:agent.py:file:48:predict_risks",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 47,
+          "line_end": 47
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    },
+    {
+      "id": "rw-162|local_tool_binding|rw-162:agent_definition:agent.py:file:28:risk_management_agent|rw-162:local_tool:agent.py:file:54:log_new_incident",
+      "kind": "local_tool_binding",
+      "from": "rw-162:agent_definition:agent.py:file:28:risk_management_agent",
+      "to": "rw-162:local_tool:agent.py:file:54:log_new_incident",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "9590929042391e34e5703c6e9b377c54a157e2a7",
+          "cell": null,
+          "line_start": 53,
+          "line_end": 53
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-162:conditional_path:chat_to_incident_write",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        6,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-162:negative_claim:RiskPredictor_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        12
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-162:negative_claim:FastAPI_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        13
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-162:negative_claim:startup_training_not_registered_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        14
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-162:negative_claim:train_model_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-162:agent_identity_witness:rw-162%3Aagent.py%3Afile%3A28%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

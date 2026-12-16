@@ -1,0 +1,40 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-165; abuiles/ramon @ 890b364018b8aea2ec50405cdde700fe824a9082
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Ramon's Jira and task tools include writes and browser navigation. Approval and endpoint scope are not inferred from registered tool names.
+version: 1
+agents:
+  # Reference: rw-165:agent_definition:ramon%2Fagent.py:file:39:agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "agent"
+    source: {path: "ramon/agent.py", line: 39}
+    tools:
+      - {name: "get_jira_task_assignee"}
+      - {name: "get_jira_task_status"}
+      - {name: "create_jira_ticket"}
+      - {name: "open_jira_issue_in_browser"}
+      - {name: "load_all_comments_for_jira_issue"}
+      - {name: "add_comment_to_jira_issue"}
+      - {name: "archive_task"}
+      - {name: "get_task_by_id"}
+      - {name: "get_tasks"}
+      - {name: "update_or_create_task"}
+      - {name: "current_date_time"}
+      - {name: "generate_task_id"}
+    relationships:
+      - {kind: tool, target: "get_jira_task_assignee"}
+      - {kind: tool, target: "get_jira_task_status"}
+      - {kind: tool, target: "create_jira_ticket"}
+      - {kind: tool, target: "open_jira_issue_in_browser"}
+      - {kind: tool, target: "load_all_comments_for_jira_issue"}
+      - {kind: tool, target: "add_comment_to_jira_issue"}
+      - {kind: tool, target: "archive_task"}
+      - {kind: tool, target: "get_task_by_id"}
+      - {kind: tool, target: "get_tasks"}
+      - {kind: tool, target: "update_or_create_task"}
+      - {kind: tool, target: "current_date_time"}
+      - {kind: tool, target: "generate_task_id"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["get_jira_task_assignee","get_jira_task_status","create_jira_ticket","open_jira_issue_in_browser","load_all_comments_for_jira_issue","add_comment_to_jira_issue","archive_task","get_task_by_id","get_tasks","update_or_create_task","current_date_time","generate_task_id"]

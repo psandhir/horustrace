@@ -1,0 +1,34 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-156; Alejandro-Candela/agentic-rag-knowledge-graph @ 53a1d4b1cb8029edbc35b5e554ab9c0806a2fc85
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# RAG tools and ingestion chunker temporary agent differ; do not assign application tools to the ingestion helper. Database and model-provider permissions are open.
+version: 1
+agents:
+  # Reference: rw-156:agent_definition:agent%2Fagent.py:file:55:rag_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "rag_agent"
+    source: {path: "agent/agent.py", line: 55}
+    tools:
+      - {name: "vector_search"}
+      - {name: "graph_search"}
+      - {name: "hybrid_search"}
+      - {name: "get_document"}
+      - {name: "list_documents"}
+      - {name: "get_entity_relationships"}
+      - {name: "get_entity_timeline"}
+    relationships:
+      - {kind: tool, target: "vector_search"}
+      - {kind: tool, target: "graph_search"}
+      - {kind: tool, target: "hybrid_search"}
+      - {kind: tool, target: "get_document"}
+      - {kind: tool, target: "list_documents"}
+      - {kind: tool, target: "get_entity_relationships"}
+      - {kind: tool, target: "get_entity_timeline"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["vector_search","graph_search","hybrid_search","get_document","list_documents","get_entity_relationships","get_entity_timeline"]
+  # Reference: rw-156:agent_definition:ingestion%2Fchunker.py:file:226:SemanticChunker._split_long_section.temp_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "SemanticChunker._split_long_section.temp_agent"
+    source: {path: "ingestion/chunker.py", line: 226}

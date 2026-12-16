@@ -1,0 +1,30 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-178; MhankBarBar/zero-ichi @ e4c4ae87ce7b81009b4dd4bc6e671a512e8d2bd6
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Bot and text utility agents differ; dynamic command dispatch and markdown skills are unresolved. Do not enumerate dynamic catalogues from assumptions.
+version: 1
+agents:
+  # Reference: rw-178:agent_definition:src%2Fai%2Fagent.py:file:80:bot_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "bot_agent"
+    source: {path: "src/ai/agent.py", line: 80}
+    tools:
+      - {name: "reply"}
+      - {name: "get_commands"}
+      - {name: "run_command"}
+      - {name: "toggle_feature"}
+      - {name: "get_group_info"}
+    relationships:
+      - {kind: tool, target: "reply"}
+      - {kind: tool, target: "get_commands"}
+      - {kind: tool, target: "run_command"}
+      - {kind: tool, target: "toggle_feature"}
+      - {kind: tool, target: "get_group_info"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["reply","get_commands","run_command","toggle_feature","get_group_info"]
+  # Reference: rw-178:agent_definition:src%2Fcommands%2Futility%2F_ai_text.py:file:59:text_prompt_agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "text_prompt_agent"
+    source: {path: "src/commands/utility/_ai_text.py", line: 59}

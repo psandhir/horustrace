@@ -1,0 +1,2102 @@
+{
+  "case_id": "rw-151",
+  "repository": "harshalmore31/phoenix-os",
+  "source_sha": "1c7f552d9d7515f065f68306a4b066dd6e3afc79",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Phoenix uses seven constructor definitions and six YAML-configured variants. Do not merge configured variant authority into the factory; the registry-conditioned delegation and configuration bindings are retained in the ledger.",
+  "agent_declarations": [
+    {
+      "name": "query_generator",
+      "source": {
+        "path": "learning/dataset/generate.py",
+        "line": 75
+      },
+      "reference_id": "rw-151:agent_definition:learning%2Fdataset%2Fgenerate.py:file:75:query_generator",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "direct_source_excerpt_checked": true,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "Judge._agent",
+      "source": {
+        "path": "learning/evaluator/judge.py",
+        "line": 80
+      },
+      "reference_id": "rw-151:agent_definition:learning%2Fevaluator%2Fjudge.py:file:80:Judge._agent",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "evaluation_or_learning"
+      ],
+      "direct_source_excerpt_checked": true,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "NudgeEngine.decide",
+      "source": {
+        "path": "phoenix/ambient/nudge.py",
+        "line": 79
+      },
+      "reference_id": "rw-151:agent_definition:phoenix%2Fambient%2Fnudge.py:file:79:NudgeEngine.decide",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": true,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "critic",
+      "source": {
+        "path": "phoenix/core/critic.py",
+        "line": 66
+      },
+      "reference_id": "rw-151:agent_definition:phoenix%2Fcore%2Fcritic.py:file:66:critic",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": true,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "build_agent",
+      "source": {
+        "path": "phoenix/core/factory.py",
+        "line": 87
+      },
+      "reference_id": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": true,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "TopicTracker.topic_analysis",
+      "source": {
+        "path": "phoenix/memory/session.py",
+        "line": 237
+      },
+      "reference_id": "rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:237:TopicTracker.topic_analysis",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    },
+    {
+      "name": "TopicTracker.session_summary",
+      "source": {
+        "path": "phoenix/memory/session.py",
+        "line": 361
+      },
+      "reference_id": "rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:361:TopicTracker.session_summary",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    }
+  ],
+  "repository_components": [
+    {
+      "kind": "unbound_tool",
+      "name": "bash_bg",
+      "source": {
+        "path": "phoenix/abilities/bash.py",
+        "line": 359
+      },
+      "ref": "rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:359:bash_bg"
+    }
+  ],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 7,
+    "representable_draft_definitions": 7,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-151:agent_definition:learning%2Fdataset%2Fgenerate.py:file:75:query_generator",
+      "kind": "agent_definition",
+      "name": "query_generator",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "learning/dataset/generate.py",
+          "blob_sha": "fb4fe76ad301399d4554d07a8aea839f15d676d8",
+          "cell": null,
+          "line_start": 75,
+          "line_end": 75
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:agent_definition:learning%2Fevaluator%2Fjudge.py:file:80:Judge._agent",
+      "kind": "agent_definition",
+      "name": "Judge._agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "learning/evaluator/judge.py",
+          "blob_sha": "75dabd14c441c01918cdb54fd754c33b831b49e2",
+          "cell": null,
+          "line_start": 80,
+          "line_end": 80
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:agent_definition:phoenix%2Fambient%2Fnudge.py:file:79:NudgeEngine.decide",
+      "kind": "agent_definition",
+      "name": "NudgeEngine.decide",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/ambient/nudge.py",
+          "blob_sha": "fc8f7558737b9d1432cad8bab41b807720454f7e",
+          "cell": null,
+          "line_start": 79,
+          "line_end": 79
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:agent_definition:phoenix%2Fcore%2Fcritic.py:file:66:critic",
+      "kind": "agent_definition",
+      "name": "critic",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/critic.py",
+          "blob_sha": "6f54e3a8f5b7048fb1c172a4855b24cda5576f1f",
+          "cell": null,
+          "line_start": 66,
+          "line_end": 66
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "agent_definition",
+      "name": "build_agent",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "cell": null,
+          "line_start": 87,
+          "line_end": 87
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:237:TopicTracker.topic_analysis",
+      "kind": "agent_definition",
+      "name": "TopicTracker.topic_analysis",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/memory/session.py",
+          "blob_sha": "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+          "cell": null,
+          "line_start": 237,
+          "line_end": 237
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:agent_definition:phoenix%2Fmemory%2Fsession.py:file:361:TopicTracker.session_summary",
+      "kind": "agent_definition",
+      "name": "TopicTracker.session_summary",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/memory/session.py",
+          "blob_sha": "92f7970ed5e7da2f117da0a735550c04c71fbb29",
+          "cell": null,
+          "line_start": 361,
+          "line_end": 361
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fask_user.py:file:7:ask_user",
+      "kind": "local_tool",
+      "name": "ask_user",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/ask_user.py",
+          "blob_sha": "b9751bb2eb6cfdd16e59eab8f054bfdc16bc026e",
+          "cell": null,
+          "line_start": 7,
+          "line_end": 8
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "kind": "local_tool",
+      "name": "bash",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 327,
+          "line_end": 328
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "kind": "local_tool",
+      "name": "read_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:97:write_file",
+      "kind": "local_tool",
+      "name": "write_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 98
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:170:search_replace",
+      "kind": "local_tool",
+      "name": "search_replace",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 170,
+          "line_end": 171
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "kind": "local_tool",
+      "name": "git_info",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "kind": "local_tool",
+      "name": "grep",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fnotes.py:file:36:notes",
+      "kind": "local_tool",
+      "name": "notes",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/notes.py",
+          "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "kind": "local_tool",
+      "name": "read_document",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 51
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "kind": "local_tool",
+      "name": "web_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:359:bash_bg",
+      "kind": "local_tool",
+      "name": "bash_bg",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        17
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 359,
+          "line_end": 368
+        }
+      ],
+      "disposition": "draft_unbound_tool_candidate"
+    },
+    {
+      "id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "kind": "agent_variant",
+      "name": "brain",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 37,
+          "line_end": 37
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "kind": "agent_variant",
+      "name": "coder",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 63
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "kind": "agent_variant",
+      "name": "explorer",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "cell": null,
+          "line_start": 21,
+          "line_end": 21
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "kind": "agent_variant",
+      "name": "planner",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 20
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "kind": "agent_variant",
+      "name": "research-agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 56
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "kind": "agent_variant",
+      "name": "worker",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 23
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151:local_tool:phoenix%2Fcore%2Fdelegate.py:file:238:delegate",
+      "kind": "local_tool",
+      "name": "delegate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 238,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-151|variant_of|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "variant_of",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        18
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 37,
+          "line_end": 37
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fask_user.py:file:7:ask_user",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fask_user.py:file:7:ask_user",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        18,
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 37,
+          "line_end": 37
+        },
+        {
+          "path": "phoenix/abilities/ask_user.py",
+          "blob_sha": "b9751bb2eb6cfdd16e59eab8f054bfdc16bc026e",
+          "cell": null,
+          "line_start": 7,
+          "line_end": 8
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        25,
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 38,
+          "line_end": 38
+        },
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 327,
+          "line_end": 328
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        26,
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 39,
+          "line_end": 39
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        27,
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 40,
+          "line_end": 40
+        },
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 51
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        28,
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 41,
+          "line_end": 41
+        },
+        {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        29,
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 42
+        },
+        {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fnotes.py:file:36:notes",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fnotes.py:file:36:notes",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        30,
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 43
+        },
+        {
+          "path": "phoenix/abilities/notes.py",
+          "blob_sha": "f6b726c22a6a8eb2d27f545d3fdf94c383926069",
+          "cell": null,
+          "line_start": 36,
+          "line_end": 44
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        31,
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/brain.yaml",
+          "blob_sha": "f3202116927cb38ff933fe52c2281af6701288b1",
+          "cell": null,
+          "line_start": 44,
+          "line_end": 44
+        },
+        {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|variant_of|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "variant_of",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        19
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 63
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        19,
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 63,
+          "line_end": 63
+        },
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 327,
+          "line_end": 328
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        32,
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 64
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:97:write_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:97:write_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        33,
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 65,
+          "line_end": 65
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 98
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:170:search_replace",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:170:search_replace",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        34,
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 66,
+          "line_end": 66
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 170,
+          "line_end": 171
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        35,
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 67
+        },
+        {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder|rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        36,
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/coder.yaml",
+          "blob_sha": "9a86a129d1adabe86548df337d40e7a10b903219",
+          "cell": null,
+          "line_start": 68,
+          "line_end": 68
+        },
+        {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|variant_of|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer|rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "variant_of",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "to": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "cell": null,
+          "line_start": 21,
+          "line_end": 21
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        20,
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "cell": null,
+          "line_start": 21,
+          "line_end": 21
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer|rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        37,
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "cell": null,
+          "line_start": 22,
+          "line_end": 22
+        },
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 51
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer|rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        38,
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 23
+        },
+        {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer|rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        39,
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/explorer.yaml",
+          "blob_sha": "151994e74a7f18d378a2e7226cd00d9d9637cf73",
+          "cell": null,
+          "line_start": 24,
+          "line_end": 24
+        },
+        {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|variant_of|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner|rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "variant_of",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "to": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        21
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 20
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        21,
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "cell": null,
+          "line_start": 20,
+          "line_end": 20
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner|rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        40,
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "cell": null,
+          "line_start": 21,
+          "line_end": 21
+        },
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 51
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner|rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        41,
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "cell": null,
+          "line_start": 22,
+          "line_end": 22
+        },
+        {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner|rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        42,
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/planner.yaml",
+          "blob_sha": "93195720013bdc4b6ae49d1e61b1d4c0fe0d10b8",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 23
+        },
+        {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|variant_of|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent|rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "variant_of",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "to": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        22
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 56
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent|rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        22,
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "cell": null,
+          "line_start": 56,
+          "line_end": 56
+        },
+        {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent|rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        43,
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/research-agent.yaml",
+          "blob_sha": "50393c696d1f7b31b50d22706d3ed098f9233b7d",
+          "cell": null,
+          "line_start": 57,
+          "line_end": 57
+        },
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 51
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|variant_of|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "kind": "variant_of",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:agent_definition:phoenix%2Fcore%2Ffactory.py:file:87:build_agent",
+      "status": "configured_conditional",
+      "evidence_ids": [
+        23
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 23
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fbash.py:file:327:bash",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        23,
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 23,
+          "line_end": 23
+        },
+        {
+          "path": "phoenix/abilities/bash.py",
+          "blob_sha": "7e1b46bebc6e5ebeb382f45c397252677278fd75",
+          "cell": null,
+          "line_start": 327,
+          "line_end": 328
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:49:read_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        44,
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 24,
+          "line_end": 24
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 49,
+          "line_end": 50
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fread_document.py:file:43:read_document",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        45,
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 25,
+          "line_end": 25
+        },
+        {
+          "path": "phoenix/abilities/read_document.py",
+          "blob_sha": "c1a46cb8115872eb9e4669c21fd763b97eac668b",
+          "cell": null,
+          "line_start": 43,
+          "line_end": 51
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:97:write_file",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:97:write_file",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        46,
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 26,
+          "line_end": 26
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 97,
+          "line_end": 98
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:170:search_replace",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Ffile_ops.py:file:170:search_replace",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        47,
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 27,
+          "line_end": 27
+        },
+        {
+          "path": "phoenix/abilities/file_ops.py",
+          "blob_sha": "e8f190e85625d5ddcc79b7c3fa9c2e6ba06c5683",
+          "cell": null,
+          "line_start": 170,
+          "line_end": 171
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgrep.py:file:54:grep",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        48,
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 28
+        },
+        {
+          "path": "phoenix/abilities/grep.py",
+          "blob_sha": "736c0db92084f1a639bc4c44cd22b34398dabba4",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 55
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fgit.py:file:18:git_info",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        49,
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 29,
+          "line_end": 29
+        },
+        {
+          "path": "phoenix/abilities/git.py",
+          "blob_sha": "db82a5edb3546c4483d88d456472acee5a0018bf",
+          "cell": null,
+          "line_start": 18,
+          "line_end": 19
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker|rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "to": "rw-151:local_tool:phoenix%2Fabilities%2Fweb_search.py:file:28:web_search",
+      "status": "declared_configuration_binding",
+      "evidence_ids": [
+        50,
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/personality/agents/worker.yaml",
+          "blob_sha": "2c94b8f6aa4256795daf93d3526f63e35b6fc694",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 30
+        },
+        {
+          "path": "phoenix/abilities/web_search.py",
+          "blob_sha": "d3b80462a001bbac2045799ce90ebfdda47f0b02",
+          "cell": null,
+          "line_start": 28,
+          "line_end": 33
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|local_tool_binding|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:local_tool:phoenix%2Fcore%2Fdelegate.py:file:238:delegate",
+      "kind": "local_tool_binding",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:local_tool:phoenix%2Fcore%2Fdelegate.py:file:238:delegate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        51,
+        52,
+        53,
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/engine.py",
+          "blob_sha": "dacad68db4aecb3870cd506ccd263ba6af9fe816",
+          "cell": null,
+          "line_start": 181,
+          "line_end": 188
+        },
+        {
+          "path": "phoenix/core/engine.py",
+          "blob_sha": "dacad68db4aecb3870cd506ccd263ba6af9fe816",
+          "cell": null,
+          "line_start": 217,
+          "line_end": 225
+        },
+        {
+          "path": "phoenix/core/factory.py",
+          "blob_sha": "044a3815c382048cc19b46ed3848851f777932d2",
+          "cell": null,
+          "line_start": 69,
+          "line_end": 94
+        },
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 238,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|agent_delegation|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "kind": "agent_delegation",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fcoder.yaml:file:63:coder",
+      "status": "conditional_on_registry_and_invocation",
+      "evidence_ids": [
+        54
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 242,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|agent_delegation|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "kind": "agent_delegation",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fworker.yaml:file:23:worker",
+      "status": "conditional_on_registry_and_invocation",
+      "evidence_ids": [
+        54
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 242,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|agent_delegation|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "kind": "agent_delegation",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fexplorer.yaml:file:21:explorer",
+      "status": "conditional_on_registry_and_invocation",
+      "evidence_ids": [
+        54
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 242,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|agent_delegation|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "kind": "agent_delegation",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fplanner.yaml:file:20:planner",
+      "status": "conditional_on_registry_and_invocation",
+      "evidence_ids": [
+        54
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 242,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-151|agent_delegation|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain|rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "kind": "agent_delegation",
+      "from": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fbrain.yaml:file:37:brain",
+      "to": "rw-151:agent_variant:phoenix%2Fpersonality%2Fagents%2Fresearch-agent.yaml:file:56:research-agent",
+      "status": "conditional_on_registry_and_invocation",
+      "evidence_ids": [
+        54
+      ],
+      "source_anchors": [
+        {
+          "path": "phoenix/core/delegate.py",
+          "blob_sha": "10b9037d980f73eac4cae61c7f74d046564bea61",
+          "cell": null,
+          "line_start": 242,
+          "line_end": 274
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-151:instantiation_context:rw-151%3Aphoenix%2Fcore%2Fdelegate.py%3Afile%3A267%3Aunspecified",
+      "kind": "instantiation_context",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        55
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:instantiation_context:rw-151%3Aphoenix%2Fcore%2Fengine.py%3Afile%3A181%3Aunspecified",
+      "kind": "instantiation_context",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        56
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:instantiation_context:rw-151%3Aphoenix%2Fcore%2Fengine.py%3Afile%3A217%3Aunspecified",
+      "kind": "instantiation_context",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        57
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:negative_claim:inventory_negatives%3A0",
+      "kind": "negative_claim",
+      "status": "no_checked_in_yaml_owner_edge",
+      "evidence_ids": [
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:unresolved_boundary:dynamic_boundaries%3A0",
+      "kind": "unresolved_boundary",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        58
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:prior_source_disposition:security_priority%3A0",
+      "kind": "prior_source_disposition",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        59,
+        60
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:rooted_security_witness:persistent_memory_read_delete%3A0",
+      "kind": "rooted_security_witness",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        61
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:rooted_security_witness:external_file_upload%3A1",
+      "kind": "rooted_security_witness",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        62
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:prior_source_disposition:v17%3A0%3Aconditional_agent_template",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        63
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:prior_source_disposition:v17%3A1%3Aconditional_delegation",
+      "kind": "prior_source_disposition",
+      "status": "targeted_source_disposition",
+      "evidence_ids": [
+        64
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Alearning%2Fdataset%2Fgenerate.py%3Afile%3A75%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        0
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Alearning%2Fevaluator%2Fjudge.py%3Afile%3A80%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        1
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fambient%2Fnudge.py%3Afile%3A79%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        2
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fcritic.py%3Afile%3A66%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        3
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fdelegate.py%3Afile%3A267%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        55
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fengine.py%3Afile%3A181%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        56
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Fengine.py%3Afile%3A217%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        57
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fcore%2Ffactory.py%3Afile%3A87%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        4
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fmemory%2Fsession.py%3Afile%3A237%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:agent_identity_witness:rw-151%3Aphoenix%2Fmemory%2Fsession.py%3Afile%3A361%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        6
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:registry_attachment",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        65,
+        66,
+        63
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:brain_pre_hook",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        67,
+        68,
+        69,
+        70
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:delegate_context_boundary",
+      "kind": "authority_source_disposition",
+      "status": "source_supported",
+      "evidence_ids": [
+        54,
+        60,
+        71
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:delegate_context_required",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        59,
+        60,
+        72,
+        73
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:approval_backend_modes",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        74,
+        75,
+        76
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:notes_category_boundary",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        77,
+        78,
+        79
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:document_read_ocr_egress",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        80,
+        81
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:file_read_output_control",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        82
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:write_file_local_gate",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        83,
+        84
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:search_replace_control_difference",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        85,
+        86,
+        87,
+        84
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:authority_source_disposition:milestone5:shell_conditional_authority",
+      "kind": "authority_source_disposition",
+      "status": "source_conditional",
+      "evidence_ids": [
+        88,
+        89,
+        84
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-151:supplemental_source_disposition:source-adjudication-gap-reconciliation-v2.json:-rows-1",
+      "kind": "supplemental_source_disposition",
+      "status": "config_dependent_set_unresolved",
+      "evidence_ids": [
+        4,
+        63,
+        90
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-171; Rehaan-2006/Virtual_Clinical_Assistant @ a55ce1b3220909cdf6f183412db3830c6f41ef61
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Clinical assistant and generic assistant are distinct. Medical data classification and access controls are not inferred merely from tool names; no patient records inspected.
+version: 1
+agents:
+  # Reference: rw-171:agent_definition:agent.py:file:156:clinical_assistant
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "clinical_assistant"
+    source: {path: "agent.py", line: 156}
+    tools:
+      - {name: "analyze_lab_results"}
+      - {name: "query_clinical_pathway"}
+      - {name: "verify_drug_safety_and_dosage"}
+    relationships:
+      - {kind: tool, target: "analyze_lab_results"}
+      - {kind: tool, target: "query_clinical_pathway"}
+      - {kind: tool, target: "verify_drug_safety_and_dosage"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["analyze_lab_results","query_clinical_pathway","verify_drug_safety_and_dosage"]
+  # Reference: rw-171:agent_definition:agent.py:file:187:generic_assistant
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "generic_assistant"
+    source: {path: "agent.py", line: 187}

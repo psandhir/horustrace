@@ -1,0 +1,376 @@
+{
+  "case_id": "rw-170",
+  "repository": "Croups/smart-web-scraper",
+  "source_sha": "a157701a22ae1853a00156b2364830130958c82d",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Shared scraper factory has standard and custom variants. Keep variant-specific tool binding separate rather than giving the factory their union.",
+  "agent_declarations": [
+    {
+      "name": "scraper_factory_definition",
+      "source": {
+        "path": "scraping_agent.py",
+        "line": 42
+      },
+      "reference_id": "rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "tools": [],
+      "mcp": [],
+      "bindings": [],
+      "edgeIds": [],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "kind": "agent_definition",
+      "name": "scraper_factory_definition",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0,
+        1,
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 42,
+          "line_end": 58
+        },
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 61
+        },
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 62
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-170:agent_variant:scraping_agent.py:file:61:standard",
+      "kind": "agent_variant",
+      "name": "standard",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 61
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:agent_variant:scraping_agent.py:file:62:custom",
+      "kind": "agent_variant",
+      "name": "custom",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 62
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:local_tool:scraping_agent.py:file:67:_scrape_tool",
+      "kind": "local_tool",
+      "name": "_scrape_tool",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 67,
+          "line_end": 82
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:resource:scraping_agent.py:file:69:external_unblocker_service",
+      "kind": "resource",
+      "name": "external_unblocker_service",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 69,
+          "line_end": 75
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:resource:scraping_agent.py:file:15:request_credential",
+      "kind": "resource",
+      "name": "request_credential",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 15,
+          "line_end": 22
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:control:app.py:file:52:input_presence",
+      "kind": "control",
+      "name": "input_presence",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "app.py",
+          "blob_sha": "39bb5ad4f8db90dcc335c0f26a8e4c119543669d",
+          "cell": null,
+          "line_start": 52,
+          "line_end": 69
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:control:scraping_agent.py:file:76:html_cleanup",
+      "kind": "control",
+      "name": "html_cleanup",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 82
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170:control:scraping_agent.py:file:122:schema_selection",
+      "kind": "control",
+      "name": "schema_selection",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 122,
+          "line_end": 125
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-170|variant_of|rw-170:agent_variant:scraping_agent.py:file:61:standard|rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "kind": "variant_of",
+      "from": "rw-170:agent_variant:scraping_agent.py:file:61:standard",
+      "to": "rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 61,
+          "line_end": 61
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170|variant_of|rw-170:agent_variant:scraping_agent.py:file:62:custom|rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "kind": "variant_of",
+      "from": "rw-170:agent_variant:scraping_agent.py:file:62:custom",
+      "to": "rw-170:agent_definition:scraping_agent.py:file:42:scraper_factory_definition",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 62,
+          "line_end": 62
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170|local_tool_binding|rw-170:agent_variant:scraping_agent.py:file:61:standard|rw-170:local_tool:scraping_agent.py:file:67:_scrape_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-170:agent_variant:scraping_agent.py:file:61:standard",
+      "to": "rw-170:local_tool:scraping_agent.py:file:67:_scrape_tool",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 85,
+          "line_end": 85
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-170|local_tool_binding|rw-170:agent_variant:scraping_agent.py:file:62:custom|rw-170:local_tool:scraping_agent.py:file:67:_scrape_tool",
+      "kind": "local_tool_binding",
+      "from": "rw-170:agent_variant:scraping_agent.py:file:62:custom",
+      "to": "rw-170:local_tool:scraping_agent.py:file:67:_scrape_tool",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "scraping_agent.py",
+          "blob_sha": "5a69c655cbb9619c5ba7029acaae8fdea9294013",
+          "cell": null,
+          "line_start": 86,
+          "line_end": 86
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-170:conditional_path:untrusted_page_to_agent",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        11,
+        12,
+        13,
+        3
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-170:negative_claim:output_schema_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        14
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-170:negative_claim:streamlit_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-170:negative_claim:second_registration_not_second_tool_definition",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-170:agent_identity_witness:rw-170%3Ascraping_agent.py%3Afile%3A61%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        1
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-170:agent_identity_witness:rw-170%3Ascraping_agent.py%3Afile%3A62%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        2
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-170:agent_identity_witness:rw-170%3Ascraping_agent.py%3Afile%3A53%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

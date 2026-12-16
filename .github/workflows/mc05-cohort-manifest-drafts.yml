@@ -1,0 +1,39 @@
+name: MC05 cohort manifest draft validation
+on:
+  pull_request:
+    paths:
+      - "research/manifest-cohort-mc05/**"
+      - ".github/workflows/mc05-cohort-manifest-drafts.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6
+          path: pinned-reference
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+      - name: Validate exact source reference and v1 YAML drafts
+        run: |
+          set -euo pipefail
+          test "$(git -C pinned-reference rev-parse HEAD)" = "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6"
+          python -m pip install "PyYAML==6.0.2"
+          PYTHONPATH=src python research/manifest-cohort-mc05/validate_drafts.py \
+            --reference-root pinned-reference/research/pydantic-source-accuracy-v1 | tee draft-validation.log
+      - name: Preserve validation result
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: mc05-cohort-draft-validation
+          path: draft-validation.log
+          if-no-files-found: warn

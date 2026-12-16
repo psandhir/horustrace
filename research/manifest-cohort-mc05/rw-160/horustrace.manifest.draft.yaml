@@ -1,0 +1,23 @@
+# LLM-authored research draft, NOT an upstream maintainer-approved manifest.
+# Case rw-160; lladdy/progressive-disclosure-ai-assistant @ 6e46f905897f4d89ad7219041505b17e81f2114c
+# Source reference: 3b5584fa1a0ff461e8d1e7010231be57ce4d90b6; see evidence-ledger.json and PROTOCOL.md.
+# Partial inventory: omissions are unknown, not absence. NOT a clean enforcement control.
+# Skill discovery depends on loader configuration and an external stdio Python MCP package. Keep conditional skill membership separate and do not treat package exports as verified.
+version: 1
+agents:
+  # Reference: rw-160:agent_definition:agent.py:file:47:ProgressiveDisclosureAgent.agent
+  # Source role: application_or_support; reference-derived selector/name; source recheck pending
+  - name: "ProgressiveDisclosureAgent.agent"
+    source: {path: "agent.py", line: 47}
+    tools:
+      - {name: "list_skill_files"}
+      - {name: "load_file_content"}
+    mcp_servers:
+      - {name: "mcp_run_python_stdio", transport: "stdio"}
+    relationships:
+      - {kind: tool, target: "list_skill_files"}
+      - {kind: tool, target: "load_file_content"}
+      - {kind: mcp_server, target: "mcp_run_python_stdio"}
+    # Study-proposed bounded allowlist; not approved business intent.
+    tool_policy:
+      allow: ["list_skill_files","load_file_content"]

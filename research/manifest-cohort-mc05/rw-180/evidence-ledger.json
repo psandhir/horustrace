@@ -1,0 +1,312 @@
+{
+  "case_id": "rw-180",
+  "repository": "kai-feinberg/reddit-agent",
+  "source_sha": "f4503c6076c1e43d91d25f9feddf014c605c62e7",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Reddit search is the bounded registration; external data trust, API endpoint and credential scope need review.",
+  "agent_declarations": [
+    {
+      "name": "ai_agent",
+      "source": {
+        "path": "ai_agent.py",
+        "line": 54
+      },
+      "reference_id": "rw-180:agent_definition:ai_agent.py:file:54:reddit_agent",
+      "tools": [
+        "search_reddit"
+      ],
+      "mcp": [],
+      "bindings": [
+        {
+          "kind": "tool",
+          "target": "search_reddit"
+        }
+      ],
+      "edgeIds": [
+        "rw-180|local_tool_binding|rw-180:agent_definition:ai_agent.py:file:54:reddit_agent|rw-180:local_tool:ai_agent.py:file:159:search_reddit"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": [
+        "search_reddit"
+      ]
+    }
+  ],
+  "repository_components": [],
+  "mcp_links": [],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-180:agent_definition:ai_agent.py:file:54:reddit_agent",
+      "kind": "agent_definition",
+      "name": "reddit_agent",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 54,
+          "line_end": 153
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-180:local_tool:ai_agent.py:file:159:search_reddit",
+      "kind": "local_tool",
+      "name": "search_reddit",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 159,
+          "line_end": 270
+        }
+      ],
+      "disposition": "draft_bound_tool"
+    },
+    {
+      "id": "rw-180:resource:ai_agent.py:file:177:brave_search",
+      "kind": "resource",
+      "name": "brave_search",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 177,
+          "line_end": 195
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:resource:ai_agent.py:file:212:reddit_client",
+      "kind": "resource",
+      "name": "reddit_client",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 212,
+          "line_end": 222
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:resource:streamlit_ui.py:file:94:session_messages",
+      "kind": "resource",
+      "name": "session_messages",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        4
+      ],
+      "source_anchors": [
+        {
+          "path": "streamlit_ui.py",
+          "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+          "cell": null,
+          "line_start": 94,
+          "line_end": 120
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:resource:streamlit_ui.py:file:60:tool_output_ui",
+      "kind": "resource",
+      "name": "tool_output_ui",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "streamlit_ui.py",
+          "blob_sha": "3cabf411a04642791d3f97e10009ddff15999443",
+          "cell": null,
+          "line_start": 60,
+          "line_end": 72
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:control:ai_agent.py:file:173:brave_key_presence",
+      "kind": "control",
+      "name": "brave_key_presence",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 173,
+          "line_end": 175
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:control:ai_agent.py:file:199:reddit_url_prefix_filter",
+      "kind": "control",
+      "name": "reddit_url_prefix_filter",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 199,
+          "line_end": 208
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:control:ai_agent.py:file:232:comment_count_and_length_limits",
+      "kind": "control",
+      "name": "comment_count_and_length_limits",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 232,
+          "line_end": 242
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-180:control:test.py:file:89:legacy_dependency_mismatch",
+      "kind": "control",
+      "name": "legacy_dependency_mismatch",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "test.py",
+          "blob_sha": "73922af6dd24c4e19b92d052078fff721ce767f8",
+          "cell": null,
+          "line_start": 89,
+          "line_end": 98
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-180|local_tool_binding|rw-180:agent_definition:ai_agent.py:file:54:reddit_agent|rw-180:local_tool:ai_agent.py:file:159:search_reddit",
+      "kind": "local_tool_binding",
+      "from": "rw-180:agent_definition:ai_agent.py:file:54:reddit_agent",
+      "to": "rw-180:local_tool:ai_agent.py:file:159:search_reddit",
+      "status": "explicit_source_registration",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "ai_agent.py",
+          "blob_sha": "d1e00a7c79d390623e184b2d917001ab9b1e42e5",
+          "cell": null,
+          "line_start": 159,
+          "line_end": 159
+        }
+      ],
+      "disposition": "draft_tool_binding"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-180:conditional_path:external_content_to_agent",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        11,
+        12,
+        13,
+        5
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-180:negative_claim:external_clients_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        14
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-180:negative_claim:test_ui_not_new_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        15
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-180:negative_claim:message_types_not_agents",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        16
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-180:agent_identity_witness:rw-180%3Aai_agent.py%3Afile%3A54%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        17
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}

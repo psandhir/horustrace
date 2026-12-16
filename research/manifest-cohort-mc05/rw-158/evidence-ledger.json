@@ -1,0 +1,4008 @@
+{
+  "case_id": "rw-158",
+  "repository": "newsbubbles/matplotlib_mcp",
+  "source_sha": "5628ad1370acb03b4cba265bcf0a322a7ded1c07",
+  "reference_commit": "3b5584fa1a0ff461e8d1e7010231be57ce4d90b6",
+  "reference_blob": "5b3b5dfd369f14b0c42775e32baedaeef41ee1f7",
+  "status": "llm_assisted_partial_draft_not_approved_not_score_eligible",
+  "note": "Matplotlib agent has a local stdio client. Preserve active and superseded providers separately; only active provider exports become draft MCP links, not proof of individual agent calls.",
+  "agent_declarations": [
+    {
+      "name": "MatplotlibVisualizer",
+      "source": {
+        "path": "agent.py",
+        "line": 70
+      },
+      "reference_id": "rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer",
+      "tools": [],
+      "mcp": [
+        {
+          "name": "stdio_matplotlib",
+          "transport": "stdio"
+        }
+      ],
+      "bindings": [
+        {
+          "kind": "mcp_server",
+          "target": "stdio_matplotlib"
+        }
+      ],
+      "edgeIds": [
+        "rw-158|agent_mcp_client_binding|rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer|rw-158:mcp_client:agent.py:file:64:stdio_matplotlib"
+      ],
+      "roles": [
+        "application_or_support"
+      ],
+      "direct_source_excerpt_checked": false,
+      "suggested_tool_allowlist": null
+    }
+  ],
+  "repository_components": [
+    {
+      "kind": "mcp_provider",
+      "name": "mcp_server.py:mcp@77",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 77
+      },
+      "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "create_figure",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 323
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:323:mcp_server.py%3Amcp%4077%3Acreate_figure"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "create_subplots",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 345
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:345:mcp_server.py%3Amcp%4077%3Acreate_subplots"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "create_subplot_mosaic",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 383
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:383:mcp_server.py%3Amcp%4077%3Acreate_subplot_mosaic"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_line",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 408
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:408:mcp_server.py%3Amcp%4077%3Aplot_line"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_scatter",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 431
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:431:mcp_server.py%3Amcp%4077%3Aplot_scatter"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_bar",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 454
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:454:mcp_server.py%3Amcp%4077%3Aplot_bar"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_histogram",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 477
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:477:mcp_server.py%3Amcp%4077%3Aplot_histogram"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_contour",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 502
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:502:mcp_server.py%3Amcp%4077%3Aplot_contour"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_imshow",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 525
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:525:mcp_server.py%3Amcp%4077%3Aplot_imshow"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_pie",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 550
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:550:mcp_server.py%3Amcp%4077%3Aplot_pie"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "create_special_axes",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 575
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:575:mcp_server.py%3Amcp%4077%3Acreate_special_axes"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_polar",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 602
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:602:mcp_server.py%3Amcp%4077%3Aplot_polar"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_quiver",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 625
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:625:mcp_server.py%3Amcp%4077%3Aplot_quiver"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_3d",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 648
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:648:mcp_server.py%3Amcp%4077%3Aplot_3d"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_surface_3d",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 671
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:671:mcp_server.py%3Amcp%4077%3Aplot_surface_3d"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "configure_axes",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 694
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:694:mcp_server.py%3Amcp%4077%3Aconfigure_axes"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "add_legend",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 717
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:717:mcp_server.py%3Amcp%4077%3Aadd_legend"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "add_text",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 740
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:740:mcp_server.py%3Amcp%4077%3Aadd_text"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "save_figure",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 763
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:763:mcp_server.py%3Amcp%4077%3Asave_figure"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "set_style",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 798
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:798:mcp_server.py%3Amcp%4077%3Aset_style"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "apply_tight_layout",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 821
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:821:mcp_server.py%3Amcp%4077%3Aapply_tight_layout"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "set_figure_title",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 842
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:842:mcp_server.py%3Amcp%4077%3Aset_figure_title"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_boxplot",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 867
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:867:mcp_server.py%3Amcp%4077%3Aplot_boxplot"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_heatmap",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 892
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:892:mcp_server.py%3Amcp%4077%3Aplot_heatmap"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_violinplot",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 917
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:917:mcp_server.py%3Amcp%4077%3Aplot_violinplot"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "plot_errorbar",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 940
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:940:mcp_server.py%3Amcp%4077%3Aplot_errorbar"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "clear_figure",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 963
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:963:mcp_server.py%3Amcp%4077%3Aclear_figure"
+    },
+    {
+      "kind": "mcp_export_declaration",
+      "name": "close_figure",
+      "source": {
+        "path": "mcp_server.py",
+        "line": 984
+      },
+      "ref": "rw-158:mcp_export:mcp_server.py:file:984:mcp_server.py%3Amcp%4077%3Aclose_figure"
+    }
+  ],
+  "mcp_links": [
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "create_figure",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 323
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:323:mcp_server.py%3Amcp%4077%3Acreate_figure"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:323:mcp_server.py%3Amcp%4077%3Acreate_figure"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "create_subplots",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 345
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:345:mcp_server.py%3Amcp%4077%3Acreate_subplots"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:345:mcp_server.py%3Amcp%4077%3Acreate_subplots"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "create_subplot_mosaic",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 383
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:383:mcp_server.py%3Amcp%4077%3Acreate_subplot_mosaic"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:383:mcp_server.py%3Amcp%4077%3Acreate_subplot_mosaic"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_line",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 408
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:408:mcp_server.py%3Amcp%4077%3Aplot_line"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:408:mcp_server.py%3Amcp%4077%3Aplot_line"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_scatter",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 431
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:431:mcp_server.py%3Amcp%4077%3Aplot_scatter"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:431:mcp_server.py%3Amcp%4077%3Aplot_scatter"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_bar",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 454
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:454:mcp_server.py%3Amcp%4077%3Aplot_bar"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:454:mcp_server.py%3Amcp%4077%3Aplot_bar"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_histogram",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 477
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:477:mcp_server.py%3Amcp%4077%3Aplot_histogram"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:477:mcp_server.py%3Amcp%4077%3Aplot_histogram"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_contour",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 502
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:502:mcp_server.py%3Amcp%4077%3Aplot_contour"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:502:mcp_server.py%3Amcp%4077%3Aplot_contour"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_imshow",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 525
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:525:mcp_server.py%3Amcp%4077%3Aplot_imshow"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:525:mcp_server.py%3Amcp%4077%3Aplot_imshow"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_pie",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 550
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:550:mcp_server.py%3Amcp%4077%3Aplot_pie"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:550:mcp_server.py%3Amcp%4077%3Aplot_pie"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "create_special_axes",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 575
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:575:mcp_server.py%3Amcp%4077%3Acreate_special_axes"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:575:mcp_server.py%3Amcp%4077%3Acreate_special_axes"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_polar",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 602
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:602:mcp_server.py%3Amcp%4077%3Aplot_polar"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:602:mcp_server.py%3Amcp%4077%3Aplot_polar"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_quiver",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 625
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:625:mcp_server.py%3Amcp%4077%3Aplot_quiver"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:625:mcp_server.py%3Amcp%4077%3Aplot_quiver"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_3d",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 648
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:648:mcp_server.py%3Amcp%4077%3Aplot_3d"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:648:mcp_server.py%3Amcp%4077%3Aplot_3d"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_surface_3d",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 671
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:671:mcp_server.py%3Amcp%4077%3Aplot_surface_3d"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:671:mcp_server.py%3Amcp%4077%3Aplot_surface_3d"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "configure_axes",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 694
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:694:mcp_server.py%3Amcp%4077%3Aconfigure_axes"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:694:mcp_server.py%3Amcp%4077%3Aconfigure_axes"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "add_legend",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 717
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:717:mcp_server.py%3Amcp%4077%3Aadd_legend"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:717:mcp_server.py%3Amcp%4077%3Aadd_legend"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "add_text",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 740
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:740:mcp_server.py%3Amcp%4077%3Aadd_text"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:740:mcp_server.py%3Amcp%4077%3Aadd_text"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "save_figure",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 763
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:763:mcp_server.py%3Amcp%4077%3Asave_figure"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:763:mcp_server.py%3Amcp%4077%3Asave_figure"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "set_style",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 798
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:798:mcp_server.py%3Amcp%4077%3Aset_style"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:798:mcp_server.py%3Amcp%4077%3Aset_style"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "apply_tight_layout",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 821
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:821:mcp_server.py%3Amcp%4077%3Aapply_tight_layout"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:821:mcp_server.py%3Amcp%4077%3Aapply_tight_layout"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "set_figure_title",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 842
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:842:mcp_server.py%3Amcp%4077%3Aset_figure_title"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:842:mcp_server.py%3Amcp%4077%3Aset_figure_title"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_boxplot",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 867
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:867:mcp_server.py%3Amcp%4077%3Aplot_boxplot"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:867:mcp_server.py%3Amcp%4077%3Aplot_boxplot"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_heatmap",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 892
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:892:mcp_server.py%3Amcp%4077%3Aplot_heatmap"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:892:mcp_server.py%3Amcp%4077%3Aplot_heatmap"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_violinplot",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 917
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:917:mcp_server.py%3Amcp%4077%3Aplot_violinplot"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:917:mcp_server.py%3Amcp%4077%3Aplot_violinplot"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "plot_errorbar",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 940
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:940:mcp_server.py%3Amcp%4077%3Aplot_errorbar"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:940:mcp_server.py%3Amcp%4077%3Aplot_errorbar"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "clear_figure",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 963
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:963:mcp_server.py%3Amcp%4077%3Aclear_figure"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:963:mcp_server.py%3Amcp%4077%3Aclear_figure"
+    },
+    {
+      "kind": "provider_export",
+      "from": {
+        "kind": "mcp_provider",
+        "name": "mcp_server.py:mcp@77",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 77
+        },
+        "ref": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active"
+      },
+      "to": {
+        "kind": "mcp_export_declaration",
+        "name": "close_figure",
+        "source": {
+          "path": "mcp_server.py",
+          "line": 984
+        },
+        "ref": "rw-158:mcp_export:mcp_server.py:file:984:mcp_server.py%3Amcp%4077%3Aclose_figure"
+      },
+      "reference_id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:984:mcp_server.py%3Amcp%4077%3Aclose_figure"
+    }
+  ],
+  "coverage": {
+    "all_source_definitions": 1,
+    "representable_draft_definitions": 1,
+    "unrepresentable_notebook_definitions": 0,
+    "inputs_data_identity_network_authority_adg": "not_closed",
+    "approved_intent": false
+  },
+  "nodes": [
+    {
+      "id": "rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer",
+      "kind": "agent_definition",
+      "name": "MatplotlibVisualizer",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        0,
+        1
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+          "cell": null,
+          "line_start": 70,
+          "line_end": 76
+        },
+        {
+          "path": "agent.py",
+          "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 76
+        }
+      ],
+      "disposition": "draft_definition_not_runtime_instance"
+    },
+    {
+      "id": "rw-158:mcp_client:agent.py:file:64:stdio_matplotlib",
+      "kind": "mcp_client",
+      "name": "stdio_matplotlib",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        2
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+          "cell": null,
+          "line_start": 64,
+          "line_end": 68
+        }
+      ],
+      "disposition": "draft_mcp_client"
+    },
+    {
+      "id": "rw-158:mcp_provider_site:mcp_server.py:file:58:mcp_initial",
+      "kind": "mcp_provider_site",
+      "name": "mcp_initial",
+      "status": "superseded_constructor",
+      "evidence_ids": [
+        3
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 58,
+          "line_end": 58
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "kind": "mcp_provider_site",
+      "name": "mcp_active",
+      "status": "active_source_provider_declaration",
+      "evidence_ids": [
+        4,
+        5
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 77,
+          "line_end": 77
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 1004,
+          "line_end": 1010
+        }
+      ],
+      "disposition": "draft_provider_declaration"
+    },
+    {
+      "id": "rw-158:resource:src%2Fmatplotlib_client.py:file:566:figure_state",
+      "kind": "resource",
+      "name": "figure_state",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        6
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 566,
+          "line_end": 592
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:resource:src%2Fmatplotlib_client.py:file:721:axes_id_lookup",
+      "kind": "resource",
+      "name": "axes_id_lookup",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        7
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 721,
+          "line_end": 751
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:resource:src%2Fmatplotlib_client.py:file:753:save_file",
+      "kind": "resource",
+      "name": "save_file",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        8
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 753,
+          "line_end": 799
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:resource:src%2Fmatplotlib_client.py:file:1334:style_global",
+      "kind": "resource",
+      "name": "style_global",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        9
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1334,
+          "line_end": 1365
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:resource:src%2Fmatplotlib_client.py:file:1589:clear_state",
+      "kind": "resource",
+      "name": "clear_state",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        10
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1589,
+          "line_end": 1615
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:resource:src%2Fmatplotlib_client.py:file:1617:close_state",
+      "kind": "resource",
+      "name": "close_state",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        11
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1617,
+          "line_end": 1667
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:resource:mcp_server.py:file:30:provider_log",
+      "kind": "resource",
+      "name": "provider_log",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        12
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 30,
+          "line_end": 54
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:control:src%2Fmatplotlib_client.py:file:766:save_format_enum",
+      "kind": "control",
+      "name": "save_format_enum",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        13
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 766,
+          "line_end": 772
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:control:mcp_server.py:file:239:style_input",
+      "kind": "control",
+      "name": "style_input",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        14
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 239,
+          "line_end": 240
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:control:src%2Fmatplotlib_client.py:file:732:axes_id_existence",
+      "kind": "control",
+      "name": "axes_id_existence",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        15
+      ],
+      "source_anchors": [
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 732,
+          "line_end": 735
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:control:agent.py:file:50:api_key_gate",
+      "kind": "control",
+      "name": "api_key_gate",
+      "status": "source_declared_runtime_unverified",
+      "evidence_ids": [
+        16
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+          "cell": null,
+          "line_start": 50,
+          "line_end": 54
+        }
+      ],
+      "disposition": "ledger_only_not_promoted"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:323:mcp_server.py%3Amcp%4077%3Acreate_figure",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:create_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 323,
+          "line_end": 343
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 322,
+          "line_end": 322
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 328,
+          "line_end": 328
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 575,
+          "line_end": 593
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:345:mcp_server.py%3Amcp%4077%3Acreate_subplots",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:create_subplots",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 345,
+          "line_end": 381
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 344,
+          "line_end": 344
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 352,
+          "line_end": 352
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 615,
+          "line_end": 657
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:383:mcp_server.py%3Amcp%4077%3Acreate_subplot_mosaic",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:create_subplot_mosaic",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 383,
+          "line_end": 406
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 382,
+          "line_end": 382
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 390,
+          "line_end": 390
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 658,
+          "line_end": 686
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:408:mcp_server.py%3Amcp%4077%3Aplot_line",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_line",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 408,
+          "line_end": 429
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 407,
+          "line_end": 407
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 414,
+          "line_end": 414
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 801,
+          "line_end": 853
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:431:mcp_server.py%3Amcp%4077%3Aplot_scatter",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_scatter",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 431,
+          "line_end": 452
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 430,
+          "line_end": 430
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 437,
+          "line_end": 437
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 854,
+          "line_end": 876
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:454:mcp_server.py%3Amcp%4077%3Aplot_bar",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_bar",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 454,
+          "line_end": 475
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 453,
+          "line_end": 453
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 460,
+          "line_end": 460
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 877,
+          "line_end": 899
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:477:mcp_server.py%3Amcp%4077%3Aplot_histogram",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_histogram",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 477,
+          "line_end": 500
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 476,
+          "line_end": 476
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 485,
+          "line_end": 485
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 900,
+          "line_end": 922
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:502:mcp_server.py%3Amcp%4077%3Aplot_contour",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_contour",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 502,
+          "line_end": 523
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 501,
+          "line_end": 501
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 508,
+          "line_end": 508
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 923,
+          "line_end": 950
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:525:mcp_server.py%3Amcp%4077%3Aplot_imshow",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_imshow",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 525,
+          "line_end": 548
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 524,
+          "line_end": 524
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 533,
+          "line_end": 533
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 951,
+          "line_end": 973
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:550:mcp_server.py%3Amcp%4077%3Aplot_pie",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_pie",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 550,
+          "line_end": 573
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 549,
+          "line_end": 549
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 558,
+          "line_end": 558
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 974,
+          "line_end": 996
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:575:mcp_server.py%3Amcp%4077%3Acreate_special_axes",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:create_special_axes",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 575,
+          "line_end": 600
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 574,
+          "line_end": 574
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 584,
+          "line_end": 584
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 687,
+          "line_end": 720
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:602:mcp_server.py%3Amcp%4077%3Aplot_polar",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_polar",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 602,
+          "line_end": 623
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 601,
+          "line_end": 601
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 608,
+          "line_end": 608
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 997,
+          "line_end": 1045
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:625:mcp_server.py%3Amcp%4077%3Aplot_quiver",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_quiver",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 625,
+          "line_end": 646
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 624,
+          "line_end": 624
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 631,
+          "line_end": 631
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1046,
+          "line_end": 1068
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:648:mcp_server.py%3Amcp%4077%3Aplot_3d",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_3d",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 648,
+          "line_end": 669
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 647,
+          "line_end": 647
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 654,
+          "line_end": 654
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1069,
+          "line_end": 1118
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:671:mcp_server.py%3Amcp%4077%3Aplot_surface_3d",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_surface_3d",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 671,
+          "line_end": 692
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 670,
+          "line_end": 670
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 677,
+          "line_end": 677
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1119,
+          "line_end": 1164
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:694:mcp_server.py%3Amcp%4077%3Aconfigure_axes",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:configure_axes",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 694,
+          "line_end": 715
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 693,
+          "line_end": 693
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 700,
+          "line_end": 700
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1165,
+          "line_end": 1255
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:717:mcp_server.py%3Amcp%4077%3Aadd_legend",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:add_legend",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        81,
+        82,
+        83,
+        84
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 717,
+          "line_end": 738
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 716,
+          "line_end": 716
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 723,
+          "line_end": 723
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1256,
+          "line_end": 1278
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:740:mcp_server.py%3Amcp%4077%3Aadd_text",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:add_text",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 740,
+          "line_end": 761
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 739,
+          "line_end": 739
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 746,
+          "line_end": 746
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1279,
+          "line_end": 1305
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:763:mcp_server.py%3Amcp%4077%3Asave_figure",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:save_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        89,
+        90,
+        91,
+        92
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 763,
+          "line_end": 796
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 762,
+          "line_end": 762
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 781,
+          "line_end": 781
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 753,
+          "line_end": 800
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:798:mcp_server.py%3Amcp%4077%3Aset_style",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:set_style",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 798,
+          "line_end": 819
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 797,
+          "line_end": 797
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 804,
+          "line_end": 804
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1334,
+          "line_end": 1366
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:821:mcp_server.py%3Amcp%4077%3Aapply_tight_layout",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:apply_tight_layout",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 821,
+          "line_end": 840
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 820,
+          "line_end": 820
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 825,
+          "line_end": 825
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1669,
+          "line_end": 1688
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:842:mcp_server.py%3Amcp%4077%3Aset_figure_title",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:set_figure_title",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 842,
+          "line_end": 865
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 841,
+          "line_end": 841
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 850,
+          "line_end": 850
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1689,
+          "line_end": 1709
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:867:mcp_server.py%3Amcp%4077%3Aplot_boxplot",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_boxplot",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        105,
+        106,
+        107,
+        108
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 867,
+          "line_end": 890
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 866,
+          "line_end": 866
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 875,
+          "line_end": 875
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1396,
+          "line_end": 1418
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:892:mcp_server.py%3Amcp%4077%3Aplot_heatmap",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_heatmap",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        109,
+        110,
+        111,
+        112
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 892,
+          "line_end": 915
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 891,
+          "line_end": 891
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 900,
+          "line_end": 900
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1419,
+          "line_end": 1519
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:917:mcp_server.py%3Amcp%4077%3Aplot_violinplot",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_violinplot",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 917,
+          "line_end": 938
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 916,
+          "line_end": 916
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 923,
+          "line_end": 923
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1520,
+          "line_end": 1565
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:940:mcp_server.py%3Amcp%4077%3Aplot_errorbar",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:plot_errorbar",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 940,
+          "line_end": 961
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 939,
+          "line_end": 939
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 946,
+          "line_end": 946
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1566,
+          "line_end": 1588
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:963:mcp_server.py%3Amcp%4077%3Aclear_figure",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:clear_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        121,
+        122,
+        123,
+        124
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 963,
+          "line_end": 982
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 962,
+          "line_end": 962
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 967,
+          "line_end": 967
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1589,
+          "line_end": 1616
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    },
+    {
+      "id": "rw-158:mcp_export:mcp_server.py:file:984:mcp_server.py%3Amcp%4077%3Aclose_figure",
+      "kind": "mcp_export",
+      "name": "mcp_server.py:mcp@77:close_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 984,
+          "line_end": 1003
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 983,
+          "line_end": 983
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 988,
+          "line_end": 988
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1617,
+          "line_end": 1668
+        }
+      ],
+      "disposition": "draft_export_declaration"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:323:mcp_server.py%3Amcp%4077%3Acreate_figure",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:323:mcp_server.py%3Amcp%4077%3Acreate_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 323,
+          "line_end": 343
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 322,
+          "line_end": 322
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 328,
+          "line_end": 328
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 575,
+          "line_end": 593
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:345:mcp_server.py%3Amcp%4077%3Acreate_subplots",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:345:mcp_server.py%3Amcp%4077%3Acreate_subplots",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 345,
+          "line_end": 381
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 344,
+          "line_end": 344
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 352,
+          "line_end": 352
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 615,
+          "line_end": 657
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:383:mcp_server.py%3Amcp%4077%3Acreate_subplot_mosaic",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:383:mcp_server.py%3Amcp%4077%3Acreate_subplot_mosaic",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 383,
+          "line_end": 406
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 382,
+          "line_end": 382
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 390,
+          "line_end": 390
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 658,
+          "line_end": 686
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:408:mcp_server.py%3Amcp%4077%3Aplot_line",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:408:mcp_server.py%3Amcp%4077%3Aplot_line",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 408,
+          "line_end": 429
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 407,
+          "line_end": 407
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 414,
+          "line_end": 414
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 801,
+          "line_end": 853
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:431:mcp_server.py%3Amcp%4077%3Aplot_scatter",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:431:mcp_server.py%3Amcp%4077%3Aplot_scatter",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 431,
+          "line_end": 452
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 430,
+          "line_end": 430
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 437,
+          "line_end": 437
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 854,
+          "line_end": 876
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:454:mcp_server.py%3Amcp%4077%3Aplot_bar",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:454:mcp_server.py%3Amcp%4077%3Aplot_bar",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 454,
+          "line_end": 475
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 453,
+          "line_end": 453
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 460,
+          "line_end": 460
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 877,
+          "line_end": 899
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:477:mcp_server.py%3Amcp%4077%3Aplot_histogram",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:477:mcp_server.py%3Amcp%4077%3Aplot_histogram",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 477,
+          "line_end": 500
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 476,
+          "line_end": 476
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 485,
+          "line_end": 485
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 900,
+          "line_end": 922
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:502:mcp_server.py%3Amcp%4077%3Aplot_contour",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:502:mcp_server.py%3Amcp%4077%3Aplot_contour",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 502,
+          "line_end": 523
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 501,
+          "line_end": 501
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 508,
+          "line_end": 508
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 923,
+          "line_end": 950
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:525:mcp_server.py%3Amcp%4077%3Aplot_imshow",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:525:mcp_server.py%3Amcp%4077%3Aplot_imshow",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 525,
+          "line_end": 548
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 524,
+          "line_end": 524
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 533,
+          "line_end": 533
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 951,
+          "line_end": 973
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:550:mcp_server.py%3Amcp%4077%3Aplot_pie",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:550:mcp_server.py%3Amcp%4077%3Aplot_pie",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 550,
+          "line_end": 573
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 549,
+          "line_end": 549
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 558,
+          "line_end": 558
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 974,
+          "line_end": 996
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:575:mcp_server.py%3Amcp%4077%3Acreate_special_axes",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:575:mcp_server.py%3Amcp%4077%3Acreate_special_axes",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 575,
+          "line_end": 600
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 574,
+          "line_end": 574
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 584,
+          "line_end": 584
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 687,
+          "line_end": 720
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:602:mcp_server.py%3Amcp%4077%3Aplot_polar",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:602:mcp_server.py%3Amcp%4077%3Aplot_polar",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 602,
+          "line_end": 623
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 601,
+          "line_end": 601
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 608,
+          "line_end": 608
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 997,
+          "line_end": 1045
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:625:mcp_server.py%3Amcp%4077%3Aplot_quiver",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:625:mcp_server.py%3Amcp%4077%3Aplot_quiver",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 625,
+          "line_end": 646
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 624,
+          "line_end": 624
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 631,
+          "line_end": 631
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1046,
+          "line_end": 1068
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:648:mcp_server.py%3Amcp%4077%3Aplot_3d",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:648:mcp_server.py%3Amcp%4077%3Aplot_3d",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 648,
+          "line_end": 669
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 647,
+          "line_end": 647
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 654,
+          "line_end": 654
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1069,
+          "line_end": 1118
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:671:mcp_server.py%3Amcp%4077%3Aplot_surface_3d",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:671:mcp_server.py%3Amcp%4077%3Aplot_surface_3d",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 671,
+          "line_end": 692
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 670,
+          "line_end": 670
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 677,
+          "line_end": 677
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1119,
+          "line_end": 1164
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:694:mcp_server.py%3Amcp%4077%3Aconfigure_axes",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:694:mcp_server.py%3Amcp%4077%3Aconfigure_axes",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 694,
+          "line_end": 715
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 693,
+          "line_end": 693
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 700,
+          "line_end": 700
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1165,
+          "line_end": 1255
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:717:mcp_server.py%3Amcp%4077%3Aadd_legend",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:717:mcp_server.py%3Amcp%4077%3Aadd_legend",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        81,
+        82,
+        83,
+        84
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 717,
+          "line_end": 738
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 716,
+          "line_end": 716
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 723,
+          "line_end": 723
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1256,
+          "line_end": 1278
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:740:mcp_server.py%3Amcp%4077%3Aadd_text",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:740:mcp_server.py%3Amcp%4077%3Aadd_text",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 740,
+          "line_end": 761
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 739,
+          "line_end": 739
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 746,
+          "line_end": 746
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1279,
+          "line_end": 1305
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:763:mcp_server.py%3Amcp%4077%3Asave_figure",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:763:mcp_server.py%3Amcp%4077%3Asave_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        89,
+        90,
+        91,
+        92
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 763,
+          "line_end": 796
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 762,
+          "line_end": 762
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 781,
+          "line_end": 781
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 753,
+          "line_end": 800
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:798:mcp_server.py%3Amcp%4077%3Aset_style",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:798:mcp_server.py%3Amcp%4077%3Aset_style",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 798,
+          "line_end": 819
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 797,
+          "line_end": 797
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 804,
+          "line_end": 804
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1334,
+          "line_end": 1366
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:821:mcp_server.py%3Amcp%4077%3Aapply_tight_layout",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:821:mcp_server.py%3Amcp%4077%3Aapply_tight_layout",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 821,
+          "line_end": 840
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 820,
+          "line_end": 820
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 825,
+          "line_end": 825
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1669,
+          "line_end": 1688
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:842:mcp_server.py%3Amcp%4077%3Aset_figure_title",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:842:mcp_server.py%3Amcp%4077%3Aset_figure_title",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 842,
+          "line_end": 865
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 841,
+          "line_end": 841
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 850,
+          "line_end": 850
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1689,
+          "line_end": 1709
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:867:mcp_server.py%3Amcp%4077%3Aplot_boxplot",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:867:mcp_server.py%3Amcp%4077%3Aplot_boxplot",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        105,
+        106,
+        107,
+        108
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 867,
+          "line_end": 890
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 866,
+          "line_end": 866
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 875,
+          "line_end": 875
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1396,
+          "line_end": 1418
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:892:mcp_server.py%3Amcp%4077%3Aplot_heatmap",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:892:mcp_server.py%3Amcp%4077%3Aplot_heatmap",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        109,
+        110,
+        111,
+        112
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 892,
+          "line_end": 915
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 891,
+          "line_end": 891
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 900,
+          "line_end": 900
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1419,
+          "line_end": 1519
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:917:mcp_server.py%3Amcp%4077%3Aplot_violinplot",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:917:mcp_server.py%3Amcp%4077%3Aplot_violinplot",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 917,
+          "line_end": 938
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 916,
+          "line_end": 916
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 923,
+          "line_end": 923
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1520,
+          "line_end": 1565
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:940:mcp_server.py%3Amcp%4077%3Aplot_errorbar",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:940:mcp_server.py%3Amcp%4077%3Aplot_errorbar",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 940,
+          "line_end": 961
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 939,
+          "line_end": 939
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 946,
+          "line_end": 946
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1566,
+          "line_end": 1588
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:963:mcp_server.py%3Amcp%4077%3Aclear_figure",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:963:mcp_server.py%3Amcp%4077%3Aclear_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        121,
+        122,
+        123,
+        124
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 963,
+          "line_end": 982
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 962,
+          "line_end": 962
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 967,
+          "line_end": 967
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1589,
+          "line_end": 1616
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|provider_exports_tool|rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active|rw-158:mcp_export:mcp_server.py:file:984:mcp_server.py%3Amcp%4077%3Aclose_figure",
+      "kind": "provider_exports_tool",
+      "from": "rw-158:mcp_provider_site:mcp_server.py:file:77:mcp_active",
+      "to": "rw-158:mcp_export:mcp_server.py:file:984:mcp_server.py%3Amcp%4077%3Aclose_figure",
+      "status": "explicit_source_export",
+      "evidence_ids": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "source_anchors": [
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 984,
+          "line_end": 1003
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 983,
+          "line_end": 983
+        },
+        {
+          "path": "mcp_server.py",
+          "blob_sha": "da8a1bd0d69c22777c7b6ed407b71df7b9843106",
+          "cell": null,
+          "line_start": 988,
+          "line_end": 988
+        },
+        {
+          "path": "src/matplotlib_client.py",
+          "blob_sha": "58ab20e4c5668c971f5a92cd628448bb5c5aed30",
+          "cell": null,
+          "line_start": 1617,
+          "line_end": 1668
+        }
+      ],
+      "disposition": "draft_provider_export_not_agent_call"
+    },
+    {
+      "id": "rw-158|agent_mcp_client_binding|rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer|rw-158:mcp_client:agent.py:file:64:stdio_matplotlib",
+      "kind": "agent_mcp_client_binding",
+      "from": "rw-158:agent_definition:agent.py:file:70:MatplotlibVisualizer",
+      "to": "rw-158:mcp_client:agent.py:file:64:stdio_matplotlib",
+      "status": "explicit_source_configuration",
+      "evidence_ids": [
+        129
+      ],
+      "source_anchors": [
+        {
+          "path": "agent.py",
+          "blob_sha": "b54cc5c6dc8c8f14d3c512433bf12aa0960abe16",
+          "cell": null,
+          "line_start": 76,
+          "line_end": 80
+        }
+      ],
+      "disposition": "draft_configured_client_not_runtime_call"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rw-158:conditional_path:rw158_agent_mcp_file_output",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        130,
+        131,
+        132,
+        8
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:conditional_path:rw158_agent_mcp_style_change",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        129,
+        133,
+        9
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:conditional_path:rw158_agent_mcp_figure_clear_close",
+      "kind": "conditional_path",
+      "status": "source_supported_conditional_path",
+      "evidence_ids": [
+        129,
+        134,
+        135
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:initial_provider_not_served",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        136
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:model_adapter_not_agent",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        137
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:library_client_not_mcp_client",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        138
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:prompt_loader_not_skill_loader",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        139
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:add_arrow_not_exported",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        140
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:add_colorbar_not_exported",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        141
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:show_not_exported",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        142
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:animation_schema_not_tool",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        143
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fadvanced%2F3d_visualization.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        144
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fadvanced%2Fsubplot_grid_example.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        145
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fadvanced_features.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        146
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fbasic%2Fline_plot_example.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        147
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fbasic_usage.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        148
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fstatistical%2Fstatistical_plots.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        149
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:negative_claim:direct_example_not_agent%3Aexamples%2Fstatistical_plots.py",
+      "kind": "negative_claim",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        150
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:compatibility_candidate:imshow_required_data_mismatch",
+      "kind": "compatibility_candidate",
+      "status": "source_supported_schema_mismatch_runtime_unverified",
+      "evidence_ids": [
+        151,
+        152,
+        153
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:compatibility_candidate:boxplot_required_data_mismatch",
+      "kind": "compatibility_candidate",
+      "status": "source_supported_schema_mismatch_runtime_unverified",
+      "evidence_ids": [
+        154,
+        155,
+        156
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:compatibility_candidate:style_missing_rc_params",
+      "kind": "compatibility_candidate",
+      "status": "source_supported_schema_mismatch_runtime_unverified",
+      "evidence_ids": [
+        14,
+        157,
+        158
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:SubplotMosaicRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        160,
+        161
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:ImshowRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        162,
+        163
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:StyleRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        164,
+        165
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:LegendRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        166,
+        167
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:BoxPlotRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        168,
+        169
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:HeatmapRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        170,
+        171
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:ViolinPlotRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        172,
+        173
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:schema_shadowing:ErrorBarRequest",
+      "kind": "schema_shadowing",
+      "status": "local_class_shadows_import",
+      "evidence_ids": [
+        159,
+        174,
+        175
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:context_evidence:provider_lifespan",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        176
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:context_evidence:style_lib_rc_params_not_explicit_provider_input",
+      "kind": "context_evidence",
+      "status": "source_reviewed",
+      "evidence_ids": [
+        177
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    },
+    {
+      "id": "rw-158:agent_identity_witness:rw-158%3Aagent.py%3Afile%3A76%3Aunspecified",
+      "kind": "agent_identity_witness",
+      "status": "bounded_source_identity_review",
+      "evidence_ids": [
+        1
+      ],
+      "disposition": "retained_in_pinned_reference_not_promoted"
+    }
+  ]
+}
